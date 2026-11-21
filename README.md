@@ -1,8 +1,21 @@
 # Kolam Pancing Desa Sukamaju
 
-Game simulasi sederhana: kelola kolam pemancingan di sebuah desa sampai jadi destinasi wisata yang ramai pemancing.
+Game simulasi 3D: kelola kolam pemancingan di sebuah desa sampai jadi desa wisata yang ramai pemancing.
 
-Buka `index.html` di peramban (tanpa instalasi apa pun). Permainan tersimpan otomatis di peramban.
+Buka `index.html` di peramban. Tampilan 3D memakai Three.js dari CDN, jadi butuh koneksi internet. Permainan tersimpan otomatis di peramban.
+
+## Cerita
+Kamu baru di-PHK dari pabrik di Bekasi dan pulang ke Desa Sukamaju. Pak Darsa, kepala desa, menawarkan kolam desa yang terbengkalai untuk disewa Rp 100.000/minggu. Cerita berjalan dalam 7 babak:
+
+1. **Pulang Kampung**: mulai dengan 100 lele dan Rp 300.000.
+2. **Kolam yang Hidup Lagi**: Bu Siti membuka warung, Kang Dedi jadi pelanggan tetap.
+3. **Nama yang Mulai Dikenal**: Neng Rara mempromosikan kolam; Pak Bambang dari Desa Cibeber memasang diskon untuk merebut pemancing.
+4. **Kemarau Panjang**: air cepat keruh selama 5 hari; Mang Ujang menawarkan diri jadi karyawan dan penjaga malam.
+5. **Usaha Milik Desa**: kolam jadi unit BUMDes, lahan kolam kedua dibuka, setoran naik.
+6. **Lomba Antar Desa**: tantangan dari Pak Bambang.
+7. **Desa Wisata Sukamaju**: Pak Camat menetapkan Sukamaju sebagai desa wisata.
+
+Kejadian acak yang realistis: maling ikan di malam hari (jika belum ada penjaga), harga pakan naik, hujan, akhir pekan ramai, dan setoran sewa ke kas desa setiap Senin.
 
 ## Cara main
 - Pemancing datang tiap jam (06.00–18.00), bayar tiket, lalu mancing 3–5 jam.
@@ -13,7 +26,7 @@ Buka `index.html` di peramban (tanpa instalasi apa pun). Permainan tersimpan oto
 ## Misi & fitur yang terbuka
 | Misi | Syarat | Membuka |
 |---|---|---|
-| Pemancing Pertama | 10 pemancing | Warung Kopi |
+| Pemancing Pertama | 10 pemancing | Warung Bu Siti |
 | Rajin Merawat | Kuras kolam 5× | Pompa Aerator |
 | Strike! | 60 ikan tertangkap | Bibit Nila |
 | Juragan Kecil | Pemasukan Rp 1 jt | Saung Bambu |
@@ -22,7 +35,7 @@ Buka `index.html` di peramban (tanpa instalasi apa pun). Permainan tersimpan oto
 | Penakluk Nila | 80 nila tertangkap | Karyawan |
 | Pengusaha Desa | Pemasukan Rp 5 jt | Kolam Kedua |
 | Kolam Kembar | Bangun kolam kedua | Bibit Gurame & Parkir |
-| Kolam Favorit | 4★ dan 600 pemancing | Lomba Mancing |
+| Kolam Favorit | 4★ dan 600 pemancing | Lomba Mancing Antar Desa |
 | Hari Paling Ramai | 80 pemancing sehari | Hadiah uang |
 | Tuan Rumah Lomba | Lomba sukses | Hadiah uang |
-| **Destinasi Wisata Desa** | 1.500 pemancing & 4,8★ | Kemenangan |
+| **Desa Wisata Pemancingan** | 1.500 pemancing & 4,8★ | Tamat |
