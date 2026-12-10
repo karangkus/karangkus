@@ -10,22 +10,30 @@ Kamu baru di-PHK dari pabrik di Bekasi dan pulang ke Desa Sukamaju. Pak Darsa, k
 1. **Pulang Kampung**: mulai dengan 100 lele dan Rp 300.000.
 2. **Kolam yang Hidup Lagi**: Bu Siti membuka warung, Kang Dedi jadi pelanggan tetap.
 3. **Nama yang Mulai Dikenal**: Neng Rara mempromosikan kolam; Pak Bambang dari Desa Cibeber memasang diskon untuk merebut pemancing.
-4. **Kemarau Panjang**: air cepat keruh selama 5 hari; Mang Ujang menawarkan diri jadi karyawan dan penjaga malam.
+4. **Kemarau Panjang**: air cepat keruh selama 5 hari; Mang Ujang menawarkan diri jadi karyawan.
 5. **Usaha Milik Desa**: kolam jadi unit BUMDes, lahan kolam kedua dibuka, setoran naik.
 6. **Lomba Antar Desa**: tantangan dari Pak Bambang.
 7. **Desa Wisata Sukamaju**: Pak Camat menetapkan Sukamaju sebagai desa wisata.
 
-Kejadian acak yang realistis: maling ikan di malam hari (jika belum ada penjaga), harga pakan naik, hujan, akhir pekan ramai, dan setoran sewa ke kas desa setiap Senin.
+Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemijahan, patin, galatama, mancing malam, gabus, gudang pakan, akuarium, panel surya, belida).
 
 ## Cara main
-- Pemancing datang tiap jam (06.00–18.00), bayar tiket, lalu mancing 3–5 jam.
-- Kalau dapat ikan mereka senang dan **reputasi** naik; kolam kosong, air keruh, atau tiket kemahalan membuat mereka kecewa.
-- Atur **harga tiket**, **tebar bibit** (butuh beberapa hari untuk besar), **beli pakan**, dan **kuras air**.
-- Akhir pekan lebih ramai, hujan lebih sepi.
+- Pemancing datang tiap jam (06.00–18.00, atau sampai 23.00 kalau buka malam), bayar tiket, lalu mancing 3–5 jam.
+- Kalau dapat ikan mereka senang dan **reputasi** naik; kolam kosong, air keruh, pH asam, atau tiket kemahalan membuat mereka kecewa.
+- Atur harga tiket, tebar bibit, beli pakan, kuras air, dan tabur kapur dolomit di tab **Kelola**.
+- Hari pertama permainan jatuh pada Senin, 6 Juli. Kalender dipakai untuk libur sekolah, Lomba 17 Agustus, dan lelang bulanan.
+
+### Tab
+| Tab | Isi |
+|---|---|
+| Kelola | Peringatan dini, harga tiket, perawatan (kuras, pakan, dolomit), Ikut Mancing, tebar bibit, promosi & lomba |
+| Upgrade | Kolam & lahan, usaha bertingkat, fasilitas, dekorasi, proteksi bencana |
+| Usaha | Mode kolam harian/galatama, buka malam, pemijahan, gudang racik pakan, dapur & lelang, Akuarium Hall of Fame, SOP karyawan, kartu member, kalender desa |
+| Misi | Tantangan berjangka dan misi pencapaian |
+| Cerita | Babak, tokoh, dan kisah sejauh ini |
+| Catatan | Statistik dan log harian |
 
 ## Tingkat kesulitan
-Dipilih saat memulai permainan baru.
-
 | | Santai | Normal | Sulit |
 |---|---|---|---|
 | Harga pakan, bibit, kuras | 1× | 1,5× | 2× |
@@ -38,53 +46,98 @@ Dipilih saat memulai permainan baru.
 
 Di Normal dan Sulit kamu **kalah** jika kas minus 3 hari berturut-turut (bangkrut) atau reputasi di bawah 0,5★ selama 3 hari (sewa dicabut desa).
 
-## Tantangan
-- **Tantangan berjangka**: tiap beberapa hari datang tawaran dengan batas waktu dan hadiah, misalnya target pemancing untuk kas desa, rombongan pengajian yang butuh stok ikan, penilaian kepuasan dari komunitas, air harus jernih saat Dinas Perikanan berkunjung, atau turnamen ikan besar. Kalau gagal, reputasi turun.
-- **Kejadian dengan pilihan**: banjir, ikan sakit, protes bau dari warga, rombongan besar, tengkulak yang mau memborong ikan, YouTuber mancing, aerator rusak, pemancing curang pakai jaring, dan pinjaman darurat saat kas minus. Setiap pilihan ada untung-ruginya.
-- **Ikan babon**: minigame menarik gurame 8 kg. Tahan tombol (atau Spasi) untuk menggulung dan jaga jarum di zona hijau. Saat ikan melawan, lepas dulu supaya senar tidak putus, tapi jangan sampai senar terlalu kendor.
+## 9 jenis ikan dalam 3 tier
+| Tier | Ikan | Air minimal | Aerator | Besar | Peran |
+|---|---|---|---|---|---|
+| 1 | Lele | 15% | – | 2 hari | Tahan air keruh, galak di malam hari |
+| 1 | Mujair | 25% | – | 2 hari | Beranak sendiri, membuat strike lebih cepat |
+| 1 | Bawal | 30% | – | 2 hari | Makan 1,5× pakan, memangsa bibit kecil |
+| 2 | Nila | 40% | perlu | 3 hari | Favorit keluarga |
+| 2 | Ikan Mas | 50% | perlu | 4 hari | Butuh air jernih |
+| 2 | Patin | 30% | – | 4 hari | Tarikan kuat, sering memutus senar murah, favorit galatama |
+| 3 | Gurame | 60% | perlu | 5 hari | Lambat besar, butuh air sangat jernih |
+| 3 | Gabus | 35% | – | 5 hari | Predator, menarik pembeli alat casting pro |
+| 3 | Belida (legendaris) | 65% | ganda | 7 hari | Hanya tangkap & lepas, daya tarik sangat besar |
+
+- Kalau air di bawah batas atau aerator kurang, ikan itu mati sedikit demi sedikit dan bibitnya tumbuh setengah kecepatan.
+- **Polikultur**: setiap jenis tambahan yang punya minimal 20 ekor menambah pengunjung 5%. Hati-hati, gabus dan bawal memangsa bibit jenis lain.
+- Patin, gabus, dan belida bisa memutus senar pemancing. Alat dari Toko Pancing level tinggi dan sewa joran mengurangi senar putus.
+
+## Kolam harian dan galatama
+Setiap kolam bisa diatur di tab Usaha (terbuka lewat misi Kolam Favorit).
+- **Harian**: ikan yang dipancing dibawa pulang.
+- **Galatama**: tiket 3×, ikan dilepas lagi sehingga stok tidak berkurang. Setiap malam 65% uang pendaftaran dibagikan sebagai jackpot untuk ikan terberat. Ada papan GALATAMA di tepi kolam.
+
+## Ikut Mancing dan Akuarium Balai Desa
+- Tiga kali sehari kamu bisa melempar kail sendiri dan memainkan minigame tarik ulur. Ikan yang menyambar mengikuti isi kolam; peluang **ikan babon** 8%, naik 15% dengan Umpan Spesial.
+- Level Toko Pancing memperlebar zona hijau minigame.
+- Setelah berhasil, pilih: pajang di **Akuarium Balai Desa** (Hall of Fame 10 rekor, setiap rekor menambah pengunjung 2%), simpan untuk **Lelang Ikan Raksasa** (ikan di atas 7 kg, lelang setiap 30 hari), jual ke rumah makan, atau lepas lagi. Belida hanya boleh difoto lalu dilepas.
+
+## Usaha lanjutan
+- **Bak Pemijahan**: pasangkan dua induk dewasa. Dalam 3–4 hari lahir bibit sebanyak 3 kali paket bibit, gratis. Peluang 25% jadi **Bibit Super** yang tumbuh 25% lebih cepat. Kalau kolam penuh, sisanya dijual ke pembudidaya.
+- **Gudang Racik Pakan**: beli dedak, daun singkong, dan maggot dari warga. Racik 10 kg pakan jauh lebih murah dari pelet toko, atau buat **Umpan Spesial** yang dijual di toko (strike +20%) dan menaikkan peluang babon.
+- **Pasok rumah makan dari kolam**: pendapatan rumah makan +40% (tamu umum +30%) tapi stok ikan berkurang. Kontrak **katering hajatan** datang sebagai kejadian.
+- **Karyawan dan SOP**: atur batas pakan, batas kuras, restock bibit otomatis, tabur dolomit otomatis, dan patroli malam Mang Ujang (mencegah maling dan pemancing curang).
+- **Kartu member**: 30% pemancing jadi member (bayar 90%, lebih puas), pengunjung +10%, reputasi turun lebih pelan. Kang Dedi kadang membawa rombongan member.
+- **Panel Surya (PLTS)**: tagihan listrik aerator, lampu, bioflok, dan hotel turun 60%.
+- **Kolam Bioflok**: air keruh 40% lebih lambat, pH lebih stabil, dan pupuk organik dijual ke petani setiap hari.
+- **Lampu Taman**: buka malam sampai 23.00. Lele, patin, dan gabus lebih galak menyambar, dan maling enggan datang.
+
+## Cuaca mikro dan pH
+- **Kemarau**: air cepat keruh, tapi ikan lebih sering menyambar.
+- **Hujan**: pH turun 0,25 per hari, badai 0,5. Di bawah 6,5 ikan malas makan dan pengunjung berkurang; di bawah 6,0 ikan mati dan reputasi turun. Tabur **kapur dolomit** (+0,6) atau kuras air.
+
+## Pelanggan dan kejadian khusus
+Kolektor joran, YouTuber mancing, rombongan member, kontrak katering, gosip dan **perang harga** dari Pak Bambang, tawaran bibit murah dari **pasar gelap** tengah malam (bisa membawa penyakit), tengkulak, pemancing curang, protes warga, dan lainnya. Setiap pilihan ada untung-ruginya.
+
+**Kalender festival**: libur sekolah (akhir Juni–awal Juli, akhir Desember) menambah pengunjung 30%. Dua hari sebelum 17 Agustus panitia meminta kolammu jadi tuan rumah Lomba Mancing 17-an.
 
 ## Menu Upgrade
-Semua pembangunan ada di tab **Upgrade**.
+- **Tambah kolam sampai 10** dan **4 petak tanah** (masing-masing muat 2 kolam).
+- **Toko Pancing (4 level)**: joran bambu sampai joran pro. Alat lebih bagus berarti lebih sering strike dan lebih jarang senar putus.
+- **Rumah Makan (3 level)**, **Lapangan Parkir (3 level)**, **Hotel (3 level)**.
+- Fasilitas: warung, aerator, aerator ganda, saung, sewa joran, karyawan, lampu taman, bak pemijahan, bioflok, gudang racik pakan, akuarium balai desa, panel surya.
+- **Dekorasi**: gapura bambu (pengunjung +4%), pohon peneduh (pemancing lebih betah), jembatan kayu (+4 tempat mancing), dan papan nama kustom di gerbang.
+- **Proteksi bencana**: tanggul, talud, pos damkar, asuransi.
 
-- **Tambah kolam sampai 10**: kolam utama dan kolam kedua (400 ekor), lalu 8 kolam kecil (250 ekor dan 8 tempat mancing masing-masing). Setiap kolam menambah pengunjung, tapi juga biaya perawatan dan biaya kuras.
-- **Petak tanah**: 4 petak (lahan timur, lahan barat, timur jauh, barat jauh), masing-masing muat 2 kolam. Kamera otomatis mundur supaya semua lahan terlihat.
-- **Toko Pancing (4 level)**: joran bambu, lalu fiber, karbon, sampai joran pro. Pemancing belanja alat, dan yang beli lebih sering strike.
-- **Rumah Makan (3 level)**: warung nasi, lalu bakar ikan, lalu lesehan dua lantai. Pemancing makan, dan ada tamu umum tiap hari. Butuh Warung Bu Siti.
-- **Lapangan Parkir (3 level)**: parkir kecil, parkir timur, lalu parkir bus wisata. Pengunjung +20% sampai +50%. Level 2 dan 3 butuh petak tanah.
-- **Hotel (3 level)**: 4, 10, lalu 20 kamar plus kolam renang. Tamu bayar per malam dan ikut mancing esok paginya.
-- Fasilitas lama (warung, aerator, saung, sewa joran, karyawan) dan **proteksi bencana**.
-
-## Bencana mendadak
-Mulai hari ke-10, bencana bisa datang tanpa peringatan (Santai jarang, Normal sedang, Sulit sering). Kolam langsung tutup hari itu dan semua pemancing kabur.
+## Bencana dengan peringatan dini
+Mulai hari ke-10, 1–2 hari sebelum bencana muncul tanda-tandanya: awan hitam di hulu (banjir), langit gelap dan angin berputar (badai), panas ekstrem (kebakaran), atau tebing retak (longsor). Sekitar 80% peringatan benar-benar terjadi. Selama ada peringatan, tombol **Panen darurat** di tab Kelola menjual 70% ikan ke tengkulak dengan harga 80%.
 
 | Bencana | Tanpa proteksi | Proteksi |
 |---|---|---|
-| Banjir bandang | Semua ikan dan bibit hanyut, semua kolam penuh lumpur, warung/toko/parkir rusak, pakan basah | Tanggul: hanya 30% ikan hilang |
-| Tanah longsor | 1–3 kolam tertimbun (harus digali ulang dari awal), saung hancur | Talud: maksimal 1 kolam rusak ringan |
-| Kebakaran | 1–2 bangunan hangus jadi level 0, gudang pakan terbakar. Lebih sering saat kemarau | Pos damkar: 70% hanya rusak |
-| Hujan badai | 45% ikan mati, aerator dan 1–2 atap bangunan rusak | Tanggul: hanya 15% ikan mati |
+| Banjir bandang | Semua ikan dan bibit hanyut, kolam penuh lumpur, pakan basah, warung/toko/parkir/gudang **rusak berat** (renovasi 40%) | Tanggul: ikan hilang paling banyak 30% |
+| Tanah longsor | 1–3 kolam tertimbun lumpur tebal, saung rusak berat | Talud: paling banyak 1 kolam rusak ringan |
+| Kebakaran | 1–2 bangunan **turun 1 level** dan tidak aktif sampai diperbaiki, gudang pakan hilang. Lebih sering saat kemarau | Pos damkar: 70% bangunan hanya rusak ringan |
+| Hujan badai | 45% ikan mati, aerator dan 1–2 atap rusak | Tanggul: hanya 15% ikan mati |
 
-Asuransi BUMDes mengganti 50% kerugian (premi tiap Senin). Warga dan kas desa juga menyumbang sedikit setiap kali bencana. Kolam berlumpur dan bangunan rusak bisa diperbaiki di tab Upgrade.
+Asuransi BUMDes mengganti 50% kerugian. Warga dan kas desa juga menyumbang setiap kali bencana.
 
 ## Misi & fitur yang terbuka
 | Misi | Syarat | Membuka |
 |---|---|---|
 | Pemancing Pertama | 10 pemancing | Warung Bu Siti |
 | Rajin Merawat | Kuras kolam 5× | Pompa Aerator |
-| Strike! | 60 ikan tertangkap | Bibit Nila |
-| Juragan Kecil | Pemasukan Rp 1 jt | Saung Bambu & Toko Pancing |
-| Mulai Dikenal | Reputasi 2,5★ | Sewa Joran & Promosi |
+| Strike! | 60 ikan tertangkap | Bibit Nila & Mujair |
+| Juragan Kecil | Pemasukan Rp 1 jt | Saung Bambu, Toko Pancing & Dekorasi |
+| Mulai Dikenal | Reputasi 2,5★ | Sewa Joran, Promosi, Bibit Bawal & Kartu Member |
 | Ramai Pengunjung | 150 pemancing | Bibit Ikan Mas & Rumah Makan |
-| Penakluk Nila | 80 nila tertangkap | Karyawan |
-| Pengusaha Desa | Pemasukan Rp 5 jt | Tambah Kolam |
+| Penakluk Nila | 80 nila tertangkap | Karyawan & Sistem SOP |
+| Pengusaha Desa | Pemasukan Rp 5 jt | Tambah Kolam, Bak Pemijahan & Bioflok |
 | Kolam Kembar | Punya 2 kolam | Bibit Gurame, Lapangan Parkir & Petak Tanah |
-| Kolam Favorit | 4★ dan 600 pemancing | Lomba Mancing & Hotel |
-| Hari Paling Ramai | 80 pemancing sehari | Hadiah uang |
-| Tuan Rumah Lomba | Lomba sukses | Hadiah uang |
-| Bisa Diandalkan | Selesaikan 5 tantangan berjangka | Hadiah uang |
-| Penakluk Babon | Taklukkan ikan babon | Hadiah uang |
-| Juragan Kolam | 5 kolam aktif | Rp 1 jt |
+| Kolam Favorit | 4★ dan 600 pemancing | Lomba Mancing, Galatama & Hotel |
+| Hari Paling Ramai | 80 pemancing sehari | Lampu Taman |
+| Tuan Rumah Lomba | Lomba sukses | Hadiah uang & Bibit Gabus |
+| Bisa Diandalkan | 5 tantangan berjangka | Hadiah uang & Gudang Racik Pakan |
+| Penakluk Babon | Taklukkan ikan babon | Hadiah uang & Akuarium Balai Desa |
+| Juragan Kolam | 5 kolam aktif | Rp 1 jt & Panel Surya |
 | Bangkit dari Bencana | Pulihkan semua kolam dan 200 ikan setelah bencana | Rp 500 rb |
-| Resort Pemancingan | Rumah Makan dan Hotel level maksimal | Rp 2 jt |
+| Resort Pemancingan | Rumah Makan dan Hotel level maksimal | Rp 2 jt, Belida & Aerator Ganda |
 | Kerajaan Pancing | 10 kolam aktif | Rp 3 jt |
 | **Desa Wisata Pemancingan** | 1.500 pemancing & 4,8★ | Tamat |
+
+Bibit **Patin** terbuka saat reputasi mencapai 3,0★.
+
+## Visual
+- Pencahayaan "golden hour" yang hangat (Hemisphere 0xfff5e4/0x8d7b68, matahari 0xffe6a7, bayangan PCFSoft, material matte Lambert).
+- Pagar bambu organik dan kawanan ikan memakai **InstancedMesh** (tinggi dan kemiringan bambu acak, ikan berbadan kerucut dengan warna per jenis dan ekor yang bergoyang).
+- Kincir aerator dengan riak air yang melebar, joran yang melengkung saat strike, lampu taman yang menyala di malam hari.
