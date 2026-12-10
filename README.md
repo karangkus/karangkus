@@ -23,6 +23,26 @@ Kejadian acak yang realistis: maling ikan di malam hari (jika belum ada penjaga)
 - Atur **harga tiket**, **tebar bibit** (butuh beberapa hari untuk besar), **beli pakan**, dan **kuras air**.
 - Akhir pekan lebih ramai, hujan lebih sepi.
 
+## Tingkat kesulitan
+Dipilih saat memulai permainan baru.
+
+| | Santai | Normal | Sulit |
+|---|---|---|---|
+| Harga pakan, bibit, kuras | 1× | 1,5× | 2× |
+| Kenaikan reputasi | penuh | 85% | 70% |
+| Reputasi turun tiap hari | tidak | sedikit | lebih cepat |
+| Air cepat keruh | normal | +15% | +30% |
+| Kejadian & maling | jarang | sering | sangat sering |
+| Bisa kalah | tidak | ya | ya |
+| Modal awal | Rp 300.000 | Rp 300.000 | Rp 200.000 |
+
+Di Normal dan Sulit kamu **kalah** jika kas minus 3 hari berturut-turut (bangkrut) atau reputasi di bawah 0,5★ selama 3 hari (sewa dicabut desa).
+
+## Tantangan
+- **Tantangan berjangka**: tiap beberapa hari datang tawaran dengan batas waktu dan hadiah, misalnya target pemancing untuk kas desa, rombongan pengajian yang butuh stok ikan, penilaian kepuasan dari komunitas, air harus jernih saat Dinas Perikanan berkunjung, atau turnamen ikan besar. Kalau gagal, reputasi turun.
+- **Kejadian dengan pilihan**: banjir, ikan sakit, protes bau dari warga, rombongan besar, tengkulak yang mau memborong ikan, YouTuber mancing, aerator rusak, pemancing curang pakai jaring, dan pinjaman darurat saat kas minus. Setiap pilihan ada untung-ruginya.
+- **Ikan babon**: minigame menarik gurame 8 kg. Tahan tombol (atau Spasi) untuk menggulung dan jaga jarum di zona hijau. Saat ikan melawan, lepas dulu supaya senar tidak putus, tapi jangan sampai senar terlalu kendor.
+
 ## Misi & fitur yang terbuka
 | Misi | Syarat | Membuka |
 |---|---|---|
@@ -38,4 +58,6 @@ Kejadian acak yang realistis: maling ikan di malam hari (jika belum ada penjaga)
 | Kolam Favorit | 4★ dan 600 pemancing | Lomba Mancing Antar Desa |
 | Hari Paling Ramai | 80 pemancing sehari | Hadiah uang |
 | Tuan Rumah Lomba | Lomba sukses | Hadiah uang |
+| Bisa Diandalkan | Selesaikan 5 tantangan berjangka | Hadiah uang |
+| Penakluk Babon | Taklukkan ikan babon | Hadiah uang |
 | **Desa Wisata Pemancingan** | 1.500 pemancing & 4,8★ | Tamat |
