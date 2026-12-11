@@ -28,8 +28,9 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 | Tab | Isi |
 |---|---|
 | Kelola | Peringatan dini, harga tiket, perawatan (kuras, pakan, dolomit), Ikut Mancing, tebar bibit, promosi, diskon & lomba |
-| Upgrade | Kolam & lahan, usaha bertingkat, wisata & fasilitas lanjutan, fasilitas, dekorasi, proteksi bencana |
-| Usaha | Mode kolam harian/galatama, buka malam, pemijahan, gudang racik pakan, dapur & lelang, Akuarium Hall of Fame, SOP karyawan, kartu member, kalender desa |
+| Upgrade | Kavling (pilih lokasi), tata letak & pindah bangunan, proyek pembangunan, kolam & lahan, usaha bertingkat, wisata & fasilitas lanjutan, fasilitas, dekorasi, proteksi bencana |
+| Usaha | Karyawan (rekrut, istirahat, bonus, pecat), mode kolam harian/galatama, buka malam, pemijahan, gudang racik pakan, dapur & lelang, Akuarium Hall of Fame, SOP karyawan, kartu member, kalender desa |
+| Keuangan | Laba-rugi per kategori, grafik laba harian, riwayat mingguan, target pendapatan & anggaran pembangunan |
 | Misi | Tantangan berjangka dan misi pencapaian |
 | Cerita | Babak, tokoh, dan kisah sejauh ini |
 | Catatan | Statistik dan log harian |
@@ -162,6 +163,33 @@ Investasi besar untuk akhir permainan, masing-masing dengan biaya harian.
 | Armada Antar-Jemput | 2 level, Rp 8–25 jt | Pengunjung +10% per level, lebih banyak di hari kerja | Juragan Kolam |
 | Aula Serbaguna | 3 level, Rp 10–60 jt | Disewa untuk hajatan, ramai di akhir pekan | Resort Pemancingan |
 | Menara Pandang | Rp 50 jt | Ikon desa: pengunjung +10%, reputasi naik tiap hari | Kerajaan Pancing |
+
+## Manajemen bisnis & konstruksi
+### Laporan keuangan (tab Keuangan)
+- Setiap pemasukan dicatat per kategori (tiket, toko, makan, hotel, wisata, jual ikan, hadiah, lain-lain), begitu juga pengeluaran (operasional & gaji, listrik, bibit, pakan, perawatan, pembangunan, promosi, setoran desa, jackpot, kerugian).
+- Grafik batang **laba harian** 28 hari terakhir (hijau untung, merah rugi) dengan tabel rinci, plus riwayat **laba-rugi mingguan** 12 minggu.
+- **Target pendapatan mingguan**: tercapai → reputasi +0,05. **Anggaran pembangunan mingguan**: pembelian bangunan yang melewati anggaran ditolak.
+
+### Karyawan (tab Usaha)
+| Peran | Gaji/hari | Efek |
+|---|---|---|
+| Penjaga kolam | Rp 60 rb | Menjalankan SOP otomatis, air lebih lambat keruh |
+| Koki | Rp 80 rb | Pendapatan rumah makan ×0,6–1,1 (kurang koki = rugi) |
+| Satpam | Rp 70 rb | Mengurangi maling, ngecrek, balasan preman, dan sabotase racun |
+| Tukang | Rp 90 rb | Mempercepat proyek, biaya perbaikan −20% |
+- Rekrut butuh biaya 3× gaji. Tiap karyawan punya **kelelahan** dan **semangat**: lelah ≥80 kerja setengah, ≥95 jatuh sakit; semangat <15 membuat karyawan resign.
+- Aksi: **istirahat** sehari, **bonus** (3× gaji, semangat +20), **pecat**. Sesekali karyawan minta **naik gaji** (setujui 15%, tawar 7%, atau tolak).
+
+### Proyek pembangunan
+- Bangunan, upgrade, dan kolam seharga Rp 500 rb ke atas dikerjakan sebagai **proyek** 1–12 hari, tampil sebagai perancah/galian di peta 3D.
+- Hujan memperlambat proyek setengah, badai menghentikannya. **Tukang** menambah hari-kerja ke proyek teratas.
+- **Lembur** (25% biaya proyek) menyelesaikan proyek besok pagi. **Harga bahan bangunan** berubah tiap minggu (80–135%).
+
+### Mode bangun bebas (kavling)
+- Ada 22 **kavling**: 12 lokasi bawaan dan 10 lokasi baru di belakang kolam, seberang jalan, dan ujung kampung. Bangunan besar (rumah makan, hotel, kafe, wahana, aula, akuarium) hanya muat di kavling besar.
+- Saat membangun pertama kali, pilih kavling lewat panel atau klik **penanda kuning** di peta 3D. Kamera otomatis menampilkan seluruh desa.
+- **Lokasi memengaruhi pendapatan** (×0,80–×1,25 dibanding lokasi bawaan): warung/toko/kafe laris di tepi kolam, toko dan akuarium dekat gerbang, rumah makan dekat kolam & parkir, hotel butuh pemandangan kolam tapi tidak bising dekat wahana/aula/parkir, wahana dekat tempat makan, aula dekat parkir & katering.
+- Bangunan yang sudah berdiri bisa **dipindahkan** (proyek ±15% dari total investasi, min Rp 300 rb). Selama proyek pindah, bangunan lama tetap buka.
 
 ### Setoran ke kas desa
 Sebelum BUMDes, setoran Rp 100 rb per minggu. Setelah kolam jadi unit usaha BUMDes, setorannya Rp 200 rb **ditambah bagi hasil 10% dari pemasukan minggu itu**, supaya kas tidak menumpuk tanpa batas.
