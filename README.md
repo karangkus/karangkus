@@ -164,6 +164,13 @@ Investasi besar untuk akhir permainan, masing-masing dengan biaya harian.
 | Aula Serbaguna | 3 level, Rp 10–60 jt | Disewa untuk hajatan, ramai di akhir pekan | Resort Pemancingan |
 | Menara Pandang | Rp 50 jt | Ikon desa: pengunjung +10%, reputasi naik tiap hari | Kerajaan Pancing |
 
+## Level pengelola (XP)
+- XP didapat dari setiap pemancing (+1), pemasukan harian (+1 per Rp 100 rb, maks 80), proyek selesai, transaksi ikan (+15 kalau untung), tantangan (+50), dan misi (+60).
+- Naik level (maks 30) memberi bonus kas Rp 50 rb × level, muncul sebagai pop-up di atas layar.
+- Level membuka **upgrade tingkat lanjut** (misalnya Toko Pancing Lv 2 di level 4, Hotel Lv 3 di level 11, Dermaga Lv 4 di level 15), **dekorasi** (papan nama 2, pohon 3, gapura 4, jembatan 6), dan **slot karyawan** (2 + level/2).
+- **Keahlian**: Lv 5 bahan bangunan −5%, Lv 8 karyawan +2, Lv 10 pengunjung +5%, Lv 15 bahan −10%, Lv 20 pengunjung +10%, Lv 25 gaji −10%.
+- Rincian level, XP, dan apa yang terbuka berikutnya ada di tab Misi. Simpanan lama otomatis dihitung level-nya dari jumlah pemancing dan misi yang sudah selesai.
+
 ## Manajemen bisnis & konstruksi
 ### Laporan keuangan (tab Keuangan)
 - Setiap pemasukan dicatat per kategori (tiket, toko, makan, hotel, wisata, jual ikan, hadiah, lain-lain), begitu juga pengeluaran (operasional & gaji, listrik, bibit, pakan, perawatan, pembangunan, promosi, setoran desa, jackpot, kerugian).

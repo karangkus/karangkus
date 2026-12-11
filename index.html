@@ -231,11 +231,21 @@ details.scene div{padding:0 12px 10px;display:grid;gap:5px;font-size:13px}
 .ftab th,.ftab td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right}.ftab th:first-child,.ftab td:first-child{text-align:left}
 .ftab th{color:var(--muted);font-weight:700}
 .goalbar{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;margin:6px 0}.goalbar em{display:block;height:100%;background:var(--good)}
-.nego{max-width:520px;display:grid;gap:10px}
+.nego{max-width:460px;display:grid;gap:10px}
+.lvpop{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;pointer-events:none}
+.lvpop.go .lvp-card{animation:lvIn .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lvIn{from{transform:translateY(-14px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.lvp-card{display:flex;gap:12px;align-items:center;background:#2a2116;color:#fff6e4;padding:10px 16px 10px 10px;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.35);max-width:min(440px,92vw)}
+.lvp-card b{display:block;font:800 16px var(--font-display);color:#ffd58a}.lvp-card span{display:block;font-size:13px;font-weight:700}.lvp-card small{display:block;font-size:12px;color:#d9cdb5;margin-top:2px}
+.lvp-badge{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--font-display);background:radial-gradient(circle at 35% 30%,#ffe08a,#e3a21a);color:#2a2116;box-shadow:0 0 0 3px rgba(255,213,138,.35)}
+.chip.lv{background:#2a2116;color:#ffd58a;position:relative;overflow:hidden}.chip.lv i{position:absolute;left:0;bottom:0;height:3px;background:#e3a21a}
+.lvrow{display:flex;gap:12px;align-items:center}.lvrow .lvp-badge{width:52px;height:52px;font-size:22px}
+.lvlist{display:grid;gap:4px;font-size:13px;margin-top:6px}.lvlist div{display:flex;gap:8px}.lvlist b{min-width:44px;color:var(--accent)}.lvlist .got{opacity:.55}
 .ng-who{display:flex;gap:12px;align-items:center}.ng-who .face{width:52px;height:52px;font-size:28px;flex:none}
 .ng-who b{font-family:var(--font-display);font-size:18px}.ng-who small{color:var(--muted);font-weight:600}
 .ng-ref{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);font-weight:600}.ng-ref b{color:var(--fg)}
-.ng-log{display:grid;gap:6px;max-height:150px;overflow:auto;padding:8px;border-radius:10px;background:var(--surface-2);font-size:13.5px}
+.ng-bub{position:relative;display:grid;gap:6px}.ng-say{position:relative;background:var(--surface-2);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.4;min-height:44px}.ng-say:before{content:'';position:absolute;left:22px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--surface-2)}.ng-me{justify-self:end;font-size:12.5px;color:#7a5a2a;background:#f6e2c8;border-radius:999px;padding:3px 10px;font-weight:700;order:2}.ng-rd{order:3;font-size:11px;color:var(--muted);font-weight:700}
+.ng-log{display:none}
 .ng-log div{max-width:88%;padding:6px 10px;border-radius:10px;background:var(--surface);line-height:1.4}
 .ng-log .me{justify-self:end;background:#f6e2c8;color:#3d2a12}
 .ng-offer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px}
@@ -291,6 +301,7 @@ details.scene div{padding:0 12px 10px;display:grid;gap:5px;font-size:13px}
       <div class="overlay" id="pick" hidden></div>
       <div class="overlay" id="confirm" hidden></div>
       <div class="overlay" id="nego" hidden></div>
+      <div class="lvpop" id="lvpop" hidden></div>
       <div class="overlay" id="mg" hidden>
         <div class="card mg" role="dialog" aria-label="Memancing ikan babon">
           <span class="tag" id="mgTag">Tantangan memancing</span>
@@ -667,7 +678,7 @@ const SCENES=[
 
 function fresh(diff){
   diff=DIFF[diff]?diff:'normal';
-  return {v:5,diff,pond:[1,0,0,0,0,0,0,0,0,0],pondMode:['h','h','h','h','h','h','h','h','h','h'],ph:7.2,night:false,sop:{pakan:5,kuras:55,restock:'',patrol:true,dolomit:false,dewasa:false},spawn:null,gudang:{dedak:0,daun:0,maggot:0,umpan:0},supply:false,member:false,hof:[],giants:[],deco:{},signName:'',fest17:0,promo:{hh:0,wk:0,pel:0,paket:false},weekInc:0,preman:{next:10,amt:0,paid:0,mitra:false},fin:{inc:{},exp:{},days:[],weeks:[],target:0,budget:0},staff:[],staffSeq:0,proj:[],projSeq:0,bahan:1,place:{},racun:null,racunNext:9,incAvg:0,petak:0,up:{toko:0,resto:0,parkir:0,hotel:0,dermaga:0,filter:0,beton:0,mushola:0,wahana:0,kafe:0,studio:0,armada:0,aula:0,menara:0},prot:{tanggul:false,talud:false,damkar:false,asuransi:false},broken:{},ruin:{},buried:{},hotelGuests:0,
+  return {v:5,diff,pond:[1,0,0,0,0,0,0,0,0,0],pondMode:['h','h','h','h','h','h','h','h','h','h'],ph:7.2,night:false,sop:{pakan:5,kuras:55,restock:'',patrol:true,dolomit:false,dewasa:false},spawn:null,gudang:{dedak:0,daun:0,maggot:0,umpan:0},supply:false,member:false,hof:[],giants:[],deco:{},signName:'',fest17:0,promo:{hh:0,wk:0,pel:0,paket:false},weekInc:0,preman:{next:10,amt:0,paid:0,mitra:false},fin:{inc:{},exp:{},days:[],weeks:[],target:0,budget:0},staff:[],staffSeq:0,proj:[],projSeq:0,bahan:1,place:{},xp:null,plv:1,racun:null,racunNext:9,incAvg:0,petak:0,up:{toko:0,resto:0,parkir:0,hotel:0,dermaga:0,filter:0,beton:0,mushola:0,wahana:0,kafe:0,studio:0,armada:0,aula:0,menara:0},prot:{tanggul:false,talud:false,damkar:false,asuransi:false},broken:{},ruin:{},buried:{},hotelGuests:0,
     dis:{next:10,plan:null,warn:null,last:null,recover:false,pre:0},day:1,hour:6,money:DIFF[diff].money,loan:0,disease:0,jaring:false,contract:null,nextOffer:3,evLast:{},streak:{neg:0,rep:0},lost:null,rombongan:null,rep:1.0,water:80,pakan:10,price:15000,
     fish:Object.fromEntries(FK.map(k=>[k,k==='lele'?100:0])),batches:[],
     built:{warung:false,aerator:false,saung:false,joran:false,karyawan:false,kolam2:false,parkir:false},
@@ -764,6 +775,23 @@ function bInfo(k){const u=UP[k],f=FAC[k],l=u?S.up[k]:0;let h='<b>'+esc(nameOf(k)
   const pj=projOf('build',k)||projOf('up',k)||projOf('move',k);if(pj)h+='<br><em>🏗️ '+esc(pj.name)+' '+Math.round(pj.done/pj.need*100)+'%</em>';
   return h;}
 function pInfo(i){const p=PONDS[i];return '<b>'+pondName(i)+'</b>'+(S.pond[i]===2?'<em>Berlumpur, perlu dikeruk</em>':'Kolam '+(isGal(i)?'galatama':'harian')+' · kapasitas '+nf.format(p.cap)+' ekor')+'<br><i>Air '+Math.round(S.water)+'% · pH '+String(S.ph.toFixed(1)).replace('.',',')+'</i>';}
+const LV_MAX=30,xpNeed=L=>Math.round(80*Math.pow(L,1.5));
+const upReq=(k,l)=>l<1?1:clamp(Math.round(Math.log2(Math.max(1,UP[k].cost[l])/250000)*1.6)+1,2,25);
+const DECO_LV={papan:2,pohon:3,gapura:4,jembatan:6};
+const PERKS=[[5,'Kontraktor langganan: harga bahan bangunan −5%'],[8,'Kru tambahan: batas karyawan +2'],[10,'Nama dikenal: pengunjung +5%'],[15,'Pemasok tetap: harga bahan bangunan −10%'],[20,'Juragan kolam: pengunjung +10%'],[25,'Manajer andal: gaji karyawan −10%']];
+const perkBahan=()=>S.plv>=15?0.9:S.plv>=5?0.95:1,perkVis=()=>S.plv>=20?1.1:S.plv>=10?1.05:1,perkGaji=()=>S.plv>=25?0.9:1;
+const staffCap=()=>2+Math.floor(S.plv/2)+(S.plv>=8?2:0);
+function xpInit(){if(S.xp!=null)return;let x=(S.stats.visitors||0)+60*Object.keys(S.ach||{}).filter(k=>S.ach[k]).length+50*(S.stats.contractsDone||0);S.xp=0;S.plv=1;gainXP(x,true);}
+function lvUnlocks(L){const o=[];UPK.forEach(k=>UP[k].cost.forEach((_,l)=>{if(l>=1&&S.up[k]<=l&&upReq(k,l)===L)o.push(UP[k].name+' Lv '+(l+1));}));
+  for(const k in DECO_LV)if(DECO_LV[k]===L)o.push(DECO[k].name);PERKS.forEach(([n,t])=>{if(n===L)o.push(t.split(':')[0]);});if(L%2===0||L===8)o.push('slot karyawan +'+(L===8?3:1));return o;}
+function gainXP(x,quiet){if(S.xp==null&&!quiet)xpInit();x=Math.round(x);if(!(x>0)||S.plv>=LV_MAX)return;S.xp+=x;let up=[];
+  while(S.plv<LV_MAX&&S.xp>=xpNeed(S.plv)){S.xp-=xpNeed(S.plv);S.plv++;up.push(S.plv);}
+  if(S.plv>=LV_MAX)S.xp=0;
+  if(up.length&&!quiet){const L=S.plv,bonus=50000*L;S.money+=bonus;S.stats.income+=0;const un=up.flatMap(lvUnlocks);
+    addLog('Naik ke level pengelola '+L+'! Bonus '+fmt(bonus)+'.'+(un.length?' Terbuka: '+un.join(', ')+'.':''),'star');
+    lvPop(L,bonus,un);}}
+function lvPop(L,bonus,un){const el=$('#lvpop');if(!el)return;el.innerHTML='<div class="lvp-card" role="status"><div class="lvp-badge">'+L+'</div><div><b>Naik level!</b><span>Level pengelola '+L+' · bonus '+fmtS(bonus)+'</span>'+(un.length?'<small>Terbuka: '+esc(un.join(', '))+'</small>':'')+'</div></div>';
+  el.hidden=false;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');clearTimeout(lvPop.t);lvPop.t=setTimeout(()=>{el.hidden=true;},4800);}
 const invested=k=>UP[k]?UP[k].cost.slice(0,S.up[k]).reduce((a,b)=>a+b,0):(FAC[k]?FAC[k].cost:0);
 const bFixCost=k=>kRound(invested(k)*(S.broken[k]===2?0.4:0.3)*DF().cost*(S.staff&&staffOf('tukang').length?0.8:1));
 const pondBuildCost=i=>i===0?800000:i===1?3000000:2000000+(i-2)*600000;
@@ -783,12 +811,12 @@ function ensureStaff(){if(!S.staff)S.staff=[];if(S.built.karyawan&&!S.staff.some
 const staffOf=r=>(S.staff||[]).filter(x=>x.role===r);
 const effOf=x=>x.off?0:(x.lelah>=80?0.5:1)*(x.morale<30?0.7:1);
 const roleEff=r=>staffOf(r).reduce((a,x)=>a+effOf(x),0);
-const gajiTotal=()=>(S.staff||[]).reduce((a,x)=>a+x.gaji,0);
+const gajiTotal=()=>Math.round((S.staff||[]).reduce((a,x)=>a+x.gaji,0)*perkGaji());
 const penjagaCover=()=>Math.min(1,roleEff('penjaga')*3/Math.max(1,activePonds().length));
 const kokiF=()=>{const rl=lvl('resto');return rl?clamp(0.6+0.4*roleEff('koki')/rl,0.6,1.1):1;};
 const satpamOn=()=>roleEff('satpam')>0;
 const hireCost=r=>kRound(ROLES[r].gaji*3*DF().cost);
-function doHire(r){const R0=ROLES[r];if(!R0||!S.built.karyawan||staffOf(r).length>=R0.max||(r==='koki'&&!lvl('resto'))||!spend(hireCost(r),'ops'))return;
+function doHire(r){const R0=ROLES[r];if(!R0||!S.built.karyawan||(S.staff||[]).length>=staffCap()||staffOf(r).length>=R0.max||(r==='koki'&&!lvl('resto'))||!spend(hireCost(r),'ops'))return;
   const used=new Set(S.staff.map(x=>x.name)),nm=R0.names.find(n=>!used.has(n))||R0.n+' '+(staffOf(r).length+1);
   S.staff.push({id:++S.staffSeq,role:r,name:nm,gaji:R0.gaji,lelah:0,morale:65,off:false,since:S.day,raiseAt:S.day+30});
   addLog(nm+' mulai bekerja sebagai '+R0.n.toLowerCase()+'. Gaji '+fmt(R0.gaji)+' per hari.','good');G3.syncBuilt();save();renderPane();}
@@ -858,7 +886,7 @@ function arrivalRate(){
   let m=CUACA[S.weather].f*(isWeekend()?1.5:1)*(HOUR_F[S.hour-6]||1);
   if(S.promoDays>0)m*=1.6+0.15*lvl('studio'); m*=[1,1.2,1.35,1.5][lvl('parkir')]; m*=1+0.22*(activePonds().length-1)+0.08*lvl('hotel'); if(S.lombaToday)m*=2.5;
   if(S.ev.persaingan>0)m*=S.rep>=3?0.85:0.7;
-  m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;
+  m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;
   m*=(1+dn*0.9)*(1+(S.promo.pel/100)*(libur()?0.8:0.4))*(S.promo.paket&&lvl('resto')?1.05:1);
   m*=(1+0.06*lvl('wahana')*(libur()?1.5:1))*(1+0.08*lvl('studio'))*(1+0.1*lvl('armada')+(isWeekend()?0:0.1*lvl('armada')))*(lvl('menara')?1.1:1);
   m*=Math.pow(spotMult(),0.7);if(S.ev.preman>0)m*=0.7;
@@ -874,7 +902,7 @@ function arrive(disc){
   const r=S.price*disc/fairPrice();
   const sat=0.4+(r>1?-(r-1)*0.5:(1-r)*0.15)+(has('saung')?0.08:0)+(mem?0.05:0)+(S.deco.pohon?0.03:0)+0.03*lvl('mushola');
   const wl=lvl('wahana');if(wl&&rnd()<0.25*locF('wahana'))earn(5000*wl,'wisata');
-  const fee=Math.round(S.price*disc*(S.lombaToday?1.5:1)*(gal?3:1));earn(fee,'tiket');if(gal)S.today.galFee+=fee;
+  const fee=Math.round(S.price*disc*(S.lombaToday?1.5:1)*(gal?3:1));earn(fee,'tiket');gainXP(1);if(gal)S.today.galFee+=fee;
   const rod=S.built.joran&&rnd()<0.4; if(rod)earn(10000,'toko');
   const tl=lvl('toko');let gear=0;if(tl&&rnd()<(0.06+0.05*tl+(S.fish.gabus>=15?0.06:0))*locF('toko')){earn(TOKO_PRICE[tl],'toko');gear=tl;}
   let umpan=false;if(tl&&S.gudang.umpan>0&&rnd()<0.3){S.gudang.umpan--;earn(8000,'toko');umpan=true;}
@@ -949,7 +977,7 @@ function endDay(){
   const rl=lvl('resto');if(rl){const sup=S.supply&&sellable()>60,w=kRound(RESTO_WALK[rl]*kokiF()*locF('resto')*(0.5+S.rep/5)*(S.today.closed?0.3:1)*(0.8+rnd()*0.4)*(sup?1.3:1));if(sup)removeFish(Math.round(w/25000));earn(w,'makan');}
   const hl=lvl('hotel');if(hl&&!S.today.closed){const occ=Math.round(HOTEL_ROOMS[hl]*clamp((0.15+S.rep*0.15)*(isWeekend()?1.2:1)*(S.weather==='hujan'?0.8:1)*locF('hotel'),0,0.95));
     if(occ){earn(occ*HOTEL_RATE[hl],'hotel');S.hotelGuests=Math.ceil(occ*1.5);addLog('Hotel: '+occ+' dari '+HOTEL_ROOMS[hl]+' kamar terisi ('+fmt(occ*HOTEL_RATE[hl])+').','good');}}
-  const day=S.day,tv=S.today.visitors,ti=S.today.income;
+  const day=S.day,tv=S.today.visitors,ti=S.today.income;gainXP(Math.min(80,Math.round(ti/100000)));
   const need=feedNeed(),al=aerLv();
   if(S.pakan>=need){S.pakan=Math.round((S.pakan-need)*10)/10;S.batches.forEach(b=>b.days-=FISH[b.type].aer>al?0.5:1);}
   else{S.pakan=0;const d=killPct(0.04);addLog('Pakan habis! Bibit berhenti tumbuh'+(d?' dan '+d+' ikan mati':'')+'.','bad');}
@@ -1060,7 +1088,7 @@ function checkAch(){
     if(S.ach[a.id]||a.prog(S).p<1)continue;
     S.ach[a.id]=true;
     a.unlock.forEach(k=>S.unlocked[k]=true);
-    if(a.reward)S.money+=a.reward;
+    if(a.reward)S.money+=a.reward;gainXP(60);
     if(a.final){S.won=true;addLog('Misi akhir selesai: '+a.t+'!','star');}
     else{addLog('Misi selesai: '+a.t+(a.ut?'. Terbuka: '+a.ut:'')+'. Hadiah '+fmt(a.reward)+'.','star');
       toast('Misi selesai: '+a.t,(a.ut?'Terbuka: '+a.ut+'. ':'')+'Hadiah '+fmt(a.reward)+'.',true);}
@@ -1197,13 +1225,14 @@ function renderNego(){const o=nego,c=CAST[o.who],sell=o.side==='sell',el=$('#neg
   let h='<div class="card nego" role="dialog" aria-label="Nego harga"><span class="tag">'+(sell?'Transaksi jual ikan':'Transaksi beli ikan')+'</span>'
    +'<div class="ng-who"><span class="face" style="border-color:'+c.color+'">'+c.face+'</span><div><b>'+c.name+'</b><br><small>'+c.role+'</small></div></div>'
    +'<div class="ng-ref"><span>'+nf.format(o.n)+' ekor <b>'+FISH[o.t].name+'</b></span><span>Harga pasar <b>'+fmt(o.market)+'</b>/ekor</span><span>'+stock+'</span></div>'
-   +'<div class="ng-log" id="ngLog">'+o.hist.map(([me,t])=>'<div'+(me?' class="me"':'')+'>'+esc(t)+'</div>').join('')+'</div>';
+   +(()=>{const lt=[...o.hist].reverse().find(x=>!x[0]),me=[...o.hist].reverse().find(x=>x[0]),rd=o.hist.filter(x=>x[0]).length;
+      return '<div class="ng-bub">'+(me?'<div class="ng-me">Kamu: '+esc(me[1])+'</div>':'')+'<div class="ng-say" id="ngLog">'+esc(lt?lt[1]:'')+'</div>'+(rd?'<span class="ng-rd">Ronde '+rd+'</span>':'')+'</div>';})();
   if(o.done)h+='<p class="ng-res">'+esc(o.done)+'</p><div class="row"><button type="button" class="btn" id="ngClose">Tutup</button></div>';
   else{const lo=r50(o.market*0.5),hi=r50(o.market*2.2),can=sell||S.money>=o.offer*o.n;
     h+='<div class="ng-offer"><span>Tawaran '+c.name.split(' ').pop()+': '+fmt(o.offer)+'/ekor · total '+tot(o.offer)+'</span><span class="ng-pat" title="Kesabaran">'+'●'.repeat(Math.max(0,o.pat))+'</span></div>'
      +'<div class="ng-in"><label for="ngIn">Harga tawaranmu per ekor</label><input type="number" id="ngIn" min="'+lo+'" max="'+hi+'" step="50" value="'+o.my+'"><input type="range" id="ngR" min="'+lo+'" max="'+hi+'" step="50" value="'+o.my+'" aria-label="Geser harga tawaran"><span id="ngTot" style="grid-column:1/-1;color:var(--muted)">Total '+tot(o.my)+'</span></div>'
      +'<div class="row"><button type="button" class="btn" id="ngDeal"'+(can?'':' disabled')+'>Deal '+fmt(o.offer)+'/ekor</button><button type="button" class="btn ghost" id="ngBid">Tawar</button><button type="button" class="btn ghost" id="ngNo">Batal</button></div>';}
-  el.innerHTML=h+'</div>';const lg=$('#ngLog');lg.scrollTop=lg.scrollHeight;
+  el.innerHTML=h+'</div>';
   if(o.done){$('#ngClose').onclick=closeNego;setTimeout(()=>{try{$('#ngClose').focus({preventScroll:true});}catch(e){}},30);return;}
   const inp=$('#ngIn'),rg=$('#ngR'),sync=v=>{o.my=r50(+v||o.my);$('#ngTot').textContent='Total '+tot(o.my);};
   inp.oninput=()=>{rg.value=inp.value;sync(inp.value);};rg.oninput=()=>{inp.value=rg.value;sync(rg.value);};
@@ -1222,7 +1251,7 @@ function negoBid(p){const o=nego,d=o.side==='sell'?1:-1,c=CAST[o.who];o.hist.pus
 function negoDeal(p,line){const o=nego,c=CAST[o.who],sell=o.side==='sell';o.hist.push([0,line]);
   if(sell){const n=Math.min(o.n,S.fish[o.t]);S.fish[o.t]-=n;o.n=n;earn(p*n,'ikan');}
   else{const n=Math.min(o.n,Math.max(0,capacity()-adults()-bibit()),Math.floor(S.money/p));if(n<=0){o.done='Kas tidak cukup.';renderNego();return;}o.n=n;pay(p*n,'bibit');S.stats.spent+=p*n;S.fish[o.t]+=n;}
-  const gain=(sell?p-o.market:o.market-p)*o.n;S.stats.deals++;S.stats.dealGain+=gain;if(gain>0)S.stats.negoWin=(S.stats.negoWin||0)+1;
+  const gain=(sell?p-o.market:o.market-p)*o.n;S.stats.deals++;S.stats.dealGain+=gain;gainXP(gain>0?15:5);if(gain>0)S.stats.negoWin=(S.stats.negoWin||0)+1;
   o.done=(sell?'Terjual ':'Dibeli ')+nf.format(o.n)+' ekor '+FISH[o.t].name+' @ '+fmt(p)+' = '+fmt(p*o.n)+(gain>0?' (untung '+fmtS(gain)+' dibanding harga pasar)':gain<0?' ('+fmtS(-gain)+(sell?' di bawah':' di atas')+' harga pasar)':'')+'.';
   addLog('Transaksi dengan '+c.name+': '+o.done,gain>=0?'good':'');renderNego();}
 function closeNego(){nego=null;$('#nego').hidden=true;$('#nego').innerHTML='';save();renderTabs();renderPane();checkAch();if(QUEUE.length&&!dlg)setTimeout(()=>{if(!dlg&&!nego&&QUEUE.length)openScene(QUEUE.shift());},250);}
@@ -1365,7 +1394,7 @@ function contractProgress(c){
 }
 function finishContract(ok,note){
   const c=S.contract;S.contract=null;S.nextOffer=S.day+2+Math.floor(rnd()*2);
-  if(ok){earn(c.reward,'hadiah');S.rep=clamp(S.rep+c.rep,0,5);S.stats.contractsDone++;addLog('Tantangan berhasil: '+c.title+'. Hadiah '+fmt(c.reward)+'.'+(note||''),'star');toast('Tantangan berhasil',c.title+'. Hadiah '+fmt(c.reward)+'.',true);}
+  if(ok){earn(c.reward,'hadiah');S.rep=clamp(S.rep+c.rep,0,5);S.stats.contractsDone++;gainXP(50);addLog('Tantangan berhasil: '+c.title+'. Hadiah '+fmt(c.reward)+'.'+(note||''),'star');toast('Tantangan berhasil',c.title+'. Hadiah '+fmt(c.reward)+'.',true);}
   else{S.rep=clamp(S.rep-c.pen,0,5);S.stats.contractsFailed++;addLog('Tantangan gagal: '+c.title+'. Reputasi turun.','bad');toast('Tantangan gagal',c.title+'. Reputasi turun 0,25.');}
   checkAch();
 }
@@ -1459,7 +1488,7 @@ function doBibit(k,auto){const f=FISH[k];if(!isUnlocked(f.unlock))return;if(!cap
 function doPromo(i){const o=PROMO_MED[+i||0];if(!o||S.promoDays>0||!spend(o.c,'promosi'))return;S.promoDays=o.d;addLog('Neng Rara memasang promosi di Instagram dan grup WhatsApp selama '+o.d+' hari.','good');}
 function doLomba(){if(S.lombaPlanned||S.lombaToday||!spend(COST.lomba,'promosi'))return;S.lombaPlanned=true;addLog('Lomba Mancing Antar Desa diumumkan untuk besok! Siapkan stok ikan.','star');}
 const PROJ_MIN=500000;
-const bahanF=()=>0.6+0.4*(S.bahan||1);
+const bahanF=()=>(0.6+0.4*(S.bahan||1))*perkBahan();
 const bCost=x=>kRound(x*bahanF());
 const projDays=c=>clamp(Math.round(c/1500000)+1,1,12);
 const projOf=(kind,k)=>(S.proj||[]).find(p=>p.kind===kind&&String(p.k)===String(k));
@@ -1467,7 +1496,7 @@ const crewW=()=>1+roleEff('tukang');
 function startProj(kind,k,cost,name,ex){S.proj.push(Object.assign({id:++S.projSeq,kind,k,need:projDays(cost),done:0,cost,name},ex||{}));
   const w=crewW();addLog('Proyek dimulai: '+name+'. Butuh '+projDays(cost)+' hari-kerja; dengan kru sekarang ±'+Math.ceil(projDays(cost)/(S.proj.length>1?1:w))+' hari.','');
   toast('Proyek dimulai',name+' · ±'+Math.ceil(projDays(cost)/w)+' hari.');G3.syncBuilt();save();renderPane();}
-function finishProj(p){
+function finishProj(p){gainXP(Math.max(5,Math.round(p.cost/100000)));
   if(p.kind==='up'){S.up[p.k]++;delete S.ruin[p.k];after(UP[p.k].name+' level '+S.up[p.k]+': '+UP[p.k].lv[S.up[p.k]-1]+'. Proyek selesai.','Proyek selesai',UP[p.k].name+' sekarang level '+S.up[p.k]+'.');}
   else if(p.kind==='build'){S.built[p.k]=true;delete S.ruin[p.k];after(FAC[p.k].name+' selesai dibangun.','Proyek selesai',FAC[p.k].name+' siap dipakai.');}
   else if(p.kind==='move'){S.place[p.k]=p.to;LOCC={};after(nameOf(p.k)+' selesai dipindah ke kavling '+SLOT[p.to].n.toLowerCase()+'.','Pindah selesai',nameOf(p.k)+' sudah beroperasi di lokasi baru.');}
@@ -1493,7 +1522,7 @@ function after(msg,title,body){syncLegacy();computeSpots();G3.syncBuilt();addLog
 function doPond(i){if(S.pond[i]!==0||projOf('pond',i))return;const c0=bCost(pondBuildCost(i));if(!spend(c0,'bangun'))return;startProj('pond',i,c0,pondName(i));return;S.pond[i]=1;delete S.buried[i];S.stats.maxPonds=Math.max(S.stats.maxPonds,activePonds().length);after(pondName(i)+' selesai digali dan diisi air.','Kolam siap',pondName(i)+' siap ditebar bibit.');}
 function doFixPond(i){if(S.pond[i]!==2||!spend(pondFixCost(i),'bangun'))return;S.pond[i]=1;S.water=Math.max(S.water,55);after(pondName(i)+' selesai dikeruk. Siap dipakai lagi.');}
 function doPetak(){const k=S.petak+1,pt=PETAK[k];if(!pt||!S.unlocked.petak||!spend(pt.cost,'bangun'))return;S.petak=k;G3.resetView();after('Membeli '+pt.n+'. Lahannya muat dua kolam baru.','Lahan baru',pt.n+' siap digali.');}
-function upBlock(k){const u=UP[k],l=S.up[k];if(projOf('up',k))return 'proyek';if(S.broken[k]&&l)return 'rusak';if(l>=u.cost.length)return 'max';if(!S.unlocked[u.unlock])return 'lock';if(u.req&&!S.built[u.req])return 'Butuh '+FAC[u.req].name+'.';if(u.need&&S.petak<u.need[l])return 'Butuh '+PETAK[u.need[l]].n+'.';return '';}
+function upBlock(k){const u=UP[k],l=S.up[k];if(projOf('up',k))return 'proyek';if(S.broken[k]&&l)return 'rusak';if(l>=u.cost.length)return 'max';if(!S.unlocked[u.unlock])return 'lock';if(u.req&&!S.built[u.req])return 'Butuh '+FAC[u.req].name+'.';if(u.need&&S.petak<u.need[l])return 'Butuh '+PETAK[u.need[l]].n+'.';if(S.plv<upReq(k,l))return 'Butuh level pengelola '+upReq(k,l)+'.';return '';}
 function doUp(k){if(upBlock(k))return;if(needPlace(k)){beginPlace(k,'new');return;}const c0=bCost(UP[k].cost[S.up[k]]);if(!spend(c0,'bangun'))return;startProj('up',k,c0,UP[k].name+' level '+(S.up[k]+1));return;S.up[k]++;delete S.ruin[k];after(UP[k].name+' level '+S.up[k]+': '+UP[k].lv[S.up[k]-1]+'.','Upgrade selesai',UP[k].name+' sekarang level '+S.up[k]+'.');}
 function doFix(k){if(!S.broken[k]||!spend(bFixCost(k),'bangun'))return;delete S.broken[k];after(nameOf(k)+' selesai diperbaiki.');}
 function canRacik(r){if(!has('gudang'))return false;const n=RACIK[r].need;return Object.keys(n).every(k=>S.gudang[k]>=n[k]);}
@@ -1509,7 +1538,7 @@ function doCast(){if(S.today.casts>=3||mgOpen||dlg||S.today.closed)return;const 
   const f=FISH[t],giant=rnd()<0.08+(um?0.15:0)+(S.hour>=18?0.03:0),kg=giant?Math.round(f.giant*(0.85+rnd()*0.4)*10)/10:rollKg(t);
   if(um)addLog('Memakai 1 Umpan Spesial.','');openMinigame({type:t,kg,giant,src:'self'});}
 function doSpawn(k){const f=FISH[k];if(!has('hatchery')||S.spawn||f.cr||S.fish[k]<2||!spend(spawnCost(),'bibit'))return;S.spawn={type:k,days:3+(rnd()<0.5?1:0)};addLog('Sepasang induk '+f.name+' dipijahkan di bak pemijahan. Menetas dalam '+S.spawn.days+' hari.','');}
-function doDeco(k){if(S.deco[k]||!S.unlocked.deko||!spend(DECO[k].cost,'bangun'))return;S.deco[k]=true;if(k==='papan'&&!S.signName)S.signName='KOLAM PANCING SUKAMAJU';after(DECO[k].name+' selesai dipasang.','Dekorasi',DECO[k].name+' terpasang.');}
+function doDeco(k){if(S.deco[k]||!S.unlocked.deko||S.plv<(DECO_LV[k]||1)||!spend(DECO[k].cost,'bangun'))return;S.deco[k]=true;if(k==='papan'&&!S.signName)S.signName='KOLAM PANCING SUKAMAJU';after(DECO[k].name+' selesai dipasang.','Dekorasi',DECO[k].name+' terpasang.');}
 function doSign(){const el=$('#signName');if(!el||!S.deco.papan)return;const t=el.value.replace(/[<>]/g,'').trim().toUpperCase().slice(0,28);if(!t)return;S.signName=t;G3.setSign(t);addLog('Papan nama gerbang diganti: “'+t+'”.','');save();}
 function doProt(k){if(S.prot[k]||!spend(PROT[k].cost,'bangun'))return;S.prot[k]=true;after(PROT[k].name+' terpasang.','Proteksi terpasang',PROT[k].name+'.');}
 
@@ -1610,7 +1639,7 @@ function renderPane(){
     h+='</div>';
     h+='<div class="sec"><h3>Dekorasi</h3>';
     if(!S.unlocked.deko)h+=lockedItem('Dekorasi','deko','Gapura, pohon peneduh, jembatan kayu, papan nama kustom.');
-    else for(const k in DECO){const d=DECO[k];h+=S.deco[k]?item(d.name,done+'Terpasang</span>',d.desc,'done'):item(d.name,btn('deco',k,'Pasang · '+fmtS(d.cost),d.cost),d.desc);}
+    else for(const k in DECO){const d=DECO[k];h+=S.deco[k]?item(d.name,done+'Terpasang</span>',d.desc,'done'):item(d.name,S.plv<(DECO_LV[k]||1)?'<span class="tag">Level '+DECO_LV[k]+'</span>':btn('deco',k,'Pasang · '+fmtS(d.cost),d.cost),d.desc);}
     if(S.deco.papan)h+='<div class="item"><div class="nm">Tulisan papan nama</div>'+btn('sign','','Simpan')+'<input class="namein" id="signName" maxlength="28" value="'+esc(S.signName)+'" aria-label="Nama kolam di papan gerbang"></div>';
     h+='</div>';
     h+='<div class="sec"><h3>Proteksi bencana <small>'+S.stats.disasters+' bencana dialami</small></h3><p class="hint">Banjir bandang, longsor, kebakaran, dan hujan badai biasanya didahului tanda-tanda 1–2 hari sebelumnya, tapi tetap bisa menghapus ikan dan merusak bangunan. Rusak berat butuh biaya renovasi 40% dari nilai bangunan.</p>';
@@ -1629,7 +1658,7 @@ function renderPane(){
           +'<div class="srow">'+btn('rest',String(x.id),x.off?'Batal libur':'Liburkan besok')+btn('bonus',String(x.id),'Bonus · '+fmtS(kRound(x.gaji*3)),kRound(x.gaji*3))+(x.core?'':btn('fire',String(x.id),'Berhentikan'))+'</div>'
           +'<div class="ds">Gaji '+fmt(x.gaji)+'/hari · lelah <b style="color:var('+(tired?'--bad':'--fg')+')">'+Math.round(x.lelah)+'%</b> · semangat <b style="color:var('+(low?'--bad':'--fg')+')">'+Math.round(x.morale)+'%</b>'+(x.off?' · libur besok':'')+'</div></div>';});
       Object.keys(ROLES).forEach(r=>{const R0=ROLES[r],n=staffOf(r).length,c=hireCost(r);
-        h+=item('Rekrut '+R0.n.toLowerCase()+' <small style="color:var(--muted)">'+n+'/'+R0.max+'</small>',n>=R0.max?'<span class="tag">Penuh</span>':r==='koki'&&!rl?'<span class="tag">Butuh rumah makan</span>':btn('hire',r,'Rekrut · '+fmtS(c),c),R0.desc+' Gaji '+fmtS(R0.gaji)+'/hari.');});
+        h+=item('Rekrut '+R0.n.toLowerCase()+' <small style="color:var(--muted)">'+n+'/'+R0.max+'</small>',n>=R0.max?'<span class="tag">Penuh</span>':(S.staff||[]).length>=staffCap()?'<span class="tag">Butuh level '+(S.plv+1)+'</span>':r==='koki'&&!rl?'<span class="tag">Butuh rumah makan</span>':btn('hire',r,'Rekrut · '+fmtS(c),c),R0.desc+' Gaji '+fmtS(R0.gaji)+'/hari.');});
     }
     h+='</div>';
     h+='<div class="sec"><h3>Mode kolam & jam buka</h3>';
@@ -1682,6 +1711,10 @@ function renderPane(){
     let n17=S.day;while(n17<S.day+400&&!(dateOf(n17).getMonth()===7&&dateOf(n17).getDate()===17))n17++;
     h+='<div class="sec"><h3>Kalender desa <small>'+fmtDate(S.day)+'</small></h3><dl class="kv"><dt>Libur sekolah</dt><dd>'+(libur()?'Berlangsung, pengunjung +30%':'Akhir Juni–awal Juli, akhir Desember')+'</dd><dt>Lomba 17 Agustus</dt><dd>'+(n17===S.day?'Hari ini':fmtDate(n17)+' (H-'+(n17-S.day)+')')+'</dd><dt>Lelang Ikan Raksasa</dt><dd>'+fmtDate(nextLelang())+'</dd></dl></div>';
   }else if(tab==='misi'){
+    {if(S.xp==null)xpInit();const L=S.plv,nd=xpNeed(L),pc=L>=LV_MAX?100:Math.round(S.xp/nd*100),nx=[];for(let j=L+1;j<=Math.min(LV_MAX,L+4);j++){const u=lvUnlocks(j);if(u.length)nx.push([j,u]);}
+    h+='<div class="sec"><h3>Level pengelola <small>'+(L>=LV_MAX?'Maksimal':nf.format(S.xp)+' / '+nf.format(nd)+' XP')+'</small></h3><div class="lvrow"><div class="lvp-badge">'+L+'</div><div style="flex:1"><div class="goalbar"><em style="width:'+pc+'%;background:var(--accent)"></em></div><p class="hint" style="margin:6px 0 0">XP dari setiap pemancing (+1), pemasukan harian, proyek selesai, transaksi ikan, tantangan (+50), dan misi (+60). Naik level memberi bonus kas dan membuka upgrade tingkat lanjut, dekorasi, slot karyawan, dan keahlian.</p></div></div>';
+    h+='<div class="lvlist">'+nx.map(([j,u])=>'<div><b>Lv '+j+'</b><span>'+esc(u.join(', '))+'</span></div>').join('')+'</div>';
+    h+='<h3 style="margin-top:10px;font-size:14px">Keahlian</h3><div class="lvlist">'+PERKS.map(([n,t])=>'<div'+(L>=n?'':' class="got"')+'><b>'+(L>=n?'✅':'🔒')+' '+n+'</b><span>'+esc(t)+'</span></div>').join('')+'</div></div>';}
     const done=ACH.filter(a=>S.ach[a.id]).length;
     h+='<div class="sec"><h3>Tantangan berjangka <small>'+S.stats.contractsDone+' berhasil · '+S.stats.contractsFailed+' gagal</small></h3>';
     if(S.contract){const c=S.contract,pg=contractProgress(c);h+='<div class="contract"><div class="nm">'+esc(c.title)+'</div><div>'+esc(c.text)+'</div><div class="bar"><i style="width:'+Math.round(clamp(pg.p,0,1)*100)+'%"></i></div><div class="meta"><span>'+esc(pg.text)+'</span><span>Batas hari ke-'+c.deadline+' · hadiah '+fmtS(c.reward)+'</span></div></div>';}
@@ -1756,7 +1789,8 @@ function renderPane(){
 function priceVerdict(){const r=S.price/fairPrice();if(r<0.8)return ['Murah meriah','good'];if(r<=1.1)return ['Harga pas','good'];if(r<=1.35)return ['Agak mahal','warn'];return ['Kemahalan','bad'];}
 const stat=(k,v,extra)=>'<div class="stat"><div class="k">'+k+'</div><div class="v" '+(extra||'')+'>'+v+'</div></div>';
 function updateUI(){
-  let c='<span class="chip">Hari '+S.day+' · '+HARI[(S.day-1)%7]+', '+fmtDate(S.day)+'</span><span class="chip">'+String(S.hour).padStart(2,'0')+'.00</span><span class="chip">'+CUACA[S.weather].n+'</span>';
+  if(S.xp==null)xpInit();
+  let c='<span class="chip lv" title="Level pengelola · XP '+nf.format(S.xp)+' / '+nf.format(xpNeed(S.plv))+'">⭐ Lv '+S.plv+'<i style="width:'+(S.plv>=LV_MAX?100:Math.round(S.xp/xpNeed(S.plv)*100))+'%"></i></span><span class="chip">Hari '+S.day+' · '+HARI[(S.day-1)%7]+', '+fmtDate(S.day)+'</span><span class="chip">'+String(S.hour).padStart(2,'0')+'.00</span><span class="chip">'+CUACA[S.weather].n+'</span>';
   if(S.hour>=18)c+='<span class="chip hot">Mancing malam</span>';
   if(S.dis.warn){const dd=S.dis.warn.day-S.day;c+='<span class="chip bad">⚠ Waspada '+DIS[S.dis.warn.type].n.toLowerCase()+' '+(dd<=0?'hari ini':dd===1?'besok':'lusa')+'</span>';}
   if(libur())c+='<span class="chip hot">Libur sekolah</span>';
