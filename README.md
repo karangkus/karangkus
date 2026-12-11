@@ -4,8 +4,14 @@ Game simulasi 3D: kelola kolam pemancingan di sebuah desa sampai jadi desa wisat
 
 Buka `index.html` di peramban. Tampilan 3D memakai Three.js dari CDN, jadi butuh koneksi internet. Permainan tersimpan otomatis di peramban.
 
+## Menu utama & akun
+Saat dibuka, permainan menampilkan layar judul bergambar. Pemain membuat **akun lokal** (nama, pilihan wajah, PIN 4 angka opsional) lalu masuk. Setelah masuk tersedia **▶ Lanjutkan** (menunjukkan hari dan kas simpanan terakhir), **Main baru**, dan **Ganti akun**. Tiap akun punya simpanan sendiri. Semua tersimpan di peramban (localStorage), tanpa server, jadi PIN hanya pengunci ringan antarpemain di perangkat yang sama. Simpanan lama dari versi sebelumnya otomatis dipindah ke akun pertama yang dibuat. Tombol **Menu** di kanan atas kembali ke layar judul kapan saja.
+
+## Prolog
+Permainan baru dibuka dengan prolog bergaya novel visual: 14 adegan dengan ilustrasi SVG beranimasi (kota hujan, surat dari kampung, kenangan bersama Aki Darma, perjalanan naik elf, gapura desa, kolam yang tertutup eceng gondok, pagi pertama di rumah panggung). Teks muncul huruf demi huruf, nama pemain dipakai di dialog, dan prolog bisa dilewati. Di akhir prolog pemain memberi nama kolam (dipasang di gapura) dan memilih tingkat kesulitan.
+
 ## Cerita
-Kamu baru di-PHK dari pabrik di Bekasi dan pulang ke Desa Sukamaju. Pak Darsa, kepala desa, menawarkan kolam desa yang terbengkalai untuk disewa Rp 100.000/minggu. Cerita berjalan dalam 7 babak:
+Kamu baru di-PHK dari pabrik di Bekasi, lalu mewarisi kolam tua Aki Darma di Desa Sukamaju. Pak Darsa, kepala desa, memintamu menghidupkannya lagi; tanahnya milik desa dengan sewa Rp 100.000/minggu. Cerita berjalan dalam 7 babak:
 
 1. **Pulang Kampung**: mulai dengan 100 lele dan Rp 300.000.
 2. **Kolam yang Hidup Lagi**: Bu Siti membuka warung, Kang Dedi jadi pelanggan tetap.
