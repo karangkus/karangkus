@@ -339,6 +339,13 @@ details.scene div{padding:0 12px 10px;display:grid;gap:5px;font-size:13px}
 .toast b{font-size:16px;line-height:1.2}.toast span{font-size:13px;line-height:1.4;opacity:.9}
 .toast.star{--tc:#ffd58a}.toast.t-bad{--tc:#ea7c64}.toast.t-build{--tc:#e3a21a}
 #sndBtn{min-width:34px}
+/* ---------- karakter chibi ---------- */
+.face,.pro-face,.av,.avb,.cast i{overflow:hidden}
+img.chibi{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.12) translateY(4%)}
+.face:has(img.chibi){background:radial-gradient(circle at 50% 40%,#fff7e6,#f1dfbd)}
+.pro-face:has(img.chibi){background:radial-gradient(circle at 50% 40%,#fff1d6,#d9b97a)!important}
+.cast i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f6ead2;vertical-align:middle;margin-right:6px;font-style:normal}
+.avb img.chibi,.av img.chibi{transform:scale(1.25) translateY(6%)}
 /* ---------- layar judul, akun & prolog ---------- */
 .title,.pro{position:fixed;inset:0;z-index:300;overflow:hidden;background:#1d1a12;color:#fff8e8}
 .t-bg,.pro-stage,.pro-layer{position:absolute;inset:0}
@@ -713,6 +720,108 @@ const CAST={
   preman:{name:'Bang Jago',role:'Preman yang minta "uang keamanan"',face:'😠',color:'#6a2a2a'},
   chef:{name:'Chef Rudi',role:'Pemilik rumah makan Sunda di kota',face:'🧑‍🍳',color:'#a0522d'}
 };
+
+/* ================= KARAKTER CHIBI 3D ================= */
+/* gaya kepala besar, mata bulat, pakaian khas. Dipakai untuk potret dialog dan orang di dunia 3D. */
+const CHIBI={
+  kamu0:{skin:0xd9a066,hair:'short',hc:0x2a1d14,hat:'caping',shirt:0x4f8a3a,pants:0x3a3326},
+  kamu1:{skin:0xe0aa74,hair:'long',hc:0x2a1d14,hat:'caping',shirt:0xc0603a,pants:0x3a3326,fem:1},
+  kamu2:{skin:0xc68b59,hair:'short',hc:0x1b1410,hat:'caping',shirt:0x2b6fa8,pants:0x2d3a4a,must:0x1b1410},
+  kamu3:{skin:0xe0aa74,hijab:0x2f7a6a,shirt:0x3a8f80,pants:0x2d3a4a,fem:1},
+  kamu4:{skin:0xb98055,hair:'short',hc:0x1b1410,shirt:0xd94b3d,pants:0x2d3a4a,beard:0x1b1410},
+  kamu5:{skin:0xe6b382,hair:'pony',hc:0x3a2416,shirt:0xf2c230,pants:0x2b5f9a,fem:1},
+  aki:{skin:0xc89464,hair:'side',hc:0xe9e6df,hat:'peci',shirt:0x6b5a44,pants:0x3a2e22,must:0xf2f0ea,old:1,glasses:0x8a6a3a},
+  kades:{skin:0xc68b59,hair:'short',hc:0x3a3a3a,hat:'peci',shirt:0x8a5a2a,batik:1,pants:0x2a2a2a,must:0x222222},
+  siti:{skin:0xe0aa74,hijab:0x9a2f55,shirt:0xd46a8a,pants:0x5a2a3a,fem:1},
+  ujang:{skin:0xa86f45,hair:'short',hc:0x1b1410,hat:'caping',shirt:0x4f7a2a,pants:0x3b3b2b,towel:1},
+  dedi:{skin:0xb98055,hair:'short',hc:0x1b1410,hat:'cap',hatc:0x2f6f8f,shirt:0x6b7a4a,vest:0x4a5530,pants:0x2d3a4a,beard:0x1b1410},
+  rara:{skin:0xe6b382,hair:'long',hc:0x2a1810,shirt:0x9a4fc0,pants:0x2d3a4a,glasses:0x222222,fem:1},
+  bambang:{skin:0xd9a066,hair:'slick',hc:0x111111,suit:0x2a2f3a,tie:0xb0302a,pants:0x2a2f3a,must:0x111111},
+  camat:{skin:0xc68b59,hair:'short',hc:0x111111,hat:'peci',shirt:0xb8a27a,uniform:1,pants:0x6a5a3a},
+  ahan:{skin:0xf0c896,hair:'short',hc:0x111111,shirt:0xf2f2ee,pants:0x3a3a3a,glasses:0x333333},
+  ozi:{skin:0xd9a066,hair:'short',hc:0x111111,hat:'cap',hatc:0xc0392b,shirt:0xc0392b,hood:1,pants:0x222222},
+  dinas:{skin:0xe0aa74,hijab:0x1f6f5f,shirt:0xe9e4d6,uniform:1,pants:0x1f4f4a,glasses:0x333333,fem:1},
+  ibu:{skin:0xd9a066,hijab:0xf2efe8,shirt:0x7a3f8a,pants:0x5a2f6a,glasses:0x7a5a3a,old:1,fem:1},
+  oman:{skin:0xb98055,hair:'side',hc:0xbdb8ae,hat:'haji',shirt:0xf2f0ea,pants:0x5a6a2a,beard:0xd8d4cc,old:1},
+  kolektor:{skin:0xd9a066,hair:'short',hc:0x4a3a2a,hat:'bucket',hatc:0x8a7a5a,shirt:0x6a4a8a,vest:0x4a3a5a,pants:0x3a3a3a,glasses:0x222222},
+  gelap:{skin:0xa86f45,hair:'short',hc:0x111111,shirt:0x2a2a2e,hood:1,pants:0x1a1a1a,shades:1},
+  preman:{skin:0x9a6440,hair:'buzz',hc:0x111111,shirt:0x1a1a1a,tank:1,pants:0x2a3a5a,shades:1,angry:1,tattoo:1},
+  chef:{skin:0xd9a066,hair:'short',hc:0x2a1d14,hat:'chef',shirt:0xf6f4ee,pants:0x2a2a2a,must:0x2a1d14,scarf:0xd94b3d}
+};
+const AV_CHIBI=['kamu0','kamu1','kamu2','kamu3','kamu4','kamu5'];
+const CHB=(function(){
+  if(typeof THREE==='undefined')return null;
+  const mats={},M=c=>mats[c]||(mats[c]=new THREE.MeshLambertMaterial({color:c}));
+  const G={head:new THREE.SphereGeometry(0.34,22,16),eye:new THREE.SphereGeometry(0.06,12,10),hi:new THREE.SphereGeometry(0.02,6,5),ear:new THREE.SphereGeometry(0.07,8,6),
+    torso:new THREE.CylinderGeometry(0.19,0.25,0.46,14),arm:new THREE.CylinderGeometry(0.06,0.065,0.36,8),hand:new THREE.SphereGeometry(0.07,8,6),leg:new THREE.CylinderGeometry(0.075,0.08,0.34,8),
+    shoe:new THREE.BoxGeometry(0.13,0.08,0.2),cap:new THREE.SphereGeometry(0.365,22,14,0,Math.PI*2,0,Math.PI*0.5),neck:new THREE.CylinderGeometry(0.08,0.09,0.08,8),
+    peci:new THREE.CylinderGeometry(0.27,0.29,0.17,20),brow:new THREE.BoxGeometry(0.1,0.022,0.02),mouth:new THREE.TorusGeometry(0.045,0.012,6,14,Math.PI),
+    blush:new THREE.CircleGeometry(0.045,12),ring:new THREE.TorusGeometry(0.07,0.011,6,18)};
+  G.leg.translate(0,-0.17,0);G.arm.translate(0,-0.16,0);
+  const blushM=new THREE.MeshBasicMaterial({color:0xff8a8a,transparent:true,opacity:0.45,depthWrite:false});
+  function add(g,geo,mat,x,y,z,sx,sy,sz){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(sx!=null)m.scale.set(sx,sy,sz);m.castShadow=true;g.add(m);return m;}
+  function batikTex(base){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#'+base.toString(16).padStart(6,'0');x.fillRect(0,0,64,64);
+    x.strokeStyle='#f2d9a0';x.lineWidth=2;for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.beginPath();x.arc(8+i*16,8+j*16,5,0,Math.PI*2);x.stroke();x.fillStyle='#3a2010';x.fillRect(7+i*16,7+j*16,2,2);}
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1);return new THREE.MeshLambertMaterial({map:t});}
+  let batikM=null;
+  function build(sp,lite){sp=sp||{};const g=new THREE.Group(),skin=M(sp.skin||0xd9a066),hc=M(sp.hc||0x1b1410),HY=1.2;
+    // kaki & sepatu
+    const pm=M(sp.pants||0x2d3a4a),legL=add(g,G.leg,pm,-0.1,0.38,0),legR=add(g,G.leg,pm,0.1,0.38,0);
+    if(!lite){add(legL,G.shoe,M(0x2a2420),0,-0.33,0.03);add(legR,G.shoe,M(0x2a2420),0,-0.33,0.03);}
+    // badan
+    let shirtM=M(sp.suit||sp.shirt||0x2b7fbd);if(sp.batik&&!lite){batikM=batikM||batikTex(sp.shirt);shirtM=batikM;}
+    add(g,G.torso,shirtM,0,0.6,0);
+    if(!lite){if(sp.suit){add(g,new THREE.BoxGeometry(0.12,0.3,0.02),M(0xf4f4f0),0,0.66,0.21);add(g,new THREE.BoxGeometry(0.045,0.24,0.02),M(sp.tie||0xb0302a),0,0.64,0.225);}
+      if(sp.vest){add(g,new THREE.CylinderGeometry(0.205,0.26,0.4,14,1,true,-2.2,4.4),M(sp.vest),0,0.6,0).material.side=THREE.DoubleSide;}
+      if(sp.uniform){add(g,new THREE.BoxGeometry(0.08,0.06,0.02),M(0x6a5a3a),-0.1,0.72,0.2);add(g,new THREE.BoxGeometry(0.02,0.36,0.02),M(0xd8c79a),0,0.6,0.235);}
+      if(sp.towel)add(g,new THREE.TorusGeometry(0.2,0.04,6,16,Math.PI),M(0xf2efe6),0,0.82,0).rotation.x=-Math.PI/2+0.2;
+      if(sp.scarf)add(g,new THREE.TorusGeometry(0.13,0.04,6,16),M(sp.scarf),0,0.84,0.02).rotation.x=Math.PI/2;
+      if(sp.tattoo){add(g,new THREE.BoxGeometry(0.02,0.08,0.06),M(0x2a3a5a),0.3,0.62,0.02);}}
+    const armM=sp.tank?skin:shirtM===batikM?M(sp.shirt):shirtM,aL=add(g,G.arm,armM,-0.26,0.8,0),aR=add(g,G.arm,armM,0.26,0.8,0);aL.rotation.z=-0.22;aR.rotation.z=0.22;
+    if(!lite){add(aL,G.hand,skin,0,-0.36,0);add(aR,G.hand,skin,0,-0.36,0);add(g,G.neck,skin,0,0.86,0);}
+    if(sp.hood&&!lite)add(g,new THREE.TorusGeometry(0.2,0.07,8,18),M(sp.shirt),0,0.88,-0.04).rotation.x=Math.PI/2;
+    // kepala
+    const head=new THREE.Group();head.position.set(0,HY,0);g.add(head);add(head,G.head,skin,0,0,0,1,0.94,0.96);
+    if(!lite){add(head,G.ear,skin,-0.33,-0.02,0);add(head,G.ear,skin,0.33,-0.02,0);}
+    const eyeM=M(0x1a1410),hiM=new THREE.MeshBasicMaterial({color:0xffffff});
+    if(sp.shades){add(head,new THREE.BoxGeometry(0.42,0.1,0.04),M(0x111111),0,0.02,0.31);}
+    else{for(const sx of [-1,1]){add(head,G.eye,eyeM,sx*0.12,0.0,0.285,0.85,1.15,0.5);if(!lite)add(head,G.hi,hiM,sx*0.12+0.022,0.03,0.315);}}
+    if(!lite){for(const sx of [-1,1]){const b=add(head,G.brow,M(sp.hc&&!sp.old?sp.hc:0x5a4a3a),sx*0.12,0.1,0.3);b.rotation.z=sp.angry?sx*0.45:-sx*0.08;}
+      const mo=add(head,G.mouth,M(0x8a3a2a),0,-0.12,0.31);mo.rotation.z=sp.angry?0:Math.PI;if(sp.angry)mo.position.y=-0.15;
+      if(!sp.angry)for(const sx of [-1,1]){const bl=new THREE.Mesh(G.blush,blushM);bl.position.set(sx*0.2,-0.07,0.29);bl.rotation.y=sx*0.35;head.add(bl);}
+      if(sp.glasses){const gm=M(sp.glasses);for(const sx of [-1,1])add(head,G.ring,gm,sx*0.12,0.0,0.315);add(head,new THREE.BoxGeometry(0.08,0.012,0.012),gm,0,0.01,0.32);}
+      if(sp.must){for(const sx of [-1,1]){const m=add(head,new THREE.SphereGeometry(0.05,10,8),M(sp.must),sx*0.045,-0.075,0.31,1.3,0.45,0.5);m.rotation.z=sx*0.25;}}
+      if(sp.beard){add(head,new THREE.SphereGeometry(0.2,14,10,0,Math.PI*2,Math.PI*0.55,Math.PI*0.45),M(sp.beard),0,-0.02,0.1,1.25,1,1.1);}}
+    // rambut / kerudung
+    if(sp.hijab){const hm=M(sp.hijab);add(head,new THREE.SphereGeometry(0.375,24,16,Math.PI/2+0.95,Math.PI*2-1.9,0,Math.PI*0.72),hm,0,0.0,-0.01);
+      add(head,new THREE.SphereGeometry(0.372,24,10,0,Math.PI*2,0,Math.PI*0.27),hm,0,0.01,0);
+      add(head,new THREE.TorusGeometry(0.29,0.045,8,28),hm,0,-0.03,0.205,1,1.08,1);
+      add(g,new THREE.ConeGeometry(0.33,0.42,18,1,true),M(sp.hijab),0,0.84,0).material.side=THREE.DoubleSide;}
+    else{const hs=sp.hair||'short';
+      if(hs==='short'||hs==='slick'||hs==='long'||hs==='pony'||hs==='side'){const f=add(head,G.cap,hc,0,hs==='side'?0.2:0.165,0.005);f.rotation.x=hs==='slick'?0.06:0.14;f.scale.set(1.0,hs==='side'?0.6:0.85,1.0);if(hs!=='side'&&hs!=='slick'){const fr=add(head,new THREE.SphereGeometry(0.16,12,8),hc,0.06,0.2,0.24,1.3,0.45,0.6);fr.rotation.z=-0.3;}const bk=add(head,G.cap,hc,0,0.0,-0.01);bk.rotation.x=-0.75;}
+      if(hs==='long'){add(head,new THREE.BoxGeometry(0.62,0.5,0.3),hc,0,-0.12,-0.16);}
+      if(hs==='pony'){add(head,new THREE.SphereGeometry(0.12,10,8),hc,0,0.12,-0.36);add(head,new THREE.ConeGeometry(0.1,0.32,10),hc,0,-0.08,-0.42).rotation.x=Math.PI+0.3;}
+      if(hs==='buzz'){const c=add(head,G.cap,hc,0,0.12,0);c.scale.set(0.96,0.7,0.96);}}
+    const H=sp.hat;
+    if(H==='peci'){const p=add(head,G.peci,M(0x141414),0,0.4,-0.02,1.05,1,1.05);p.rotation.x=-0.12;}
+    else if(H==='haji'){add(head,G.peci,M(0xf6f4ee),0,0.4,-0.02,1.05,1.1,1.05).rotation.x=-0.12;}
+    else if(H==='caping'){add(head,new THREE.ConeGeometry(0.62,0.3,22),M(0xd8b56a),0,0.36,0);add(head,new THREE.TorusGeometry(0.6,0.015,4,22),M(0xa8843a),0,0.21,0).rotation.x=Math.PI/2;}
+    else if(H==='cap'){add(head,G.cap,M(sp.hatc||0x2f6f8f),0,0.05,0,1.0,0.8,1.0);add(head,new THREE.BoxGeometry(0.38,0.03,0.24),M(sp.hatc||0x2f6f8f),0,0.08,0.36);}
+    else if(H==='bucket'){add(head,new THREE.CylinderGeometry(0.28,0.33,0.2,18),M(sp.hatc),0,0.3,0);add(head,new THREE.CylinderGeometry(0.46,0.46,0.02,22),M(sp.hatc),0,0.2,0);}
+    else if(H==='chef'){add(head,new THREE.CylinderGeometry(0.28,0.26,0.22,18),M(0xffffff),0,0.32,0);add(head,new THREE.SphereGeometry(0.3,16,10),M(0xffffff),0,0.5,0,1,0.6,1);}
+    g.userData.legs=[legL,legR];g.userData.head=head;g.userData.arms=[aL,aR];return g;}
+  // potret: renderer kecil terpisah, hasilnya gambar PNG yang disimpan sementara
+  let R=null,scn=null,cam=null;const cache={};
+  function portrait(key){if(cache[key]!==undefined)return cache[key];const sp=CHIBI[key];if(!sp)return cache[key]=null;
+    try{if(!R){R=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(256,256);R.setClearColor(0x000000,0);
+        scn=new THREE.Scene();scn.add(new THREE.HemisphereLight(0xfff6e6,0x6a5a48,0.75));const d=new THREE.DirectionalLight(0xffffff,0.75);d.position.set(1.5,2.5,3);scn.add(d);
+        cam=new THREE.PerspectiveCamera(26,1,0.1,20);cam.position.set(0.8,1.35,3.6);cam.lookAt(0,1.02,0);}
+      const g=build(sp,false);g.rotation.y=-0.18;scn.add(g);R.render(scn,cam);const url=R.domElement.toDataURL('image/png');scn.remove(g);return cache[key]=url;}
+    catch(e){return cache[key]=null;}}
+  return {build,portrait};
+})();
+function chKey(who){if(who==='kamu'){const p=typeof curProf==='function'?curProf():null;const i=p?Math.max(0,AVS.indexOf(p.av)):0;return AV_CHIBI[i];}return CHIBI[who]?who:null;}
+function faceHTML(who){const k=chKey(who),u=k&&CHB?CHB.portrait(k):null,c=CAST[who]||CAST.narr;return u?'<img class="chibi" src="'+u+'" alt="">':c.face;}
 const CHAPTERS=[
   {n:1,t:'Pulang Kampung',scene:'intro'},
   {n:2,t:'Kolam yang Hidup Lagi',scene:'warung'},
@@ -1289,7 +1398,7 @@ function showLine(){
   const sc=dlg.sc,[who,text]=sc.lines[dlg.i],c=CAST[who];
   const chap=sc.ch?CHAPTERS.find(x=>x.n===sc.ch):null;
   $('#dlgChap').textContent=chap?'Babak '+chap.n+' · '+chap.t:sc.title;
-  const face=$('#dlgFace');face.textContent=c.face;face.style.borderColor=c.color;
+  const face=$('#dlgFace');face.innerHTML=faceHTML(who);face.style.borderColor=c.color;
   $('#dlgName').textContent=c.name;$('#dlgRole').textContent=c.role;
   const p=$('#dlgText');p.textContent=text;p.className=who==='narr'?'narr':'';
   $('#dlgStep').textContent=(dlg.i+1)+' / '+sc.lines.length;
@@ -1299,7 +1408,7 @@ function showLine(){
 function showChoice(){
   const ev=dlg.ev,c=CAST[dlg.who]||CAST.narr;
   $('#dlgChap').textContent=ev.title||'Kejadian';
-  const face=$('#dlgFace');face.textContent=c.face;face.style.borderColor=c.color;
+  const face=$('#dlgFace');face.innerHTML=faceHTML(dlg.who);face.style.borderColor=c.color;
   $('#dlgName').textContent=c.name;$('#dlgRole').textContent=c.role;
   const p=$('#dlgText');p.textContent=typeof ev.text==='function'?ev.text():ev.text;p.className=dlg.who==='narr'?'narr':'';
   $('#dlgStep').textContent='Pilih tindakanmu';$('#dlgNext').hidden=true;
@@ -1400,7 +1509,7 @@ function openNego(o){if(nego||dlg)return;nego=o;o.hist=[];o.done=null;
 function renderNego(){const o=nego,c=CAST[o.who],sell=o.side==='sell',el=$('#nego');
   const tot=x=>fmt(x*o.n),stock=sell?'Stok kamu '+nf.format(S.fish[o.t])+' ekor':'Kas '+fmtS(S.money);
   let h='<div class="card nego" role="dialog" aria-label="Nego harga"><span class="tag">'+(sell?'Transaksi jual ikan':'Transaksi beli ikan')+'</span>'
-   +'<div class="ng-who"><span class="face" style="border-color:'+c.color+'">'+c.face+'</span><div><b>'+c.name+'</b><br><small>'+c.role+'</small></div></div>'
+   +'<div class="ng-who"><span class="face" style="border-color:'+c.color+'">'+faceHTML(o.who)+'</span><div><b>'+c.name+'</b><br><small>'+c.role+'</small></div></div>'
    +'<div class="ng-ref"><span>'+nf.format(o.n)+' ekor <b>'+FISH[o.t].name+'</b></span><span>Harga pasar <b>'+fmt(o.market)+'</b>/ekor</span><span>'+stock+'</span></div>'
    +(()=>{const lt=[...o.hist].reverse().find(x=>!x[0]),me=[...o.hist].reverse().find(x=>x[0]),rd=o.hist.filter(x=>x[0]).length;
       return '<div class="ng-bub">'+(me?'<div class="ng-me">Kamu: '+esc(me[1])+'</div>':'')+'<div class="ng-say" id="ngLog">'+esc(lt?lt[1]:'')+'</div>'+(rd?'<span class="ng-rd">Ronde '+rd+'</span>':'')+'</div>';})();
@@ -1912,7 +2021,7 @@ function renderPane(){
       h+='<div class="chap '+st+'"><div class="n">Babak '+c.n+'</div><div class="t">'+(seen||c===cur?c.t:'Belum terbuka')+'</div></div>';});
     h+='</div></div>';
     const met=new Set();SCENES.forEach(sc=>{if(S.story.seen[sc.id])sc.lines.forEach(([w])=>{if(w!=='narr'&&w!=='kamu')met.add(w);});});
-    h+='<div class="sec"><h3>Tokoh yang sudah kamu kenal</h3><div class="cast">'+([...met].map(w=>'<span><i>'+CAST[w].face+'</i>'+CAST[w].name+'</span>').join('')||'<p class="hint">Belum ada.</p>')+'</div></div>';
+    h+='<div class="sec"><h3>Tokoh yang sudah kamu kenal</h3><div class="cast">'+([...met].map(w=>'<span><i>'+faceHTML(w)+'</i>'+CAST[w].name+'</span>').join('')||'<p class="hint">Belum ada.</p>')+'</div></div>';
     h+='<div class="sec"><h3>Kisah sejauh ini</h3>';
     const seenSc=SCENES.filter(sc=>S.story.seen[sc.id]).sort((a,b)=>S.story.seen[a.id]-S.story.seen[b.id]);
     h+=seenSc.length?seenSc.map(sc=>'<details class="scene"><summary>Hari '+S.story.seen[sc.id]+' · '+esc(sc.title)+'</summary><div>'+sc.lines.map(([w,t])=>w==='narr'?'<i>'+esc(t)+'</i>':'<span><b>'+CAST[w].name+':</b> '+esc(t)+'</span>').join('')+'</div></details>').join(''):'<p class="hint">Ceritamu baru akan dimulai.</p>';
@@ -2089,7 +2198,7 @@ function setSpeed(s){speed=s;document.querySelectorAll('.speed button').forEach(
 
 /* ================= 3D WORLD ================= */
 const G3=(function(){
-  const api={celebrate(){},addVisitor(v){v.seated=true;},removeVisitor(){},catchFx(){},lineFx(){},setSign(){},floatAt(){},syncBuilt(){},frame(){},disaster(){},resetView(){},ok:false};
+  const api={setHero(){},celebrate(){},addVisitor(v){v.seated=true;},removeVisitor(){},catchFx(){},lineFx(){},setSign(){},floatAt(){},syncBuilt(){},frame(){},disaster(){},resetView(){},ok:false};
   const stage=$('#stage');
   function fail(msg){const d=document.createElement('div');d.className='nogl';d.textContent=msg;stage.appendChild(d);$('.stage-ctl').hidden=true;return api;}
   if(typeof THREE==='undefined'||!THREE.OrbitControls)return fail('Tampilan 3D gagal dimuat. Periksa koneksi internet lalu muat ulang halaman. Permainan tetap bisa dijalankan dari panel.');
@@ -2135,7 +2244,12 @@ const G3=(function(){
   const SHIRT=[0xd94b3d,0x2b7fbd,0x34a853,0xf2c230,0x8e44ad,0xe67e22,0x1abc9c,0xecf0f1,0x34495e,0xc0392b];
   const legGeo=new THREE.BoxGeometry(0.16,0.55,0.18);legGeo.translate(0,-0.27,0);
   const torsoGeo=new THREE.CylinderGeometry(0.22,0.25,0.62,8),headGeo=new THREE.SphereGeometry(0.19,10,8);
-  function makePerson(o){o=o||{};const g=new THREE.Group();
+  const HAIRS=['short','short','long','pony','buzz','slick'],HATS=['caping','cap','peci',null,null,'bucket'],HCOL=[0x1b1410,0x2a1d14,0x3a2416,0x111111];
+  function makePerson(o){o=o||{};if(CHB){const r=rnd(),sp={skin:SKIN[Math.floor(rnd()*SKIN.length)],shirt:o.shirt||SHIRT[Math.floor(rnd()*SHIRT.length)],pants:o.pants||0x2d3a4a,hc:HCOL[Math.floor(rnd()*HCOL.length)],hatc:SHIRT[Math.floor(rnd()*SHIRT.length)]};
+      if(o.spec)Object.assign(sp,o.spec);else if(o.hijab||r<0.18)sp.hijab=o.hijab?0x6a2c4a:[0x6a2c4a,0x2f7a6a,0x3a4a8a,0xd8c9a8][Math.floor(rnd()*4)];
+      else{sp.hair=HAIRS[Math.floor(rnd()*HAIRS.length)];const h=o.hat!=null?o.hat:Math.floor(rnd()*6);sp.hat=typeof h==='number'?([ 'caping','peci','cap',null,null,'bucket'][h]):h;}
+      const g=CHB.build(sp,!o.full);g.scale.setScalar(o.full?1.0:0.95);return g;}
+    const g=new THREE.Group();
     const skin=M(SKIN[Math.floor(rnd()*SKIN.length)]);const pants=M(o.pants||0x2d3a4a);
     const legL=mesh(legGeo,pants,-0.1,0.55,0,g),legR=mesh(legGeo,pants,0.1,0.55,0,g);
     mesh(torsoGeo,M(o.shirt||SHIRT[Math.floor(rnd()*SHIRT.length)]),0,0.86,0,g);
@@ -2556,6 +2670,13 @@ const G3=(function(){
   const LEAVE=[],JUMP=[];
   const lineMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.65});
   const bobGeo=new THREE.SphereGeometry(0.08,8,6),rodGeoA=new THREE.CylinderGeometry(0.022,0.03,1.6,5),rodGeoB=new THREE.CylinderGeometry(0.01,0.022,1.0,5);rodGeoA.translate(0,0.8,0);rodGeoB.translate(0,0.5,0);
+  let hero=null,heroK='',heroTag=null;const HERO_PTS=[[3,12.5],[-5,9.2],[-12,8.8],[6.5,9.4],[1,11.5]];let heroI=0,heroT=0,heroW=0;
+  api.setHero=function(k){if(!CHB||k===heroK)return;heroK=k;const pos=hero?hero.position.clone():new V3(HERO_PTS[0][0],0,HERO_PTS[0][1]);if(hero){scene.remove(hero);}
+    hero=CHB.build(CHIBI[k]||CHIBI.kamu0,false);hero.scale.setScalar(1.15);hero.position.copy(pos);scene.add(hero);if(!heroTag){heroTag=new V3();addTag(heroTag,()=>hero&&CAST.kamu.name!=='Kamu'?'★ '+CAST.kamu.name:'');}};
+  function heroStep(dt){if(!hero)return;heroT+=dt;heroTag.set(hero.position.x,2.45,hero.position.z);const tgt=HERO_PTS[heroI],dx=tgt[0]-hero.position.x,dz=tgt[1]-hero.position.z,d=Math.hypot(dx,dz);
+    if(d>0.15&&heroW<=0){const v=Math.min(d,dt*0.0021);hero.position.x+=dx/d*v;hero.position.z+=dz/d*v;hero.rotation.y=Math.atan2(dx,dz);const L=hero.userData.legs,a=Math.sin(heroT*0.012)*0.5;L[0].rotation.x=a;L[1].rotation.x=-a;hero.userData.arms[0].rotation.x=-a*0.6;hero.userData.arms[1].rotation.x=a*0.6;hero.position.y=Math.abs(Math.sin(heroT*0.012))*0.05;}
+    else{if(heroW<=0)heroW=4000+rnd()*5000;heroW-=dt;const L=hero.userData.legs;L[0].rotation.x=L[1].rotation.x=0;hero.userData.arms[0].rotation.x=hero.userData.arms[1].rotation.x=0;hero.position.y=0;hero.userData.head.rotation.y=Math.sin(heroT*0.0012)*0.4;
+      if(heroW<=0)heroI=(heroI+1+Math.floor(rnd()*(HERO_PTS.length-1)))%HERO_PTS.length;}}
   api.addVisitor=function(v){const sp=SPOTS[v.spot];const g=makePerson();scene.add(g);
     const rodPivot=new THREE.Group();rodPivot.position.set(0.22,0.95,0.15);rodPivot.rotation.x=1.0;g.add(rodPivot);
     const rodM=M(v.rod?0x1f5fbf:0x5b3a1e),rod=new THREE.Mesh(rodGeoA,rodM);rod.castShadow=true;rodPivot.add(rod);
@@ -2707,7 +2828,7 @@ const G3=(function(){
     if(shakeT>0){shakeT=Math.max(0,shakeT-dt);const a=Math.min(1,shakeT/600)*0.7;shakeV.set((rnd()-0.5)*a,(rnd()-0.5)*a,(rnd()-0.5)*a);camera.position.add(shakeV);renderer.render(scene,camera);camera.position.sub(shakeV);}
     else renderer.render(scene,camera);
     const w=stage.clientWidth,h=stage.clientHeight;
-    stepFx(dt);
+    stepFx(dt);heroStep(dt);
     for(let i=FL.length-1;i>=0;i--){const f=FL[i];f.life-=dt/1800;f.p.y+=dt*0.0011;proj.copy(f.p).project(camera);
       if(f.life<=0||proj.z>1){f.el.remove();FL.splice(i,1);continue;}
       f.el.style.opacity=Math.min(1,f.life*1.8);f.el.style.transform='translate('+((proj.x+1)/2*w)+'px,'+((1-proj.y)/2*h)+'px) translate(-50%,-50%)';}
@@ -2742,8 +2863,10 @@ const curProf=()=>PROF.list.find(p=>p.id===PROF.cur)||null;
 const pinH=v=>{let h=7;for(const c of String(v))h=(h*31+c.charCodeAt(0))%1000003;return 'h'+h;};
 const AVS=['🧑‍🌾','👩‍🌾','👨‍🌾','🧕','🧔','👧'];
 const profKey=p=>BASEKEY+'.'+p.id;
+function avImg(i){const u=CHB?CHB.portrait(AV_CHIBI[i]||'kamu0'):null;return u?'<img class="chibi" src="'+u+'" alt="">':AVS[i];}
+const avOf=p=>avImg(Math.max(0,AVS.indexOf(p.av)));
 function peek(p){try{const o=JSON.parse(localStorage.getItem(profKey(p))||'null');return o&&o.v>=2?o:null;}catch(e){return null;}}
-function useProf(p){PROF.cur=p.id;profSave();KEY=profKey(p);CAST.kamu.name=p.name;CAST.kamu.face=p.av;updWho();}
+function useProf(p){PROF.cur=p.id;profSave();KEY=profKey(p);CAST.kamu.name=p.name;CAST.kamu.face=p.av;updWho();G3.setHero(chKey('kamu'));}
 function updWho(){const p=curProf(),b=$('#btnMenu');if(b)b.innerHTML='<span aria-hidden="true">'+(p?p.av:'☰')+'</span> '+(p?esc(p.name)+' · Menu':'Menu');}
 
 /* ---- ilustrasi latar (SVG, digambar dengan kode) ---- */
@@ -2814,16 +2937,16 @@ function hideTitle(){$('#title').hidden=true;inTitle=false;picking=false;}
 function tErr(m){const e=$('#tErr');if(e)e.textContent=m||'';}
 function renderTitle(){const p=curProf();let h='';
   if(p&&!tMode){const sv=peek(p);
-    h='<div class="who-row"><span class="av big" aria-hidden="true">'+p.av+'</span><div><small>Selamat datang kembali</small><b>'+esc(p.name)+'</b></div></div>';
+    h='<div class="who-row"><span class="av big" aria-hidden="true">'+avOf(p)+'</span><div><small>Selamat datang kembali</small><b>'+esc(p.name)+'</b></div></div>';
     if(sv)h+='<button type="button" class="tbtn" data-t="cont">▶ Lanjutkan<small>Hari ke-'+sv.day+' · Kas '+fmtS(sv.money)+' · '+((DIFF[sv.diff]||{}).n||'')+'</small></button>';
     h+='<button type="button" class="tbtn'+(sv?' alt':'')+'" data-t="new">'+(sv?'Main baru':'▶ Main')+'<small>'+(sv?'Mulai lagi dari prolog. Simpanan lama akan ditimpa.':'Mulai dari prolog cerita.')+'</small></button>';
     h+='<button type="button" class="tlink" data-t="out">Ganti akun</button>';}
   else if(tMode.indexOf('pin:')===0){const x=PROF.list.find(q=>q.id===tMode.slice(4));
-    h='<div class="who-row"><span class="av big" aria-hidden="true">'+x.av+'</span><div><small>Masuk sebagai</small><b>'+esc(x.name)+'</b></div></div><label class="tl">PIN 4 angka<input class="tin" id="tPin" inputmode="numeric" maxlength="4" type="password" autocomplete="off"></label><p class="terr" id="tErr"></p><button type="button" class="tbtn" data-t="pinok">Masuk</button><button type="button" class="tlink" data-t="back">Kembali</button>';}
+    h='<div class="who-row"><span class="av big" aria-hidden="true">'+avOf(x)+'</span><div><small>Masuk sebagai</small><b>'+esc(x.name)+'</b></div></div><label class="tl">PIN 4 angka<input class="tin" id="tPin" inputmode="numeric" maxlength="4" type="password" autocomplete="off"></label><p class="terr" id="tErr"></p><button type="button" class="tbtn" data-t="pinok">Masuk</button><button type="button" class="tlink" data-t="back">Kembali</button>';}
   else if(tMode==='pick'&&PROF.list.length){
-    h='<h2>Masuk</h2><p class="tsub">Pilih akun pemain.</p><div class="plist">'+PROF.list.map(x=>{const sv=peek(x);return '<button type="button" class="prow" data-t="pick" data-id="'+x.id+'"><span class="av" aria-hidden="true">'+x.av+'</span><span><b>'+esc(x.name)+'</b><small>'+(sv?'Hari ke-'+sv.day+' · '+fmtS(sv.money):'Belum mulai')+(x.pin?' · 🔒 PIN':'')+'</small></span></button>';}).join('')+'</div><button type="button" class="tlink" data-t="mk">+ Buat akun baru</button>';}
+    h='<h2>Masuk</h2><p class="tsub">Pilih akun pemain.</p><div class="plist">'+PROF.list.map(x=>{const sv=peek(x);return '<button type="button" class="prow" data-t="pick" data-id="'+x.id+'"><span class="av" aria-hidden="true">'+avOf(x)+'</span><span><b>'+esc(x.name)+'</b><small>'+(sv?'Hari ke-'+sv.day+' · '+fmtS(sv.money):'Belum mulai')+(x.pin?' · 🔒 PIN':'')+'</small></span></button>';}).join('')+'</div><button type="button" class="tlink" data-t="mk">+ Buat akun baru</button>';}
   else{tMode='new';
-    h='<h2>Buat akun pemain</h2><p class="tsub">Namamu dipakai sepanjang cerita.</p><label class="tl">Nama<input class="tin" id="tName" maxlength="16" autocomplete="nickname" placeholder="mis. Asep atau Euis"></label><div class="tl" id="tAvL">Pilih wajah</div><div class="avs" role="group" aria-labelledby="tAvL">'+AVS.map((a,i)=>'<button type="button" class="avb" data-t="av" data-i="'+i+'" aria-pressed="'+(i===tAv)+'" aria-label="Wajah '+(i+1)+'">'+a+'</button>').join('')+'</div><label class="tl">PIN (opsional, 4 angka)<input class="tin" id="tPinNew" inputmode="numeric" maxlength="4" type="password" autocomplete="off"></label><p class="terr" id="tErr"></p><button type="button" class="tbtn" data-t="create">Masuk</button>'+(PROF.list.length?'<button type="button" class="tlink" data-t="back">Kembali</button>':'');}
+    h='<h2>Buat akun pemain</h2><p class="tsub">Namamu dipakai sepanjang cerita.</p><label class="tl">Nama<input class="tin" id="tName" maxlength="16" autocomplete="nickname" placeholder="mis. Asep atau Euis"></label><div class="tl" id="tAvL">Pilih wajah</div><div class="avs" role="group" aria-labelledby="tAvL">'+AVS.map((a,i)=>'<button type="button" class="avb" data-t="av" data-i="'+i+'" aria-pressed="'+(i===tAv)+'" aria-label="Wajah '+(i+1)+'">'+avImg(i)+'</button>').join('')+'</div><label class="tl">PIN (opsional, 4 angka)<input class="tin" id="tPinNew" inputmode="numeric" maxlength="4" type="password" autocomplete="off"></label><p class="terr" id="tErr"></p><button type="button" class="tbtn" data-t="create">Masuk</button>'+(PROF.list.length?'<button type="button" class="tlink" data-t="back">Kembali</button>':'');}
   h+='<p class="tnote">Akun dan simpanan hanya tersimpan di peramban ini, tanpa server. PIN sekadar pengunci ringan antarpemain di perangkat yang sama.</p>';
   const c=$('#tCard');c.innerHTML=h;const f=c.querySelector('input');if(f)setTimeout(()=>f.focus(),30);}
 function titleAct(a,b){
@@ -2871,7 +2994,7 @@ function proType(el,txt){clearInterval(pro.tw);pro.full=txt;let n=0;el.textConte
 function proNext(){if(!pro||pro.form)return;if(pro.tw){clearInterval(pro.tw);pro.tw=null;$('#proText').textContent=pro.full;return;}
   pro.i++;if(pro.i>=PRO.length){proForm();return;}const [bg,who,raw]=PRO[pro.i],c=CAST[who]||CAST.narr,box=$('#proBox');proBg(bg);if(pro.i)sfx('click');
   box.className='pro-box'+(who==='narr'?' narr':'')+(who==='surat'?' letter':'');
-  box.innerHTML='<div class="pro-face" style="background:'+c.color+'" aria-hidden="true">'+c.face+'</div><div class="pro-name">'+esc(who==='kamu'?proName():c.name)+(c.role?'<small>'+esc(c.role)+'</small>':'')+'</div><p class="pro-text" id="proText"></p><span class="pro-next" aria-hidden="true">▼</span>';
+  box.innerHTML='<div class="pro-face" style="background:'+c.color+'" aria-hidden="true">'+faceHTML(who)+'</div><div class="pro-name">'+esc(who==='kamu'?proName():c.name)+(c.role?'<small>'+esc(c.role)+'</small>':'')+'</div><p class="pro-text" id="proText"></p><span class="pro-next" aria-hidden="true">▼</span>';
   $('#proCh').textContent='Prolog · '+(pro.i+1)+'/'+PRO.length;proType($('#proText'),raw.replace(/\{nama\}/g,proName()));}
 function proForm(){clearInterval(pro.tw);pro.tw=null;pro.form=true;proBg('pagi');let df='normal';const box=$('#proBox');box.className='pro-box form';$('#proCh').textContent='Hari pertama';
   box.innerHTML='<h2>Beri nama kolammu</h2><label class="tl" style="color:#e9dcc0">Nama ini dipasang di gapura depan<input class="tin" id="proPond" maxlength="28" value="KOLAM PANCING AKI DARMA"></label><div class="tl" style="color:#e9dcc0" id="proDL">Tingkat kesulitan (tidak bisa diganti nanti)</div><div class="pro-diffs" role="group" aria-labelledby="proDL">'+Object.keys(DIFF).map(k=>'<button type="button" data-d="'+k+'" aria-pressed="'+(k===df)+'"><b>'+DIFF[k].n+(k==='normal'?' (disarankan)':'')+'</b><span>'+DIFF[k].d+'</span></button>').join('')+'</div><button type="button" class="tbtn" id="proGo">▶ Mulai mengelola kolam</button>';
@@ -2893,7 +3016,7 @@ function start(data){
   const saved=(data&&data.state)?data.state:null;
   if(saved){S=merge(saved);if(data.speed!=null)setSpeed(data.speed);}
   else S=fresh('normal');
-  ensureStaff();computeSpots();G3.syncBuilt();G3.resetView();renderTabs();renderPane();running=true;
+  ensureStaff();computeSpots();G3.syncBuilt();G3.resetView();renderTabs();renderPane();running=true;G3.setHero(chKey('kamu'));
   if(!saved){const p=curProf();if(p)useProf(p);tMode=p?'':(PROF.list.length?'pick':'new');showTitle();}
   else if(S.lost)gameOver(S.lost);
   else{if(S.won&&!S.seenWin&&S.story.seen.ending)showWin();checkStory();}

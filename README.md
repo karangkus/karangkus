@@ -253,3 +253,4 @@ Bibit **Patin** terbuka saat reputasi mencapai 3,0★.
 - Rasa *tycoon*: saldo kas berjalan halus dengan penanda +Rp/−Rp, koin pendapatan melayang dari gerbang, toko, rumah makan, hotel, dan wahana, serta konfeti dan pantulan bangunan saat proyek selesai.
 - Efek miniatur *tilt-shift* (blur tipis di tepi atas dan bawah layar, mati di ponsel), ikon pada kartu KPI dan tombol kecepatan, dan notifikasi berikon yang warnanya sesuai jenis kejadian.
 - Efek suara ringan dari WebAudio (koin, klik, bangunan selesai, naik level, bencana). Bisa dimatikan lewat tombol 🔊 di atas layar 3D.
+- Karakter bergaya chibi 3D (kepala besar, mata bulat, pakaian khas): 23 tokoh, termasuk 6 pilihan wajah pemain, dirender langsung dengan Three.js menjadi potret untuk dialog, prolog, nego, daftar tokoh, dan pilihan akun. Pemancing di dunia 3D ikut bergaya chibi, dan tokoh utama (sesuai wajah akun, berlabel ★ nama) berjalan santai di depan kolam.
