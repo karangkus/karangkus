@@ -4,6 +4,15 @@ Game simulasi 3D: kelola kolam pemancingan di sebuah desa sampai jadi desa wisat
 
 Buka `index.html` di peramban. Tampilan 3D memakai Three.js dari CDN, jadi butuh koneksi internet. Permainan tersimpan otomatis di peramban.
 
+## Tampilan dalam game (HUD)
+Dunia 3D memenuhi layar, dan semua kontrol melayang di atasnya seperti game mobile:
+- **Bar atas:** kartu pemain (potret chibi, nama, level, bilah XP), lalu kas (dengan +Rp/−Rp yang naik turun), reputasi, pemancing, stok ikan, dan air kolam; jam, cuaca, dan kecepatan waktu di kanan.
+- **Kiri:** kertas tempel **Catatan misi** (misi berikutnya, progres, hadiah, dan tantangan berjangka) serta kartu **Tugas harian** (sambut pemancing, lempar kail, jaga air).
+- **Kanan:** **Peta Desa** mini (kolam, bangunan, pemancing, tokoh utama berbentuk bintang, arah kamera); ketuk peta untuk memindahkan kamera. Di bawahnya tombol bulat Kamera, Label, Suara, dan Menu.
+- **Bawah:** deretan tombol bergambar (Kelola, Upgrade, Usaha, Keuangan, Misi, Cerita, Catatan) yang membuka **jendela** di tengah layar, lengkap dengan penasihat chibi yang memberi saran. Tombol besar **Lempar kail** ada di kanan bawah.
+- **Kamera:** joystick di layar sentuh, atau WASD / tombol panah di keyboard. Saat memilih kavling, jendela pindah ke samping supaya peta tetap terlihat.
+- Tata letak menyesuaikan HP mendatar, HP tegak (jendela muncul dari bawah), tablet, dan desktop.
+
 ## Menu utama & akun
 Saat dibuka, permainan menampilkan layar judul bergambar. Pemain membuat **akun lokal** (nama, pilihan wajah, PIN 4 angka opsional) lalu masuk. Setelah masuk tersedia **▶ Lanjutkan** (menunjukkan hari dan kas simpanan terakhir), **Main baru**, dan **Ganti akun**. Tiap akun punya simpanan sendiri. Semua tersimpan di peramban (localStorage), tanpa server, jadi PIN hanya pengunci ringan antarpemain di perangkat yang sama. Simpanan lama dari versi sebelumnya otomatis dipindah ke akun pertama yang dibuat. Tombol **Menu** di kanan atas kembali ke layar judul kapan saja.
 
