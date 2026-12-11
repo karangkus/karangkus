@@ -99,6 +99,41 @@ Diatur di tab **Kelola**. Diskon membuat tiket lebih murah dan pengunjung lebih 
 | Paket mancing + makan | Butuh Rumah Makan. Makan 20% lebih murah, yang makan 3× lebih banyak, pengunjung +5% |
 | Promosi medsos | 2 hari Rp 150 rb, 5 hari Rp 330 rb, 7 hari Rp 420 rb. Pengunjung +60% (lebih dengan Studio Konten) |
 
+## Transaksi & nego harga
+Di tab **Usaha → Transaksi ikan**, pilih jenis dan jumlah ikan, lalu:
+- **Nego beli**: pesan ikan siap pancing (dewasa) dari Koh Ahan. Harga awalnya mahal.
+- **Nego jual**: tawarkan stok ke pengepul, sekali sehari.
+
+Pembeli lain juga bisa datang sendiri di siang hari: Bu Haji Enok untuk syukuran, Chef Rudi dari rumah makan kota, dan Koh Ahan untuk lapak pasar.
+
+Cara nego:
+- Setiap lawan punya **batas harga rahasia** dan **kesabaran** (titik ●).
+- Kamu bisa langsung deal di tawarannya, atau mengajukan harga sendiri.
+- Tawaran yang terlalu jauh membuat kesabarannya cepat habis, lalu ia pergi.
+- Deal yang lebih untung dari harga pasar dihitung untuk misi **Jago Nego**.
+
+SOP karyawan punya opsi **pesan ikan siap pancing otomatis** saat stok di bawah 30%. Harganya pasar +60% dan tanpa nego.
+
+## Tantangan: keracunan & jatah preman
+**Kolam keracunan** terjadi tiba-tiba, tanpa peringatan, mulai hari ke-9.
+- Penyebabnya bisa limbah pestisida dari sawah, amonia karena kolam kotor, atau sabotase.
+- Ikan di 1–2 kolam mati mengambang dan airnya berubah kehijauan.
+- Pemancing di kolam itu minta uang tiket kembali.
+- Pilihanmu:
+  - **Kuras & netralisir**: sisa ikan selamat.
+  - **Kuras + lapor polisi & uji lab**: bisa dapat ganti rugi kalau pelakunya ketahuan atau penyebabnya limbah.
+  - **Biarkan**: besoknya ada ikan mati lagi dan reputasi turun.
+- Kolam yang kotor lebih rawan. Filter Air mengurangi kematian ikan.
+
+**Jatah preman**: Bang Jago datang saat kolam mulai ramai dan minta "uang keamanan" sebesar sekitar 35% pemasukan harian rata-rata.
+
+| Pilihan | Akibat |
+|---|---|
+| Bayar | Ia datang lagi tiap minggu dan jatahnya naik 15% |
+| Tolak | Bisa dibalas: bangunan dirusak, pemancing dipalak (pengunjung −30% selama 3 hari), atau ikan dijala |
+| Lapor polisi & Babinsa | Kalau berhasil, aman 25 hari. Kalau gagal, balasannya lebih keras |
+| Rekrut jadi juru parkir | Butuh Lapangan Parkir. Digaji harian, tidak minta jatah lagi, dan ikut mencegah maling |
+
 ## Pelanggan dan kejadian khusus
 Kolektor joran, YouTuber mancing, rombongan member, kontrak katering, gosip dan **perang harga** dari Pak Bambang, tawaran bibit murah dari **pasar gelap** tengah malam (bisa membawa penyakit), tengkulak, pemancing curang, protes warga, dan lainnya. Setiap pilihan ada untung-ruginya.
 
@@ -108,6 +143,7 @@ Kolektor joran, YouTuber mancing, rombongan member, kontrak katering, gosip dan 
 - **Tambah kolam sampai 10** dan **4 petak tanah** (masing-masing muat 2 kolam).
 - **Toko Pancing (4 level)**: joran bambu sampai joran pro. Alat lebih bagus berarti lebih sering strike dan lebih jarang senar putus.
 - **Rumah Makan (3 level)**, **Lapangan Parkir (3 level)**, **Hotel (3 level)**.
+- **Dermaga Apung & Keramba (4 level, Rp 4–90 jt)**: tempat mancing ×2 / ×4 / ×6,5 / ×10 dan kapasitas ikan sampai ×3,2. Dengan 10 kolam bisa menampung **1.000 pemancing sekaligus**. Kerumunan pemancing tampil di dermaga apung 3D. Terbuka dari misi Kolam Kembar.
 - Fasilitas: warung, aerator, aerator ganda, saung, sewa joran, karyawan, lampu taman, bak pemijahan, bioflok, gudang racik pakan, akuarium balai desa, panel surya.
 - **Dekorasi**: gapura bambu (pengunjung +4%), pohon peneduh (pemancing lebih betah), jembatan kayu (+4 tempat mancing), dan papan nama kustom di gerbang.
 - **Proteksi bencana**: tanggul, talud, pos damkar, asuransi.
@@ -153,7 +189,7 @@ Asuransi BUMDes mengganti 50% kerugian. Warga dan kas desa juga menyumbang setia
 | Ramai Pengunjung | 150 pemancing | Bibit Ikan Mas & Rumah Makan |
 | Penakluk Nila | 80 nila tertangkap | Karyawan & Sistem SOP |
 | Pengusaha Desa | Pemasukan Rp 5 jt | Tambah Kolam, Bak Pemijahan & Bioflok |
-| Kolam Kembar | Punya 2 kolam | Bibit Gurame, Lapangan Parkir & Petak Tanah |
+| Kolam Kembar | Punya 2 kolam | Bibit Gurame, Lapangan Parkir, Petak Tanah, Dermaga Apung & Kolam Beton |
 | Kolam Favorit | 4★ dan 600 pemancing | Lomba Mancing, Galatama & Hotel |
 | Hari Paling Ramai | 80 pemancing sehari | Lampu Taman |
 | Tuan Rumah Lomba | Lomba sukses | Hadiah uang & Bibit Gabus |
@@ -163,6 +199,8 @@ Asuransi BUMDes mengganti 50% kerugian. Warga dan kas desa juga menyumbang setia
 | Bangkit dari Bencana | Pulihkan semua kolam dan 200 ikan setelah bencana | Rp 500 rb |
 | Resort Pemancingan | Rumah Makan dan Hotel level maksimal | Rp 2 jt, Belida & Aerator Ganda |
 | Kerajaan Pancing | 10 kolam aktif | Rp 3 jt |
+| Jago Nego | 5 transaksi lebih untung dari harga pasar | Rp 300 rb |
+| Lautan Pemancing | 1.000 pemancing dalam sehari | Rp 5 jt |
 | **Desa Wisata Pemancingan** | 1.500 pemancing & 4,8★ | Tamat |
 
 Bibit **Patin** terbuka saat reputasi mencapai 3,0★.
