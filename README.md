@@ -11,6 +11,8 @@ Dunia 3D memenuhi layar, dan semua kontrol melayang di atasnya seperti game mobi
 - **Kanan:** **Peta Desa** mini (kolam, bangunan, pemancing, tokoh utama berbentuk bintang, arah kamera); ketuk peta untuk memindahkan kamera. Di bawahnya tombol bulat Kamera, Label, Suara, dan Menu.
 - **Bawah:** deretan tombol bergambar (Kelola, Upgrade, Usaha, Keuangan, Misi, Cerita, Catatan) yang membuka **jendela** di tengah layar, lengkap dengan penasihat chibi yang memberi saran. Tombol besar **Lempar kail** ada di kanan bawah.
 - **Kamera:** joystick di layar sentuh, atau WASD / tombol panah di keyboard. Saat memilih kavling, jendela pindah ke samping supaya peta tetap terlihat.
+- **Ketuk bangunan atau kolam** untuk memunculkan kartu info (level, lokasi, kondisi air) beserta tombol cepat: Upgrade, Perbaiki, Pindahkan, Kuras air, Keruk lumpur, ubah mode galatama, atau buka detail. Di desktop, arahkan kursor untuk melihat info singkat.
+- Label nama di atas bangunan **mati secara bawaan** supaya layar bersih; nyalakan lewat tombol Label bila perlu.
 - Tata letak menyesuaikan HP mendatar, HP tegak (jendela muncul dari bawah), tablet, dan desktop.
 
 ## Menu utama & akun
