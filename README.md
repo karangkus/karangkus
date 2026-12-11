@@ -21,13 +21,14 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - Pemancing datang tiap jam (06.00–18.00, atau sampai 23.00 kalau buka malam), bayar tiket, lalu mancing 3–5 jam.
 - Kalau dapat ikan mereka senang dan **reputasi** naik; kolam kosong, air keruh, pH asam, atau tiket kemahalan membuat mereka kecewa.
 - Atur harga tiket, tebar bibit, beli pakan, kuras air, dan tabur kapur dolomit di tab **Kelola**.
+- Tombol **Mulai ulang** di pojok kanan atas menghapus semua kemajuan (setelah konfirmasi) dan kembali ke pilihan tingkat kesulitan.
 - Hari pertama permainan jatuh pada Senin, 6 Juli. Kalender dipakai untuk libur sekolah, Lomba 17 Agustus, dan lelang bulanan.
 
 ### Tab
 | Tab | Isi |
 |---|---|
-| Kelola | Peringatan dini, harga tiket, perawatan (kuras, pakan, dolomit), Ikut Mancing, tebar bibit, promosi & lomba |
-| Upgrade | Kolam & lahan, usaha bertingkat, fasilitas, dekorasi, proteksi bencana |
+| Kelola | Peringatan dini, harga tiket, perawatan (kuras, pakan, dolomit), Ikut Mancing, tebar bibit, promosi, diskon & lomba |
+| Upgrade | Kolam & lahan, usaha bertingkat, wisata & fasilitas lanjutan, fasilitas, dekorasi, proteksi bencana |
 | Usaha | Mode kolam harian/galatama, buka malam, pemijahan, gudang racik pakan, dapur & lelang, Akuarium Hall of Fame, SOP karyawan, kartu member, kalender desa |
 | Misi | Tantangan berjangka dan misi pencapaian |
 | Cerita | Babak, tokoh, dan kisah sejauh ini |
@@ -87,6 +88,17 @@ Setiap kolam bisa diatur di tab Usaha (terbuka lewat misi Kolam Favorit).
 - **Kemarau**: air cepat keruh, tapi ikan lebih sering menyambar.
 - **Hujan**: pH turun 0,25 per hari, badai 0,5. Di bawah 6,5 ikan malas makan dan pengunjung berkurang; di bawah 6,0 ikan mati dan reputasi turun. Tabur **kapur dolomit** (+0,6) atau kuras air.
 
+## Promosi & diskon
+Diatur di tab **Kelola**. Diskon membuat tiket lebih murah dan pengunjung lebih banyak, tapi pemasukan per orang turun.
+
+| Pilihan | Cara kerja |
+|---|---|
+| Happy hour 11.00–14.00 | Diskon 10/20/30/50% di jam sepi siang |
+| Diskon hari kerja | Diskon Senin–Jumat |
+| Diskon pelajar & anak | ±20% pengunjung (40% saat libur sekolah) dapat diskon; keluarga lebih sering datang |
+| Paket mancing + makan | Butuh Rumah Makan. Makan 20% lebih murah, yang makan 3× lebih banyak, pengunjung +5% |
+| Promosi medsos | 2 hari Rp 150 rb, 5 hari Rp 330 rb, 7 hari Rp 420 rb. Pengunjung +60% (lebih dengan Studio Konten) |
+
 ## Pelanggan dan kejadian khusus
 Kolektor joran, YouTuber mancing, rombongan member, kontrak katering, gosip dan **perang harga** dari Pak Bambang, tawaran bibit murah dari **pasar gelap** tengah malam (bisa membawa penyakit), tengkulak, pemancing curang, protes warga, dan lainnya. Setiap pilihan ada untung-ruginya.
 
@@ -99,6 +111,24 @@ Kolektor joran, YouTuber mancing, rombongan member, kontrak katering, gosip dan 
 - Fasilitas: warung, aerator, aerator ganda, saung, sewa joran, karyawan, lampu taman, bak pemijahan, bioflok, gudang racik pakan, akuarium balai desa, panel surya.
 - **Dekorasi**: gapura bambu (pengunjung +4%), pohon peneduh (pemancing lebih betah), jembatan kayu (+4 tempat mancing), dan papan nama kustom di gerbang.
 - **Proteksi bencana**: tanggul, talud, pos damkar, asuransi.
+
+### Wisata & fasilitas lanjutan
+Investasi besar untuk akhir permainan, masing-masing dengan biaya harian.
+
+| Upgrade | Level & harga | Efek | Terbuka dari misi |
+|---|---|---|---|
+| Mushola & Toilet | 2 level, Rp 1,5–4 jt | Kepuasan naik, reputasi turun lebih pelan | Ramai Pengunjung |
+| Filter Air | 3 level, Rp 2–12 jt | Air lebih cepat jernih, pH stabil | Pengusaha Desa |
+| Kolam Beton | 3 level, Rp 3–18 jt | Kapasitas semua kolam +15/30/50% | Kolam Kembar |
+| Taman Bermain Anak | 3 level, Rp 2,5–15 jt | Pengunjung keluarga +6% per level, tiket wahana | Kolam Favorit |
+| Kafe & Oleh-oleh | 3 level, Rp 2–14 jt | Pemancing belanja sebelum pulang | Kolam Favorit |
+| Studio Konten | 2 level, Rp 5–15 jt | Pengunjung +8% per level, promosi lebih ampuh | Hari Paling Ramai |
+| Armada Antar-Jemput | 2 level, Rp 8–25 jt | Pengunjung +10% per level, lebih banyak di hari kerja | Juragan Kolam |
+| Aula Serbaguna | 3 level, Rp 10–60 jt | Disewa untuk hajatan, ramai di akhir pekan | Resort Pemancingan |
+| Menara Pandang | Rp 50 jt | Ikon desa: pengunjung +10%, reputasi naik tiap hari | Kerajaan Pancing |
+
+### Setoran ke kas desa
+Sebelum BUMDes, setoran Rp 100 rb per minggu. Setelah kolam jadi unit usaha BUMDes, setorannya Rp 200 rb **ditambah bagi hasil 10% dari pemasukan minggu itu**, supaya kas tidak menumpuk tanpa batas.
 
 ## Bencana dengan peringatan dini
 Mulai hari ke-10, 1–2 hari sebelum bencana muncul tanda-tandanya: awan hitam di hulu (banjir), langit gelap dan angin berputar (badai), panas ekstrem (kebakaran), atau tebing retak (longsor). Sekitar 80% peringatan benar-benar terjadi. Selama ada peringatan, tombol **Panen darurat** di tab Kelola menjual 70% ikan ke tengkulak dengan harga 80%.
