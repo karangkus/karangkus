@@ -211,6 +211,7 @@ details.scene div{padding:0 12px 10px;display:grid;gap:5px;font-size:13px}
 .hof div::before{counter-increment:h;content:counter(h)'.';font-weight:800;margin-right:6px}
 .hof div span:first-child{flex:1}
 .topR{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.srow{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}.srow .btn{padding:5px 10px!important;font-size:12px!important;width:auto!important;min-height:0!important;flex:none}
 .fin-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fin-kpi div{background:var(--surface-2);border-radius:10px;padding:8px 10px}.fin-kpi small{display:block;color:var(--muted);font-weight:700;font-size:11.5px}
 .fin-kpi b{font-family:var(--font-display);font-size:16px;font-variant-numeric:tabular-nums}
@@ -642,7 +643,7 @@ const SCENES=[
 
 function fresh(diff){
   diff=DIFF[diff]?diff:'normal';
-  return {v:5,diff,pond:[1,0,0,0,0,0,0,0,0,0],pondMode:['h','h','h','h','h','h','h','h','h','h'],ph:7.2,night:false,sop:{pakan:5,kuras:55,restock:'',patrol:true,dolomit:false,dewasa:false},spawn:null,gudang:{dedak:0,daun:0,maggot:0,umpan:0},supply:false,member:false,hof:[],giants:[],deco:{},signName:'',fest17:0,promo:{hh:0,wk:0,pel:0,paket:false},weekInc:0,preman:{next:10,amt:0,paid:0,mitra:false},fin:{inc:{},exp:{},days:[],weeks:[],target:0,budget:0},racun:null,racunNext:9,incAvg:0,petak:0,up:{toko:0,resto:0,parkir:0,hotel:0,dermaga:0,filter:0,beton:0,mushola:0,wahana:0,kafe:0,studio:0,armada:0,aula:0,menara:0},prot:{tanggul:false,talud:false,damkar:false,asuransi:false},broken:{},ruin:{},buried:{},hotelGuests:0,
+  return {v:5,diff,pond:[1,0,0,0,0,0,0,0,0,0],pondMode:['h','h','h','h','h','h','h','h','h','h'],ph:7.2,night:false,sop:{pakan:5,kuras:55,restock:'',patrol:true,dolomit:false,dewasa:false},spawn:null,gudang:{dedak:0,daun:0,maggot:0,umpan:0},supply:false,member:false,hof:[],giants:[],deco:{},signName:'',fest17:0,promo:{hh:0,wk:0,pel:0,paket:false},weekInc:0,preman:{next:10,amt:0,paid:0,mitra:false},fin:{inc:{},exp:{},days:[],weeks:[],target:0,budget:0},staff:[],staffSeq:0,racun:null,racunNext:9,incAvg:0,petak:0,up:{toko:0,resto:0,parkir:0,hotel:0,dermaga:0,filter:0,beton:0,mushola:0,wahana:0,kafe:0,studio:0,armada:0,aula:0,menara:0},prot:{tanggul:false,talud:false,damkar:false,asuransi:false},broken:{},ruin:{},buried:{},hotelGuests:0,
     dis:{next:10,plan:null,warn:null,last:null,recover:false,pre:0},day:1,hour:6,money:DIFF[diff].money,loan:0,disease:0,jaring:false,contract:null,nextOffer:3,evLast:{},streak:{neg:0,rep:0},lost:null,rombongan:null,rep:1.0,water:80,pakan:10,price:15000,
     fish:Object.fromEntries(FK.map(k=>[k,k==='lele'?100:0])),batches:[],
     built:{warung:false,aerator:false,saung:false,joran:false,karyawan:false,kolam2:false,parkir:false},
@@ -699,13 +700,57 @@ const has=k=>UP[k]?lvl(k)>0:(!!S.built[k]&&!S.broken[k]);
 const exists=k=>UP[k]?S.up[k]>0:!!S.built[k];
 const nameOf=k=>UP[k]?UP[k].name:FAC[k].name;
 const invested=k=>UP[k]?UP[k].cost.slice(0,S.up[k]).reduce((a,b)=>a+b,0):(FAC[k]?FAC[k].cost:0);
-const bFixCost=k=>kRound(invested(k)*(S.broken[k]===2?0.4:0.3)*DF().cost);
+const bFixCost=k=>kRound(invested(k)*(S.broken[k]===2?0.4:0.3)*DF().cost*(S.staff&&staffOf('tukang').length?0.8:1));
 const pondBuildCost=i=>i===0?800000:i===1?3000000:2000000+(i-2)*600000;
 const pondFixCost=i=>kRound(PONDS[i].cap*500*DF().cost);
 const pondName=i=>i===0?'Kolam utama':i===1?'Kolam kedua':'Kolam ke-'+(i+1);
 const premium=()=>kRound((60000+20000*pondCount()+15000*UPK.reduce((a,k)=>a+S.up[k],0))*DF().cost);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-function syncLegacy(){S.built.kolam2=S.pond[1]>0;S.built.parkir=S.up.parkir>0;}
+function syncLegacy(){S.built.kolam2=S.pond[1]>0;S.built.parkir=S.up.parkir>0;ensureStaff();}
+const ROLES={
+  penjaga:{n:'Penjaga kolam',gaji:60000,max:6,names:['Kang Asep','Mang Odang','Kang Dadan','Ceu Imas','Mang Dirja','Kang Opik'],desc:'Menjalankan SOP: kuras, pakan, restock, dolomit. Satu penjaga merawat 3 kolam.'},
+  koki:{n:'Koki rumah makan',gaji:80000,max:4,names:['Bi Eti','Mang Karta','Teh Nining','Kang Ade'],desc:'Satu koki per level rumah makan. Kurang koki, pendapatan rumah makan turun.'},
+  satpam:{n:'Satpam',gaji:70000,max:4,names:['Pak Usep','Kang Yayat','Pak Jajang','Kang Ahmad'],desc:'Jaga gerbang dan malam: cegah maling, pemancing curang, racun, dan balasan preman.'},
+  tukang:{n:'Tukang bangunan',gaji:90000,max:5,names:['Mang Engkos','Kang Ujeng','Mang Didin','Kang Wawan','Mang Iyan'],desc:'Mempercepat proyek pembangunan dan memotong biaya perbaikan 20%.'}
+};
+const ROLE_FACE={penjaga:'👨‍🌾',koki:'🧑‍🍳',satpam:'👮',tukang:'👷'};
+function ensureStaff(){if(!S.staff)S.staff=[];if(S.built.karyawan&&!S.staff.some(x=>x.core))S.staff.unshift({id:++S.staffSeq,role:'penjaga',name:'Mang Ujang',gaji:60000,lelah:10,morale:70,off:false,since:S.day,raiseAt:S.day+30,core:true});}
+const staffOf=r=>(S.staff||[]).filter(x=>x.role===r);
+const effOf=x=>x.off?0:(x.lelah>=80?0.5:1)*(x.morale<30?0.7:1);
+const roleEff=r=>staffOf(r).reduce((a,x)=>a+effOf(x),0);
+const gajiTotal=()=>(S.staff||[]).reduce((a,x)=>a+x.gaji,0);
+const penjagaCover=()=>Math.min(1,roleEff('penjaga')*3/Math.max(1,activePonds().length));
+const kokiF=()=>{const rl=lvl('resto');return rl?clamp(0.6+0.4*roleEff('koki')/rl,0.6,1.1):1;};
+const satpamOn=()=>roleEff('satpam')>0;
+const hireCost=r=>kRound(ROLES[r].gaji*3*DF().cost);
+function doHire(r){const R0=ROLES[r];if(!R0||!S.built.karyawan||staffOf(r).length>=R0.max||(r==='koki'&&!lvl('resto'))||!spend(hireCost(r),'ops'))return;
+  const used=new Set(S.staff.map(x=>x.name)),nm=R0.names.find(n=>!used.has(n))||R0.n+' '+(staffOf(r).length+1);
+  S.staff.push({id:++S.staffSeq,role:r,name:nm,gaji:R0.gaji,lelah:0,morale:65,off:false,since:S.day,raiseAt:S.day+30});
+  addLog(nm+' mulai bekerja sebagai '+R0.n.toLowerCase()+'. Gaji '+fmt(R0.gaji)+' per hari.','good');G3.syncBuilt();save();renderPane();}
+function staffAct(a,id){const x=S.staff.find(y=>y.id===+id);if(!x)return;
+  if(a==='rest'){x.off=!x.off;}
+  else if(a==='bonus'){const c=kRound(x.gaji*3);if(!spend(c,'ops'))return;x.morale=clamp(x.morale+20,0,100);addLog(x.name+' menerima bonus '+fmt(c)+'. Semangat kerjanya naik.','good');}
+  else if(a==='fire'){if(x.core)return;S.staff=S.staff.filter(y=>y!==x);S.staff.forEach(y=>y.morale=clamp(y.morale-5,0,100));addLog(x.name+' diberhentikan. Karyawan lain ikut cemas.','bad');G3.syncBuilt();}
+  save();renderPane();}
+function staffDay(){ensureStaff();const ap=activePonds().length,rl=lvl('resto'),np=staffOf('penjaga').filter(x=>!x.off).length,nk=staffOf('koki').filter(x=>!x.off).length;
+  const busy=S.today.visitors>150?6:S.today.visitors>60?3:0,quit=[];
+  S.staff.forEach(x=>{
+    if(x.off){x.lelah=Math.max(0,x.lelah-50);x.morale=clamp(x.morale+5,0,100);x.off=false;return;}
+    let L=x.role==='penjaga'?10+25*Math.max(0,ap/(3*Math.max(1,np))-1)+busy:x.role==='koki'?8+20*Math.max(0,rl/Math.max(1,nk)-1)+busy:x.role==='satpam'?8+(S.night?8:0):(x.busy?16:3);
+    x.busy=false;x.lelah=clamp(x.lelah+L-6,0,100);
+    if(x.lelah>=80)x.morale=clamp(x.morale-5,0,100);else x.morale=clamp(x.morale+(x.morale<60?1:0),0,100);
+    if(x.lelah>=95){x.off=true;addLog(x.name+' kelelahan dan izin sakit besok.','bad');}
+    if(x.morale<15&&!x.core)quit.push(x);
+  });
+  quit.forEach(x=>{S.staff=S.staff.filter(y=>y!==x);addLog(x.name+' mengundurkan diri karena tidak betah. Perhatikan kelelahan dan gaji karyawan.','bad');toast('Karyawan keluar',x.name+' berhenti bekerja.');});
+  if(quit.length)G3.syncBuilt();
+  const ask=S.staff.find(x=>S.day>=x.raiseAt);
+  if(ask&&!QUEUE.some(q=>q.ev&&q.ev.id==='gaji')){const nw=kRound(ask.gaji*1.15),mid=kRound(ask.gaji*1.07);
+    QUEUE.push({ev:{id:'gaji',who:ask.core?'ujang':'narr',title:'Minta naik gaji',text:(ask.core?'':ask.name+' ('+ROLES[ask.role].n.toLowerCase()+') datang menghadap. ')+'"Sudah sebulan saya kerja keras. Boleh gaji saya naik dari '+fmt(ask.gaji)+' jadi '+fmt(nw)+' per hari?"',
+      opts:[{l:'Setuju naik 15%',fx:()=>{ask.gaji=nw;ask.morale=clamp(ask.morale+20,0,100);ask.raiseAt=S.day+30;return 'Gaji '+ask.name+' naik jadi '+fmt(nw)+' per hari. Ia makin semangat.';},tone:'good'},
+        {l:'Tawar naik 7%',fx:()=>{ask.raiseAt=S.day+30;if(rnd()<0.6){ask.gaji=mid;ask.morale=clamp(ask.morale+5,0,100);return ask.name+' menerima kenaikan jadi '+fmt(mid)+'.';}ask.morale=clamp(ask.morale-10,0,100);return ask.name+' kecewa dengan tawaranmu, tapi tetap bekerja.';}},
+        {l:'Tolak',fx:()=>{ask.raiseAt=S.day+20;ask.morale=clamp(ask.morale-25,0,100);return ask.name+' kecewa berat. Semangat kerjanya turun.';},tone:'bad'}]}});}
+}
 const isWeekend=()=>((S.day-1)%7)>=5;
 function avgAppeal(){let n=0,s=0;for(const k in FISH){n+=S.fish[k];s+=S.fish[k]*FISH[k].appeal;}return n?s/n:1;}
 function fairPrice(){return Math.round((8000+S.rep*2500+avgAppeal()*4000+(has('saung')?2000:0)+(lvl('resto')>=2?1000:0)+(lvl('toko')>=4?2000:0)+lvl('hotel')*500)/500)*500;}
@@ -789,7 +834,7 @@ function killPct(p){let dead=0;for(const k in FISH){const d=Math.floor(S.fish[k]
 function hourTick(){
   if(S.dis.plan&&S.dis.plan.day===S.day&&S.hour>=S.dis.plan.hour){const pl=S.dis.plan;S.dis.plan=null;S.dis.warn=null;
     if(pl.real!==false)triggerDisaster(validDisaster(pl.type));else{addLog('Tanda-tanda '+DIS[pl.type].n.toLowerCase()+' berlalu tanpa musibah. Alhamdulillah.','good');toast('Aman','Peringatan '+DIS[pl.type].n.toLowerCase()+' tidak terjadi.');}}
-  if(!S.today.closed&&!S.racun&&S.day>=S.racunNext&&activePonds().length&&adults()>50&&rnd()<(RACUN_RATE[S.diff]||0.04)/12*(S.water<45?2:1)*(S.built.karyawan&&S.sop.patrol?0.7:1))poison();
+  if(!S.today.closed&&!S.racun&&S.day>=S.racunNext&&activePonds().length&&adults()>50&&rnd()<(RACUN_RATE[S.diff]||0.04)/12*(S.water<45?2:1)*(S.built.karyawan&&S.sop.patrol?0.7:1)*(satpamOn()?0.8:1))poison();
   if(!S.today.closed&&S.hour>=9&&S.hour<=15&&S.today.buyers<2&&S.day>4&&rnd()<0.07&&!QUEUE.some(q=>q.ev&&q.ev.id==='pembeli')){const b=makeBuyer();if(b){S.today.buyers++;QUEUE.push({ev:buyerEv(b)});}}
   if(S.rombongan&&S.rombongan.n>0&&!S.today.closed){const k=Math.min(4,S.rombongan.n);for(let i=0;i<k;i++){if(arrive(S.rombongan.disc))S.rombongan.n--;else break;}}
   const exp=arrivalRate();const n=Math.floor(exp)+(rnd()<exp%1?1:0);let turned=0;
@@ -804,20 +849,20 @@ function hourTick(){
       else{if(!v.gal&&!f.cr)S.fish[t]--;v.caught++;v.sat+=f.joy*(S.lombaToday?1.15:1)*(v.gal?1.2:1);S.stats.caught++;S.stats.caughtBy[t]++;S.today.caught++;
         if(v.gal){const kg=rollKg(t);if(!S.today.galBest||kg>S.today.galBest.kg)S.today.galBest={kg,t};}G3.catchFx(v,t);}}}
     if(has('warung')&&rnd()<0.25){earn(5000,'makan');v.sat+=0.03;}
-    if(rl&&!v.ate&&rnd()<[0,0.07,0.09,0.11][rl]*(S.promo.paket?3:1)){const sup=S.supply&&sellable()>30;if(sup)removeFish(1);earn(Math.round(RESTO_PRICE[rl]*(sup?1.4:1)*(S.promo.paket?0.8:1)),'makan');v.ate=true;v.sat+=0.04+0.02*rl;}
+    if(rl&&!v.ate&&rnd()<[0,0.07,0.09,0.11][rl]*(S.promo.paket?3:1)){const sup=S.supply&&sellable()>30;if(sup)removeFish(1);earn(Math.round(RESTO_PRICE[rl]*(sup?1.4:1)*(S.promo.paket?0.8:1)*kokiF()),'makan');v.ate=true;v.sat+=0.04+0.02*rl;}
     if(water<40)v.sat-=0.03;
     if(S.ph<6.5)v.sat-=0.02;
     if(S.disease>0)v.sat-=0.03;
     v.hours--; if(v.hours<=0)leave(v);
   });
   const stock=adults()+bibit();
-  let dw=-(0.35+(stock/cap)*1.3+V.length*0.06/spotMult())*DF().water*(has('bioflok')?0.6:1);
+  let dw=-(0.35+(stock/cap)*1.3+V.length*0.06/spotMult())*DF().water*(S.built.karyawan?1.1-0.2*penjagaCover():1)*(has('bioflok')?0.6:1);
   if(aerLv())dw+=aerLv()===2?2.4:1.8; dw+=0.4*lvl('filter'); if(S.weather==='hujan')dw+=S.today.storm?-0.4:0.6; if(S.ev.kemarau>0)dw-=1.1;
   S.water=clamp(S.water+dw,0,100);
   if(S.water<35&&rnd()<0.25)addLog('Air kolam keruh. Pemancing mulai mengeluh.','bad');
   if(S.dis.recover&&activePonds().length>=(S.dis.pre||1)&&adults()>=Math.min(200,capacity()*0.5)){S.dis.recover=false;S.stats.recovered++;addLog('Kolam pulih kembali setelah bencana. Warga ikut bangga!','star');toast('Bangkit lagi','Semua kolam berfungsi dan ikan sudah banyak lagi.',true);}
   if(adults()<25&&!S.today.warnFish&&capacity()){S.today.warnFish=true;addLog('Ikan siap pancing hampir habis. Tebar bibit sekarang!','bad');}
-  if(S.built.karyawan){
+  if(S.built.karyawan&&roleEff('penjaga')>0&&rnd()<Math.max(0.3,penjagaCover())){
     const so=S.unlocked.sop?S.sop:{pakan:5,kuras:55,restock:'',dolomit:false};
     if(S.water<so.kuras&&S.money>=cleanCost())doClean(true);
     if(S.pakan<so.pakan&&(canRacik('pakan')||S.money>=pakanCost()))doPakan(true);
@@ -836,7 +881,7 @@ function hourTick(){
 
 function endDay(){
   [...V].forEach(v=>leave(v));
-  const rl=lvl('resto');if(rl){const sup=S.supply&&sellable()>60,w=kRound(RESTO_WALK[rl]*(0.5+S.rep/5)*(S.today.closed?0.3:1)*(0.8+rnd()*0.4)*(sup?1.3:1));if(sup)removeFish(Math.round(w/25000));earn(w,'makan');}
+  const rl=lvl('resto');if(rl){const sup=S.supply&&sellable()>60,w=kRound(RESTO_WALK[rl]*kokiF()*(0.5+S.rep/5)*(S.today.closed?0.3:1)*(0.8+rnd()*0.4)*(sup?1.3:1));if(sup)removeFish(Math.round(w/25000));earn(w,'makan');}
   const hl=lvl('hotel');if(hl&&!S.today.closed){const occ=Math.round(HOTEL_ROOMS[hl]*clamp((0.15+S.rep*0.15)*(isWeekend()?1.2:1)*(S.weather==='hujan'?0.8:1),0,0.95));
     if(occ){earn(occ*HOTEL_RATE[hl],'hotel');S.hotelGuests=Math.ceil(occ*1.5);addLog('Hotel: '+occ+' dari '+HOTEL_ROOMS[hl]+' kamar terisi ('+fmt(occ*HOTEL_RATE[hl])+').','good');}}
   const day=S.day,tv=S.today.visitors,ti=S.today.income;
@@ -856,7 +901,7 @@ function endDay(){
   S.incAvg=Math.round(S.incAvg?S.incAvg*0.7+S.today.income*0.3:S.today.income);
   if(has('bioflok')){const pu=kRound(25000+sellable()*30);earn(pu,'ikan');}
   if(S.night&&has('lampu')&&!S.today.closed&&rnd()<0.3)addLog('Mancing malam ramai. Lampu taman memantul di air kolam.','good');
-  const cost=kRound((15000+25000*Math.max(0,pondCount()-1)+UPK.reduce((a,k)=>a+(UP[k].upkeep[S.up[k]]||0),0))*DF().cost)+(S.built.karyawan?60000+(S.unlocked.sop&&S.sop.patrol?20000:0):0);
+  const cost=kRound((15000+25000*Math.max(0,pondCount()-1)+UPK.reduce((a,k)=>a+(UP[k].upkeep[S.up[k]]||0),0))*DF().cost)+(S.built.karyawan?gajiTotal()+(S.unlocked.sop&&S.sop.patrol?20000:0):0);
   pay(cost,'ops');
   if(S.lombaToday){
     const avg=S.today.satN?S.today.satSum/S.today.satN:0;
@@ -871,7 +916,7 @@ function endDay(){
   if(lvl('menara'))S.rep=clamp(S.rep+0.01,0,5);
   const au=lvl('aula');if(au&&!S.today.closed){const ar=kRound(AULA_RENT[au]*(isWeekend()?1:0.25)*(0.5+S.rep/10)*(0.7+rnd()*0.6));earn(ar,'wisata');if(isWeekend())addLog('Aula Serbaguna disewa untuk hajatan: '+fmt(ar)+'.','good');}
   S.rombongan=null;if(S.hotelGuests){S.rombongan={n:S.hotelGuests,disc:1};S.hotelGuests=0;}
-  const guard=S.built.karyawan&&(!S.unlocked.sop||S.sop.patrol)||S.preman.mitra;
+  const guard=S.built.karyawan&&(!S.unlocked.sop||S.sop.patrol)||S.preman.mitra||satpamOn();
   if(!guard&&S.day>5&&rnd()<DF().theft*(S.built.karyawan?0.5:1)*(has('lampu')?0.5:1)&&adults()>40){const d=killPct(0.06);S.story.flags.maling=true;addLog('Maling ikan beraksi semalam: '+d+' ikan hilang.','bad');toast('Ikan dicuri',d+' ekor hilang semalam. Kolam butuh penjaga malam.');}
   if(S.promoDays>0)S.promoDays--;
   ['persaingan','kemarau','pakanMahal','aeratorRusak','preman'].forEach(k=>{if(S.ev[k]>0)S.ev[k]--;});
@@ -907,6 +952,7 @@ function endDay(){
     if(S.streak.neg)toast('Peringatan kas','Kas minus '+S.streak.neg+' hari berturut-turut. Hari ke-3 kamu bangkrut.');
     if(S.streak.rep)toast('Peringatan Pak Kades','Reputasi di bawah 0,5 selama '+S.streak.rep+' hari. Hari ke-3 sewa kolam dicabut.');
   }
+  staffDay();
   checkContract('morning');
   premanCheck();
   maybeEvent();
@@ -1044,7 +1090,7 @@ function poison(){
 }
 const premanGaji=()=>kRound(clamp((S.incAvg||0)*0.04,75000,800000));
 function premanBalas(m){
-  const ch=0.75*(has('lampu')?0.85:1)*(S.built.karyawan&&S.sop.patrol?0.7:1),r=rnd();
+  const ch=0.75*(has('lampu')?0.85:1)*(S.built.karyawan&&S.sop.patrol?0.7:1)*Math.max(0.4,1-0.15*roleEff('satpam')),r=rnd();
   if(r>ch)return 'Ancaman Bang Jago ternyata cuma gertakan. Tidak terjadi apa-apa.';
   const r2=rnd();
   if(r2<0.34){const k=['warung','saung','toko','resto','kafe','wahana'].filter(x=>exists(x)&&!S.broken[x]);if(k.length){const x=k[Math.floor(rnd()*k.length)];S.broken[x]=1;syncLegacy();computeSpots();G3.syncBuilt();S.rep=clamp(S.rep-0.05*m,0,5);return 'Malamnya '+(UP[x]?UP[x].name:FAC[x].name)+' dirusak orang tak dikenal. Perlu diperbaiki di tab Upgrade.';}}
@@ -1133,7 +1179,7 @@ const EVENTS=[
     opts:[{l:'Setuju',fx:s=>{removeFish(30,true);if(s.water<55){s.rep=clamp(s.rep-0.3,0,5);return 'Videonya tayang, tapi yang disorot malah air kolam yang keruh. Reputasi turun.';}s.promoDays=Math.max(s.promoDays,3);s.rep=clamp(s.rep+0.15,0,5);return 'Video Bang Ozi ditonton ribuan orang. Pengunjung naik 3 hari.';}},{l:'Tolak dengan sopan',fx:()=>'Bang Ozi pindah ke kolam lain.'}]},
   {id:'aerator',w:2,cond:s=>s.built.aerator&&!s.broken.aerator&&!s.ev.aeratorRusak,who:helper,title:'Aerator rusak',text:'Dinamo kincir aerator terbakar tadi malam. Bengkel bisa ganti hari ini.',
     opts:[{l:'Perbaiki sekarang',cost:()=>kRound(250000*DF().cost),fx:()=>'Aerator diperbaiki.'},{l:'Tunda 4 hari',fx:s=>{s.ev.aeratorRusak=4;return 'Aerator mati sementara. Air akan cepat keruh.';}}]},
-  {id:'ngecrek',w:2,cond:s=>s.day>4&&adults()>60&&!(s.built.karyawan&&s.unlocked.sop&&s.sop.patrol),who:helper,title:'Pemancing curang',text:'Ada pemancing ketahuan pakai jaring kecil diam-diam. Ikan kita dikuras.',
+  {id:'ngecrek',w:2,cond:s=>s.day>4&&adults()>60&&!(s.built.karyawan&&s.unlocked.sop&&s.sop.patrol)&&!satpamOn(),who:helper,title:'Pemancing curang',text:'Ada pemancing ketahuan pakai jaring kecil diam-diam. Ikan kita dikuras.',
     opts:[{l:'Usir dan pasang larangan',fx:s=>{s.rep=clamp(s.rep+0.08,0,5);return 'Pemancing curang diusir. Pemancing lain mengapresiasi.';}},{l:'Biarkan saja',fx:s=>{removeFish(25);s.rep=clamp(s.rep-0.1,0,5);return 'Dibiarkan. 25 ikan hilang dan pemancing lain menggerutu.';}}]},
   {id:'monster',w:4,cond:s=>adults()>100&&s.day>=4,who:'dedi',title:'Ikan babon',text:'Ada ikan babon, gurame sekitar 8 kilo, yang sering memutus senar anak-anak. Mau coba pancing sendiri?',
     opts:[{l:'Coba pancing sendiri!',fx:()=>{setTimeout(()=>openMinigame({type:'gurame',kg:8.2,giant:true,src:'babon'}),300);return null;}},{l:'Nanti saja',fx:()=>'Ikan babon masih berkeliaran di kolam.'}]},
@@ -1467,6 +1513,19 @@ function renderPane(){
     h+='</div>';
   }else if(tab==='usaha'){
     const done='<span class="tag" style="color:var(--good)">';
+    h+='<div class="sec"><h3>Karyawan <small>'+(S.staff||[]).length+' orang · gaji '+fmtS(gajiTotal())+'/hari</small></h3>';
+    if(!S.built.karyawan)h+=S.unlocked.karyawan?item('Tim karyawan','<span class="tag">Rekrut Mang Ujang dulu</span>','Rekrut Mang Ujang di tab Upgrade. Setelah itu kamu bisa menambah penjaga, koki, satpam, dan tukang.'):lockedItem('Tim karyawan','karyawan','Penjaga, koki, satpam, dan tukang dengan gaji dan kelelahan masing-masing.');
+    else{
+      const ap=activePonds().length,rl=lvl('resto');
+      h+='<p class="hint">Penjaga merawat '+Math.round(penjagaCover()*100)+'% kolam ('+ap+' kolam butuh '+Math.ceil(ap/3)+' penjaga).'+(rl?' Koki '+staffOf('koki').length+'/'+rl+': rumah makan '+Math.round(kokiF()*100)+'%.':'')+' Kelelahan di atas 80% membuat kerja setengah hati; liburkan sehari agar pulih.</p>';
+      S.staff.forEach(x=>{const tired=x.lelah>=80,low=x.morale<30;
+        h+='<div class="item'+(x.off?' done':tired||low?' warnb':'')+'"><div class="nm">'+ROLE_FACE[x.role]+' '+esc(x.name)+' <small style="color:var(--muted)">'+ROLES[x.role].n+'</small></div>'
+          +'<div class="srow">'+btn('rest',String(x.id),x.off?'Batal libur':'Liburkan besok')+btn('bonus',String(x.id),'Bonus · '+fmtS(kRound(x.gaji*3)),kRound(x.gaji*3))+(x.core?'':btn('fire',String(x.id),'Berhentikan'))+'</div>'
+          +'<div class="ds">Gaji '+fmt(x.gaji)+'/hari · lelah <b style="color:var('+(tired?'--bad':'--fg')+')">'+Math.round(x.lelah)+'%</b> · semangat <b style="color:var('+(low?'--bad':'--fg')+')">'+Math.round(x.morale)+'%</b>'+(x.off?' · libur besok':'')+'</div></div>';});
+      Object.keys(ROLES).forEach(r=>{const R0=ROLES[r],n=staffOf(r).length,c=hireCost(r);
+        h+=item('Rekrut '+R0.n.toLowerCase()+' <small style="color:var(--muted)">'+n+'/'+R0.max+'</small>',n>=R0.max?'<span class="tag">Penuh</span>':r==='koki'&&!rl?'<span class="tag">Butuh rumah makan</span>':btn('hire',r,'Rekrut · '+fmtS(c),c),R0.desc+' Gaji '+fmtS(R0.gaji)+'/hari.');});
+    }
+    h+='</div>';
     h+='<div class="sec"><h3>Mode kolam & jam buka</h3>';
     if(S.unlocked.galatama){h+='<p class="hint">Harian: hasil pancingan dibawa pulang. Galatama: tiket 3×, ikan dilepas lagi (stok tidak berkurang), 65% uang pendaftaran jadi jackpot ikan terberat.</p>';
       activePonds().forEach(i=>{const g=isGal(i);h+=item(pondName(i)+' · '+(g?'Galatama':'Harian'),btn('mode',String(i),g?'Jadikan Harian':'Jadikan Galatama'),g?'Pemancing galatama mengejar ikan terberat. Patin paling dicari.':'Pemancing harian membawa pulang hasil pancingan.',g?'done':'');});}
@@ -1602,6 +1661,8 @@ function updateUI(){
   if(S.promoDays>0)c+='<span class="chip hot">Promosi aktif</span>';
   if(discNow())c+='<span class="chip hot">Diskon '+Math.round(discNow()*100)+'%</span>';
   if(S.racun)c+='<span class="chip warn">Racun di kolam</span>';
+  if(S.staff&&S.staff.some(x=>x.lelah>=80))c+='<span class="chip warn">Karyawan kelelahan</span>';
+  if(lvl('resto')&&S.built.karyawan&&staffOf('koki').length<lvl('resto'))c+='<span class="chip warn">Kurang koki</span>';
   if(S.ev.preman>0)c+='<span class="chip warn">Preman di gerbang</span>';
   if(S.preman.mitra)c+='<span class="chip">Juru parkir: Bang Jago</span>';
   if(S.lombaToday)c+='<span class="chip hot">Lomba hari ini</span>';
@@ -1666,7 +1727,7 @@ $('#pane').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,k=b.dataset.arg;
   if(a==='clean')doClean(false);else if(a==='pakan')doPakan(false);else if(a==='bibit')doBibit(k);
-  else if(a==='promo')doPromo(k);else if(a==='negojual'){if(!S.today.jual&&!nego)sellOffer();}else if(a==='negobeli'){if(!nego)buyOffer();}else if(a==='paket'){if(!lvl('resto'))return;S.promo.paket=!S.promo.paket;save();}else if(a==='lomba')doLomba();else if(a==='build')doBuild(k);
+  else if(a==='promo')doPromo(k);else if(a==='hire')doHire(k);else if(a==='rest'||a==='bonus'||a==='fire')staffAct(a,k);else if(a==='negojual'){if(!S.today.jual&&!nego)sellOffer();}else if(a==='negobeli'){if(!nego)buyOffer();}else if(a==='paket'){if(!lvl('resto'))return;S.promo.paket=!S.promo.paket;save();}else if(a==='lomba')doLomba();else if(a==='build')doBuild(k);
   else if(a==='pond')doPond(+k);else if(a==='fixpond')doFixPond(+k);else if(a==='petak')doPetak();else if(a==='up')doUp(k);else if(a==='fix')doFix(k);else if(a==='prot')doProt(k);
   else if(a==='dolomit')doDolomit(false);else if(a==='panen')doPanen();else if(a==='cast')doCast();else if(a==='spawn')doSpawn(k);else if(a==='bahan')doBahan(k);else if(a==='racik')doRacik(k);
   else if(a==='mode'){if(!S.unlocked.galatama||S.pond[+k]!==1)return;S.pondMode[+k]=isGal(+k)?'h':'g';G3.syncBuilt();addLog(pondName(+k)+' sekarang kolam '+(isGal(+k)?'galatama':'harian')+'.','');save();}
@@ -2010,7 +2071,12 @@ const G3=(function(){
     for(let j=0;j<9;j++){const b=mesh(new THREE.BoxGeometry(0.4+rnd()*1.6,0.2+rnd()*0.5,0.3+rnd()*1.2),j%2?black:charm,(rnd()-0.5)*sp,0.15,(rnd()-0.5)*3,g);b.rotation.set(rnd()*0.4,rnd()*3,rnd()*0.4);}
     for(let j=0;j<4;j++){const p=mesh(new THREE.CylinderGeometry(0.08,0.1,1.6+rnd(),5),black,(rnd()-0.5)*sp*0.8,0.7,(rnd()-0.5)*2.4,g);p.rotation.z=(rnd()-0.5)*0.9;}
     g.visible=false;scene.add(g);RUIN[k]=g;});
-  let karyawan=null;
+  let karyawan=null;const staffP=[];
+  const STAFF_COL={penjaga:0x4f7a2a,koki:0xf4f1e6,satpam:0x1f3f6f,tukang:0xe58a24};
+  function syncStaff3D(){const want=(S.staff||[]).filter(x=>!x.core).slice(0,10);
+    while(staffP.length>want.length){scene.remove(staffP.pop().g);}
+    want.forEach((x,j)=>{if(staffP[j]&&staffP[j].role===x.role)return;if(staffP[j])scene.remove(staffP[j].g);const g=makePerson({shirt:STAFF_COL[x.role],hat:x.role==='tukang'?1:0,pants:0x3b3b2b});scene.add(g);
+      const lane=[[-30,-6,-8.6],[2,18,-8.6],[-14,3,10.4],[20,40,8.8],[-44,-24,8.8]][j%5];staffP[j]={g,role:x.role,lane,ph:j*1.7};});}
 
   // fish
   const fishMat={};for(const k in FISH)fishMat[k]=M(FISH[k].color);
@@ -2113,6 +2179,7 @@ const G3=(function(){
     for(const k in decoG)decoG[k].visible=!!S.deco[k];gateTex.setText(S.deco.papan&&S.signName?S.signName:'KOLAM PANCING SUKAMAJU');
     FACG.akuarium.userData.big.children.forEach((f,j)=>{const h=S.hof[j];f.visible=!!h;if(h)f.material=fishMat[h.t];});
     PONDS.forEach((p,i)=>{const want=isGal(i);if(want&&!galSigns[i]){const g=new THREE.Group(),z=p.z+p.rz+1.5;signPosts(g,p.x,1.6,z,2.6);mesh(new THREE.BoxGeometry(2.6,0.7,0.1),signMats(0x1f4f7f,galTex),p.x,1.6,z,g);scene.add(g);galSigns[i]=g;}if(galSigns[i])galSigns[i].visible=want;});
+    syncStaff3D();
     if(S.built.karyawan&&!karyawan){karyawan=makePerson({shirt:0x4f7a2a,hat:0,pants:0x3b3b2b});scene.add(karyawan);}
     if(!S.built.karyawan&&karyawan){scene.remove(karyawan);karyawan=null;}
     V.forEach(v=>{if(v.g3)v.g3.spotRef=SPOTS[v.spot];});
@@ -2147,6 +2214,7 @@ const G3=(function(){
         o.g.updateMatrixWorld();o.tip.getWorldPosition(tp);const pos=o.line.geometry.attributes.position;pos.setXYZ(0,tp.x,tp.y,tp.z);pos.setXYZ(1,o.bob.position.x,o.bob.position.y,o.bob.position.z);pos.needsUpdate=true;}});
     for(let i=LEAVE.length-1;i>=0;i--){const l=LEAVE[i];l.d-=dt*0.014*(speed>1?speed*0.8:1)*Math.max(1,l.path.L/28);const p=along(l.path,l.d);l.g.position.set(p.x,0,p.z);l.g.rotation.y=Math.atan2(-p.dx,-p.dz);setWalkPose(l.g,t,true);if(l.d<=0){scene.remove(l.g);LEAVE.splice(i,1);}}
     for(let i=JUMP.length-1;i>=0;i--){const f=JUMP[i],j=f.userData.jump;j.k+=dt/700;const kk=Math.min(1,j.k);f.position.lerpVectors(j.from,j.to,kk);f.position.y+=Math.sin(kk*Math.PI)*1.6;f.rotation.x=kk*6;if(j.k>=1){scene.remove(f);JUMP.splice(i,1);}}
+    staffP.forEach(o=>{const ph=t*0.0002+o.ph,[x0,x1,z]=o.lane;o.g.position.set(x0+((Math.sin(ph)+1)/2)*(x1-x0),0,z);o.g.rotation.y=Math.cos(ph)>0?Math.PI/2:-Math.PI/2;setWalkPose(o.g,t,true);});
     if(karyawan){const ph=t*0.00025;karyawan.position.set(-14+((Math.sin(ph)+1)/2)*17,0,9.2);karyawan.rotation.y=Math.cos(ph)>0?Math.PI/2:-Math.PI/2;setWalkPose(karyawan,t,true);}
     if(!S.broken.aerator&&!(S.ev.aeratorRusak>0))wheels.forEach(w=>w.rotation.x+=dt*0.006);const spin=!S.broken.aerator&&!(S.ev.aeratorRusak>0);FACG.aerator.children.forEach(g=>{const f=g.userData.foam;if(f)f.material.opacity=0.25+Math.sin(t*0.004)*0.1;const r=g.userData.rip;if(r){const q=(t*0.0005+g.userData.ph)%1;r.scale.setScalar(1+q*2.6);r.material.opacity=spin?(1-q)*0.5:0;}});
     let cars=Math.ceil(V.length/4);FACG.parkir.lots.forEach(l=>{if(!l.visible)return;l.userData.cars.forEach(c=>{c.visible=cars>0;if(cars>0)cars--;});});
@@ -2201,7 +2269,7 @@ function start(data){
   const saved=(data&&data.state)?data.state:load();
   if(saved){S=merge(saved);if(data&&data.speed!=null)setSpeed(data.speed);}
   else S=fresh('normal');
-  computeSpots();G3.syncBuilt();G3.resetView();renderTabs();renderPane();running=true;
+  ensureStaff();computeSpots();G3.syncBuilt();G3.resetView();renderTabs();renderPane();running=true;
   if(!saved)showPicker();
   else if(S.lost)gameOver(S.lost);
   else{if(S.won&&!S.seenWin&&S.story.seen.ending)showWin();checkStory();}
