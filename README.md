@@ -244,3 +244,6 @@ Bibit **Patin** terbuka saat reputasi mencapai 3,0★.
 - Pencahayaan "golden hour" yang hangat (Hemisphere 0xfff5e4/0x8d7b68, matahari 0xffe6a7, bayangan PCFSoft, material matte Lambert).
 - Pagar bambu organik dan kawanan ikan memakai **InstancedMesh** (tinggi dan kemiringan bambu acak, ikan berbadan kerucut dengan warna per jenis dan ekor yang bergoyang).
 - Kincir aerator dengan riak air yang melebar, joran yang melengkung saat strike, lampu taman yang menyala di malam hari.
+- Rasa *tycoon*: saldo kas berjalan halus dengan penanda +Rp/−Rp, koin pendapatan melayang dari gerbang, toko, rumah makan, hotel, dan wahana, serta konfeti dan pantulan bangunan saat proyek selesai.
+- Efek miniatur *tilt-shift* (blur tipis di tepi atas dan bawah layar, mati di ponsel), ikon pada kartu KPI dan tombol kecepatan, dan notifikasi berikon yang warnanya sesuai jenis kejadian.
+- Efek suara ringan dari WebAudio (koin, klik, bangunan selesai, naik level, bencana). Bisa dimatikan lewat tombol 🔊 di atas layar 3D.
