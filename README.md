@@ -10,7 +10,17 @@ Dunia 3D memenuhi layar, dan semua kontrol melayang di atasnya seperti game mobi
 - **Kiri:** kertas tempel **Catatan misi** (misi berikutnya, progres, hadiah, dan tantangan berjangka) serta kartu **Tugas harian** (sambut pemancing, lempar kail, jaga air).
 - **Kanan:** **Peta Desa** mini (kolam, bangunan, pemancing, tokoh utama berbentuk bintang, arah kamera); ketuk peta untuk memindahkan kamera. Di bawahnya tombol bulat Kamera, Label, Suara, dan Menu.
 - **Bawah:** deretan tombol bergambar (Kelola, Upgrade, Usaha, Keuangan, Misi, Cerita, Catatan) yang membuka **jendela** di tengah layar, lengkap dengan penasihat chibi yang memberi saran. Tombol besar **Lempar kail** ada di kanan bawah.
-- **Kamera:** joystick di layar sentuh, atau WASD / tombol panah di keyboard. Saat memilih kavling, jendela pindah ke samping supaya peta tetap terlihat.
+- **Kamera ikuti tokoh (bawaan):** kamera mengikuti tokoh utamamu. Gerakkan dia dengan joystick, WASD / tombol panah, atau ketuk tanah kosong untuk berjalan ke sana (tokoh memutari kolam, tidak tercebur). Ketuk Peta Desa untuk langsung pindah ke titik itu.
+- **Kamera bebas:** tombol 🧍/🎥 di sisi kanan mengganti mode. Di mode bebas, joystick dan geseran layar menggeser kamera seperti biasa. Saat memilih kavling, jendela pindah ke samping supaya peta tetap terlihat.
+
+## Peta desa
+Seluruh permainan berlangsung di **satu peta 160 × 96 m** yang dibagi petak grid 4 m:
+- **Batas peta:** Kali Cikalong di utara, pagar bambu di barat, timur, dan selatan (dengan gerbang tempat jalan desa masuk). Di luar batas hanya ada kabut tipis, sawah, dan siluet gunung. Kamera tidak bisa keluar batas.
+- **Zona bernama** yang tertulis di tanah dan di peta mini: Area Kolam (tengah), Pusat Usaha (dekat gerbang dan seberang jalan), Penginapan (barat), Wisata (timur), dan Sawah Desa (utara).
+- **Lahan yang belum dibeli** tampak abu-abu bergaris dengan tulisan *Terkunci*.
+- **Garis grid** samar saat bermain dan menebal saat memilih kavling. Kavling ditampilkan sebagai kotak kuning yang pas dengan petak grid.
+- Pohon dan rumput hias dikurangi sekitar 70% supaya peta lapang. Pohon yang tersisa ada di tepi peta dan di antara zona.
+- **Peta Desa** (kanan atas) menampilkan seluruh peta: grid, batas zona, sungai, lahan terkunci, kolam, bangunan, pemancing, dan tokohmu.
 - **Ketuk bangunan atau kolam** untuk memunculkan kartu info (level, lokasi, kondisi air) beserta tombol cepat: Upgrade, Perbaiki, Pindahkan, Kuras air, Keruk lumpur, ubah mode galatama, atau buka detail. Di desktop, arahkan kursor untuk melihat info singkat.
 - Label nama di atas bangunan **mati secara bawaan** supaya layar bersih; nyalakan lewat tombol Label bila perlu.
 - Tata letak menyesuaikan HP mendatar, HP tegak (jendela muncul dari bawah), tablet, dan desktop.
