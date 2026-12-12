@@ -44,6 +44,27 @@ Kamu baru di-PHK dari pabrik di Bekasi, lalu mewarisi kolam tua Aki Darma di Des
 
 Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemijahan, patin, galatama, mancing malam, gabus, gudang pakan, akuarium, panel surya, belida).
 
+## Panel Kelola di HP
+- Saat panel terbuka di HP, panel hampir memenuhi layar; minimap, kartu misi dan joystick disembunyikan, dan petunjuk NPC bisa dilipat (ketuk untuk membuka).
+- Ringkasan status di atas: air kolam, stok pakan (berapa hari lagi), ikan / kapasitas, dan pH, lengkap dengan bar berwarna.
+- Sub-tab: **Kolam · Ikan · Air & Pakan · Harga · Promosi · Tantangan**. Kolam tampil sebagai kartu (mode harian/galatama, kapasitas, oksigen, amonia, suhu, tombol Aerasi, Kuras, ✏️ Atur, 📍 Lihat). Ikan tampil sebagai kartu 2 kolom dengan ikon syarat (⏱ hari besar, 💧 air minimal, 🌀 aerator, 🍚 pakan).
+- Tombol dan huruf lebih besar (area sentuh minimal 44 px).
+- Tokoh berjalan hanya muncul di mode kamera 🧍 Ikuti; di mode 🎥 Bebas tokoh dan penanda tujuannya disembunyikan.
+
+## Tata letak kolam bebas
+- Kolam utama tetap sebagai ikon desa. Kolam lain bisa dipindah, diubah bentuk (oval, bulat, persegi, memanjang, melintang) dan ukurannya (kecil, sedang, besar) lewat ✏️ Atur di kartu kolam atau popup kolam.
+- Kolam baru juga diatur dulu sebelum digali. Ketuk peta untuk memilih letak, atau geser dengan tombol panah (2 m per langkah). Pratinjau hijau berarti bisa, merah berarti menabrak kolam, bangunan, saung, menara, atau di luar lahan milikmu.
+- Ukuran menentukan kapasitas (persegi +10%). Kolam besar lebih mahal digali. Kavling bangunan yang tertutup kolam tidak bisa dipakai.
+
+## Tantangan baru
+- **Kualitas air per kolam.** Setiap kolam punya oksigen (O₂), amonia (NH₃) dan suhu. Oksigen anjlok di malam hari, saat panas, saat kolam padat, dan saat plankton blooming. Di bawah 2,5 mg/L ikan megap-megap dan mati. Amonia menumpuk dari pakan dan memperlambat pertumbuhan. Atasi dengan Aerasi darurat (kincir 8 jam), Kuras per kolam, aerator, bioflok, dan filter. Penjaga menyalakan kincir darurat otomatis.
+- **Papan pesanan.** Rumah makan, hotel, katering, dan tengkulak memesan sekian kg ikan tertentu dengan tenggat 2–5 hari. Terima atau tolak; pesanan yang telat kena denda 25% dan reputasi turun.
+- **Pesaing aktif.** Tiga kolam pesaing sekecamatan sesekali melancarkan perang harga, lomba tandingan, atau promosi besar. Kamu bisa membalas (ikut turunkan harga, gelar lomba, promosi) atau membiarkannya. Setiap akhir pekan ada peringkat: juara 1 dapat hadiah BUMDes, juru kunci kehilangan reputasi.
+- **Turnamen bertingkat.** Kecamatan → Kabupaten → Provinsi → Nasional. Butuh reputasi, fasilitas (galatama, hotel, akuarium), dan biaya daftar. Skor tim dari reputasi, ikan babon terberat, stok ikan tier 3, mutu air, serta fasilitas & tim.
+- **Tamu dengan permintaan & ulasan.** Pak Camat, pemancing kota yang mencari ikan tertentu, kritikus wisata, dan rombongan kantor datang dengan syarat masing-masing. Setiap hari pemancing memberi ulasan bintang; rata-ratanya memengaruhi jumlah pengunjung, dan ulasan buruk bisa viral.
+- **Shift & mogok karyawan.** Atur shift Penuh, Pagi, atau Sore. Shift ringan membuat karyawan tidak cepat lelah, tapi ia hanya bekerja di jam shift-nya. Semangat di bawah 25% dua hari berturut-turut memicu mogok.
+- **Mode Skenario** (menu utama): Lilitan Utang, Kemarau Panjang, Desa Wisata, Juara Provinsi, dan Bisnis Kilat. Setiap skenario punya tujuan dan batas hari; makin cepat selesai, makin banyak bintang (1–3). Simpanan skenario terpisah dari permainan utama.
+
 ## Cara main
 - Pemancing datang tiap jam (06.00–18.00, atau sampai 23.00 kalau buka malam), bayar tiket, lalu mancing 3–5 jam.
 - Kalau dapat ikan mereka senang dan **reputasi** naik; kolam kosong, air keruh, pH asam, atau tiket kemahalan membuat mereka kecewa.
