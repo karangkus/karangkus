@@ -422,7 +422,14 @@ body.hud-on .alarm{top:78px}
 body.hud-on #toasts{bottom:calc(var(--dock-h) + 14px);right:12px;top:auto;width:min(320px,calc(100vw - 24px))}
 body.hud-on.pnl-open .hud-left,body.hud-on.pnl-open .joy{opacity:.25}
 /* layar sedang (laptop kecil / tablet) */
-@media (max-width:1100px){.hud-time .clock{display:none}.hud-left{width:220px}}
+/* laptop & desktop: jam/cuaca turun ke baris kedua di bawah tombol kecepatan, supaya tidak menabrak chip sumber daya */
+@media (min-width:621px) and (min-height:521px){
+  .hud-time{position:relative}
+  .hud-time .clock{position:absolute;right:0;top:calc(100% + 6px);width:max-content;max-width:min(470px,calc(100vw - 290px));flex-wrap:wrap;justify-content:flex-end;row-gap:5px;-webkit-mask-image:none;mask-image:none;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hud-time .clock .chip{background:rgba(24,32,20,.9);border:1px solid rgba(255,214,130,.35);box-shadow:0 3px 10px rgba(0,0,0,.25);padding:5px 11px}
+  .hud-right{top:calc(max(10px,env(safe-area-inset-top)) + 80px + var(--clockH,40px))}
+}
+@media (max-width:1100px) and (min-width:621px){.hud-left{width:220px}.res small{display:none}.res{padding:4px 10px 4px 4px}.res .ri{width:26px;height:26px}.hud-time .speed button{min-width:0;padding:0 8px}}
 /* HP mendatar */
 @media (max-height:520px){
   body.hud-on{--dock-h:60px}
@@ -3657,6 +3664,7 @@ function hudDock(){if(!HUD)return;HUD.dock.forEach(b=>{const k=b.dataset.k,on=pn
 function hudInit(){document.body.classList.add('hud-on');
   const stage=$('#stage'),panel=$('#panel');stage.insertBefore(panel,$('#dlg'));
   const t=$('#hudTime');t.appendChild($('#clock'));t.appendChild(document.querySelector('.speed'));$('#clock').classList.add('glass');
+  if(window.ResizeObserver){const ck=$('#clock');new ResizeObserver(()=>document.documentElement.style.setProperty('--clockH',(ck.offsetHeight||0)+'px')).observe(ck);}
   ['#hudMe','#hudDaily','.hcard.map','#hudDock'].forEach(q=>$(q).classList.add('glass'));
   const res=$('#hudRes');const pill=(cls,ico,id)=>'<div class="res glass '+cls+'"><span class="ri">'+ico+'</span><span><b id="'+id+'"></b><small id="'+id+'S"></small></span></div>';
   res.innerHTML=pill('kas',ICO.coin,'rKas')+pill('rep','<span style="font-size:16px">★</span>','rRep')+pill('ppl',ICO.ppl,'rPpl')+pill('fish',ICO.fish,'rFish')+pill('air',ICO.drop,'rAir');
