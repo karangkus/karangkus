@@ -50,6 +50,8 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - **Awal permainan bergaya kampung:** Warung Bu Siti dan Toko Pancing berupa pondok bambu beratap ijuk, parkir masih lapangan tanah berisi pikap pembawa drum biru dan motor, jalan setapak diterangi lampion batu.
 - **Makin maju, makin modern:** Toko Pancing level 3 ke atas berubah jadi bangunan tembok, parkir level 2 ke atas jadi aspal berisi mobil dan bus, lampion diganti lampu jalan setelah Lampu Malam dibeli.
 - Setiap kolam punya dermaga bambu kecil lengkap dengan bangku plastik dan ember; pemancing duduk di bangku plastik warna-warni; kincir aerator memercikkan air.
+- Pohon pisang memakai model 3D asli bertekstur foto ("Banana Tree" oleh eliteforcevn di Sketchfab, lisensi CC BY 4.0, diambil dari contoh xeogl), ditanam berumpun di tepi pulau, dekat warung, toko, saung, dan gerbang.
+- Malam lebih terang: enam lampu sorot hangat (kolam 1–3, jalan masuk, warung, parkir), lampion batu ikut menyala sebelum Lampu Malam dibeli (cahayanya lebih redup), dan cahaya bulan kebiruan supaya area jauh tetap terlihat.
 - Versi uji untuk pemain lain: https://kolam-pancing-sukamaju.vercel.app (selalu memuat versi terbaru dari repo).
 
 ## Panel Kelola di HP
