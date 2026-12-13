@@ -44,6 +44,14 @@ Kamu baru di-PHK dari pabrik di Bekasi, lalu mewarisi kolam tua Aki Darma di Des
 
 Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemijahan, patin, galatama, mancing malam, gabus, gudang pakan, akuarium, panel surya, belida).
 
+## Gaya diorama & desa yang ikut berkembang
+- Desa sekarang berdiri di atas "pulau" diorama: pinggirnya memperlihatkan potongan lapisan tanah, latarnya krem lembut (berubah jingga saat fajar/senja dan gelap saat malam).
+- Tepi pulau dipenuhi pohon kelapa, pisang, dan semak.
+- **Awal permainan bergaya kampung:** Warung Bu Siti dan Toko Pancing berupa pondok bambu beratap ijuk, parkir masih lapangan tanah berisi pikap pembawa drum biru dan motor, jalan setapak diterangi lampion batu.
+- **Makin maju, makin modern:** Toko Pancing level 3 ke atas berubah jadi bangunan tembok, parkir level 2 ke atas jadi aspal berisi mobil dan bus, lampion diganti lampu jalan setelah Lampu Malam dibeli.
+- Setiap kolam punya dermaga bambu kecil lengkap dengan bangku plastik dan ember; pemancing duduk di bangku plastik warna-warni; kincir aerator memercikkan air.
+- Versi uji untuk pemain lain: https://kolam-pancing-sukamaju.vercel.app (selalu memuat versi terbaru dari repo).
+
 ## Panel Kelola di HP
 - Saat panel terbuka di HP, panel hampir memenuhi layar; minimap, kartu misi dan joystick disembunyikan, dan petunjuk NPC bisa dilipat (ketuk untuk membuka).
 - Ringkasan status di atas: air kolam, stok pakan (berapa hari lagi), ikan / kapasitas, dan pH, lengkap dengan bar berwarna.
