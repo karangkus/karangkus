@@ -54,6 +54,17 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - Malam lebih terang: enam lampu sorot hangat (kolam 1–3, jalan masuk, warung, parkir), lampion batu ikut menyala sebelum Lampu Malam dibeli (cahayanya lebih redup), dan cahaya bulan kebiruan supaya area jauh tetap terlihat.
 - Versi uji untuk pemain lain: https://kolam-pancing-sukamaju.vercel.app (selalu memuat versi terbaru dari repo).
 
+## Mode mancing nyata
+
+Tantangan ikan babon dan tombol **Lempar kail** sekarang dimainkan dari sudut pandang pemancing yang duduk di tepi kolam. Joran, gulungan, pelampung dan senar terlihat di layar.
+
+1. **Lempar.** Tahan tombol untuk mengayun, lalu lepas. Makin lama ditahan, makin jauh lemparannya. Arahkan joran dengan mouse (laptop), tombol geser kiri (HP), atau panah/A–D (keyboard) ke arah gelembung ikan. Makin dekat ke gelembung, makin cepat ikan datang.
+2. **Tunggu.** Pelampung kadang cuma dicolek. Jangan disentak dulu, karena umpan bisa lepas. Sentak saat pelampung benar-benar tenggelam. Kalau telat, umpan sudah dimakan.
+3. **Adu tarik.** Tahan untuk menggulung dan pantau meter tegangan senar. Merah artinya senar hampir putus. Kalau kendor terlalu lama, kail terlepas. Saat ikan lari ke satu sisi, arahkan joran ke sisi sebaliknya. Tenaga ikan habis lebih cepat dan senar lebih aman.
+4. **Serok.** Begitu ikan muncul di permukaan, tekan SEROK saat lingkaran kuning berubah hijau. Kalau meleset, ikan lari lagi.
+
+Ikan babon memberi 4 kesempatan lempar. Lemparan harian memberi 2. Joran dari toko yang lebih tinggi levelnya membuat senar lebih kuat. Tingkat kesulitan memengaruhi kekuatan tarikan ikan dan sempitnya waktu sentak. Ada efek suara gulungan, senar menegang, dan cipratan, plus getar di HP. Lewat tombol **⚡ Mode cepat** kamu bisa kembali ke minigame lama, dan pilihan itu diingat. Dari minigame lama, tombol **🎣 Coba mode mancing nyata** mengembalikannya.
+
 ## Panel Kelola di HP
 - Saat panel terbuka di HP, panel hampir memenuhi layar; minimap, kartu misi dan joystick disembunyikan, dan petunjuk NPC bisa dilipat (ketuk untuk membuka).
 - Ringkasan status di atas: air kolam, stok pakan (berapa hari lagi), ikan / kapasitas, dan pH, lengkap dengan bar berwarna.
