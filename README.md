@@ -51,6 +51,7 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - **Makin maju, makin modern:** Toko Pancing level 3 ke atas berubah jadi bangunan tembok, parkir level 2 ke atas jadi aspal, lampion diganti lampu jalan setelah Lampu Malam dibeli.
 - Setiap kolam punya dermaga bambu kecil lengkap dengan bangku plastik dan ember; pemancing duduk di bangku plastik warna-warni; kincir aerator memercikkan air.
 - Pohon pisang memakai model 3D asli bertekstur foto ("Banana Tree" oleh eliteforcevn di Sketchfab, lisensi CC BY 4.0, diambil dari contoh xeogl), ditanam berumpun di tepi pulau, dekat warung, toko, saung, dan gerbang.
+- Ikan memakai model 3D asli bertekstur ("Barramundi Fish" dari Khronos glTF-Sample-Models, Microsoft, lisensi CC0). Model yang sama diwarnai dan dibentuk ulang per jenis: lele dan gabus lebih panjang dan pipih, bawal dan gurame lebih tinggi, ikan mas oranye, patin keperakan. Ikan di kolam memakai versi ringan (900 segitiga) dengan ekor yang bergoyang saat berenang; ikan di mode mancing nyata dan akuarium memakai versi detail (lele dan patin berkumis).
 - Malam lebih terang: enam lampu sorot hangat (kolam 1–3, jalan masuk, warung, parkir), lampion batu ikut menyala sebelum Lampu Malam dibeli (cahayanya lebih redup), dan cahaya bulan kebiruan supaya area jauh tetap terlihat.
 - Versi uji untuk pemain lain: https://kolam-pancing-sukamaju.vercel.app (selalu memuat versi terbaru dari repo).
 
