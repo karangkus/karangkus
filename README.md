@@ -54,6 +54,17 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - Malam lebih terang: enam lampu sorot hangat (kolam 1–3, jalan masuk, warung, parkir), lampion batu ikut menyala sebelum Lampu Malam dibeli (cahayanya lebih redup), dan cahaya bulan kebiruan supaya area jauh tetap terlihat.
 - Versi uji untuk pemain lain: https://kolam-pancing-sukamaju.vercel.app (selalu memuat versi terbaru dari repo).
 
+## Tempo waktu & Mode Belajar
+
+- **1 hari game ≈ 1 menit** di kecepatan normal (1 jam game = 5 detik). Ada 5 pilihan kecepatan: jeda, **½× santai**, 1×, 2×, dan 4×.
+- **Mode Belajar** dipilih saat membuat permainan baru dan aktif secara bawaan:
+  - Selama 5 hari pertama, waktu berhenti tiap pagi dan muncul kartu tugas hari itu. Contoh hari 1: tebar bibit lele, beli pakan, lihat harga tiket. Tugas tercentang otomatis begitu dikerjakan.
+  - Tombol yang harus ditekan diberi sorotan berdenyut.
+  - Kecepatan 2× terbuka di hari ke-3, 4× di hari ke-5.
+  - Kejadian acak dari warga baru datang mulai hari ke-7. Tantangan berjangka mulai hari ke-8, dan peringatan bencana paling cepat hari ke-12.
+  - Mode Belajar bisa dilewati kapan saja.
+- Tombol **📘 Panduan** di panel menu merangkum cara bermain: tujuan, ikan & bibit, air & pakan, harga, misi, mancing sendiri, dan kecepatan.
+
 ## Area parkir & tarif parkir
 
 Semua parkir dikumpulkan di **kiri bawah peta**, agak jauh dari gerbang utama. Pengunjung yang membawa kendaraan berjalan kaki lewat trotoar, lalu menyeberang lewat zebra cross di depan gerbang.
@@ -304,14 +315,14 @@ Asuransi BUMDes mengganti 50% kerugian. Warga dan kas desa juga menyumbang setia
 |---|---|---|
 | Pemancing Pertama | 10 pemancing | Warung Bu Siti |
 | Rajin Merawat | Kuras kolam 5× | Pompa Aerator |
-| Strike! | 60 ikan tertangkap | Bibit Nila & Mujair |
-| Juragan Kecil | Pemasukan Rp 1 jt | Saung Bambu, Toko Pancing & Dekorasi |
+| Strike! | 120 ikan tertangkap | Bibit Nila & Mujair |
+| Juragan Kecil | Pemasukan Rp 2 jt | Saung Bambu, Toko Pancing & Dekorasi |
 | Mulai Dikenal | Reputasi 2,5★ | Sewa Joran, Promosi, Bibit Bawal & Kartu Member |
-| Ramai Pengunjung | 150 pemancing | Bibit Ikan Mas & Rumah Makan |
-| Penakluk Nila | 80 nila tertangkap | Karyawan & Sistem SOP |
-| Pengusaha Desa | Pemasukan Rp 5 jt | Tambah Kolam, Bak Pemijahan & Bioflok |
+| Ramai Pengunjung | 400 pemancing | Bibit Ikan Mas & Rumah Makan |
+| Penakluk Nila | 200 nila tertangkap | Karyawan & Sistem SOP |
+| Pengusaha Desa | Pemasukan Rp 12 jt | Tambah Kolam, Bak Pemijahan & Bioflok |
 | Kolam Kembar | Punya 2 kolam | Bibit Gurame, Lapangan Parkir, Petak Tanah, Dermaga Apung & Kolam Beton |
-| Kolam Favorit | 4★ dan 600 pemancing | Lomba Mancing, Galatama & Hotel |
+| Kolam Favorit | 4★ dan 2.000 pemancing | Lomba Mancing, Galatama & Hotel |
 | Hari Paling Ramai | 80 pemancing sehari | Lampu Taman |
 | Tuan Rumah Lomba | Lomba sukses | Hadiah uang & Bibit Gabus |
 | Bisa Diandalkan | 5 tantangan berjangka | Hadiah uang & Gudang Racik Pakan |
@@ -322,9 +333,11 @@ Asuransi BUMDes mengganti 50% kerugian. Warga dan kas desa juga menyumbang setia
 | Kerajaan Pancing | 10 kolam aktif | Rp 3 jt |
 | Jago Nego | 5 transaksi lebih untung dari harga pasar | Rp 300 rb |
 | Lautan Pemancing | 1.000 pemancing dalam sehari | Rp 5 jt |
-| **Desa Wisata Pemancingan** | 1.500 pemancing & 4,8★ | Tamat |
+| **Desa Wisata Pemancingan** | 12.000 pemancing, 4,8★, 5 kolam aktif, Resort Pemancingan, dan sampai hari ke-120 | Tamat |
 
 Bibit **Patin** terbuka saat reputasi mencapai 3,0★.
+
+Syarat misi akhir berupa daftar yang terlihat di tab Misi, lengkap dengan centang tiap syarat. Fitur baru nanti bisa menambah syarat ke daftar ini. Target lama main sampai tamat sekitar 3–4 jam.
 
 ## Visual
 - Pencahayaan "golden hour" yang hangat (Hemisphere 0xfff5e4/0x8d7b68, matahari 0xffe6a7, bayangan PCFSoft, material matte Lambert).
