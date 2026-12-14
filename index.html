@@ -98,6 +98,20 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .card h2{font-size:26px;font-weight:800}
 .card p{margin:8px 0}
 .card .row{display:flex;gap:8px;flex-wrap:wrap}
+.zcard{max-width:760px;padding:16px 18px}.zhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.zhd h2{margin:2px 0 0}
+.zx{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--surface-2);color:var(--fg);font-size:18px;cursor:pointer}
+.zleg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.zleg span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700}.zleg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.zroad{display:flex;justify-content:space-between;align-items:center;background:#cdb88a;color:#4a3a1e;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:800;margin-bottom:6px}
+.zmap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.zl{position:relative;aspect-ratio:1;border-radius:9px;border:2px solid transparent;background:var(--surface-2);color:var(--fg);font:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;min-width:0;overflow:hidden;line-height:1.1}
+.zl b{font-size:18px;line-height:1}.zl small{font-size:9.5px;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zl.u{background:#f1d9a8;color:#5a3c10}.zl.h{background:#a8d58a;color:#1f4a12}.zl.k{background:var(--surface-2);border-style:dashed;border-color:var(--line)}.zl.f{background:#d9d4cc;color:#4a4640;cursor:pointer}.zl.fx{background:#cfcac2;color:#4a4640;cursor:default}
+.zl[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.zl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.zsel{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);min-height:58px}.zsel h4{margin:0 0 6px;font-size:15px}
+.zsel .zb{display:flex;flex-wrap:wrap;gap:6px}.zsel .zb .btn{min-height:42px;flex:1 1 120px}
+.zbtn[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+.zft{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}.zft .btn{min-height:46px;flex:1 1 160px}.zft p{flex:1 1 100%;margin:0}
+@media (max-width:640px){.zcard{padding:12px}.zmap{gap:3px}.zl{border-radius:6px;font-size:9px;aspect-ratio:auto;height:44px}.zl b{font-size:14px}.zl small{display:none}}
 .nogl{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#22301e;font-weight:700}
 
 .dlg{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:12px;display:flex;justify-content:center;background:linear-gradient(transparent,rgba(10,16,10,.55) 40%)}
@@ -773,6 +787,7 @@ img.chibi{width:100%;height:100%;display:block;object-fit:cover;transform:scale(
       <div class="tut" id="tut" hidden></div><button type="button" class="tut-chip" id="tutChip" hidden></button>
       <div class="overlay" id="pick" hidden></div>
       <div class="overlay" id="confirm" hidden></div>
+      <div class="overlay zed" id="zed" hidden><div class="card zcard" role="dialog" aria-modal="true" aria-labelledby="zedT"><div class="zhd"><div><span class="tag">Tata ruang desa</span><h2 id="zedT">Rencana Zona</h2></div><button type="button" class="zx" id="zedX" aria-label="Tutup rencana zona">✕</button></div><div id="zedB"></div></div></div>
       <div class="overlay" id="nego" hidden></div>
       <div class="lvpop" id="lvpop" hidden></div>
       <div class="rf" id="rf" hidden>
@@ -979,6 +994,13 @@ const MAP={x0:-80,x1:80,z0:-44,z1:52,t:4};
 Object.values(SLOT).forEach(s=>{s.x=Math.round(s.x/2)*2;s.z=Math.round(s.z/2)*2;});
 const ZONES=[{n:'Area Kolam',x0:-24,x1:24,z0:-16,z1:15,c:'#3f9fc0',lx:0,lz:-14},{n:'Pusat Usaha',x0:-24,x1:24,z0:15,z1:52,c:'#e0903a',lx:0,lz:45},
   {n:'Area Parkir',x0:-80,x1:-24,z0:-16,z1:52,c:'#8a8f96',lx:-52,lz:49.6},{n:'Wisata',x0:24,x1:80,z0:-16,z1:52,c:'#e84393',lx:52,lz:42},{n:'Sawah Desa',x0:-80,x1:80,z0:-44,z1:-16,c:'#7fae45',lx:0,lz:-40}];
+/* kavling grid selatan jalan: 10 kolom x 3 baris, masing-masing 10 x 10 m */
+const LOTG={nx:10,nz:3,x:c=>-20+10*c,z:r=>27+10*r};
+const LOT_FIX={'1,0':'rumah','2,0':'masjid','4,0':'rumah','8,0':'rumah','7,1':'rumah','9,1':'rumah','9,2':'surya'};
+const LOT_OLD={'0,0':'K','3,0':'I','5,0':'H','6,0':'J','1,1':'N','2,1':'O','3,1':'Q','6,1':'U','4,2':'T'};
+const LOTS=[];for(let r=0;r<LOTG.nz;r++)for(let c=0;c<LOTG.nx;c++){const key=c+','+r,fx=LOT_FIX[key]||'',id=LOT_OLD[key]||('L'+c+r),x=LOTG.x(c),z=LOTG.z(r),n='Kavling '+'ABC'[r]+(c+1);
+  LOTS.push({key,c,r,x,z,id,fx,n});if(!fx||fx==='rumah')SLOT[id]={x,z,r:PI,L:1,n,g:1,key,fx};}
+const LOTBY={};LOTS.forEach(l=>LOTBY[l.id]=l);
 let camFollow=true;try{camFollow=localStorage.getItem('kp_follow')!=='0';}catch(e){}
 const DEF_PLACE={warung:'A',toko:'B',resto:'C',hotel:'D',gudang:'E',hatchery:'F',bioflok:'G',akuarium:'H',wahana:'I',kafe:'J',aula:'K',mushola:'M'};
 const MOV=Object.keys(DEF_PLACE),BIGB={resto:1,hotel:1,akuarium:1,wahana:1,kafe:1,aula:1};
@@ -1527,12 +1549,22 @@ const lvl=k=>S.broken[k]?0:(S.up[k]||0);
 const has=k=>UP[k]?lvl(k)>0:(!!S.built[k]&&!S.broken[k]);
 const exists=k=>UP[k]?S.up[k]>0:!!S.built[k];
 const nameOf=k=>UP[k]?UP[k].name:FAC[k].name;
-const slotOf=k=>(S.place&&S.place[k])||DEF_PLACE[k];
+const slotOf=k=>{const p=S.place&&S.place[k];return p&&SLOT[p]?p:DEF_PLACE[k];};
 const posOf=k=>{const s=SLOT[slotOf(k)];return [s.x,s.z];};
 const occupies=j=>exists(j)||!!S.ruin[j]||!!projOf('build',j)||!!projOf('up',j);
 function slotUser(sid,k){for(const j of MOV){if(j===k)continue;if(occupies(j)&&slotOf(j)===sid)return j;}const mv=(S.proj||[]).find(p=>p.kind==='move'&&p.to===sid&&p.k!==k);return mv?mv.k:null;}
 const slotPond=sid=>{const s=SLOT[sid];return PONDS.some((p,i)=>i>0&&(S.pond[i]>0||projOf('pond',i))&&Math.max(0,Math.abs(s.x-p.x)-p.rx)**2+Math.max(0,Math.abs(s.z-p.z)-p.rz)**2<3.2*3.2);};
-const slotOk=(sid,k)=>(!BIGB[k]||SLOT[sid].L)&&!slotUser(sid,k)&&!(occupies(k)&&slotOf(k)===sid)&&!slotPond(sid);
+const DEF_ZONE=key=>{const [c,r]=key.split(',').map(Number);return r===0?'u':r===1?(c<=6?'u':'h'):(c===4?'u':'h');};
+const ZPRICE={chg:150000,pohon:400000,taman:1200000,rumah:9000000};
+function zoneInit(){if(!S.zone||typeof S.zone!=='object'){S.zone={};LOTS.forEach(l=>{if(!l.fx)S.zone[l.id]=DEF_ZONE(l.key);});if(S.zoneDone==null)S.zoneDone=S.day>1;}
+  if(!S.green)S.green={};if(!S.rumah)S.rumah={};MOV.forEach(k=>{const sid=slotOf(k),sl=SLOT[sid];if(sl&&sl.g&&occupies(k))S.zone[sid]='u';});}
+const lotFree=sid=>{const sl=SLOT[sid];return !(sl.fx==='rumah'&&!S.rumah[sl.key]);};
+const zoneOk=sid=>{const sl=SLOT[sid];if(!sl.g)return true;if(!S.zone)zoneInit();return lotFree(sid)&&S.zone[sid]==='u';};
+const lotUser=sid=>MOV.find(j=>(occupies(j)&&slotOf(j)===sid)||(projOf('move',j)&&projOf('move',j).to===sid))||null;
+function greenPts(){if(!S.zone)zoneInit();let n=0;for(const id in S.zone)if(S.zone[id]==='h'&&lotFree(id))n+=0.5+(S.green[id]||0);return n;}
+const greenArr=()=>1+Math.min(0.2,0.012*greenPts()),greenSat=()=>Math.min(0.06,0.004*greenPts());
+function nearGreen(x,z,d){if(!S.zone)return false;for(const id in S.zone){if(S.zone[id]!=='h'||!(S.green[id]>0))continue;const l=SLOT[id];if(Math.hypot(l.x-x,l.z-z)<=d)return true;}return false;}
+const slotOk=(sid,k)=>(!BIGB[k]||SLOT[sid].L)&&!slotUser(sid,k)&&!(occupies(k)&&slotOf(k)===sid)&&!slotPond(sid)&&zoneOk(sid);
 function pondOk(i,x,z,rx,rz){let x0=PETAK[1]?-23:-23,x1=22.5;PETAK.forEach((pt,k)=>{if(pt&&S.petak>=k){x0=Math.min(x0,pt.x0);x1=Math.max(x1,pt.x1);}});
   if(x-rx<x0+1||x+rx>x1-1||z-rz<-13.5||z+rz>7.2)return 'Di luar lahan kolam milikmu';
   for(let j=0;j<PONDS.length;j++){if(j===i||!(S.pond[j]>0||projOf('pond',j)))continue;const q=PONDS[j];if(Math.abs(x-q.x)<rx+q.rx+2.4&&Math.abs(z-q.z)<rz+q.rz+2.4)return 'Terlalu dekat dengan '+pondName(j).toLowerCase();}
@@ -1577,6 +1609,7 @@ function locRaw(k,sid){const s=SLOT[sid],hy=(x,z)=>Math.hypot(s.x-x,s.z-z),nt=[]
   if(k==='wahana'){add(Math.min(nr('kafe'),nr('resto'))<14,0.1,'dekat tempat makan');add(dg<14,0.05,'terlihat dari gerbang');}
   if(k==='aula'){add(dk<16,0.1,'dekat parkir');add(Math.min(nr('resto'),nr('kafe'))<16,0.1,'dekat katering');}
   if(k==='akuarium'){add(dg<14,0.15,'dekat gerbang');add(dg>30,-0.1,'terpencil');}
+  if(k==='hotel'||k==='resto'||k==='kafe'||k==='wahana')add(nearGreen(s.x,s.z,12),0.1,'dekat taman');
   return {v,nt};}
 const LOCK={warung:1,toko:1,kafe:1,resto:1,hotel:1,wahana:1,aula:1,akuarium:1};
 const locScore=(k,sid)=>LOCK[k]?clamp(locRaw(k,sid).v/locRaw(k,DEF_PLACE[k]).v,0.8,1.25):1;
@@ -1715,7 +1748,7 @@ function arrivalRate(){
   let m=CUACA[S.weather].f*(isWeekend()?1.5:1)*(HOUR_F[S.hour-6]||1);
   if(S.promoDays>0)m*=1.6+0.15*lvl('studio'); m*=[1,1.2,1.35,1.5][lvl('parkir')]; m*=1+0.22*(activePonds().length-1)+0.08*lvl('hotel'); if(S.lombaToday)m*=2.5;
   if(S.ev.persaingan>0)m*=S.rep>=3?0.85:0.7;
-  m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;
+  m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;m*=greenArr();
   m*=(1+dn*0.9)*(1+(S.promo.pel/100)*(libur()?0.8:0.4))*(S.promo.paket&&lvl('resto')?1.05:1);
   m*=(1+0.06*lvl('wahana')*(libur()?1.5:1))*(1+0.08*lvl('studio'))*(1+0.1*lvl('armada')+(isWeekend()?0:0.1*lvl('armada')))*(lvl('menara')?1.1:1);
   m*=Math.pow(spotMult(),0.7)*chArrF();if(S.ev.preman>0)m*=0.7;
@@ -1747,7 +1780,7 @@ function arrive(disc){
   if(S.promo.pel&&rnd()<(libur()?0.4:0.2))disc*=1-S.promo.pel/100;
   const r=S.price*disc/fairPrice();
   const pk=parkArrive();
-  const sat=0.4+(r>1?-(r-1)*0.5:(1-r)*0.15)+(has('saung')?0.08:0)+(mem?0.05:0)+(S.deco.pohon?0.03:0)+0.03*lvl('mushola')+pk.d;
+  const sat=0.4+(r>1?-(r-1)*0.5:(1-r)*0.15)+(has('saung')?0.08:0)+(mem?0.05:0)+(S.deco.pohon?0.03:0)+0.03*lvl('mushola')+pk.d+greenSat();
   const wl=lvl('wahana');if(wl&&rnd()<0.25*locF('wahana'))earn(5000*wl,'wisata');
   const fee=Math.round(S.price*disc*(S.lombaToday?1.5:1)*(gal?3:1));earn(fee,'tiket');gainXP(1);if(gal)S.today.galFee+=fee;
   const rod=S.built.joran&&rnd()<0.4; if(rod)earn(10000,'toko');
@@ -1772,6 +1805,37 @@ function pfAdd(t,n,c){c=c||pfTargets(t);if(n<=0)return;const fr=c.map(i=>Math.ma
 function pfDel(t,n,pref){if(pref!=null&&S.pf[pref]){const d=Math.min(n,S.pf[pref][t]);S.pf[pref][t]-=d;n-=d;}
   let g=0;while(n>0&&g++<400){let b=-1,bv=0,tot=0;S.pf.forEach((p,i)=>{tot+=p[t];if(p[t]>bv){bv=p[t];b=i;}});if(b<0)break;const d=Math.min(n,bv,Math.max(1,Math.ceil(n*bv/tot)));S.pf[b][t]-=d;n-=d;}}
 function pickFishAt(i,night){pfEnsure();const p=S.pf[i];if(!p)return pickFish(night);let n=0;for(const k of FK)n+=fishWn(p[k],k,night);if(n<=0)return null;let r=rnd()*n;for(const k of FK){r-=fishWn(p[k],k,night);if(r<0)return k;}return null;}
+let zedOpen=false,zedSel=null,zedFirst=false;
+const lotIcon=l=>{if(l.fx==='masjid')return ['🕌','Masjid','fx'];if(l.fx==='surya')return ['☀️','Panel surya','fx'];if(l.fx==='rumah'&&!S.rumah[l.key])return ['🏠','Rumah warga','f'];
+  const u=lotUser(l.id);if(u)return ['🏪',nameOf(u),'u'];const z=S.zone[l.id];if(z==='h'){const g=S.green[l.id]||0;return [g>=2?'🌷':g?'🌳':'🌱',g>=2?'Taman':g?'Pohon':'Hijau','h'];}if(z==='u')return ['🏗️','Usaha','u'];return ['·','Kosong','k'];};
+function openZed(first){zoneInit();zedOpen=true;zedFirst=!!first;zedSel=null;$('#zed').hidden=false;zedRender();}
+function closeZed(){zedOpen=false;$('#zed').hidden=true;if(zedFirst){S.zoneDone=true;zedFirst=false;addLog('Rencana zona desa disahkan. Bangunan usaha hanya di zona usaha, zona hijau untuk pohon dan taman.','good');}save();G3.syncBuilt();renderPane();}
+function zedRender(){const free=zedFirst;let h='<p class="hint" style="margin:4px 0 6px">'+(free?'Sebelum membangun, tentukan dulu peruntukan lahan di seberang jalan. Kolam tetap di jalur tengah. Pilih kavling lalu tentukan zonanya. Rencana awal gratis; mengubahnya nanti kena biaya izin '+fmtS(kRound(ZPRICE.chg*DF().cost))+' per kavling.':'Pilih kavling untuk mengubah zona, menanam pohon, atau membeli rumah warga. Ubah zona '+fmtS(kRound(ZPRICE.chg*DF().cost))+' per kavling.')+'</p>';
+  h+='<div class="zleg"><span><i style="background:#f1d9a8"></i>Usaha (bangunan)</span><span><i style="background:#a8d58a"></i>Hijau (pohon & taman)</span><span><i style="background:var(--surface-2);border:1.5px dashed var(--line)"></i>Kosong</span><span><i style="background:#d9d4cc"></i>Milik warga</span></div>';
+  h+='<div class="zroad"><span>⬅ Parkir</span><span>Jalan desa · seberang kolam</span><span>Gerbang ⬆ A3</span></div><div class="zmap" role="group" aria-label="Peta kavling">';
+  LOTS.forEach(l=>{const [ic,nm,cl]=lotIcon(l);h+='<button type="button" class="zl '+cl+'" data-lot="'+l.key+'" aria-pressed="'+(zedSel===l.key)+'" aria-label="'+l.n+': '+nm+'"'+(cl==='fx'?' disabled':'')+'><b aria-hidden="true">'+ic+'</b><small>'+esc(nm)+'</small><small>'+'ABC'[l.r]+(l.c+1)+'</small></button>';});
+  h+='</div><div class="zsel" id="zsel">'+zedSelHTML()+'</div>';
+  const zu=LOTS.filter(l=>SLOT[l.id]&&lotFree(l.id)&&S.zone[l.id]==='u').length,zh=LOTS.filter(l=>SLOT[l.id]&&lotFree(l.id)&&S.zone[l.id]==='h').length;
+  h+='<div class="zft"><p class="hint">'+zu+' kavling usaha · '+zh+' kavling hijau · bonus taman: pengunjung +'+Math.round((greenArr()-1)*100)+'%, kepuasan +'+Math.round(greenSat()*100)+'</p>'+(free?'<button type="button" class="btn ghost" data-z="def">Pakai rancangan bawaan</button><button type="button" class="btn" data-z="ok">Sahkan rencana</button>':'<button type="button" class="btn" data-z="ok">Selesai</button>')+'</div>';
+  $('#zedB').innerHTML=h;}
+function zedSelHTML(){if(!zedSel)return '<p class="hint" style="margin:0">Ketuk salah satu kavling di peta.</p>';const l=LOTS.find(x=>x.key===zedSel),id=l.id,cc=zedFirst?0:kRound(ZPRICE.chg*DF().cost);
+  let h='<h4>'+l.n+'</h4>';
+  if(l.fx==='rumah'&&!S.rumah[l.key]){const c=kRound(ZPRICE.rumah*DF().cost);return h+'<p class="hint" style="margin:0 0 6px">Rumah warga. Beli dengan ganti untung supaya lahannya bisa kamu pakai.</p><div class="zb"><button type="button" class="btn" data-z="buy"'+(S.money<c?' disabled':'')+'>Beli rumah · '+fmtS(c)+'</button></div>';}
+  const u=lotUser(id);if(u)return h+'<p class="hint" style="margin:0">Ditempati '+esc(nameOf(u))+'. Zona tetap usaha selama ada bangunan.</p>';
+  const z=S.zone[id]||'',zb=(v,t)=>'<button type="button" class="btn ghost zbtn" data-z="set" data-v="'+v+'" aria-pressed="'+(z===v)+'">'+t+'</button>';
+  h+='<div class="zb">'+zb('u','🏗️ Usaha')+zb('h','🌳 Hijau')+zb('','Kosong')+'</div>'+(cc?'<p class="hint" style="margin:6px 0 0">Ubah zona: '+fmtS(cc)+'.</p>':'');
+  if(z==='h'){const g=S.green[id]||0,c1=kRound(ZPRICE.pohon*DF().cost),c2=kRound(ZPRICE.taman*DF().cost);
+    h+='<div class="zb" style="margin-top:8px">'+(g<1?'<button type="button" class="btn" data-z="g1"'+(S.money<c1?' disabled':'')+'>🌳 Tanam pohon peneduh · '+fmtS(c1)+'</button>':'')+(g<2?'<button type="button" class="btn" data-z="g2"'+(S.money<c2+(g<1?c1:0)?' disabled':'')+'>🌷 Taman bunga & bangku · '+fmtS(c2+(g<1?c1:0))+'</button>':'<span class="tag" style="color:var(--good)">Taman lengkap</span>')+'</div>';}
+  return h;}
+function zedAct(t){const l=LOTS.find(x=>x.key===zedSel);if(!l)return;const id=l.id;
+  if(t.dataset.z==='buy'){const c=kRound(ZPRICE.rumah*DF().cost);if(!spend(c,'bangun'))return;S.rumah[l.key]=1;S.zone[id]='u';addLog('Rumah warga di '+l.n.toLowerCase()+' dibeli. Lahannya kini zona usaha.','good');sfx('level');}
+  else if(t.dataset.z==='set'){const v=t.dataset.v;if(lotUser(id)||(S.zone[id]||'')===v)return;const c=zedFirst?0:kRound(ZPRICE.chg*DF().cost);if(c&&!spend(c,'bangun'))return;S.zone[id]=v;if(v!=='h')delete S.green[id];}
+  else if(t.dataset.z==='g1'||t.dataset.z==='g2'){const lv=t.dataset.z==='g1'?1:2,g=S.green[id]||0;const c=(g<1?kRound(ZPRICE.pohon*DF().cost):0)+(lv===2?kRound(ZPRICE.taman*DF().cost):0);if(!spend(c,'bangun'))return;S.green[id]=lv;addLog((lv===2?'Taman bunga & bangku':'Pohon peneduh')+' dibuat di '+l.n.toLowerCase()+'.','good');}
+  save();G3.syncBuilt();zedRender();}
+$('#zed').addEventListener('click',e=>{const lb=e.target.closest('[data-lot]');if(lb){if(lb.disabled)return;sfx('click');zedSel=lb.dataset.lot;zedRender();const b=$('#zed [data-lot="'+zedSel+'"]');if(b)b.focus();return;}
+  const zb=e.target.closest('[data-z]');if(zb){if(zb.disabled)return;sfx('click');const z=zb.dataset.z;if(z==='ok'){closeZed();return;}if(z==='def'){LOTS.forEach(l=>{if(!l.fx&&!lotUser(l.id))S.zone[l.id]=DEF_ZONE(l.key);});zedRender();G3.syncBuilt();return;}zedAct(zb);return;}
+  if(e.target.closest('#zedX')){closeZed();}});
+document.addEventListener('keydown',e=>{if(zedOpen&&e.key==='Escape'){e.preventDefault();closeZed();}});
 const fcol=k=>'#'+FISH[k].color.toString(16).padStart(6,'0');
 function pspHTML(i){pfEnsure();const p=S.pf[i],al=S.pSp[i],top=FK.filter(k=>p[k]>0).sort((a,b)=>p[b]-p[a]),un=FK.filter(k=>isUnlocked(FISH[k].unlock)&&!FISH[k].cr);
   let h='<div class="psp"><div class="psp-c">'+(top.length?top.slice(0,4).map(k=>'<span class="chip"><i class="dot" style="background:'+fcol(k)+'"></i>'+FISH[k].name+' '+nf.format(p[k])+'</span>').join('')+(top.length>4?'<span class="chip">+'+(top.length-4)+' jenis</span>':''):'<span class="chip warn">Belum ada ikan</span>')+'</div>';
@@ -2675,11 +2739,13 @@ function renderPane(){
     }
   }else if(tab==='bangun'){
     const act=activePonds().length,done='<span class="tag" style="color:var(--good)">';
+    {zoneInit();const zu=LOTS.filter(l=>SLOT[l.id]&&lotFree(l.id)&&S.zone[l.id]==='u').length,zh=LOTS.filter(l=>SLOT[l.id]&&lotFree(l.id)&&S.zone[l.id]==='h').length,zf=LOTS.filter(l=>SLOT[l.id]&&lotFree(l.id)&&S.zone[l.id]==='u'&&!lotUser(l.id)).length;
+    h+='<div class="sec"><h3>🗺️ Rencana zona <small>'+zu+' kavling usaha ('+zf+' kosong) · '+zh+' hijau</small></h3>'+item('Atur zona kavling desa',btn('zed','','Buka rencana'),'Bangunan usaha hanya bisa didirikan di zona usaha. Zona hijau untuk pohon dan taman: pengunjung +'+Math.round((greenArr()-1)*100)+'%, kepuasan naik.')+'</div>';}
     if(placing){const k=placing.k,mv=placing.mode==='move',mc=mv?moveCost(k):0,cur=occupies(k)?slotOf(k):null;
       const c=Object.keys(SLOT).filter(sid=>slotOk(sid,k)).map(sid=>({sid,sc:locScore(k,sid),nt:locRaw(k,sid).nt})).sort((a,b)=>b.sc-a.sc);
       h+='<div class="sec placing"><h3>📍 Pilih kavling: '+esc(nameOf(k))+' <small>'+(BIGB[k]?'bangunan besar':'bangunan kecil')+'</small></h3><p class="hint">'+(mv?'Pindah butuh proyek '+fmtS(mc)+'; selama dipindah bangunan lama tetap buka. ':'')+'Klik penanda kuning di peta 3D atau pilih di bawah. '+(LOCK[k]?'Angka × menunjukkan pengaruh lokasi terhadap pendapatan bangunan ini.':'Lokasi bangunan ini tidak memengaruhi pendapatan.')+'</p>';
       c.forEach(o=>{h+=item(esc(SLOT[o.sid].n)+(LOCK[k]?' <span class="tag" style="color:'+(o.sc>1.001?'var(--good)':o.sc<0.999?'var(--bad)':'inherit')+'">'+fmtX(o.sc)+'</span>':'')+(o.sid===DEF_PLACE[k]?' <small>(bawaan)</small>':''),btn('place',o.sid,mv?'Pindah · '+fmtS(mc):'Taruh di sini',mc),o.nt.length?o.nt.join(' · '):'Lokasi biasa.');});
-      if(!c.length)h+='<p class="hint">Tidak ada kavling kosong yang cocok.</p>';
+      if(!c.length)h+='<p class="hint">Tidak ada kavling kosong yang cocok. Tambah zona usaha di Rencana zona.</p>'+btn('zed','','🗺️ Buka rencana zona');
       h+='<div class="item"><div class="nm">'+(cur?'Sekarang: '+esc(SLOT[cur].n):'')+'</div><button type="button" class="btn" data-act="placecancel">Batal</button></div></div>';}
     {const L=MOV.filter(k=>exists(k));if(L.length){h+='<div class="sec"><h3>Tata letak <small>'+L.length+' bangunan · '+Object.keys(SLOT).filter(sid=>!MOV.some(j=>occupies(j)&&slotOf(j)===sid)).length+' kavling kosong</small></h3><p class="hint">Letak bangunan memengaruhi pendapatannya: warung & toko laris di tepi kolam, hotel butuh tempat tenang, wahana cocok dekat kafe.</p>';
       L.forEach(k=>{const f=locF(k),nt=LOCK[k]?locRaw(k,slotOf(k)).nt:[],mv=projOf('move',k),mc=moveCost(k);
@@ -2995,6 +3061,7 @@ function runAct(b){
   if(a==='peok'){peApply();return;}if(a==='pecancel'){peClose();return;}
   if(a==='pedit'){const i=+k;if(i>0&&S.pond[i]===1&&!projOf('pond',i))openPEdit(i,false);return;}
   if(a==='ordacc'||a==='orddec'||a==='ordsend'){ordAct(a,k);return;}if(a==='tourreg'){tourReg();return;}
+  if(a==='zed'){openZed(false);return;}
   if(a==='pspo'){pspOpen=pspOpen===+k?-1:+k;renderPane();return;}
   if(a==='pspk'){const [pi,t]=k.split(':'),i=+pi;pfEnsure();let arr=S.pSp[i].slice();const un=FK.filter(x=>isUnlocked(FISH[x].unlock)&&!FISH[x].cr);
     if(t==='*')arr=[];else{arr=arr.includes(t)?arr.filter(x=>x!==t):arr.concat(t);if(arr.length>=un.length)arr=[];}pspSet(i,arr);save();renderPane();return;}
@@ -3093,6 +3160,7 @@ const G3=(function(){
     c.fillStyle='#c9d9c0';c.fillRect(0,0,W,H);
     const g=c.createLinearGradient(0,Z(MAP.z0),0,Z(MAP.z1));g.addColorStop(0,'#9cc96a');g.addColorStop(1,'#82b65a');c.fillStyle=g;c.fillRect(X(MAP.x0),Z(MAP.z0),X(MAP.x1)-X(MAP.x0),Z(MAP.z1)-Z(MAP.z0));
     ZONES.forEach(zn=>{c.fillStyle=zn.c+'22';c.fillRect(X(zn.x0),Z(zn.z0),X(zn.x1)-X(zn.x0),Z(zn.z1)-Z(zn.z0));});
+    if(S.zone)LOTS.forEach(l=>{const free=!l.fx||(l.fx==='rumah'&&S.rumah&&S.rumah[l.key]),z=free?S.zone[l.id]:'';const col=!free?(l.fx==='rumah'?'#c9b8a0':'#b9b2a6'):z==='u'?'#e8cf98':z==='h'?(S.green&&S.green[l.id]?'#3f8a2c':'#6bb04a'):null;if(!col)return;c.fillStyle=col;c.fillRect(X(l.x-4.6),Z(l.z-4.6),9.2*k,9.2*k);});
     c.fillStyle='rgba(170,210,110,.9)';for(let z=MAP.z0+3;z<-16;z+=4)c.fillRect(X(MAP.x0),Z(z),X(MAP.x1)-X(MAP.x0),Math.max(1,1.6*k));
     c.fillStyle='#5aa8d0';c.fillRect(X(MAP.x0),Z(MAP.z0),X(MAP.x1)-X(MAP.x0),Math.max(2,2.2*k));
     c.fillStyle='#d8c08c';c.fillRect(X(MAP.x0),Z(15.7),X(MAP.x1)-X(MAP.x0),Z(19.9)-Z(15.7));c.fillRect(X(-1.2),Z(7),X(1.2)-X(-1.2),Z(16)-Z(7));
@@ -3425,9 +3493,9 @@ const G3=(function(){
     const aw=mesh(new THREE.BoxGeometry(5.8,0.1,1.9),M(roof),0,2.5,2.95,g);aw.rotation.x=0.2;aw.userData.seng=1;
     [-1.7,1.7].forEach(px=>{mesh(new THREE.CylinderGeometry(0.18,0.13,0.32,8),M(0xb5532f),px,0.38,3.35,g);const b=mesh(new THREE.IcosahedronGeometry(0.3,0),M([0x4c8e3a,0x5fa045][px>0?1:0]),px,0.72,3.35,g);b.castShadow=false;
       [0,1,2].forEach(j=>{const f=new THREE.Mesh(new THREE.SphereGeometry(0.06,5,4),M([0xf3a6c4,0xffd34d,0xe8503a][j]));f.position.set(px+(j-1)*0.16,0.92,3.35+(j%2?0.12:-0.1));g.add(f);});});
-    scene.add(g);}
-  house(70,26,Math.PI,0xf0e6cf,0xb5532f);house(52,39,Math.PI+0.2,0xdfe7d0,0xa4472a);house(46,27,Math.PI,0xf2e4c4,0xb85f33);house(-14,26,Math.PI,0xe9dcc0,0xa9502e);house(18,27,Math.PI,0xe7efe1,0xb5532f);house(58,25,Math.PI-0.2,0xf3dfd2,0x9c4426);
-  (function(){const g=new THREE.Group();g.position.set(-2,0,27);g.rotation.y=Math.PI;HOUSES.push(g);
+    scene.add(g);return g;}
+  const HLOT={};[['1,0',0xe9dcc0,0xa9502e,0],['4,0',0xe7efe1,0xb5532f,0],['8,0',0xf3dfd2,0x9c4426,-0.2],['7,1',0xdfe7d0,0xa4472a,0.2],['9,1',0xf0e6cf,0xb5532f,0]].forEach(([k,w,r,ry])=>{const l=LOTS.find(x=>x.key===k);HLOT[k]=house(l.x,l.z,Math.PI+ry,w,r);});
+  (function(){const g=new THREE.Group();g.position.set(0,0,27);g.rotation.y=Math.PI;HOUSES.push(g);
     mesh(new THREE.BoxGeometry(6,3,6),M(0xf4f1e6),0,1.5,0,g);
     [-2,0,2].forEach(x=>mesh(new THREE.BoxGeometry(0.9,1.3,0.08),M(0x9fd0e0),x,1.7,3.03,g));[-1,1].forEach(sx=>[-1.6,1.6].forEach(z=>mesh(new THREE.BoxGeometry(0.08,1.3,0.9),M(0x9fd0e0),sx*3.03,1.7,z,g)));const roof=mesh(new THREE.ConeGeometry(4.8,1.8,4),M(0x2f7a54),0,3.9,0,g);roof.rotation.y=Math.PI/4;
     mesh(new THREE.SphereGeometry(1.2,12,8,0,Math.PI*2,0,Math.PI/2),M(0x2f7a54),0,4.7,0,g);mesh(new THREE.CylinderGeometry(0.05,0.05,0.8,5),M(0xd8b24a),0,6.2,0,g);
@@ -3670,7 +3738,7 @@ const G3=(function(){
     mesh(new THREE.BoxGeometry(4.4,0.6,0.1),signMats(0x1f6f5f,signTex('AKUARIUM BALAI DESA','#1f6f5f','#fff4d6',768,110,60)),0,2.75,2.3,g);
     const big=new THREE.Group();g.add(big);for(let j=0;j<3;j++){const fm=FISHM.mat(0xff8a3a,false);fm.emissiveMap=fm.map;fm.emissive.setHex(0xff8a3a).multiplyScalar(0.55);const f=new THREE.Mesh(FISHM.hi,fm);f.scale.setScalar(0.95);f.rotation.y=(j%2?-1:1)*Math.PI/2;f.position.set(-1.4+j*1.4,1.15+(j%2)*0.3,2.4);big.add(f);}
     g.userData.big=big;scene.add(g);return g;})();
-  FACG.surya=(function(){const g=new THREE.Group();g.position.set(66,0,40);const al=M(0xb8bcc2),sol=new THREE.MeshLambertMaterial({map:dtex('solar')});
+  FACG.surya=(function(){const g=new THREE.Group();g.position.set(70,0,47);const al=M(0xb8bcc2),sol=new THREE.MeshLambertMaterial({map:dtex('solar')});
     for(let i=0;i<3;i++)for(let j=0;j<2;j++){const p=new THREE.Group();p.position.set(-3+i*3,0,-1.2+j*2.6);g.add(p);const pn=new THREE.Group();pn.position.y=1.15;pn.rotation.x=0.45;p.add(pn);
       q(new THREE.BoxGeometry(2.7,0.07,1.7),al,0,0,0,pn,1);q(new THREE.BoxGeometry(2.6,0.02,1.6),[al,al,sol,al,al,al],0,0.045,0,pn);
       [[-1.1,-0.55,0.75],[1.1,-0.55,0.75],[-1.1,0.55,1.45],[1.1,0.55,1.45]].forEach(([x,z,h])=>q(new THREE.CylinderGeometry(0.04,0.04,h,5),al,x,h/2,z,p,1));
@@ -3779,7 +3847,7 @@ const G3=(function(){
     for(let j=0;j<4;j++){const p=mesh(new THREE.CylinderGeometry(0.08,0.1,1.6+rnd(),5),black,(rnd()-0.5)*sp*0.8,0.7,(rnd()-0.5)*2.4,g);p.rotation.z=(rnd()-0.5)*0.9;}
     g.visible=false;scene.add(g);RUIN[k]=g;});
   const scafG=new THREE.Group();scene.add(scafG);
-  const SCPOS={akuarium:[32,25.5],surya:[66,40],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3],lampu:[-2,9],aerator:[-5,2],aerator2:[14,2],saung:[-4,-11],joran:[-6.5,11.3]};
+  const SCPOS={akuarium:[32,25.5],surya:[70,47],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3],lampu:[-2,9],aerator:[-5,2],aerator2:[14,2],saung:[-4,-11],joran:[-6.5,11.3]};
   const scafMat=M(0xc9a36a),scafSign=signTex('SEDANG DIBANGUN','#e3a21a','#2a2116',512,96,44);
   function syncScaffold(){while(scafG.children.length)scafG.remove(scafG.children[0]);
     (S.proj||[]).forEach(p=>{let x,z,sz=3.2;if(p.kind==='pond'){const q=PONDS[+p.k];x=q.x;z=q.z;sz=q.rx;}else{const b=p.kind==='move'?[SLOT[p.to].x,SLOT[p.to].z]:BPOS[p.k]||SCPOS[p.k]||(FACG[p.k]&&[FACG[p.k].position.x,FACG[p.k].position.z]);if(!b)return;[x,z]=b;sz=BIGB[p.k]?6.5:3.6;}
@@ -3827,7 +3895,7 @@ const G3=(function(){
   const pTagV=[],pLblV=[];PONDS.forEach((p,i)=>addTag(pTagV[i]=new V3(p.x,1.3,p.z),()=>S.pond[i]===2?'Berlumpur, perlu dikeruk':S.pond[i]!==0?'':S.buried[i]?'Tertimbun longsor':i===0?'Bekas kolam utama':i===1?'Lahan calon kolam kedua':S.petak>=p.petak?'Lahan kolam ke-'+(i+1):''));
   PETAK.forEach((pt,k)=>{if(pt)addTag(new V3((pt.x0+pt.x1)/2,3,11.6),()=>S.petak<k&&k===S.petak+1&&S.unlocked.petak?'Dijual: '+pt.n:'');});
   const LPOS={},LBK=['warung','saung','toko','resto','hotel','parkir','gudang','hatchery','bioflok','akuarium','surya','wahana','kafe','aula','mushola','menara','armada','studio','filter'];
-  const LFIX={saung:[-4,-11],parkir:[-52,31],surya:[66,40],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3]};
+  const LFIX={saung:[-4,-11],parkir:[-52,31],surya:[70,47],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3]};
   function addLbl(pos,fn,cls){const el=document.createElement('div');el.className='fl lbl'+(cls?' '+cls:'');el.hidden=true;floatsEl.appendChild(el);TAGS.push({el,pos,fn,txt:''});}
   LBK.forEach(k=>{const b=LFIX[k]||BPOS[k];if(!b)return;const big=BIGB[k]||k==='menara';LPOS[k]=new V3(b[0],big?(k==='hotel'?9:7):k==='parkir'?1.4:k==='saung'?4.2:4.4,b[1]);
     addLbl(LPOS[k],()=>showLbl&&(exists(k)||projOf('build',k)||projOf('up',k))?bLabel(k):'');});
@@ -3985,8 +4053,27 @@ const G3=(function(){
       if(popH&&((h.pond!=null&&h.pond===popH.pond)||(h.k&&h.k===popH.k))){popClose();return;}popOpen(h,e.clientX,e.clientY);});}
   function syncPlace(){MOV.forEach(k=>{const s=SLOT[slotOf(k)],G=FACG[k];if(G){G.position.x=s.x;G.position.z=s.z;G.rotation.y=s.r;}
       if(BPOS[k]){BPOS[k][0]=s.x;BPOS[k][1]=s.z;}if(RUIN[k])RUIN[k].position.set(s.x,0,s.z);if(TAGP[k]){TAGP[k].x=s.x;TAGP[k].z=s.z;}if(LPOS[k]){LPOS[k].x=s.x;LPOS[k].z=s.z;}});}
+  // kavling: garis grid, warna zona, pohon & taman
+  const zoneG=new THREE.Group();scene.add(zoneG);const ZT={};
+  {const pts=[];LOTS.forEach(l=>{const h=4.75,x0=l.x-h,x1=l.x+h,z0=l.z-h,z1=l.z+h;pts.push(x0,0.05,z0,x1,0.05,z0,x1,0.05,z0,x1,0.05,z1,x1,0.05,z1,x0,0.05,z1,x0,0.05,z1,x0,0.05,z0);});
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));zoneG.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.35})));}
+  const zuMat=new THREE.MeshLambertMaterial({color:0xd8c493,transparent:true,opacity:0.45,depthWrite:false}),zhMat=new THREE.MeshLambertMaterial({color:0x4f9a34,transparent:true,opacity:0.6,depthWrite:false}),zpGeo=new THREE.PlaneGeometry(9.3,9.3);
+  const trkM=M(0x7a5634),crM=[M(0x3f8a34),M(0x56a040),M(0x2f7a2c)],flM=[M(0xf3a6c4),M(0xffd34d),M(0xe8503a),M(0xffffff)],pathM=M(0xd9c79c),benchM=M(0x8a5a32);
+  function greenDeco(l,lv){const g=new THREE.Group();g.position.set(l.x,0,l.z);
+    const tr=(x,z,s)=>{mesh(new THREE.CylinderGeometry(0.16*s,0.22*s,1.6*s,6),trkM,x,0.8*s,z,g);const c=mesh(new THREE.IcosahedronGeometry(1.3*s,0),crM[Math.abs(Math.round(x*3+z))%3],x,2.2*s,z,g);c.scale.y=0.9;};
+    [[-3,-3,1.1],[3.2,-2.6,0.95],[-2.6,3.1,1],[3.1,3.2,1.15]].slice(0,lv>=2?4:3).forEach(([x,z,s])=>tr(x,z,s));
+    if(lv>=2){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.4,9),pathM);p.rotation.x=-Math.PI/2;p.position.set(0,0.06,0);g.add(p);
+      for(let j=0;j<14;j++){const a=j/14*6.28,r=1.9+0.3*(j%2);mesh(new THREE.SphereGeometry(0.22,6,5),flM[j%4],Math.cos(a)*r*0.9,0.2,Math.sin(a)*r,g).castShadow=false;}
+      [-1.6,1.6].forEach(x=>{mesh(new THREE.BoxGeometry(0.5,0.08,1.6),benchM,x,0.45,0,g);[-0.6,0.6].forEach(z=>mesh(new THREE.BoxGeometry(0.4,0.45,0.08),benchM,x,0.22,z,g));});}
+    else for(let j=0;j<5;j++)mesh(new THREE.IcosahedronGeometry(0.45,0),crM[j%3],(j-2)*1.5,0.3,0.5*(j%2),g);
+    zoneG.add(g);return g;}
+  api.zoneSync=function(){if(!S.zone)zoneInit();LOTS.forEach(l=>{const t=ZT[l.key]||(ZT[l.key]={});const id=l.id,free=!l.fx||(l.fx==='rumah'&&S.rumah[l.key]),z=free?S.zone[id]||'':'',lv=z==='h'?S.green[id]||0:-1;
+      if(HLOT[l.key])HLOT[l.key].visible=!S.rumah[l.key];
+      if(!t.p){t.p=new THREE.Mesh(zpGeo,zuMat);t.p.rotation.x=-Math.PI/2;t.p.position.set(l.x,0.035,l.z);t.p.receiveShadow=true;zoneG.add(t.p);}
+      t.p.visible=z==='u'||z==='h';t.p.material=z==='h'?zhMat:zuMat;
+      if(t.lv!==lv){if(t.d){zoneG.remove(t.d);t.d=null;}t.lv=lv;if(lv>0)t.d=greenDeco(l,lv);}});};
   api.syncBuilt=function(){
-    syncPlace();syncMarks();
+    syncPlace();syncMarks();api.zoneSync();
     FACG.warung.visible=!!S.built.warung;FACG.saung.visible=!!S.built.saung;
     FACG.parkir.lots.forEach((l,j)=>l.visible=S.up.parkir>j);{const u=FACG.parkir.lots[0].userData,kmp=(S.up.parkir||0)<2;u.A.visible=!kmp;u.D.visible=kmp;}api.parkSign();
     const tl=S.up.toko;FACG.toko.visible=tl>0;FACG.toko.userData.lv.forEach((s,j)=>s.visible=tl>j);FACG.toko.userData.mod.visible=tl>=3;FACG.toko.userData.kmp.visible=tl<3;
@@ -4173,8 +4260,9 @@ const nightEl=$('#night');
 function frame(now){
   const dt=Math.min(100,now-last);last=now;
   if(mgOpen){if(rf)rfTick(dt);else mgTick(dt);}
-  if(running&&!picking&&!dlg&&nightT<=0.05&&S.tut&&S.tut.on)tutFrame();
-  if(running&&speed>0&&!dlg&&!nego&&!picking&&!mgOpen&&!S.lost&&nightT<=0.05&&!(S.won&&!S.seenWin)&&!(S.tut&&S.tut.wait)){
+  if(running&&!picking&&!dlg&&!zedOpen&&!inTitle&&nightT<=0.05&&!mgOpen){if(!S.zone)zoneInit();if(S.zoneDone===false)openZed(true);}
+  if(running&&!picking&&!dlg&&!zedOpen&&nightT<=0.05&&S.tut&&S.tut.on)tutFrame();
+  if(running&&speed>0&&!dlg&&!nego&&!picking&&!mgOpen&&!zedOpen&&!S.lost&&nightT<=0.05&&!(S.won&&!S.seenWin)&&!(S.tut&&S.tut.wait)){
     acc+=dt;const hm=HOUR_MS/speed;let guard=0;
     while(acc>=hm&&guard<3){acc-=hm;try{hourTick();}catch(e){loopErr(e);}guard++;if(nightT>0||dlg){acc=0;break;}}
   }

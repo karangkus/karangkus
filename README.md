@@ -66,6 +66,15 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
   - Mode Belajar bisa dilewati kapan saja.
 - Tombol **📘 Panduan** di panel menu merangkum cara bermain: tujuan, ikan & bibit, air & pakan, harga, misi, mancing sendiri, dan kecepatan.
 
+## Rencana Zona & kavling
+- Lahan di seberang jalan (selatan kolam) dibagi menjadi 30 kavling berukuran 10 × 10 m dalam 3 baris: A (tepi jalan), B, dan C (belakang). Garis kavling terlihat di peta 3D dan minimap.
+- Di awal permainan baru muncul layar **Rencana Zona**. Pilih kavling lalu tentukan zonanya: **Usaha** (untuk bangunan), **Hijau** (khusus pohon dan taman), atau **Kosong**. Ada tombol "Pakai rancangan bawaan". Rencana awal gratis, dan waktu berhenti selama layar ini terbuka.
+- Bangunan usaha (warung, toko, resto, hotel, akuarium, taman bermain, kafe, aula, mushola, dll.) hanya bisa didirikan di kavling zona Usaha atau di lahan fasilitas di sekitar kolam. Zona kolam tetap di jalur tengah dan kolam tetap sejajar.
+- Zona Hijau bisa ditanami **pohon peneduh** atau dijadikan **taman bunga dan bangku**. Setiap kavling hijau menambah pengunjung (sampai +20%) dan kepuasan. Hotel, rumah makan, kafe, dan taman bermain yang dekat taman mendapat bonus lokasi.
+- Lima kavling masih ditempati rumah warga. Rumah ini bisa dibeli (ganti untung) supaya lahannya bisa kamu pakai. Masjid desa dan lahan panel surya tetap.
+- Rencana bisa diubah kapan saja di Upgrade › Rencana zona, dengan biaya izin per kavling. Kavling yang sudah ada bangunannya tetap zona Usaha.
+- Save lama otomatis mendapat rancangan bawaan.
+
 ## Area parkir & tarif parkir
 
 Semua parkir dikumpulkan di **kiri bawah peta**, agak jauh dari gerbang utama. Pengunjung yang membawa kendaraan berjalan kaki lewat trotoar, lalu menyeberang lewat zebra cross di depan gerbang.
