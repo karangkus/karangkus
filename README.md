@@ -163,6 +163,18 @@ Di Normal dan Sulit kamu **kalah** jika kas minus 3 hari berturut-turut (bangkru
 - **Polikultur**: setiap jenis tambahan yang punya minimal 20 ekor menambah pengunjung 5%. Hati-hati, gabus dan bawal memangsa bibit jenis lain.
 - Patin, gabus, dan belida bisa memutus senar pemancing. Alat dari Toko Pancing level tinggi dan sewa joran mengurangi senar putus.
 
+## Stok ikan per kolam & jenis khusus
+- Setiap kolam punya stok ikannya sendiri. Kartu kolam di Kelola › Kolam menampilkan isi kolam (misalnya "Nila 135 · Ikan Mas 37") dan jumlahnya dibanding kapasitas.
+- Tombol "Jenis ikan" di kartu kolam mengatur jenis yang boleh ada di kolam itu: "Campur semua" (bawaan) atau satu/beberapa jenis tertentu, misalnya kolam kedua khusus ikan mas. Ikan yang tidak diizinkan langsung dipindah ke kolam lain yang cocok.
+- Bibit, restock, dan pesanan ikan dewasa hanya masuk ke kolam yang mengizinkan jenisnya, disebar sesuai ruang kosong. Kalau belum ada kolam untuk jenis itu, bibit masuk ke kolam campur dan muncul peringatan.
+- Pemancing menangkap ikan dari kolam tempat mereka duduk. Kolam khusus ikan mas berarti pemancing di kolam itu mendapat ikan mas.
+- Ikan 3D di tiap kolam mengikuti isi kolam tersebut.
+
+## Restock komposisi
+- Di Usaha › SOP karyawan, pilihan "Restock bibit otomatis" kini punya opsi **Komposisi campuran**. Atur porsi tiap jenis dengan slider (misalnya Nila 50%, Ikan Mas 30%, Gurame 20%).
+- Saat isi kolam di bawah 60%, penjaga menebar jenis yang paling jauh di bawah targetnya, asalkan masih ada ruang di kolam yang mengizinkan jenis itu. Panel menampilkan jenis yang akan ditebar berikutnya dan porsi saat ini.
+- Pilihan satu jenis seperti sebelumnya tetap tersedia.
+
 ## Kolam harian dan galatama
 Setiap kolam bisa diatur di tab Usaha (terbuka lewat misi Kolam Favorit).
 - **Harian**: ikan yang dipancing dibawa pulang.
@@ -177,7 +189,7 @@ Setiap kolam bisa diatur di tab Usaha (terbuka lewat misi Kolam Favorit).
 - **Bak Pemijahan**: pasangkan dua induk dewasa. Dalam 3–4 hari lahir bibit sebanyak 3 kali paket bibit, gratis. Peluang 25% jadi **Bibit Super** yang tumbuh 25% lebih cepat. Kalau kolam penuh, sisanya dijual ke pembudidaya.
 - **Gudang Racik Pakan**: beli dedak, daun singkong, dan maggot dari warga. Racik 10 kg pakan jauh lebih murah dari pelet toko, atau buat **Umpan Spesial** yang dijual di toko (strike +20%) dan menaikkan peluang babon.
 - **Pasok rumah makan dari kolam**: pendapatan rumah makan +40% (tamu umum +30%) tapi stok ikan berkurang. Kontrak **katering hajatan** datang sebagai kejadian.
-- **Karyawan dan SOP**: atur batas pakan, batas kuras, restock bibit otomatis, tabur dolomit otomatis, dan patroli malam Mang Ujang (mencegah maling dan pemancing curang).
+- **Karyawan dan SOP**: atur batas pakan, batas kuras, restock bibit otomatis (satu jenis atau komposisi campuran), tabur dolomit otomatis, dan patroli malam Mang Ujang (mencegah maling dan pemancing curang).
 - **Kartu member**: 30% pemancing jadi member (bayar 90%, lebih puas), pengunjung +10%, reputasi turun lebih pelan. Kang Dedi kadang membawa rombongan member.
 - **Panel Surya (PLTS)**: tagihan listrik aerator, lampu, bioflok, dan hotel turun 60%.
 - **Kolam Bioflok**: air keruh 40% lebih lambat, pH lebih stabil, dan pupuk organik dijual ke petani setiap hari.
