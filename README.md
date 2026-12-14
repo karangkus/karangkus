@@ -131,7 +131,7 @@ Ikan babon memberi 4 kesempatan lempar. Lemparan harian memberi 2. Joran dari to
 - **Pakan otomatis grosir.** Saat stok di bawah batas SOP, Mang Ujang tetap meracik dulu bila bahan cukup; kalau tidak, ia membeli paket terbesar yang muat di gudang dan terjangkau (sisakan kas Rp 300 rb), sehingga ikut menikmati diskon grosir.
 - **Kartu Prioritas hari ini** di kiri layar menampilkan 3 hal paling mendesak: oksigen atau amonia kolam, air keruh, pakan menipis, pH asam, stok ikan tipis, bangunan rusak, karyawan mogok/kelelahan, pesanan jatuh tempo, tantangan hampir habis, atau kas kurang untuk setoran desa besok. Ketuk untuk langsung membuka panel yang tepat. Di HP hanya prioritas teratas yang ditampilkan.
 - **Tokohmu bisa berinteraksi.** Saat tokoh (mode kamera Ikuti) mendekati sesuatu, muncul tombol aksi (atau tekan **E**):
-  - ♻️ **Pungut sampah**: setiap pagi muncul sampah di sekitar kolam dan jalan. Sampah menurunkan kepuasan pemancing; yang tersisa semalaman menurunkan reputasi. Penjaga ikut memungut sebagian. Memungut sendiri memberi XP dan hubungan desa.
+  - ♻️ **Pungut sampah**: setiap pagi muncul sampah di sekitar kolam dan jalan. Sampah menurunkan kepuasan pemancing; yang tersisa semalaman menurunkan reputasi. Paling banyak 8 tumpukan; program desa sungai bersih mengurangi sampah baru (tong pilah −40%, bank sampah −65% dan ikut memungut 2 per malam). Penjaga memungut sampah sedikit demi sedikit di jam kerja dan hampir semuanya tiap malam, jadi kolam yang punya penjaga tidak kehilangan reputasi karena sampah; tanpa penjaga kamu perlu memungut sendiri. Memungut sendiri memberi XP dan hubungan desa.
   - 👋 **Sapa pemancing** yang sedang duduk: kepuasannya naik.
   - 🌾 **Tabur pakan** di tepi kolam (2 kg, sekali per kolam per hari): pemancing di kolam itu lebih sering strike sampai sore.
   - 💬 **Ngobrol dengan Pak Darsa** (berdiri di seberang gerbang): kabar musyawarah, hubungan desa, dan saran; ngobrol pertama tiap hari menambah hubungan desa. **Ngobrol dengan Bu Siti** di warung: gorengan untuk karyawan (semangat +3) dan tips.
@@ -401,3 +401,7 @@ Syarat misi akhir berupa daftar yang terlihat di tab Misi, lengkap dengan centan
   - Setelah PLTS dibangun, sawah desa memakai pipa irigasi, sprinkler, sensor bertenaga surya, dan drone penyemprot yang terbang di atas sawah.
 - **Proyek warisan desa** (mulai hari 35 dengan reputasi ≥ 3,5 atau setelah tamat): jembatan gantung lintas sungai, balai pelatihan, pustu, cabang kolam di desa tetangga, lalu Tugu Warisan Sukamaju sebagai penutup kisah. Setiap proyek memberi efek tetap (tamu, hubungan desa, kesehatan karyawan, penghasilan harian) dan tampil di peta 3D.
 - **Pengaturan (⚙️ Atur)**: mode grafik rendah untuk HP lemah (resolusi dan bayangan dikurangi, 30 fps), musik gamelan prosedural (slendro siang, pelog malam) dengan pengatur volume, pilihan gaya potret, serta ekspor/impor simpanan lewat berkas JSON atau kode salin-tempel untuk pindah perangkat.
+
+## Uji otomatis
+
+Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).

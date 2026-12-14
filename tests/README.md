@@ -1,0 +1,39 @@
+# Uji regresi
+
+Uji otomatis memakai Playwright (Chromium tanpa layar) terhadap `index.html`.
+
+## Menjalankan
+
+```bash
+bash tests/run.sh          # semua uji UI, desktop + HP (±5 menit)
+bash tests/run.sh --sim    # + simulasi ekonomi & sampah (±10 menit tambahan)
+bash tests/run.sh hud chibi  # hanya uji tertentu
+```
+
+Prasyarat: Node 18+, paket `playwright` dengan Chromium (`npm i -g playwright && npx playwright install chromium`).
+`build.sh` otomatis memasang `three@0.128.0` di `tests/node_modules` (dipakai sebagai pengganti CDN saat uji).
+
+Setiap uji gagal kalau ada error JavaScript di halaman (`ERRS` tidak kosong) atau penanda lulusnya tidak muncul.
+Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
+
+## Isi
+
+| Berkas | Yang diuji |
+|---|---|
+| `ui/hud.js` | HUD utama, dok menu, panel di layar HP |
+| `ui/dialog-popup.js` | dialog cerita/kejadian, pilihan, popup bangunan |
+| `ui/chibi.js` | karakter chibi 3D dan potret |
+| `ui/panel-kunci.js` | panel Kelola/Usaha/Bangun, chip, item terkunci |
+| `ui/bangun-proyek.js` | penempatan bangunan, proyek pembangunan, pergantian hari |
+| `ui/label-tips.js` | tips, label di peta 3D |
+| `ui/profil-simpan.js` | akun pemain, simpan & lanjutkan setelah muat ulang |
+| `ui/pakan-rekrut-desa.js` | pakan grosir, rekrut internal/eksternal, musyawarah desa, kartu Prioritas |
+| `ui/interaksi-sawah.js` | interaksi tokoh (sapa, pungut sampah, tabur pakan, ngobrol), panen sawah, rute pemancing tidak menembus bangunan |
+| `ui/warisan-pengaturan.js` | proyek warisan, ekspor/impor simpanan, grafik rendah, musik |
+| `sim/ekonomi.js` | 30 hari otomatis per tingkat kesulitan (bot memakai SOP dan memilih opsi pertama di setiap kejadian); lulus bila Santai & Normal tidak kalah, semua tingkat untung, dan reputasi Santai tetap ≥ 1,5. Angka penghasilan per hari dicetak untuk penyetelan. |
+| `sim/sampah.js` | ±19 hari dengan dan tanpa penjaga; lulus bila rata-rata tumpukan sampah di jam buka ≤ 1,5 saat ada penjaga dan tidak pernah melewati batas |
+
+Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria lulusnya dibuat cukup longgar agar tidak gagal karena kebetulan.
+| `ui/_view.js` | alat bantu tangkapan layar kamera bebas (bukan uji) |
+
+`build.sh` membuat varian `index.html` dengan kait debug (`window.__dbg`, `window.__G3`) di `tests/.build/`; berkas asli tidak diubah.

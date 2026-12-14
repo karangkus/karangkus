@@ -1,0 +1,7 @@
+{
+  "name": "kolam-pancing-tests",
+  "private": true,
+  "description": "Uji regresi Playwright untuk index.html (lihat tests/README.md)",
+  "scripts": { "test": "bash run.sh", "test:sim": "bash run.sh --sim" },
+  "dependencies": { "three": "0.128.0" }
+}

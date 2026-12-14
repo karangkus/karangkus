@@ -1922,7 +1922,7 @@ function hourTick(){
   const env=(pqAvg('o')<3?0.6:pqAvg('o')<4.5?0.85:1)*(pqAvg('n')>1.5?0.85:1)*(water<40?0.6:1)*(S.ph<6.5?0.8:1)*(S.ev.kemarau>0?1.15:1)*(1+0.3*(a0?S.fish.mujair/a0:0));
   [...V].forEach(v=>{
     const p=clamp(adults()/(cap*0.55),0.03,0.7)*env*(v.rod?1.15:1)*(1+0.08*(v.gear||0))*(v.umpan?1.2:1)*(S.today.fedP&&SPOTS.length&&S.today.fedP[SPOTS[v.spot%SPOTS.length].pi]&&S.hour<17?1.2:1);
-    if(S.trash&&S.trash.length)v.sat-=0.002*Math.min(10,S.trash.length);
+    if(S.trash&&S.trash.length)v.sat-=0.001*Math.min(8,S.trash.length);
     if(v.seated&&rnd()<p){const sp=SPOTS.length?SPOTS[v.spot%SPOTS.length]:null,pi=sp?sp.pi:null,t=pi!=null?pickFishAt(pi,night):pickFish(night);if(t){const f=FISH[t];
       if(rnd()<Math.max(0,f.brk-0.07*(v.gear||0)-(v.rod?0.04:0))){v.sat-=0.04;G3.lineFx(v);}
       else{if(!v.gal&&!f.cr){S.fish[t]--;if(pi!=null&&S.pf[pi][t]>0)S.pf[pi][t]--;}v.caught++;v.sat+=f.joy*(S.lombaToday?1.15:1)*(v.gal?1.2:1);S.stats.caught++;S.stats.caughtBy[t]++;S.today.caught++;
@@ -1951,6 +1951,7 @@ function hourTick(){
       const rk=so.restock==='mix'?mixPick():so.restock;if(rk&&FISH[rk]&&isUnlocked(FISH[rk].unlock)&&adults()+bibit()+FISH[rk].batch<=capacity()*0.6&&S.money>=bibitCost(rk)*3)doBibit(rk,true);
     }
   }
+  if(S.trash&&S.trash.length&&S.hour>=7&&S.hour<=17&&rnd()<Math.min(1,penjagaCover()*1.3)){S.trash.shift();G3.trashSync();}
   chHour();
   S.hour++;
   checkContract('hour');
@@ -2313,9 +2314,11 @@ function sawahDay(){const sw=SW();sw.c++;if(sw.c>=24){sw.c=0;if(sw.on){const m=s
 function doSawah(k){const sw=SW();if(k==='on'&&!sw.on){if(!spend(sawahCost(),'lain'))return;sw.on=true;const D=DS();D.rel=clamp(D.rel+4,0,100);addLog('Kamu bergabung dalam kemitraan sawah warga. Bagi hasil tiap panen.','good');}
   else if(k==='mina'&&sw.on&&!sw.mina&&sawahPh(sw.c)<=1){if(!spend(minaCost(),'bibit'))return;sw.mina=true;addLog('Bibit lele dan nila ditebar di sawah (mina padi). Ikan memakan hama, panen +10% dan ada hasil ikan.','good');}
   save();renderPane();}
-function trashDay(){if(!S.trash)S.trash=[];let k=S.trash.length;if(k){const pc=Math.min(k,Math.round(k*penjagaCover()*0.6));if(pc){S.trash.splice(0,pc);addLog('Penjaga memungut '+pc+' sampah di sekitar kolam.','');}
-    const rem=S.trash.length;if(rem){S.rep=clamp(S.rep-0.008*rem,0,5);addLog(rem+' sampah dibiarkan semalaman. Pemancing mengeluh (reputasi turun sedikit).','bad');}}
-  const n=Math.min(12-S.trash.length,2+Math.floor(Math.min(6,spotCount()/12)));if(n>0)S.trash.push(...G3.trashSpawn(n));G3.trashSync();}
+const TRASH_CAP=8;
+function trashLv(){const D=S.desa||{};return (D.lv&&D.lv.sampah)||(D.done&&D.done.sampah?1:0);}
+function trashDay(){if(!S.trash)S.trash=[];const sl=trashLv();let k=S.trash.length;if(k){const cv=penjagaCover(),pc=Math.min(k,(cv>0?Math.ceil(k*Math.min(1,0.3+cv*0.9)):0)+(sl>=2?2:0));if(pc){S.trash.splice(0,pc);addLog((cv>0?'Penjaga':'Petugas bank sampah')+' memungut '+pc+' sampah di sekitar kolam.','');}
+    const rem=S.trash.length;if(rem){S.rep=clamp(S.rep-Math.min(0.03,0.004*rem),0,5);addLog(rem+' sampah dibiarkan semalaman. Pemancing mengeluh (reputasi turun sedikit).','bad');}}
+  const n=Math.min(TRASH_CAP-S.trash.length,Math.round((1+Math.min(6,spotCount()/20))*[1,0.6,0.35][Math.min(2,sl)]));if(n>0)S.trash.push(...G3.trashSpawn(n));G3.trashSync();}
 const LEG={
   jembatan:{n:'Jembatan gantung Kali Cikalong',c:25000000,d:6,ic:'🌉',fx:'Warga seberang sungai bisa datang langsung: pengunjung +5%.'},
   balai:{n:'Balai pelatihan perikanan',c:35000000,d:8,ic:'🏫',fx:'Kandidat warga desa skill +1, hubungan desa +10.'},
