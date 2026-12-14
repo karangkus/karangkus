@@ -47,12 +47,29 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 ## Gaya diorama & desa yang ikut berkembang
 - Desa sekarang berdiri di atas "pulau" diorama: pinggirnya memperlihatkan potongan lapisan tanah, latarnya krem lembut (berubah jingga saat fajar/senja dan gelap saat malam).
 - Tepi pulau dipenuhi pohon kelapa, pisang, dan semak.
-- **Awal permainan bergaya kampung:** Warung Bu Siti dan Toko Pancing berupa pondok bambu beratap ijuk, parkir masih lapangan tanah berisi pikap pembawa drum biru dan motor, jalan setapak diterangi lampion batu.
-- **Makin maju, makin modern:** Toko Pancing level 3 ke atas berubah jadi bangunan tembok, parkir level 2 ke atas jadi aspal berisi mobil dan bus, lampion diganti lampu jalan setelah Lampu Malam dibeli.
+- **Awal permainan bergaya kampung:** Warung Bu Siti dan Toko Pancing berupa pondok bambu beratap ijuk, parkir masih lapangan tanah, jalan setapak diterangi lampion batu.
+- **Makin maju, makin modern:** Toko Pancing level 3 ke atas berubah jadi bangunan tembok, parkir level 2 ke atas jadi aspal, lampion diganti lampu jalan setelah Lampu Malam dibeli.
 - Setiap kolam punya dermaga bambu kecil lengkap dengan bangku plastik dan ember; pemancing duduk di bangku plastik warna-warni; kincir aerator memercikkan air.
 - Pohon pisang memakai model 3D asli bertekstur foto ("Banana Tree" oleh eliteforcevn di Sketchfab, lisensi CC BY 4.0, diambil dari contoh xeogl), ditanam berumpun di tepi pulau, dekat warung, toko, saung, dan gerbang.
 - Malam lebih terang: enam lampu sorot hangat (kolam 1–3, jalan masuk, warung, parkir), lampion batu ikut menyala sebelum Lampu Malam dibeli (cahayanya lebih redup), dan cahaya bulan kebiruan supaya area jauh tetap terlihat.
 - Versi uji untuk pemain lain: https://kolam-pancing-sukamaju.vercel.app (selalu memuat versi terbaru dari repo).
+
+## Area parkir & tarif parkir
+
+Semua parkir dikumpulkan di **kiri bawah peta**, agak jauh dari gerbang utama. Pengunjung yang membawa kendaraan berjalan kaki lewat trotoar, lalu menyeberang lewat zebra cross di depan gerbang.
+
+| Level | Isi |
+|---|---|
+| 1 | Lahan tanah dengan atap seng untuk motor dan satu baris mobil |
+| 2 | Seluruh area diaspal, dua baris mobil, parkir motor memanjang, pos jaga berpalang |
+| 3 | Jalur bus di sisi terjauh. Bus diparkir sejajar berderet, dan bus wisata datang membawa rombongan |
+
+**Tarif parkir diatur sendiri** di Kelola → Harga. Tarif berlaku sekali bayar seharian. Patokannya Motor Rp 2.000, Mobil Rp 5.000, dan Bus Rp 20.000. Pemasukannya tercatat sebagai baris **Parkir** di Keuangan, dan papan tarif di pintu parkir ikut berubah.
+
+- Sampai sekitar 1,2× patokan, pengunjung tidak keberatan.
+- Lebih dari 1,5× patokan, banyak yang memilih parkir liar di pinggir jalan. Pemasukan hilang dan pengunjung kesal. Bus wisata bahkan bisa batal mampir.
+- Parkir gratis sedikit menaikkan kepuasan pengunjung.
+- Jumlah motor, mobil dan bus di parkiran mengikuti pengunjung yang sedang ada.
 
 ## Mode mancing nyata
 

@@ -901,8 +901,8 @@ const UP={
     lv:['Warung nasi Bu Siti','Bakar ikan hasil pancingan','Lesehan dua lantai'],
     desc:l=>'Pemancing makan '+fmtS(RESTO_PRICE[l])+' per porsi dan lebih senang. Tamu umum ±'+fmtS(RESTO_WALK[l])+' per hari.'+(l>=2?' Harga wajar tiket +Rp 1.000.':'')},
   parkir:{name:'Lapangan Parkir',unlock:'parkir',cost:[1500000,3500000,7000000],upkeep:[0,0,25000,50000],need:[0,1,2],
-    lv:['Lahan parkir kecil','Lapangan parkir timur','Parkir bus wisata'],
-    desc:l=>(l===1?'+8 tempat mancing di kolam utama. ':'')+'Pengunjung +'+[0,20,35,50][l]+'%.'},
+    lv:['Parkir motor & mobil (tanah)','Parkir aspal luas + pos jaga','Jalur parkir bus wisata'],
+    desc:l=>(l===1?'+8 tempat mancing di kolam utama. Tarif parkir jadi pemasukan. ':'')+(l===3?'Bus wisata datang membawa rombongan. ':'')+'Pengunjung +'+[0,20,35,50][l]+'%.'},
   hotel:{name:'Hotel',unlock:'hotel',cost:[5000000,10000000,20000000],upkeep:[0,80000,180000,350000],
     lv:['Penginapan 4 kamar','Hotel 10 kamar','Resort 20 kamar + kolam renang'],
     desc:l=>HOTEL_ROOMS[l]+' kamar, '+fmtS(HOTEL_RATE[l])+' per malam. Tamu ikut mancing esok pagi. Pengunjung +'+(l*8)+'%.'},
@@ -950,7 +950,7 @@ const SLOT={
   I:{x:8,z:25,r:0,L:1,n:'Seberang jalan, dekat gerbang'},J:{x:26,z:24.5,r:PI,L:1,n:'Seberang jalan, depan parkir'},
   K:{x:-21.5,z:25.5,r:PI,L:1,n:'Seberang jalan barat'},M:{x:21,z:-9.5,r:0,L:0,n:'Belakang kolam timur'},
   N:{x:-2.5,z:26,r:PI,L:1,n:'Tepat di seberang gerbang'},O:{x:-5,z:35,r:PI,L:1,n:'Kebun belakang kampung'},
-  Q:{x:12,z:35,r:PI,L:1,n:'Kebun belakang kampung timur'},T:{x:-38,z:35,r:PI,L:1,n:'Ujung kampung barat'},
+  Q:{x:12,z:35,r:PI,L:1,n:'Kebun belakang kampung timur'},T:{x:24,z:42,r:PI,L:1,n:'Kebun selatan'},
   U:{x:38,z:36,r:PI,L:1,n:'Ujung kampung timur'},V:{x:30,z:-10.5,r:0,L:0,n:'Belakang lahan timur'},
   W:{x:40,z:-10.5,r:0,L:0,n:'Pojok lahan timur'},X:{x:-46,z:-10.5,r:0,L:0,n:'Pojok lahan barat'},
   Y:{x:44,z:9,r:0,L:0,n:'Pinggir jalan timur'},Z:{x:-44,z:9,r:0,L:0,n:'Pinggir jalan barat'}};
@@ -958,11 +958,11 @@ const SLOT={
 const MAP={x0:-80,x1:80,z0:-44,z1:52,t:4};
 Object.values(SLOT).forEach(s=>{s.x=Math.round(s.x/2)*2;s.z=Math.round(s.z/2)*2;});
 const ZONES=[{n:'Area Kolam',x0:-24,x1:24,z0:-16,z1:15,c:'#3f9fc0',lx:0,lz:-14},{n:'Pusat Usaha',x0:-24,x1:24,z0:15,z1:52,c:'#e0903a',lx:0,lz:45},
-  {n:'Penginapan',x0:-80,x1:-24,z0:-16,z1:52,c:'#9b59b6',lx:-52,lz:42},{n:'Wisata',x0:24,x1:80,z0:-16,z1:52,c:'#e84393',lx:52,lz:42},{n:'Sawah Desa',x0:-80,x1:80,z0:-44,z1:-16,c:'#7fae45',lx:0,lz:-40}];
+  {n:'Area Parkir',x0:-80,x1:-24,z0:-16,z1:52,c:'#8a8f96',lx:-52,lz:49.6},{n:'Wisata',x0:24,x1:80,z0:-16,z1:52,c:'#e84393',lx:52,lz:42},{n:'Sawah Desa',x0:-80,x1:80,z0:-44,z1:-16,c:'#7fae45',lx:0,lz:-40}];
 let camFollow=true;try{camFollow=localStorage.getItem('kp_follow')!=='0';}catch(e){}
 const DEF_PLACE={warung:'A',toko:'B',resto:'C',hotel:'D',gudang:'E',hatchery:'F',bioflok:'G',akuarium:'H',wahana:'I',kafe:'J',aula:'K',mushola:'M'};
 const MOV=Object.keys(DEF_PLACE),BIGB={resto:1,hotel:1,akuarium:1,wahana:1,kafe:1,aula:1};
-const LOTX=[14.5,28.5,-31];
+const PK_FAIR={motor:2000,mobil:5000,bus:20000};
 let placing=null,LOCC={};
 const BURNABLE=['warung','saung','toko','resto','hotel','gudang','wahana','kafe','aula'];
 const COST={clean:25000,promo:150000,lomba:500000,member:250000};
@@ -1269,14 +1269,14 @@ const SCENES=[
 function fresh(diff){
   diff=DIFF[diff]?diff:'normal';
   return {v:5,diff,pond:[1,0,0,0,0,0,0,0,0,0],pondMode:['h','h','h','h','h','h','h','h','h','h'],ph:7.2,night:false,sop:{pakan:5,kuras:55,restock:'',patrol:true,dolomit:false,dewasa:false},spawn:null,gudang:{dedak:0,daun:0,maggot:0,umpan:0},supply:false,member:false,hof:[],giants:[],deco:{},signName:'',fest17:0,promo:{hh:0,wk:0,pel:0,paket:false},weekInc:0,preman:{next:10,amt:0,paid:0,mitra:false},fin:{inc:{},exp:{},days:[],weeks:[],target:0,budget:0},staff:[],staffSeq:0,proj:[],projSeq:0,bahan:1,place:{},xp:null,plv:1,racun:null,racunNext:9,incAvg:0,petak:0,up:{toko:0,resto:0,parkir:0,hotel:0,dermaga:0,filter:0,beton:0,mushola:0,wahana:0,kafe:0,studio:0,armada:0,aula:0,menara:0},prot:{tanggul:false,talud:false,damkar:false,asuransi:false},broken:{},ruin:{},buried:{},hotelGuests:0,
-    dis:{next:10,plan:null,warn:null,last:null,recover:false,pre:0},day:1,hour:6,money:DIFF[diff].money,loan:0,disease:0,jaring:false,contract:null,nextOffer:3,evLast:{},streak:{neg:0,rep:0},lost:null,rombongan:null,rep:1.0,water:80,pakan:10,price:15000,
+    dis:{next:10,plan:null,warn:null,last:null,recover:false,pre:0},parkFee:{motor:2000,mobil:5000,bus:20000},day:1,hour:6,money:DIFF[diff].money,loan:0,disease:0,jaring:false,contract:null,nextOffer:3,evLast:{},streak:{neg:0,rep:0},lost:null,rombongan:null,rep:1.0,water:80,pakan:10,price:15000,
     fish:Object.fromEntries(FK.map(k=>[k,k==='lele'?100:0])),batches:[],
     built:{warung:false,aerator:false,saung:false,joran:false,karyawan:false,kolam2:false,parkir:false},
     unlocked:{},promoDays:0,lombaToday:false,lombaPlanned:false,weather:'cerah',
     ev:{persaingan:0,kemarau:0,pakanMahal:0,aeratorRusak:0},
     story:{seen:{},flags:{}},
     stats:{visitors:0,caught:0,caughtBy:Object.fromEntries(FK.map(k=>[k,0])),income:0,cleans:0,lombaDone:0,maxDay:0,spent:0,contractsDone:0,contractsFailed:0,monsters:0,maxPonds:1,disasters:0,recovered:0,insured:0,selfCatch:0,auctions:0,bred:0,warned:0,poison:0,deals:0,negoWin:0,dealGain:0,premanPaid:0},
-    today:{visitors:0,income:0,caught:0,cost:0,satSum:0,satN:0,warnFish:false,banjir:false,closed:false,storm:false,casts:0,galFee:0,galBest:null,panen:false,racun:null,buyers:0,jual:false},
+    today:{visitors:0,income:0,caught:0,cost:0,satSum:0,satN:0,warnFish:false,banjir:false,closed:false,storm:false,casts:0,galFee:0,galBest:null,panen:false,racun:null,buyers:0,jual:false,pk:{m:0,c:0,b:0,inc:0,out:0,q:0}},
     pq:[],orders:[],ordSeq:0,nextOrder:4,rivals:null,wk:{v:0,sat:0,n:0},rank:null,rivalFx:null,tour:{lv:0,reg:null,next:8,res:[]},guest:null,reviews:[],rateAvg:3,viral:0,scn:null,
     ach:{},log:[],won:false,seenWin:false};
 }
@@ -1539,7 +1539,7 @@ function peHTML(){const e=pedit,i=e.i,d=pondDims(i,e.sh,e.sz),c=peCost();
   return h;}
 function locRaw(k,sid){const s=SLOT[sid],hy=(x,z)=>Math.hypot(s.x-x,s.z-z),nt=[];let v=1;
   let dp=99;activePonds().forEach(i=>{const p=PONDS[i];dp=Math.min(dp,hy(p.x,p.z)-0.85*Math.max(p.rx,p.rz));});
-  const dg=hy(0,15);let dk=99;LOTX.forEach((x,j)=>{if(S.up.parkir>j)dk=Math.min(dk,hy(x,10.6));});
+  const dg=hy(0,15);let dk=99;if(S.up.parkir>0)dk=hy(-40,28);
   const nr=j=>{if(j===k||!exists(j))return 99;const q=posOf(j);return hy(q[0],q[1]);};
   const add=(c,d,t)=>{if(c){v+=d;nt.push((d>0?'+':'−')+t);}};
   if(k==='warung'||k==='toko'||k==='kafe'){add(dp<5,0.2,'persis di tepi kolam');add(dp>=5&&dp<12,0.1,'dekat kolam');add(dp>25,-0.1,'jauh dari kolam');}
@@ -1653,7 +1653,7 @@ const lockText=key=>key==='patin'?'Terbuka saat reputasi mencapai 3,0 ★.':'Buk
 function addLog(t,type){S.log.unshift({d:S.day,h:S.hour,t,type:type||''});if(S.log.length>80)S.log.length=80;}
 const INCFX={};let incT=0;
 function earn(x,cat){INCFX[cat||'lain']=(INCFX[cat||'lain']||0)+x;finAdd('inc',cat||'lain',x);S.money+=x;S.stats.income+=x;S.today.income+=x;S.weekInc=(S.weekInc||0)+x;}
-const INC_CAT={tiket:'Tiket mancing',toko:'Toko & sewa joran',makan:'Warung, resto & kafe',hotel:'Hotel',wisata:'Wahana & aula',ikan:'Penjualan ikan',hadiah:'Hadiah & ganti rugi',lain:'Lain-lain'};
+const INC_CAT={tiket:'Tiket mancing',parkir:'Parkir',toko:'Toko & sewa joran',makan:'Warung, resto & kafe',hotel:'Hotel',wisata:'Wahana & aula',ikan:'Penjualan ikan',hadiah:'Hadiah & ganti rugi',lain:'Lain-lain'};
 const EXP_CAT={ops:'Operasional & gaji',listrik:'Listrik',bibit:'Bibit & ikan',pakan:'Pakan & bahan',rawat:'Perawatan kolam',bangun:'Bangun & upgrade',promosi:'Promosi & acara',desa:'Setoran desa & cicilan',jackpot:'Jackpot galatama',kerugian:'Kerugian & preman',lain:'Lain-lain'};
 let curCat=null;
 const finAdd=(side,cat,x)=>{const f=S.fin[side];f[cat]=(f[cat]||0)+x;};
@@ -1696,19 +1696,37 @@ function arrivalRate(){
   return base*fishF*priceF*waterF*m;
 }
 function freeSpot(){const tot=spotCount();if(!SPOTS.length||V.length>=tot)return -1;const used=new Uint8Array(tot);V.forEach(v=>{if(v.spot<tot)used[v.spot]=1;});const f=[];for(let i=0;i<SPOTS.length;i++)if(!used[i])f.push(i);if(f.length)return f[Math.floor(rnd()*f.length)];for(let i=SPOTS.length;i<tot;i++)if(!used[i])return i;return -1;}
+/* ===== parkir: kendaraan pengunjung & tarif yang diatur pemain ===== */
+function pkToday(){if(!S.today.pk)S.today.pk={m:0,c:0,b:0,inc:0,out:0,q:0};return S.today.pk;}
+function parkArrive(){const L=lvl('parkir');if(!L)return {veh:'',d:0};const pk=pkToday();
+  if(pk.q>0){pk.q--;return {veh:'bus',d:0};}
+  const r=rnd(),veh=r<0.42?'motor':r<0.42+0.1+0.02*S.rep+0.02*L?'mobil':'';if(!veh)return {veh:'',d:0};
+  const fee=S.parkFee[veh]||0,ratio=fee/PK_FAIR[veh];
+  if(ratio>1.5&&rnd()<Math.min(0.85,(ratio-1.5)*0.7)){pk.out++;return {veh:'',d:-0.04};}
+  if(fee>0)earn(fee,'parkir');pk.inc+=fee;pk[veh==='motor'?'m':'c']++;
+  return {veh,d:fee===0?0.03:ratio>1.2?-(ratio-1.2)*0.08:0};}
+function parkBus(n){const pk=pkToday(),fee=S.parkFee.bus||0;pk.b++;pk.q+=n;if(fee>0)earn(fee,'parkir');pk.inc+=fee;return fee;}
+function busTick(){if(lvl('parkir')<3||S.today.closed||S.hour<7||S.hour>13)return;const pk=pkToday();if(pk.b>=3)return;
+  if(rnd()>0.03+0.01*S.rep+(libur()?0.04:0))return;
+  const fee=S.parkFee.bus||0,ratio=fee/PK_FAIR.bus;
+  if(ratio>1.5&&rnd()<Math.min(0.9,(ratio-1.5)*0.8)){pk.out++;addLog('Bus wisata batal mampir: tarif parkir bus '+fmt(fee)+' dianggap kemahalan.','bad');return;}
+  const n=14+Math.floor(rnd()*12);parkBus(n);S.rombongan={n:n+(S.rombongan?S.rombongan.n:0),disc:S.rombongan?S.rombongan.disc:1,bus:1};
+  addLog('Bus wisata datang membawa '+n+' pemancing. Parkir bus '+fmt(fee)+'.','good');}
+function pkVerdict(k){const r=(S.parkFee[k]||0)/PK_FAIR[k];return r===0?['Gratis','good']:r<=1.2?['Wajar','good']:r<=1.5?['Agak mahal','']:['Kemahalan, banyak parkir liar','bad'];}
 function arrive(disc){
   const spot=freeSpot();if(spot<0)return false;
   const gal=isGal(SPOTS[spot%SPOTS.length].pi),mem=S.member&&rnd()<0.3;
   disc=(disc||1)*(mem?0.9:1)*(1-discNow());
   if(S.promo.pel&&rnd()<(libur()?0.4:0.2))disc*=1-S.promo.pel/100;
   const r=S.price*disc/fairPrice();
-  const sat=0.4+(r>1?-(r-1)*0.5:(1-r)*0.15)+(has('saung')?0.08:0)+(mem?0.05:0)+(S.deco.pohon?0.03:0)+0.03*lvl('mushola');
+  const pk=parkArrive();
+  const sat=0.4+(r>1?-(r-1)*0.5:(1-r)*0.15)+(has('saung')?0.08:0)+(mem?0.05:0)+(S.deco.pohon?0.03:0)+0.03*lvl('mushola')+pk.d;
   const wl=lvl('wahana');if(wl&&rnd()<0.25*locF('wahana'))earn(5000*wl,'wisata');
   const fee=Math.round(S.price*disc*(S.lombaToday?1.5:1)*(gal?3:1));earn(fee,'tiket');gainXP(1);if(gal)S.today.galFee+=fee;
   const rod=S.built.joran&&rnd()<0.4; if(rod)earn(10000,'toko');
   const tl=lvl('toko');let gear=0;if(tl&&rnd()<(0.06+0.05*tl+(S.fish.gabus>=15?0.06:0))*locF('toko')){earn(TOKO_PRICE[tl],'toko');gear=tl;}
   let umpan=false;if(tl&&S.gudang.umpan>0&&rnd()<0.3){S.gudang.umpan--;earn(8000,'toko');umpan=true;}
-  const v={spot,hours:3+Math.floor(rnd()*3),sat:sat+gear*0.02,rod,gear,umpan,gal,ate:false,caught:0,ph:rnd()*6.28,flash:0,seated:spot>=SPOTS.length};
+  const v={spot,veh:pk.veh,hours:3+Math.floor(rnd()*3),sat:sat+gear*0.02,rod,gear,umpan,gal,ate:false,caught:0,ph:rnd()*6.28,flash:0,seated:spot>=SPOTS.length};
   V.push(v);if(spot<SPOTS.length)G3.addVisitor(v);
   S.stats.visitors++;S.today.visitors++;S.stats.maxDay=Math.max(S.stats.maxDay,S.today.visitors);
   return true;
@@ -1731,6 +1749,8 @@ function hourTick(){
     if(pl.real!==false)triggerDisaster(validDisaster(pl.type));else{addLog('Tanda-tanda '+DIS[pl.type].n.toLowerCase()+' berlalu tanpa musibah. Alhamdulillah.','good');toast('Aman','Peringatan '+DIS[pl.type].n.toLowerCase()+' tidak terjadi.');}}
   if(!S.today.closed&&!S.racun&&S.day>=S.racunNext&&activePonds().length&&adults()>50&&rnd()<(RACUN_RATE[S.diff]||0.04)/12*(S.water<45?2:1)*(S.built.karyawan&&S.sop.patrol?0.7:1)*(satpamOn()?0.8:1))poison();
   if(!S.today.closed&&S.hour>=9&&S.hour<=15&&S.today.buyers<2&&S.day>4&&rnd()<0.07&&!QUEUE.some(q=>q.ev&&q.ev.id==='pembeli')){const b=makeBuyer();if(b){S.today.buyers++;QUEUE.push({ev:buyerEv(b)});}}
+  busTick();
+  if(S.rombongan&&S.rombongan.n>0&&!S.today.closed&&!S.rombongan.bus&&lvl('parkir')>=3&&S.rombongan.n>=10){S.rombongan.bus=1;const f=parkBus(S.rombongan.n);addLog('Rombongan datang naik bus. Parkir bus '+fmt(f)+'.','good');}
   if(S.rombongan&&S.rombongan.n>0&&!S.today.closed){const k=Math.min(4,S.rombongan.n);for(let i=0;i<k;i++){if(arrive(S.rombongan.disc))S.rombongan.n--;else break;}}
   const exp=arrivalRate();const n=Math.floor(exp)+(rnd()<exp%1?1:0);let turned=0;
   for(let i=0;i<n;i++)if(!arrive())turned++;
@@ -1835,7 +1855,7 @@ function endDay(){
     if(S.loan>0){const pay=Math.min(250000,S.loan);pay2(pay,'desa');S.loan-=pay;addLog('Cicilan koperasi '+fmt(pay)+(S.loan?'. Sisa utang '+fmt(S.loan)+'.':'. Utang lunas!'),S.loan?'':'good');}}
   if(S.ev.pakanMahal===0&&S.day>4&&rnd()<0.06){S.ev.pakanMahal=3;addLog('Harga pakan pelet naik di toko pertanian selama 3 hari.','bad');}
   if(S.money<0)addLog('Kas minus! Kurangi belanja dan naikkan pengunjung.','bad');
-  S.today={visitors:0,income:0,caught:0,cost:0,satSum:0,satN:0,warnFish:false,banjir:false,closed:false,storm:false,casts:0,galFee:0,galBest:null,panen:false,racun:null,buyers:0,jual:false};
+  S.today={visitors:0,income:0,caught:0,cost:0,satSum:0,satN:0,warnFish:false,banjir:false,closed:false,storm:false,casts:0,galFee:0,galBest:null,panen:false,racun:null,buyers:0,jual:false,pk:{m:0,c:0,b:0,inc:0,out:0,q:0}};
   if(S.dis.plan&&S.dis.plan.day<S.day){S.dis.plan=null;S.dis.warn=null;}
   if(!S.dis.plan&&S.day>=S.dis.next&&rnd()<(DIS_RATE[S.diff]||0.05)*1.6){const lead=1+(rnd()<0.5?1:0),type=pickDisaster();
     S.dis.plan={day:S.day+lead,hour:7+Math.floor(rnd()*9),type,real:rnd()<0.8};S.dis.warn={type,day:S.day+lead};S.dis.next=S.day+lead+3;S.stats.warned++;
@@ -2380,6 +2400,13 @@ function rfUI(){if(!rf)return;const P=rf.phase,fight=P==='fight'||P==='land',b=$
   $('#rfQuick').addEventListener('click',e=>{e.stopPropagation();rfClose(true);});
   $('#rfDoneB').addEventListener('click',e=>{e.stopPropagation();rfClose(false);});
   $('#mgReal').addEventListener('click',()=>{if(!mg||mg.done)return;const o=mg.o;$('#mg').hidden=true;mgOpen=false;mg=null;setFishMode('real');if(!openRealFish(o))openMinigame(o);});})();
+function pkHTML(){const L=lvl('parkir');let h='<div class="sec" id="pkSec"><h3>Tarif parkir <small>sekali bayar, berlaku seharian</small></h3>';
+  if(!L)return h+'<p class="hint">Bangun Lapangan Parkir di tab Upgrade. Parkiran ada di kiri bawah peta, dan tarifnya jadi pemasukan.</p></div>';
+  const row=(k,nm,max,step)=>{const v=pkVerdict(k);return '<div class="sop"><label><span><b>'+nm+'</b> <b class="pkv" data-pkv="'+k+'">'+(S.parkFee[k]?fmt(S.parkFee[k]):'Gratis')+'</b><br><small class="pkd" data-pkd="'+k+'" style="color:var(--'+(v[1]||'fg')+')">'+v[0]+' · patokan '+fmt(PK_FAIR[k])+'</small></span><input type="range" data-pfee="'+k+'" min="0" max="'+max+'" step="'+step+'" value="'+(S.parkFee[k]||0)+'" aria-label="Tarif parkir '+nm+'"></label></div>';};
+  h+=row('motor','🛵 Motor',10000,500)+row('mobil','🚗 Mobil',25000,1000);
+  h+=L>=3?row('bus','🚌 Bus',100000,5000):'<p class="hint">Parkir bus terbuka di level 3 (Jalur parkir bus wisata).</p>';
+  const pk=pkToday();h+='<p class="hint">Hari ini: '+pk.m+' motor, '+pk.c+' mobil, '+pk.b+' bus, pemasukan '+fmt(pk.inc)+(pk.out?'. <b style="color:var(--bad)">'+pk.out+' kendaraan parkir liar di pinggir jalan karena tarif kemahalan.</b>':'.')+' Tarif terlalu mahal membuat pengunjung kesal dan memilih parkir liar. Parkir gratis sedikit menaikkan kepuasan.</p>';
+  return h+'</div>';}
 function addHof(o){S.hof.push({t:o.type,kg:o.kg,d:S.day});S.hof.sort((a,b)=>b.kg-a.kg);S.hof.length=Math.min(S.hof.length,10);}
 function catchEv(o){const f=FISH[o.type],kg=o.kg,opts=[],take=()=>{if(S.fish[o.type]>0)S.fish[o.type]--;},nm=f.name+' '+fmtKg(kg)+' kg';
   const big=o.giant||kg>=3;
@@ -2532,6 +2559,7 @@ function renderPane(){
       +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="big" id="priceVal"></span><span class="verdict" id="verdict"></span></div>'
       +'<input type="range" id="price" min="5000" max="60000" step="1000" value="'+S.price+'" aria-label="Harga tiket">'
       +'<p class="hint" id="fairHint"></p></div></div>';
+    h+=pkHTML();
     }else if(ksub==='tantang'){h+=chHTML();
     }else{
     h+='<div class="sec"><h3>Promosi, diskon & acara</h3>';
@@ -2894,6 +2922,7 @@ function bpopHTML(h){let t,ic,body,acts='',note='';
     acts+='<button type="button" class="btn ghost" data-open="bangun">Detail</button>';}
   return '<div class="bp-h"><span class="bp-ic">'+ic+'</span><b>'+esc(t)+'</b><button type="button" class="bp-x" aria-label="Tutup">✕</button></div><div class="bp-b">'+body+(note?'<div class="bp-n">'+note+'</div>':'')+'</div><div class="bp-a">'+acts+'</div>';}
 $('#pane').addEventListener('input',e=>{if(e.target.id==='price'){S.price=+e.target.value;updateUI();}
+  const pf=e.target.dataset&&e.target.dataset.pfee;if(pf){S.parkFee[pf]=+e.target.value;const b=$('[data-pkv="'+pf+'"]'),d=$('[data-pkd="'+pf+'"]'),v=pkVerdict(pf);if(b)b.textContent=S.parkFee[pf]?fmt(S.parkFee[pf]):'Gratis';if(d){d.textContent=v[0]+' · patokan '+fmt(PK_FAIR[pf]);d.style.color='var(--'+(v[1]||'fg')+')';}G3.parkSign&&G3.parkSign();save();}
   const sk=e.target.dataset&&e.target.dataset.sop;if(sk&&e.target.type==='range'){const b=e.target.parentElement.querySelector('b');if(b)b.textContent=e.target.value+(sk==='pakan'?' kg':'%');}});
 $('#pane').addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.sop,pk=t.dataset&&t.dataset.promo,tk=t.dataset&&t.dataset.trx,fk=t.dataset&&t.dataset.fin;if(fk){S.fin[fk]=+t.value;save();renderPane();return;}if(tk){trx[tk]=tk==='n'?+t.value:t.value;return;}if(pk){S.promo[pk]=+t.value;save();renderPane();return;}if(!k)return;S.sop[k]=t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;save();renderPane();});
 $('#btnReset').addEventListener('click',()=>{if(picking)return;const c=$('#confirm');
@@ -2967,6 +2996,8 @@ const G3=(function(){
     c.strokeStyle='rgba(255,255,255,.4)';c.setLineDash([3,3]);ZONES.forEach(zn=>{c.strokeRect(X(zn.x0)+0.5,Z(zn.z0)+0.5,X(zn.x1)-X(zn.x0)-1,Z(zn.z1)-Z(zn.z0)-1);});c.setLineDash([]);
     PONDS.forEach((p,i)=>{const on=S.pond[i]===1,ruin=S.pond[i]===2;if(!on&&!ruin&&!(p.petak<=(S.petak||0)))return;c.beginPath();c.ellipse(X(p.x),Z(p.z),p.rx*k,p.rz*k,0,0,Math.PI*2);
       if(on){c.fillStyle='#3f9fc0';c.fill();c.strokeStyle='#8a6a44';c.lineWidth=1.5;c.stroke();}else{c.setLineDash([3,3]);c.strokeStyle='rgba(90,60,30,.7)';c.lineWidth=1.5;c.stroke();c.setLineDash([]);}});
+    if((S.up.parkir||0)>0){const L=S.up.parkir,r=(x0,x1,z0,z1)=>c.fillRect(X(x0),Z(z0),X(x1)-X(x0),Z(z1)-Z(z0));c.fillStyle=L>=2?'#8d8b86':'#c2a476';r(L>=2?PKA.x0:PKA.xm,PKA.x1,PKA.zw,PKA.zc);if(L>=3){c.fillStyle='#8d8b86';r(PKA.x0,PKA.x1,PKA.zc,PKA.zb);}
+      c.font='800 '+Math.round(Math.max(8,k*5))+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('P',X(PKA.x1-5),Z(29.5));}
     for(const kk in FACG){const G=FACG[kk];if(!G||!G.isObject3D||!G.visible)continue;const p=MOV.includes(kk)?posOf(kk):(BPOS[kk]||SCPOS[kk]);if(!p)continue;const sz=Math.max(4,(BIGB[kk]?8:5)*k);
       c.fillStyle=MCOL[kk]||'#c9a25a';c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();c.rect(X(p[0])-sz/2,Z(p[1])-sz/2,sz,sz);c.fill();c.stroke();}
     c.fillStyle='rgba(30,30,30,.8)';V.forEach(v=>{const sp=SPOTS[v.spot];if(sp)c.fillRect(X(sp.x)-1,Z(sp.z)-1,2,2);});
@@ -3270,7 +3301,7 @@ const G3=(function(){
     [-1.7,1.7].forEach(px=>{mesh(new THREE.CylinderGeometry(0.18,0.13,0.32,8),M(0xb5532f),px,0.38,3.35,g);const b=mesh(new THREE.IcosahedronGeometry(0.3,0),M([0x4c8e3a,0x5fa045][px>0?1:0]),px,0.72,3.35,g);b.castShadow=false;
       [0,1,2].forEach(j=>{const f=new THREE.Mesh(new THREE.SphereGeometry(0.06,5,4),M([0xf3a6c4,0xffd34d,0xe8503a][j]));f.position.set(px+(j-1)*0.16,0.92,3.35+(j%2?0.12:-0.1));g.add(f);});});
     scene.add(g);}
-  house(-46,26,Math.PI,0xf0e6cf,0xb5532f);house(-58,25,Math.PI+0.2,0xdfe7d0,0xa4472a);house(46,27,Math.PI,0xf2e4c4,0xb85f33);house(-14,26,Math.PI,0xe9dcc0,0xa9502e);house(18,27,Math.PI,0xe7efe1,0xb5532f);house(58,25,Math.PI-0.2,0xf3dfd2,0x9c4426);
+  house(70,26,Math.PI,0xf0e6cf,0xb5532f);house(52,39,Math.PI+0.2,0xdfe7d0,0xa4472a);house(46,27,Math.PI,0xf2e4c4,0xb85f33);house(-14,26,Math.PI,0xe9dcc0,0xa9502e);house(18,27,Math.PI,0xe7efe1,0xb5532f);house(58,25,Math.PI-0.2,0xf3dfd2,0x9c4426);
   (function(){const g=new THREE.Group();g.position.set(-2,0,27);g.rotation.y=Math.PI;HOUSES.push(g);
     mesh(new THREE.BoxGeometry(6,3,6),M(0xf4f1e6),0,1.5,0,g);
     [-2,0,2].forEach(x=>mesh(new THREE.BoxGeometry(0.9,1.3,0.08),M(0x9fd0e0),x,1.7,3.03,g));[-1,1].forEach(sx=>[-1.6,1.6].forEach(z=>mesh(new THREE.BoxGeometry(0.08,1.3,0.9),M(0x9fd0e0),sx*3.03,1.7,z,g)));const roof=mesh(new THREE.ConeGeometry(4.8,1.8,4),M(0x2f7a54),0,3.9,0,g);roof.rotation.y=Math.PI/4;
@@ -3412,7 +3443,50 @@ const G3=(function(){
       c.add(i%3===2?makeMoto(cols[i]):makeCar(cols[i]));if(i%2)c.rotation.y=Math.PI;
       g.add(c);g.userData.cars.push(c);}
     scene.add(g);return g;}
-  FACG.parkir={lots:[makeLot(14.5),makeLot(28.5),makeLot(-31,true)]};{const L0=FACG.parkir.lots[0],A=new THREE.Group();[...L0.children].forEach(c=>A.add(c));L0.add(A);const D=makeDirtLot(14.5);L0.add(D);L0.userData.A=A;L0.userData.D=D;L0.userData.carsA=L0.userData.cars;}
+  // ===== Area parkir di kiri bawah: L1 motor+mobil, L2 aspal luas + pos jaga, L3 jalur bus =====
+  const PKA={x0:-75,x1:-30,zw:21.5,zc:37.4,zb:47.6,xm:-46};
+  let pkSignTex=null,pkSignKey='';
+  function makePark(){const asp=MT(0x7d7b76,'asphalt');
+    const pad=(x0,x1,z0,z1,mat,par,y)=>{const w=x1-x0,d=z1-z0,geo=new THREE.PlaneGeometry(w,d);if(mat===asp){const uv=geo.attributes.uv;for(let j=0;j<uv.count;j++)uv.setXY(j,uv.getX(j)*w/3.2,uv.getY(j)*d/3.2);}
+      const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,y||0.03,(z0+z1)/2);m.receiveShadow=true;par.add(m);return m;};
+    const ln=(x,z,w,d,par,col)=>{const l=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M(col||0xf2efe7));l.rotation.x=-Math.PI/2;l.position.set(x,0.045,z);par.add(l);};
+    const mk=()=>{const g=new THREE.Group();g.userData.moto=[];g.userData.car=[];g.userData.bus=[];scene.add(g);return g;};
+    const seng=M(0x95a0a8),post=M(0x6d6f72);
+    const shelter=(x0,x1,g)=>{for(let x=x0+0.4;x<=x1-0.3;x+=3){q(new THREE.CylinderGeometry(0.07,0.07,2.4,6),post,x,1.2,22.1,g,1);q(new THREE.CylinderGeometry(0.07,0.07,2.2,6),post,x,1.1,23.6,g,1);}
+      const r=q(new THREE.BoxGeometry(x1-x0,0.06,2.1),seng,(x0+x1)/2,2.3,22.85,g,1);r.rotation.x=0.08;ln((x0+x1)/2,25.6,x1-x0,0.1,g);
+      for(let x=x0+0.95;x<=x1-0.6;x+=0.95){const m=new THREE.Group();m.position.set(x,0,24.3);m.rotation.y=(rnd()-0.5)*0.25;m.add(makeMoto([0xc0392b,0x2c3e50,0x2980b9,0xe67e22,0x7f8c8d,0xf4f4f4,0x16a085][Math.floor(rnd()*7)]));g.add(m);g.userData.moto.push(m);}};
+    const cols=[0xc0392b,0xf4f4f4,0x2c3e50,0x2980b9,0x95a5a6,0xe67e22,0x1e1e1e,0xd9d2c5];
+    const stalls=(x0,x1,z,flip,g)=>{const n=Math.floor((x1-x0)/2.6);for(let i=0;i<=n;i++)ln(x1-i*2.6,z,0.1,4.2,g);
+      for(let i=0;i<n;i++){const c=new THREE.Group();c.position.set(x1-1.3-i*2.6,0,z);if(flip)c.rotation.y=Math.PI;c.add(makeCar(cols[(i*3+(flip?1:0))%cols.length]));g.add(c);g.userData.car.push(c);}};
+    // L1: separuh timur (dekat jalan), tanah saat level 1, aspal mulai level 2
+    const L1=mk(),A=new THREE.Group(),D=new THREE.Group();L1.add(A);L1.add(D);
+    pad(PKA.xm,PKA.x1,PKA.zw,PKA.zc,asp,A);pad(PKA.xm,PKA.x1,PKA.zw,PKA.zc,M(0xc2a476),D,0.028);
+    for(let i=0;i<22;i++)q(new THREE.DodecahedronGeometry(0.14+rnd()*0.1,0),M(0x9c9082),PKA.xm+rnd()*(PKA.x1-PKA.xm),0.06,PKA.zw+rnd()*(PKA.zc-PKA.zw),D);
+    L1.userData.A=A;L1.userData.D=D;
+    shelter(PKA.xm,PKA.x1-1.6,L1);stalls(PKA.xm,PKA.x1,29.9,true,L1);ln((PKA.xm+PKA.x1)/2,27.7,PKA.x1-PKA.xm,0.1,L1);
+    pad(-30,2.4,20.3,21.3,M(0xd9cbb0),L1,0.035);pad(-30,-29,21.3,38.6,M(0xd9cbb0),L1,0.035);
+    for(let z=16.2;z<19.8;z+=0.8)ln(0,z,2.6,0.42,L1);
+    {const pg=new THREE.Group();pg.position.set(-29.3,0,21.9);L1.add(pg);[-0.8,0.8].forEach(x=>q(new THREE.CylinderGeometry(0.06,0.06,2.4,6),M(0x777777),x,1.2,0,pg,1));
+      const c=document.createElement('canvas');c.width=256;c.height=192;pkSignTex=new THREE.CanvasTexture(c);
+      q(new THREE.BoxGeometry(2.1,1.6,0.06),[M(0x1f5fbf),M(0x1f5fbf),M(0x1f5fbf),M(0x1f5fbf),new THREE.MeshLambertMaterial({map:pkSignTex}),M(0x1f5fbf)],0,2.2,0.03,pg);}
+    // L2: sisi barat + baris mobil kedua + pos jaga
+    const L2=mk();pad(PKA.x0,PKA.xm,PKA.zw,PKA.zc,asp,L2);shelter(PKA.x0+0.5,PKA.xm,L2);stalls(PKA.x0,PKA.xm,29.9,true,L2);stalls(PKA.x0,PKA.x1,34.3,false,L2);
+    ln((PKA.x0+PKA.xm)/2,27.7,PKA.xm-PKA.x0,0.1,L2);ln((PKA.x0+PKA.x1)/2,32.1,PKA.x1-PKA.x0,0.12,L2,0xe6c34a);
+    {const b=new THREE.Group();b.position.set(-31.2,0,23.6);L2.add(b);q(new THREE.BoxGeometry(1.7,2.2,1.7),M(0x2b7fbd),0,1.1,0,b,1);q(new THREE.BoxGeometry(2.1,0.12,2.1),M(0xf4f4f4),0,2.26,0,b,1);
+      q(new THREE.BoxGeometry(1.2,0.7,0.04),glassMat,0,1.45,0.86,b);q(new THREE.BoxGeometry(0.04,0.7,1.1),glassMat,0.86,1.45,0,b);
+      const arm=new THREE.Group();arm.position.set(1.0,0.95,1.5);b.add(arm);q(new THREE.BoxGeometry(0.2,0.9,0.2),M(0x333333),0,-0.45,0,arm,1);
+      for(let i=0;i<6;i++)q(new THREE.BoxGeometry(0.08,0.08,0.5),M(i%2?0xe8402f:0xf4f4f4),0,0.05,0.3+i*0.5,arm);arm.rotation.x=-0.25;}
+    // L3: jalur bus sejajar di sisi terjauh
+    const L3=mk();pad(PKA.x0,PKA.x1,PKA.zc,PKA.zb,asp,L3);ln((PKA.x0+PKA.x1)/2,PKA.zc+0.1,PKA.x1-PKA.x0,0.12,L3,0xe6c34a);
+    [0xf2c230,0x2b9f6a,0xe8503a,0x2b7fbd].forEach((c,i)=>{const cx=PKA.x0+6+i*11;
+      [[cx,40.7,10.4,0.12],[cx,44.5,10.4,0.12],[cx-5.2,42.6,0.12,3.9],[cx+5.2,42.6,0.12,3.9]].forEach(a=>ln(a[0],a[1],a[2],a[3],L3,0xe6c34a));
+      const b=makeBus(9,1.9,2.4,c,0xf4f4f4,true);b.position.set(cx,0,42.6);L3.add(b);L3.userData.bus.push(b);});
+    return [L1,L2,L3];}
+  FACG.parkir={lots:makePark()};
+  api.parkSign=function(){if(!pkSignTex||typeof S==='undefined'||!S||!S.parkFee)return;const f=S.parkFee,L=S.up.parkir||0,key=[f.motor,f.mobil,f.bus,L>=3].join();if(key===pkSignKey)return;pkSignKey=key;
+    const c=pkSignTex.image,x=c.getContext('2d');x.fillStyle='#1f5fbf';x.fillRect(0,0,256,192);x.fillStyle='#fff';x.font='bold 64px sans-serif';x.textAlign='left';x.textBaseline='middle';x.fillText('P',16,44);
+    x.font='bold 30px sans-serif';x.fillText('PARKIR',72,46);x.font='bold 24px sans-serif';const t=v=>v?(v>=1000?(v/1000).toLocaleString('id-ID')+'rb':v):'Gratis';
+    x.fillText('Motor  '+t(f.motor),16,104);x.fillText('Mobil   '+t(f.mobil),16,138);if(L>=3)x.fillText('Bus      '+t(f.bus),16,172);pkSignTex.needsUpdate=true;};
   FACG.toko=(function(){const g=new THREE.Group();g.position.set(-6.5,0,11.3);g.rotation.y=Math.PI;
     const mod=new THREE.Group(),kmp=new THREE.Group();g.add(mod);g.add(kmp);
     mesh(new THREE.BoxGeometry(2.8,2.0,1.8),M(0x6f9fb8),0,1.0,-0.1,mod);mesh(new THREE.BoxGeometry(2.8,0.9,0.5),M(0x7a5634),0,0.45,1.0,mod);
@@ -3471,7 +3545,7 @@ const G3=(function(){
     mesh(new THREE.BoxGeometry(4.4,0.6,0.1),signMats(0x1f6f5f,signTex('AKUARIUM BALAI DESA','#1f6f5f','#fff4d6',768,110,60)),0,2.75,2.3,g);
     const big=new THREE.Group();g.add(big);for(let j=0;j<3;j++){const f=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),M(0xe58a24));f.scale.set(0.16,0.12,0.5);f.rotation.y=Math.PI/2;f.position.set(-1.4+j*1.4,1.1+(j%2)*0.4,2.4);big.add(f);}
     g.userData.big=big;scene.add(g);return g;})();
-  FACG.surya=(function(){const g=new THREE.Group();g.position.set(-31,0,23.5);const al=M(0xb8bcc2),sol=new THREE.MeshLambertMaterial({map:dtex('solar')});
+  FACG.surya=(function(){const g=new THREE.Group();g.position.set(66,0,40);const al=M(0xb8bcc2),sol=new THREE.MeshLambertMaterial({map:dtex('solar')});
     for(let i=0;i<3;i++)for(let j=0;j<2;j++){const p=new THREE.Group();p.position.set(-3+i*3,0,-1.2+j*2.6);g.add(p);const pn=new THREE.Group();pn.position.y=1.15;pn.rotation.x=0.45;p.add(pn);
       q(new THREE.BoxGeometry(2.7,0.07,1.7),al,0,0,0,pn,1);q(new THREE.BoxGeometry(2.6,0.02,1.6),[al,al,sol,al,al,al],0,0.045,0,pn);
       [[-1.1,-0.55,0.75],[1.1,-0.55,0.75],[-1.1,0.55,1.45],[1.1,0.55,1.45]].forEach(([x,z,h])=>q(new THREE.CylinderGeometry(0.04,0.04,h,5),al,x,h/2,z,p,1));
@@ -3559,7 +3633,7 @@ const G3=(function(){
   const lampPos=[[1.7,6],[-1.7,9.5],[1.7,13]];[[P1,8]].forEach(([p,n])=>{for(let j=0;j<n;j++){const a=(j+0.5)/n*Math.PI*2;lampPos.push([p.x+Math.cos(a)*(p.rx+2.6),p.z+Math.sin(a)*(p.rz+2.6)]);}});
   lampPos.forEach(([x,z])=>{mesh(new THREE.CylinderGeometry(0.06,0.08,2.6,6),M(0x2f2f2f),x,1.3,z,lampG);q(new THREE.CylinderGeometry(0.16,0.2,0.3,8),M(0x2f2f2f),x,0.15,z,lampG);
     q(new THREE.ConeGeometry(0.3,0.22,8),M(0x2f2f2f),x,2.98,z,lampG);q(new THREE.TorusGeometry(0.1,0.025,4,10),M(0x2f2f2f),x,2.45,z,lampG).rotation.x=Math.PI/2;const b=new THREE.Mesh(new THREE.SphereGeometry(0.22,10,8),glowMat);b.position.set(x,2.7,z);lampG.add(b);});
-  const lampLights=[[P1.x,P1.z],[P2.x,P2.z],[0,11],[-20,8],[14.5,10.6],[PONDS[2].x,PONDS[2].z]].map(([x,z])=>{const l=new THREE.PointLight(0xffc27a,0,36,1.7);l.position.set(x,6,z);scene.add(l);return l;});const LLP={0:0,1:1,2:5};
+  const lampLights=[[P1.x,P1.z],[P2.x,P2.z],[0,11],[-20,8],[-50,31],[PONDS[2].x,PONDS[2].z]].map(([x,z])=>{const l=new THREE.PointLight(0xffc27a,0,36,1.7);l.position.set(x,6,z);scene.add(l);return l;});const LLP={0:0,1:1,2:5};
   const lanternG=new THREE.Group();scene.add(lanternG);
   lampPos.forEach(([x,z])=>{const st=M(0x9a958a),sd=M(0x7e796f);q(new THREE.CylinderGeometry(0.28,0.34,0.2,8),sd,x,0.1,z,lanternG,1);q(new THREE.CylinderGeometry(0.1,0.13,0.7,8),st,x,0.55,z,lanternG,1);
     q(new THREE.BoxGeometry(0.5,0.08,0.5),sd,x,0.92,z,lanternG,1);const b=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.3,0.32),glowMat);b.position.set(x,1.11,z);lanternG.add(b);
@@ -3573,14 +3647,14 @@ const G3=(function(){
     [-0.75,0.75].forEach(x=>{mesh(new THREE.BoxGeometry(0.08,0.08,L),M(0x7a5230),bx+x,1.5,P1.z,g);for(let i=0;i<9;i++)mesh(new THREE.CylinderGeometry(0.05,0.05,0.75,5),M(0x7a5230),bx+x,1.12,P1.z-L/2+i*L/8,g);});
     [-3,3].forEach(z=>[-0.6,0.6].forEach(x=>mesh(new THREE.CylinderGeometry(0.12,0.12,1.2,6),M(0x6b4423),bx+x,0.3,P1.z+z,g)));scene.add(g);return g;})();
   const galTex=signTex('GALATAMA','#1f4f7f','#ffe9b0',512,140,80),galSigns=PONDS.map(()=>null);
-  const BPOS={warung:[-20,8],saung:[-4,-11],toko:[-6.5,11.3],resto:[17,-19.5],hotel:[-24,-20],parkir:[14.5,10.6],aerator:[P1.x,P1.z+2],gudang:[9.8,-10.4],hatchery:[-20.5,2.6],bioflok:[-20.5,-3.6],wahana:[8,25],kafe:[26,24.5],aula:[-21.5,25.5],mushola:[21,-9.5]};
+  const BPOS={warung:[-20,8],saung:[-4,-11],toko:[-6.5,11.3],resto:[17,-19.5],hotel:[-24,-20],parkir:[-52,31],aerator:[P1.x,P1.z+2],gudang:[9.8,-10.4],hatchery:[-20.5,2.6],bioflok:[-20.5,-3.6],wahana:[8,25],kafe:[26,24.5],aula:[-21.5,25.5],mushola:[21,-9.5]};
   MOV.forEach(k=>{if(!BPOS[k])BPOS[k]=[SLOT[DEF_PLACE[k]].x,SLOT[DEF_PLACE[k]].z];});
   const RUIN={};BURNABLE.forEach(k=>{const [x,z]=BPOS[k];const g=new THREE.Group();g.position.set(x,0,z);const black=M(0x2a2420),charm=M(0x4a3a2e);const sp=k==='saung'?9:k==='hotel'||k==='resto'?6:3.5;
     for(let j=0;j<9;j++){const b=mesh(new THREE.BoxGeometry(0.4+rnd()*1.6,0.2+rnd()*0.5,0.3+rnd()*1.2),j%2?black:charm,(rnd()-0.5)*sp,0.15,(rnd()-0.5)*3,g);b.rotation.set(rnd()*0.4,rnd()*3,rnd()*0.4);}
     for(let j=0;j<4;j++){const p=mesh(new THREE.CylinderGeometry(0.08,0.1,1.6+rnd(),5),black,(rnd()-0.5)*sp*0.8,0.7,(rnd()-0.5)*2.4,g);p.rotation.z=(rnd()-0.5)*0.9;}
     g.visible=false;scene.add(g);RUIN[k]=g;});
   const scafG=new THREE.Group();scene.add(scafG);
-  const SCPOS={akuarium:[32,25.5],surya:[-31,23.5],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3],lampu:[-2,9],aerator:[-5,2],aerator2:[14,2],saung:[-4,-11],joran:[-6.5,11.3]};
+  const SCPOS={akuarium:[32,25.5],surya:[66,40],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3],lampu:[-2,9],aerator:[-5,2],aerator2:[14,2],saung:[-4,-11],joran:[-6.5,11.3]};
   const scafMat=M(0xc9a36a),scafSign=signTex('SEDANG DIBANGUN','#e3a21a','#2a2116',512,96,44);
   function syncScaffold(){while(scafG.children.length)scafG.remove(scafG.children[0]);
     (S.proj||[]).forEach(p=>{let x,z,sz=3.2;if(p.kind==='pond'){const q=PONDS[+p.k];x=q.x;z=q.z;sz=q.rx;}else{const b=p.kind==='move'?[SLOT[p.to].x,SLOT[p.to].z]:BPOS[p.k]||SCPOS[p.k]||(FACG[p.k]&&[FACG[p.k].position.x,FACG[p.k].position.z]);if(!b)return;[x,z]=b;sz=BIGB[p.k]?6.5:3.6;}
@@ -3633,7 +3707,7 @@ const G3=(function(){
   const pTagV=[],pLblV=[];PONDS.forEach((p,i)=>addTag(pTagV[i]=new V3(p.x,1.3,p.z),()=>S.pond[i]===2?'Berlumpur, perlu dikeruk':S.pond[i]!==0?'':S.buried[i]?'Tertimbun longsor':i===0?'Bekas kolam utama':i===1?'Lahan calon kolam kedua':S.petak>=p.petak?'Lahan kolam ke-'+(i+1):''));
   PETAK.forEach((pt,k)=>{if(pt)addTag(new V3((pt.x0+pt.x1)/2,3,11.6),()=>S.petak<k&&k===S.petak+1&&S.unlocked.petak?'Dijual: '+pt.n:'');});
   const LPOS={},LBK=['warung','saung','toko','resto','hotel','parkir','gudang','hatchery','bioflok','akuarium','surya','wahana','kafe','aula','mushola','menara','armada','studio','filter'];
-  const LFIX={saung:[-4,-11],parkir:[14.5,10.6],surya:[-31,23.5],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3]};
+  const LFIX={saung:[-4,-11],parkir:[-52,31],surya:[66,40],menara:[-36,-11],armada:[-13,17.3],studio:[-10,8.6],filter:[19.9,7.3]};
   function addLbl(pos,fn,cls){const el=document.createElement('div');el.className='fl lbl'+(cls?' '+cls:'');el.hidden=true;floatsEl.appendChild(el);TAGS.push({el,pos,fn,txt:''});}
   LBK.forEach(k=>{const b=LFIX[k]||BPOS[k];if(!b)return;const big=BIGB[k]||k==='menara';LPOS[k]=new V3(b[0],big?(k==='hotel'?9:7):k==='parkir'?1.4:k==='saung'?4.2:4.4,b[1]);
     addLbl(LPOS[k],()=>showLbl&&(exists(k)||projOf('build',k)||projOf('up',k))?bLabel(k):'');});
@@ -3663,8 +3737,9 @@ const G3=(function(){
 
   // walking paths
   const ellPt=(p,a,off)=>({x:p.x+Math.cos(a)*(p.rx+off),z:p.z+Math.sin(a)*(p.rz+off)});
-  function buildPath(sp){const p=sp.p;const far=p!==P1,fx=far?p.x:GATE.x,fz=far?13.3:GATE.z;const ae=Math.atan2((fz-p.z)/p.rz,(fx-p.x)/p.rx);let d=sp.a-ae;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
-    const pts=[{x:GATE.x,z:GATE.z+3},{x:GATE.x,z:GATE.z}];if(far)pts.push({x:0,z:13.3},{x:p.x,z:13.3});const n=Math.max(1,Math.ceil(Math.abs(d)/0.15));for(let i=0;i<=n;i++)pts.push(ellPt(p,ae+d*i/n,2.0));pts.push({x:sp.x,z:sp.z});
+  function buildPath(sp,veh){const p=sp.p;const far=p!==P1,fx=far?p.x:GATE.x,fz=far?13.3:GATE.z;const ae=Math.atan2((fz-p.z)/p.rz,(fx-p.x)/p.rx);let d=sp.a-ae;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+    const pts=[{x:GATE.x,z:GATE.z+3},{x:GATE.x,z:GATE.z}];if(veh&&(S.up.parkir||0)>0){const L=S.up.parkir,xa=L>=2?PKA.x0+2:PKA.xm+1,x=xa+rnd()*(PKA.x1-2-xa),zs=veh==='motor'?26.2:veh==='bus'?38.6:(L>=2&&rnd()<0.5?36.9:27.2);
+      pts.unshift({x,z:zs},{x:-29.5,z:zs},{x:-29.5,z:20.8},{x:-1.4,z:20.8});}if(far)pts.push({x:0,z:13.3},{x:p.x,z:13.3});const n=Math.max(1,Math.ceil(Math.abs(d)/0.15));for(let i=0;i<=n;i++)pts.push(ellPt(p,ae+d*i/n,2.0));pts.push({x:sp.x,z:sp.z});
     const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z));return {pts,cum,L:cum[cum.length-1]};}
   function along(pa,d){d=clamp(d,0,pa.L);let i=1;while(i<pa.cum.length-1&&pa.cum[i]<d)i++;const a=pa.pts[i-1],b=pa.pts[i];const seg=pa.cum[i]-pa.cum[i-1]||1;const t=(d-pa.cum[i-1])/seg;return {x:lerp(a.x,b.x,t),z:lerp(a.z,b.z,t),dx:b.x-a.x,dz:b.z-a.z};}
   const LEAVE=[],JUMP=[];
@@ -3692,7 +3767,7 @@ const G3=(function(){
     const bob=new THREE.Mesh(bobGeo,M(0xe8402f));bob.visible=false;scene.add(bob);
     const lg=new THREE.BufferGeometry().setFromPoints([new V3(),new V3()]);const line=new THREE.Line(lg,lineMat);line.visible=false;line.frustumCulled=false;scene.add(line);
     const stool=new THREE.Mesh(stoolGeo,M([0x34a853,0xd94b3d,0x2b7fbd,0xf2c230][Math.floor(rnd()*4)]));stool.position.set(0,0.4,-0.12);stool.castShadow=true;stool.visible=false;g.add(stool);
-    v.g3={g,rodPivot,bend,tip,bob,line,stool,path:buildPath(sp),d:0,spotRef:sp};v.seated=false;
+    v.g3={g,rodPivot,bend,tip,bob,line,stool,path:buildPath(sp,v.veh),d:0,spotRef:sp};v.seated=false;
     const st=along(v.g3.path,0);g.position.set(st.x,0,st.z);};
   api.removeVisitor=function(v,emo,instant){const o=v.g3;if(!o)return;scene.remove(o.bob);scene.remove(o.line);o.line.geometry.dispose();o.rodPivot.visible=false;
     if(emo)floatAt(o.g.position.x,2.2,o.g.position.z,emo,true);
@@ -3793,7 +3868,7 @@ const G3=(function(){
   api.syncBuilt=function(){
     syncPlace();syncMarks();
     FACG.warung.visible=!!S.built.warung;FACG.saung.visible=!!S.built.saung;
-    FACG.parkir.lots.forEach((l,j)=>l.visible=S.up.parkir>j);{const L0=FACG.parkir.lots[0],u=L0.userData,kmp=(S.up.parkir||0)<2;u.A.visible=!kmp;u.D.visible=kmp;u.cars=kmp?u.D.userData.cars:u.carsA;}
+    FACG.parkir.lots.forEach((l,j)=>l.visible=S.up.parkir>j);{const u=FACG.parkir.lots[0].userData,kmp=(S.up.parkir||0)<2;u.A.visible=!kmp;u.D.visible=kmp;}api.parkSign();
     const tl=S.up.toko;FACG.toko.visible=tl>0;FACG.toko.userData.lv.forEach((s,j)=>s.visible=tl>j);FACG.toko.userData.mod.visible=tl>=3;FACG.toko.userData.kmp.visible=tl<3;
     const rl=S.up.resto;FACG.resto.visible=rl>0;FACG.resto.userData.lv.forEach((s,j)=>s.visible=rl>j);FACG.resto.userData.roof1.visible=rl<3;
     const hl=S.up.hotel,hu=FACG.hotel.userData,nfl=hl+1;FACG.hotel.visible=hl>0;hu.floors.forEach((f,j)=>f.visible=j<nfl);hu.roof.position.y=nfl*1.8+0.8;hu.sign.position.y=nfl*1.8+0.3;hu.pool.visible=hl>=3;
@@ -3941,7 +4016,8 @@ const G3=(function(){
     staffP.forEach(o=>{const ph=t*0.0002+o.ph,[x0,x1,z]=o.lane;o.g.position.set(x0+((Math.sin(ph)+1)/2)*(x1-x0),0,z);o.g.rotation.y=Math.cos(ph)>0?Math.PI/2:-Math.PI/2;setWalkPose(o.g,t,true);});
     if(karyawan){const ph=t*0.00025;karyawan.position.set(-14+((Math.sin(ph)+1)/2)*17,0,9.2);karyawan.rotation.y=Math.cos(ph)>0?Math.PI/2:-Math.PI/2;setWalkPose(karyawan,t,true);}
     if(!S.broken.aerator&&!(S.ev.aeratorRusak>0))wheels.forEach(w=>w.rotation.x+=dt*0.006);{const on=!S.broken.aerator&&!(S.ev.aeratorRusak>0);FACG.aerator.children.forEach(g=>{const sp=g.userData.spray;if(!sp)return;sp.forEach(d=>{d.visible=on;if(!on)return;const u=((t*0.0011)+d.userData.ph)%1;d.position.set(d.userData.x+d.userData.side*0.12*u,0.15+Math.sin(u*Math.PI)*0.75,d.userData.side*(0.25+u*0.9));d.scale.setScalar(1.3-u*0.8);});});}const spin=!S.broken.aerator&&!(S.ev.aeratorRusak>0);FACG.aerator.children.forEach(g=>{const f=g.userData.foam;if(f)f.material.opacity=0.25+Math.sin(t*0.004)*0.1;const r=g.userData.rip;if(r){const q=(t*0.0005+g.userData.ph)%1;r.scale.setScalar(1+q*2.6);r.material.opacity=spin?(1-q)*0.5:0;}});
-    let cars=Math.ceil(V.length/4);FACG.parkir.lots.forEach(l=>{if(!l.visible)return;l.userData.cars.forEach(c=>{c.visible=cars>0;if(cars>0)cars--;});});
+    {const n={moto:0,car:0,bus:0};V.forEach(v=>{if(v.veh==='motor')n.moto++;else if(v.veh==='mobil')n.car++;});n.moto+=S.up.parkir?3:0;n.car+=S.up.parkir?2:0;const pk=S.today.pk;n.bus=pk&&S.hour<17?Math.min(4,pk.b):0;
+      FACG.parkir.lots.forEach(l=>{['moto','car','bus'].forEach(t=>l.userData[t].forEach(c=>{const on=l.visible&&n[t]>0;c.visible=on;if(on)n[t]--;}));});}
     const storm=S.today.storm;
     TREES.forEach((tr,i)=>{tr.g.rotation.z=storm?Math.sin(t*0.004+i)*0.07:0;});
     for(let i=FIRES.length-1;i>=0;i--){const f=FIRES[i];f.t-=dt;const k=clamp(f.t/f.dur,0,1),grow=Math.min(1,(1-k)*6);
