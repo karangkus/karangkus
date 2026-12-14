@@ -48,6 +48,8 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - Desa sekarang berdiri di atas "pulau" diorama: pinggirnya memperlihatkan potongan lapisan tanah, latarnya krem lembut (berubah jingga saat fajar/senja dan gelap saat malam).
 - Tepi pulau dipenuhi pohon kelapa, pisang, dan semak.
 - **Awal permainan bergaya kampung:** Warung Bu Siti dan Toko Pancing berupa pondok bambu beratap ijuk, parkir masih lapangan tanah, jalan setapak diterangi lampion batu.
+- **Tepi pulau** kini ditumbuhi rumpun bambu, pisang, mangga, dan kelapa bertekstur, menggantikan semak kotak-kotak.
+- **Tokoh utama tidak bisa menembus bangunan.** Rumah warga, masjid, warung, toko, rumah makan, hotel, saung, dan bangunan lain jadi penghalang; tokoh akan menyusur dinding atau berhenti.
 - **Makin maju, makin modern:** Toko Pancing level 3 ke atas berubah jadi bangunan tembok, parkir level 2 ke atas jadi aspal, lampion diganti lampu jalan setelah Lampu Malam dibeli.
 - Setiap kolam punya dermaga bambu kecil lengkap dengan bangku plastik dan ember; pemancing duduk di bangku plastik warna-warni; kincir aerator memercikkan air.
 - Pohon pisang memakai model 3D asli bertekstur foto ("Banana Tree" oleh eliteforcevn di Sketchfab, lisensi CC BY 4.0, diambil dari contoh xeogl), ditanam berumpun di tepi pulau, dekat warung, toko, saung, dan gerbang.
@@ -122,6 +124,9 @@ Ikan babon memberi 4 kesempatan lempar. Lemparan harian memberi 2. Joran dari to
 - **Turnamen bertingkat.** Kecamatan → Kabupaten → Provinsi → Nasional. Butuh reputasi, fasilitas (galatama, hotel, akuarium), dan biaya daftar. Skor tim dari reputasi, ikan babon terberat, stok ikan tier 3, mutu air, serta fasilitas & tim.
 - **Tamu dengan permintaan & ulasan.** Pak Camat, pemancing kota yang mencari ikan tertentu, kritikus wisata, dan rombongan kantor datang dengan syarat masing-masing. Setiap hari pemancing memberi ulasan bintang; rata-ratanya memengaruhi jumlah pengunjung, dan ulasan buruk bisa viral.
 - **Shift & mogok karyawan.** Atur shift Penuh, Pagi, atau Sore. Shift ringan membuat karyawan tidak cepat lelah, tapi ia hanya bekerja di jam shift-nya. Semangat di bawah 25% dua hari berturut-turut memicu mogok.
+- **Musyawarah desa.** Sekitar seminggu sekali Pak Kades (Pak Darsa), Pak Lurah Hendra dari kelurahan hulu sungai, atau Pak Camat mengajakmu berdiskusi soal pembangunan desa: jalan desa, irigasi sawah, bank sampah & sungai bersih, pelatihan karang taruna, UMKM olahan ikan PKK, festival panen kecamatan, dan paket desa wisata. Tiap topik punya pilihan urunan penuh (efek besar), gotong royong (murah, efek kecil), atau belum ikut (hubungan desa turun, dibahas lagi bulan depan). Efeknya permanen: pengunjung naik, harga pakan & bahan racikan turun, air kolam lebih bersih tiap hari, kandidat warga lebih terampil, atau bagi hasil harian. Ringkasannya ada di Usaha › Pembangunan desa.
+- **Rekrutmen warga desa atau luar desa.** Setiap hari ada kandidat baru untuk tiap jabatan. 🏡 Warga desa: biaya rekrut murah, gaji lebih rendah, semangat awal tinggi, hubungan desa naik, skill ★1–3 (naik lewat pelatihan karang taruna). 🧳 Luar desa: lewat agen, skill ★3–5, biaya rekrut dan gaji lebih mahal. Skill mengubah kinerja karyawan: ★1 85%, ★2 100%, ★5 145%.
+- **Beli pakan grosir.** Kelola › Air & Pakan menawarkan paket 10, 50 (hemat 5%), 100 (hemat 10%), dan 250 kg (hemat 15%), lengkap dengan perkiraan stok cukup berapa hari. Kapasitas simpan 400 kg, atau 800 kg dengan gudang.
 - **Mode Skenario** (menu utama): Lilitan Utang, Kemarau Panjang, Desa Wisata, Juara Provinsi, dan Bisnis Kilat. Setiap skenario punya tujuan dan batas hari; makin cepat selesai, makin banyak bintang (1–3). Simpanan skenario terpisah dari permainan utama.
 
 ## Cara main
