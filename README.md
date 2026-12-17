@@ -452,6 +452,16 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 - Bonus 🔥 Pelayanan prima tampil sebagai teks melayang di atas pemancing; toast hanya muncul sekali untuk menjelaskannya.
 - Pembeli ikan dari luar desa datang paling banyak sekali sehari.
 
+## Tab bertahap, misi utama, kartu misi, ekonomi per tingkat
+- **Tab dibuka bertahap (permainan baru).** Hari pertama hanya ada Kelola (Kolam, Ikan, Air & Pakan, Harga). Misi dan Catatan terbuka hari ke-2, Cerita hari ke-3, Upgrade dan Keuangan hari ke-4 (Upgrade lebih cepat bila misi Pemancing Pertama selesai), Usaha hari ke-6. Sub-tab Promosi muncul setelah terbuka lewat misi, Tantangan mulai hari ke-7. Tab yang baru terbuka ditandai **Baru** di bar bawah. Save lama dan mode skenario tetap membuka semua tab.
+- **Misi utama per arah usaha.** Tiap arah usaha punya 4 tahap dengan hadiah Rp 1 jt / 3 jt / 8 jt / 20 jt, reputasi +0,1, dan XP:
+  - 👨‍👩‍👧 Wisata Keluarga: Kolam Ramah Keluarga → Akhir Pekan Ceria → Tujuan Wisata Kabupaten → **Desa Wisata Keluarga**.
+  - 🏆 Pusat Galatama: Arena Pertama → Panggung Lomba → Kalender Lomba → **Pusat Galatama Priangan**.
+  - 🐟 Juragan Ikan: Pemasok Desa → Langganan Pasar → Rantai Pasok → **Juragan Ikan Priangan**.
+  Catatan misi di HUD menampilkan tahap aktif dan syarat berikutnya. Tab Misi menampilkan ketiga jalur: jalur aktif lengkap dengan progres, dua lainnya sebagai gambaran. Sebelum hari ke-8, catatan mengingatkan bahwa arah usaha dipilih mulai hari ke-8. Ganti arah tidak menghapus tahap yang sudah dicapai.
+- **Kartu pop-up misi.** Kartu kecil di atas layar (tidak menghentikan permainan, hilang sendiri sekitar 7 detik, tombol Lihat) muncul saat tab baru terbuka, misi selesai (sekaligus menyebut misi berikutnya), target pekan baru, arah usaha dipilih, dan tahap misi utama selesai. Kartu antre satu per satu dan menunggu saat dialog, mini-game, atau Rencana Zona terbuka. Tantangan warga tetap lewat dialog seperti sebelumnya.
+- **Ekonomi berbeda per tingkat.** Pajak & retribusi harian dari pendapatan (tanpa hadiah): Santai 0%, Normal 10%, Sulit 22%. Di Sulit harga jual ikan −15%. Pajak tercatat di Keuangan sebagai "Pajak & retribusi". Simulasi 30 hari pertengahan permainan: laba bersih per hari Santai ±Rp 12,8 jt, Normal ±Rp 11,2 jt, Sulit ±Rp 8,3 jt (sebelumnya ketiganya hampir sama).
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
