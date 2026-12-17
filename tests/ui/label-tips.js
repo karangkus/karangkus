@@ -37,5 +37,5 @@ console.log('tip1',await p.evaluate(()=>{const t=document.querySelector('.binfo'
 await p.mouse.move(c.x+c.width*0.55,c.y+c.height*0.2);await p.waitForTimeout(400);
 console.log('tip2',await p.evaluate(()=>{const t=document.querySelector('.binfo');return t.hidden?'(hidden)':t.innerText;}));
 await p.screenshot({path:D+'/l2.png',clip:{x:c.x,y:c.y,width:c.width,height:c.height}});
-await p.click('#lblBtn');await p.waitForTimeout(300);console.log('labels visible after toggle',await p.locator('.fl.lbl:not([hidden])').count());
+await p.click('#moreBtn');await p.waitForTimeout(200);await p.click('#lblBtn');await p.waitForTimeout(300);console.log('labels visible after toggle',await p.locator('.fl.lbl:not([hidden])').count());
 console.log('ERRS',errs.slice(0,5));await b.close();})();

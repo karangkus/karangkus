@@ -32,6 +32,7 @@ Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
 | `ui/warisan-pengaturan.js` | proyek warisan, ekspor/impor simpanan, grafik rendah, musik |
 | `ui/tokoh-kerja.js` | aksi tokoh tahan-E: perbaiki bangunan, keruk lumpur, ganti dinamo aerator, bantu tukang (maks 2×/hari), batal saat menjauh, ronda sore, tegur maling, maling lolos di akhir hari |
 | `ui/tokoh-tahapB.js` | beli sepeda, naik/turun (tombol 🚲), lebih cepat dari jalan kaki, bel 🔔 menyapa banyak pemancing, antar pesanan sendiri (bonus 15%, penanda 📦, satu antaran sekaligus), antaran diserahkan ke kurir saat hari berganti, pandu lomba 🎤 (turun dari sepeda otomatis) |
+| `ui/layani-hud.js` | HUD ringkas (agenda lipat, tombol ⋯ Lainnya, chip info +N), gelembung kebutuhan pemancing dilayani dengan E (umpan, senar kusut), kebutuhan kedaluwarsa memutus rantai, tugas harian "Layani pemancing", lempar kail tanpa batas, buku ikan + varian langka |
 | `ui/bibit-scroll.js` | beli bibit berulang di tab Ikan: posisi gulir dan tinggi panel tidak melompat, ringkasan bibit tumbuh per jenis ikan |
 | `ui/mancing-panel.js` | panel menu tertutup otomatis saat mancing dimulai, tidak bisa terbuka selama mancing, dan bisa dibuka/ditutup lagi setelahnya |
 | `sim/ekonomi.js` | 30 hari otomatis per tingkat kesulitan (bot memakai SOP dan memilih opsi pertama di setiap kejadian); lulus bila Santai & Normal tidak kalah, semua tingkat untung, dan reputasi Santai tetap ≥ 1,5. Angka penghasilan per hari dicetak untuk penyetelan. |

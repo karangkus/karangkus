@@ -36,7 +36,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   const R={};
   R.btnHidden0=await p.evaluate(()=>document.getElementById('bikeBtn').hidden);
   // 1. beli sepeda
-  await tant();R.buyBtn=await p.evaluate(()=>!!document.querySelector('[data-act=bikebuy]'));const m0=+await ev('S.money');
+  await p.evaluate(()=>{document.querySelector('#hudDock [data-k=usaha]').click();});await p.waitForTimeout(400);R.buyBtn=await p.evaluate(()=>!!document.querySelector('[data-act=bikebuy]'));const m0=+await ev('S.money');
   await p.evaluate(()=>{const b=document.querySelector('[data-act=bikebuy]');b.scrollIntoView();b.click();});await p.waitForTimeout(400);R.bike=await ev('S.bike===1');R.bikeCost=m0-(+await ev('S.money'));await close();await p.waitForTimeout(400);
   R.btnShown=await p.evaluate(()=>!document.getElementById('bikeBtn').hidden);
   // 2. kecepatan jalan vs sepeda

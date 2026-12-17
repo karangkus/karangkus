@@ -414,10 +414,21 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 
 ### Tahap B: sepeda, antar pesanan, pembawa acara
 
-- 🚲 **Sepeda ontel**: beli di Kelola › Tantangan (bagian Sepeda, Rp 1,5 jt × tingkat kesulitan). Naik/turun dengan tombol 🚲 di samping layar atau tombol **B**. Jalan ±1,85× lebih cepat. Aksi tahan otomatis turun dari sepeda dulu.
+- 🚲 **Sepeda ontel**: beli di tab Usaha (bagian Sepeda, Rp 1,5 jt × tingkat kesulitan). Naik/turun dengan tombol 🚲 di samping layar atau tombol **B**. Jalan ±1,85× lebih cepat. Aksi tahan otomatis turun dari sepeda dulu.
 - 🔔 **Bel sepeda**: saat naik sepeda dan ada minimal 2 pemancing duduk dalam radius ±9 m yang belum disapa, tekan E untuk menyapa semuanya sekaligus (kepuasan +0,04 per orang). Bisa dibunyikan lagi sejam (jam game) kemudian.
 - 📦 **Antar pesanan sendiri**: pesanan yang sudah diterima dan stoknya cukup punya tombol *Antar sendiri* selain *Kirim kurir*. Ikan diambil dari stok, penanda 📦 kuning muncul di ujung jalan desa sesuai pemesan, dan chip di layar menunjukkan jaraknya. Serahkan dengan E: bayaran +15%, reputasi +0,05, hubungan desa +1. Hanya satu antaran sekaligus; antaran yang belum sampai saat hari berganti diserahkan ke kurir (bayaran normal, tanpa denda). Di sepeda, kardus ikut terlihat di boncengan.
 - 🎤 **Pandu lomba**: saat ada Lomba Mancing, datangi gerbang kolam (atau tepi kolam utama) lalu tahan E ±4,5 detik, sekali sehari. Kepuasan semua pengunjung yang ada +0,08, reputasi +0,04, hubungan desa +1, dan pengunjung yang datang sisa hari itu +15%.
+
+## Layani pemancing, buku ikan, HUD ringkas
+
+- 🙋 **Layani pemancing** (inti permainan saat mode 🧍 Ikuti): pemancing yang duduk sesekali memunculkan gelembung kebutuhan di atas kepala. Datangi lalu tekan E.
+  - 🪱 Beri umpan (tip toko, peluang strike naik), 🥤 Antar minum (tip warung), 🧶 Urai senar kusut (tahan 1,5 detik), 😴 Tabur pakan di depannya (0,5 kg pakan, peluang strike +30%), 📸 Fotokan tangkapannya (reputasi kecil).
+  - Gelembung berubah merah saat hampir habis waktu (±30 detik pada kecepatan 1×). Kalau kelamaan, kepuasan turun dan pemancing kesal 😠.
+  - Setiap 4 layanan berturut-turut tanpa ada yang kelamaan: 🔥 Pelayanan prima, reputasi +0,02. Karyawan kadang membantu kebutuhan yang hampir habis waktu (efek setengah).
+  - Jumlah gelembung sekaligus naik seiring ramainya pengunjung (maksimal 4). Tugas harian kini "Layani 5 pemancing".
+- 🎣 **Mancing tanpa batas**: tombol Lempar kail bisa dipakai kapan saja selama kolam buka.
+- 📖 **Buku ikan** (Kelola › Kolam): 9 jenis ikan + 8 varian langka (Lele Albino saat malam, Mas Kumpay saat hujan, Gurame Soang di sore hari, dan lain-lain). Entri baru memberi XP dan reputasi; varian langka laku 3× lipat. Hadiah komunitas di 5, 10, dan 17 entri. Tombol Lempar kail berpendar saat varian langka sedang muncul.
+- 🧭 **HUD ringkas**: catatan misi tampil ringkas dengan pil "📋 Tugas · Prioritas" untuk membuka tugas harian dan prioritas (prioritas penting tetap tampil). Tombol Kamera, Label, Suara, dan Atur pindah ke ⋯ Lainnya. Chip info di bawah jam dibatasi tanggal, jam, cuaca, dan maksimal 2 peringatan; sisanya di "+N info". Saat tokoh berjalan, kartu kiri dan peta memudar supaya dunia terlihat.
 
 ## Uji otomatis
 
