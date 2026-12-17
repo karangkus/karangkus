@@ -402,6 +402,16 @@ Syarat misi akhir berupa daftar yang terlihat di tab Misi, lengkap dengan centan
 - **Proyek warisan desa** (mulai hari 35 dengan reputasi ≥ 3,5 atau setelah tamat): jembatan gantung lintas sungai, balai pelatihan, pustu, cabang kolam di desa tetangga, lalu Tugu Warisan Sukamaju sebagai penutup kisah. Setiap proyek memberi efek tetap (tamu, hubungan desa, kesehatan karyawan, penghasilan harian) dan tampil di peta 3D.
 - **Pengaturan (⚙️ Atur)**: mode grafik rendah untuk HP lemah (resolusi dan bayangan dikurangi, 30 fps), musik gamelan prosedural (slendro siang, pelog malam) dengan pengatur volume, pilihan gaya potret, serta ekspor/impor simpanan lewat berkas JSON atau kode salin-tempel untuk pindah perangkat.
 
+## Tokoh utama ikut bekerja
+
+Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berlabel tahan berjalan beberapa detik (tombol terisi hijau). Kalau kamu menjauh sebelum selesai, pekerjaan batal tanpa biaya; menekan E lagi juga membatalkan.
+
+- 🔨 **Perbaiki sendiri**: datangi bangunan rusak (warung dirusak preman, bangunan kena bencana). Cukup bayar bahan 40% dari biaya tukang. Rusak ringan ±3,5 detik, rusak berat ±6,5 detik.
+- 🪣 **Keruk lumpur**: kolam berlumpur setelah banjir bisa dikeruk sendiri dengan biaya 35% (sewa alat dan karung).
+- 🔧 **Ganti dinamo aerator**: saat kejadian "Aerator rusak", pilih *Perbaiki sendiri*, lalu datangi kolam utama. Bahannya jauh lebih murah daripada panggil bengkel.
+- 🏗️ **Bantu tukang**: berdiri di lokasi proyek (perancah "Sedang dibangun"), maksimal 2 kali per proyek per hari. Setiap bantuan memajukan proyek ±8% (minimal 0,3 hari-kerja) dan menghemat 1,5% biaya bahan.
+- 🔦 **Ronda sore**: tiga jam terakhir sebelum tutup, selama belum ada penjaga malam. Berjalan keliling dekat kolam ±1,5 jam game, lalu maling enggan beraksi malam itu. Kadang muncul orang berkerudung membawa jaring di tepi kolam: datangi dan tegur (E) untuk reputasi +0,05 dan hubungan desa +2. Kalau dibiarkan sampai hari berakhir, ia mencuri ±4% ikan.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).

@@ -30,6 +30,7 @@ Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
 | `ui/pakan-rekrut-desa.js` | pakan grosir, rekrut internal/eksternal, musyawarah desa, kartu Prioritas |
 | `ui/interaksi-sawah.js` | interaksi tokoh (sapa, pungut sampah, tabur pakan, ngobrol), panen sawah, rute pemancing tidak menembus bangunan |
 | `ui/warisan-pengaturan.js` | proyek warisan, ekspor/impor simpanan, grafik rendah, musik |
+| `ui/tokoh-kerja.js` | aksi tokoh tahan-E: perbaiki bangunan, keruk lumpur, ganti dinamo aerator, bantu tukang (maks 2×/hari), batal saat menjauh, ronda sore, tegur maling, maling lolos di akhir hari |
 | `ui/bibit-scroll.js` | beli bibit berulang di tab Ikan: posisi gulir dan tinggi panel tidak melompat, ringkasan bibit tumbuh per jenis ikan |
 | `ui/mancing-panel.js` | panel menu tertutup otomatis saat mancing dimulai, tidak bisa terbuka selama mancing, dan bisa dibuka/ditutup lagi setelahnya |
 | `sim/ekonomi.js` | 30 hari otomatis per tingkat kesulitan (bot memakai SOP dan memilih opsi pertama di setiap kejadian); lulus bila Santai & Normal tidak kalah, semua tingkat untung, dan reputasi Santai tetap ≥ 1,5. Angka penghasilan per hari dicetak untuk penyetelan. |
