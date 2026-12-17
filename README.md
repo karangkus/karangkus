@@ -430,6 +430,18 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 - 📖 **Buku ikan** (Kelola › Kolam): 9 jenis ikan + 8 varian langka (Lele Albino saat malam, Mas Kumpay saat hujan, Gurame Soang di sore hari, dan lain-lain). Entri baru memberi XP dan reputasi; varian langka laku 3× lipat. Hadiah komunitas di 5, 10, dan 17 entri. Tombol Lempar kail berpendar saat varian langka sedang muncul.
 - 🧭 **HUD ringkas**: catatan misi tampil ringkas dengan pil "📋 Tugas · Prioritas" untuk membuka tugas harian dan prioritas (prioritas penting tetap tampil). Tombol Kamera, Label, Suara, dan Atur pindah ke ⋯ Lainnya. Chip info di bawah jam dibatasi tanggal, jam, cuaca, dan maksimal 2 peringatan; sisanya di "+N info". Saat tokoh berjalan, kartu kiri dan peta memudar supaya dunia terlihat.
 
+## Target pekan dan arah usaha
+
+- 🎯 **Target pekan**: setiap pekan BUMDes memberi satu target, tampil di catatan misi dengan sisa hari dan progres. Jenisnya bergiliran: pendapatan, jumlah pengunjung, kepuasan rata-rata, layani N pemancing, kirim N pesanan, atau 1 entri baru buku ikan.
+  - Besarnya mengikuti kinerja pekan lalu (Santai ×0,9, Normal ×1, Sulit ×1,06), jadi tidak bisa dibiarkan menurun.
+  - Berhasil: bonus uang (naik tiap pekan) dan reputasi +0,05. Gagal: reputasi −0,12 dan hubungan desa −4.
+  - Di Normal dan Sulit, gagal 3 pekan berturut-turut membuat BUMDes mengambil alih pengelolaan (permainan berakhir). Santai tidak bisa kalah.
+- 🧭 **Arah usaha** (tab Usaha, terbuka hari ke-8; Pak Darsa juga menawarkannya): pilih satu dari tiga, saling mengecualikan.
+  - 👨‍👩‍👧 Wisata Keluarga: pengunjung +20%, kepuasan +0,05, warung lebih laris; tiket galatama ×0,7.
+  - 🏆 Pusat Galatama: tiket galatama ×1,5, lomba lebih ramai dan 30% lebih murah, peluang ikan babon naik; pengunjung harian −10%.
+  - 🐟 Juragan Ikan: pesanan +30% dan lebih sering, bibit −20%, jual ikan +25%; pengunjung −10%.
+  - Arah juga menentukan jenis target pekan yang paling sering muncul. Ganti arah: Rp 10 jt dan reputasi −0,3.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).

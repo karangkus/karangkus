@@ -31,8 +31,10 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
     for(let h=0;h<30*24&&rows.length<30;h++){
       for(let k=0;k<30&&!dl.hidden;k++){const c=document.querySelector('#dlgChoices:not([hidden]) button')||document.getElementById('dlgNext');if(!c)break;c.click();}
       const w=document.getElementById('win');if(w&&!w.hidden)w.hidden=true;
+      if(S.hour>=8&&S.hour<17&&V.length)S.stats.served=(S.stats.served||0)+1;
+      (S.orders||[]).slice().forEach(o=>{if(o.st==='offer'&&S.fish[o.t]>=ordNeed(o)*1.5)ordAct('ordacc',o.id);else if(o.st==='on'&&S.fish[o.t]>=ordNeed(o))ordAct('ordsend',o.id);});
       try{__dbg.hour();}catch(e){err=e.message;}
-      if(S.day!==ld){ld=S.day;rows.push({d:S.day,m:S.money,rep:+S.rep.toFixed(2),vis:S.stats.visitors,ad:adults(),w:Math.round(S.water),lost:S.lost||0,err});if(S.lost)break;}
+      if(S.day!==ld){ld=S.day;rows.push({d:S.day,m:S.money,rep:+S.rep.toFixed(2),vis:S.stats.visitors,ad:adults(),w:Math.round(S.water),lost:S.lost||0,wt:(S.stats.wtOk||0)+'/'+(S.stats.wtFail||0)+(S.wt?':'+S.wt.k:''),path:S.path||'',err,h:JSON.stringify(S.wtHist||[])});if(S.lost)break;}
     }return JSON.stringify(rows);})()`));
   const m0=rows.length?rows[0].m:0;
   out[diff]={rows:rows.filter((_,i)=>i%5===4||i===rows.length-1),m0};
@@ -41,5 +43,5 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   console.log(JSON.stringify(out,null,0).replace(/\],/g,'],\n'));const lost=Object.entries(out).filter(([d,v])=>d!=='sulit'&&v.rows.some(r=>r.lost)).map(([d])=>d);
   const lastRep=d=>{const r=out[d].rows;return r.length?r[r.length-1].rep:0;};
   const ok=!lost.length&&Object.values(out).every(v=>v.perDay>0)&&lastRep('santai')>=1.5;
-  console.log('BAL',ok?'OK':'FAIL','reputasi akhir santai',lastRep('santai'),'normal',lastRep('normal'),'| per hari: santai',out.santai.perDay,'normal',out.normal.perDay,'sulit',out.sulit.perDay,lost.length?'kalah:'+lost:'');
+  console.log('TARGET',Object.entries(out).map(([d,v])=>d+' '+JSON.parse(v.rows[v.rows.length-1].h).map(x=>x.k+(x.ok?'✓':'✗')).join(' ')).join(' | '));console.log('BAL',ok?'OK':'FAIL','reputasi akhir santai',lastRep('santai'),'normal',lastRep('normal'),'| per hari: santai',out.santai.perDay,'normal',out.normal.perDay,'sulit',out.sulit.perDay,lost.length?'kalah:'+lost:'');
   console.log('ERRS',JSON.stringify(errs.slice(0,5)));await b.close();})();

@@ -33,9 +33,10 @@ Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
 | `ui/tokoh-kerja.js` | aksi tokoh tahan-E: perbaiki bangunan, keruk lumpur, ganti dinamo aerator, bantu tukang (maks 2×/hari), batal saat menjauh, ronda sore, tegur maling, maling lolos di akhir hari |
 | `ui/tokoh-tahapB.js` | beli sepeda, naik/turun (tombol 🚲), lebih cepat dari jalan kaki, bel 🔔 menyapa banyak pemancing, antar pesanan sendiri (bonus 15%, penanda 📦, satu antaran sekaligus), antaran diserahkan ke kurir saat hari berganti, pandu lomba 🎤 (turun dari sepeda otomatis) |
 | `ui/layani-hud.js` | HUD ringkas (agenda lipat, tombol ⋯ Lainnya, chip info +N), gelembung kebutuhan pemancing dilayani dengan E (umpan, senar kusut), kebutuhan kedaluwarsa memutus rantai, tugas harian "Layani pemancing", lempar kail tanpa batas, buku ikan + varian langka |
+| `ui/arah-target.js` | target pekan tampil di catatan misi, tawaran arah usaha, pilih/ganti arah (biaya + reputasi), efek pengunjung dan biaya lomba, target berhasil memberi bonus, gagal 3× berturut-turut di Normal = diambil alih BUMDes |
 | `ui/bibit-scroll.js` | beli bibit berulang di tab Ikan: posisi gulir dan tinggi panel tidak melompat, ringkasan bibit tumbuh per jenis ikan |
 | `ui/mancing-panel.js` | panel menu tertutup otomatis saat mancing dimulai, tidak bisa terbuka selama mancing, dan bisa dibuka/ditutup lagi setelahnya |
-| `sim/ekonomi.js` | 30 hari otomatis per tingkat kesulitan (bot memakai SOP dan memilih opsi pertama di setiap kejadian); lulus bila Santai & Normal tidak kalah, semua tingkat untung, dan reputasi Santai tetap ≥ 1,5. Angka penghasilan per hari dicetak untuk penyetelan. |
+| `sim/ekonomi.js` | (bot bermain aktif: melayani pemancing dan mengirim pesanan; mencetak hasil target pekan) | 30 hari otomatis per tingkat kesulitan (bot memakai SOP dan memilih opsi pertama di setiap kejadian); lulus bila Santai & Normal tidak kalah, semua tingkat untung, dan reputasi Santai tetap ≥ 1,5. Angka penghasilan per hari dicetak untuk penyetelan. |
 | `sim/sampah.js` | ±19 hari dengan dan tanpa penjaga; lulus bila rata-rata tumpukan sampah di jam buka ≤ 1,5 saat ada penjaga dan tidak pernah melewati batas |
 
 Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria lulusnya dibuat cukup longgar agar tidak gagal karena kebetulan.
