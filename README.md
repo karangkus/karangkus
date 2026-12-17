@@ -462,6 +462,21 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 - **Kartu pop-up misi.** Kartu kecil di atas layar (tidak menghentikan permainan, hilang sendiri sekitar 7 detik, tombol Lihat) muncul saat tab baru terbuka, misi selesai (sekaligus menyebut misi berikutnya), target pekan baru, arah usaha dipilih, dan tahap misi utama selesai. Kartu antre satu per satu dan menunggu saat dialog, mini-game, atau Rencana Zona terbuka. Tantangan warga tetap lewat dialog seperti sebelumnya.
 - **Ekonomi berbeda per tingkat.** Pajak & retribusi harian dari pendapatan (tanpa hadiah): Santai 0%, Normal 10%, Sulit 22%. Di Sulit harga jual ikan −15%. Pajak tercatat di Keuangan sebagai "Pajak & retribusi". Simulasi 30 hari pertengahan permainan: laba bersih per hari Santai ±Rp 12,8 jt, Normal ±Rp 11,2 jt, Sulit ±Rp 8,3 jt (sebelumnya ketiganya hampir sama).
 
+## Permintaan harian dari tokoh desa
+- Mulai hari ke-2 (hari ke-3 di Mode Belajar), setiap pagi sekitar jam 07.00 satu warga datang membawa permintaan kecil. Permintaan muncul sebagai kartu, di catatan HUD ("Permintaan …"), di baris pertama Tugas harian, dan di bagian atas tab Misi lengkap dengan potret tokoh.
+- Jenis permintaan menyesuaikan keadaan permainan dan cerita:
+  - Bu Siti dan Bu Haji Enok minta ikan untuk hajatan/pengajian. Diserahkan dengan tombol **Serahkan**, dan jenis yang dipilih yang stoknya cukup.
+  - Kang Dedi minta kamu strike sendiri.
+  - Neng Rara (setelah babak Viral) minta foto jenis ikan tertentu hasil pancinganmu.
+  - Mang Ujang minta melayani pemancing, menguras kolam saat air mulai keruh, atau menjaga air ≥ 60% saat kemarau.
+  - Pak Darsa minta menyambut rombongan pemancing.
+  - Bu Ratna (Dinas) cek air ≥ 70% saat tutup.
+  - Koh Ahan minta satu pesanan dikirim.
+- Tokoh yang sama tidak datang dua hari berturut-turut.
+- Sifatnya opsional dan tidak mengubah alur cerita.
+  - Selesai: hadiah (sekitar 12% pendapatan rata-rata harian), XP, reputasi +0,02, hubungan desa +2. Tiap 5 hari berturut-turut ada bonus 1,5× hadiah.
+  - Terlewat sampai tutup hari: hubungan desa −1 dan hitungan beruntun kembali ke nol.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
