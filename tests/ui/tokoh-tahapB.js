@@ -62,7 +62,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   // 5. antaran yang belum sampai diserahkan ke kurir saat hari berganti
   await ev("ordSelf(502)");const m2=+await ev('S.money');await ev('S.hour=endHour();endDay()');await clr();R.courier=await ev('!S.orders.some(o=>o.id===502)');R.courierPaid=(+await ev('S.money'))-m2;
   // 6. pandu lomba
-  await ev("S.hour=9;S.lombaToday=true;S.today.mc=0;speed=0");await p.waitForTimeout(500);R.chipLomba=await chip();
+  await clr();await ev("QUEUE.length=0;S.hour=9;S.lombaToday=true;S.today.mc=0;speed=0");await p.waitForTimeout(500);R.chipLomba=await chip();
   if(!await ev('S.riding===1'))await p.evaluate(()=>document.getElementById('bikeBtn').click());
   await go(0,12.2,1500);R.mcLabel=await lab();const r0=+await ev('S.rep');
   await act(800);R.dismount=await ev('!S.riding&&!G3.ride()');await p.screenshot({path:'tb_'+TG+'_mc.png'});await p.waitForTimeout(4400);

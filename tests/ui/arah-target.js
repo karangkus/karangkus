@@ -30,7 +30,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   R.note=await p.evaluate(()=>{const n=document.querySelector('#hudNote .nw');return n?n.textContent:'';});await p.screenshot({path:'at_'+TG+'_target.png'});
   R.wt=JSON.parse(await ev('JSON.stringify({k:S.wt.k,goal:S.wt.goal,w:S.wt.w})'));
   // tawaran arah usaha
-  await ev('pathOffer()');R.offer=await ev("QUEUE.some(q=>q.ev&&q.ev.id==='arah')");await ev("QUEUE.length=0");
+  await ev('pathOffer()');R.offer=await ev("S.pathAsk===S.day+5&&(QUEUE.some(q=>q.ev&&q.ev.id==='arah')||!document.getElementById('dlg').hidden)");await ev("QUEUE.length=0");for(let i=0;i<5;i++){await p.evaluate(()=>{const d=document.getElementById('dlg');if(d.hidden)return;const bs=document.querySelectorAll('#dlgChoices:not([hidden]) button');const c=bs.length?bs[bs.length-1]:document.getElementById('dlgNext');c&&c.click();});await p.waitForTimeout(100);}await ev("S.path=null");
   await p.evaluate(()=>{document.querySelector('#hudDock [data-k=usaha]').click();});await p.waitForTimeout(400);
   R.cards=await p.evaluate(()=>document.querySelectorAll('.pathc').length);
   const a0=+await ev('arrivalRate()'),l0=+await ev('lombaCost()');

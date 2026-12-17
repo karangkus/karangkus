@@ -59,7 +59,7 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 
 ## Tempo waktu & Mode Belajar
 
-- **1 hari game ≈ 1 menit** di kecepatan normal (1 jam game = 5 detik). Ada 5 pilihan kecepatan: jeda, **½× santai**, 1×, 2×, dan 4×.
+- **1 hari game ≈ 2 menit** di kecepatan normal (1 jam game = 9 detik; hari biasa 06.00–18.00 ≈ 1,8 menit, sampai 23.00 dengan lampu ≈ 2,6 menit). Ada 5 pilihan kecepatan: jeda, **½× santai**, 1×, 2×, dan 4×.
 - **Mode Belajar** dipilih saat membuat permainan baru dan aktif secara bawaan:
   - Selama 5 hari pertama, waktu berhenti tiap pagi dan muncul kartu tugas hari itu. Contoh hari 1: tebar bibit lele, beli pakan, lihat harga tiket. Tugas tercentang otomatis begitu dikerjakan.
   - Tombol yang harus ditekan diberi sorotan berdenyut.
@@ -377,7 +377,7 @@ Asuransi BUMDes mengganti 50% kerugian. Warga dan kas desa juga menyumbang setia
 
 Bibit **Patin** terbuka saat reputasi mencapai 3,0★.
 
-Syarat misi akhir berupa daftar yang terlihat di tab Misi, lengkap dengan centang tiap syarat. Fitur baru nanti bisa menambah syarat ke daftar ini. Target lama main sampai tamat sekitar 3–4 jam.
+Syarat misi akhir berupa daftar yang terlihat di tab Misi, lengkap dengan centang tiap syarat. Fitur baru nanti bisa menambah syarat ke daftar ini. Target lama main sampai tamat sekitar 3,5–5 jam di kecepatan 1× (120 hari), lebih singkat bila sering memakai 2×/4×.
 
 ## Visual
 - Pencahayaan "golden hour" yang hangat (Hemisphere 0xfff5e4/0x8d7b68, matahari 0xffe6a7, bayangan PCFSoft, material matte Lambert).
@@ -423,9 +423,9 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 
 - 🙋 **Layani pemancing** (inti permainan saat mode 🧍 Ikuti): pemancing yang duduk sesekali memunculkan gelembung kebutuhan di atas kepala. Datangi lalu tekan E.
   - 🪱 Beri umpan (tip toko, peluang strike naik), 🥤 Antar minum (tip warung), 🧶 Urai senar kusut (tahan 1,5 detik), 😴 Tabur pakan di depannya (0,5 kg pakan, peluang strike +30%), 📸 Fotokan tangkapannya (reputasi kecil).
-  - Gelembung berubah merah saat hampir habis waktu (±30 detik pada kecepatan 1×). Kalau kelamaan, kepuasan turun dan pemancing kesal 😠.
+  - Gelembung berubah merah saat hampir habis waktu (±40 detik pada kecepatan 1×). Kalau kelamaan, kepuasan turun dan pemancing kesal 😠.
   - Setiap 4 layanan berturut-turut tanpa ada yang kelamaan: 🔥 Pelayanan prima, reputasi +0,02. Karyawan kadang membantu kebutuhan yang hampir habis waktu (efek setengah).
-  - Jumlah gelembung sekaligus naik seiring ramainya pengunjung (maksimal 4). Tugas harian kini "Layani 5 pemancing".
+  - Gelembung baru muncul paling cepat tiap ±10 detik (lebih jarang saat sepi), ada jeda singkat setelah kamu melayani, dan jumlahnya sekaligus maksimal 3 (naik seiring ramainya pengunjung). Tugas harian kini "Layani 5 pemancing".
 - 🎣 **Mancing tanpa batas**: tombol Lempar kail bisa dipakai kapan saja selama kolam buka.
 - 📖 **Buku ikan** (Kelola › Kolam): 9 jenis ikan + 8 varian langka (Lele Albino saat malam, Mas Kumpay saat hujan, Gurame Soang di sore hari, dan lain-lain). Entri baru memberi XP dan reputasi; varian langka laku 3× lipat. Hadiah komunitas di 5, 10, dan 17 entri. Tombol Lempar kail berpendar saat varian langka sedang muncul.
 - 🧭 **HUD ringkas**: catatan misi tampil ringkas dengan pil "📋 Tugas · Prioritas" untuk membuka tugas harian dan prioritas (prioritas penting tetap tampil). Tombol Kamera, Label, Suara, dan Atur pindah ke ⋯ Lainnya. Chip info di bawah jam dibatasi tanggal, jam, cuaca, dan maksimal 2 peringatan; sisanya di "+N info". Saat tokoh berjalan, kartu kiri dan peta memudar supaya dunia terlihat.
@@ -441,6 +441,13 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
   - 🏆 Pusat Galatama: tiket galatama ×1,5, lomba lebih ramai dan 30% lebih murah, peluang ikan babon naik; pengunjung harian −10%.
   - 🐟 Juragan Ikan: pesanan +30% dan lebih sering, bibit −20%, jual ikan +25%; pengunjung −10%.
   - Arah juga menentukan jenis target pekan yang paling sering muncul. Ganti arah: Rp 10 jt dan reputasi −0,3.
+
+## Ritme notifikasi
+
+- Dialog kejadian tidak lagi muncul beruntun: setelah satu dialog ditutup, dialog berikutnya menunggu minimal 9 detik.
+- Toast tampil maksimal 2 sekaligus; sisanya antre (maksimal 4, judul yang sama digabung) dan muncul bergiliran.
+- Bonus 🔥 Pelayanan prima tampil sebagai teks melayang di atas pemancing; toast hanya muncul sekali untuk menjelaskannya.
+- Pembeli ikan dari luar desa datang paling banyak sekali sehari.
 
 ## Uji otomatis
 
