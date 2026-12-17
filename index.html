@@ -226,7 +226,7 @@ details.scene div{padding:0 12px 10px;display:grid;gap:5px;font-size:13px}
 .btn.big.on{background:var(--accent-strong)}
 .fishstate{font-weight:800;min-height:1.4em;margin:0}
 /* mode mancing nyata */
-body.rf-on .hud,body.rf-on .floats,body.rf-on #toasts{display:none!important}
+body.rf-on .hud,body.rf-on .floats,body.rf-on #toasts,body.rf-on .panel{display:none!important}
 .rf{position:fixed;inset:0;z-index:38;color:#fff;font-family:var(--font-body);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .rf-top{position:absolute;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
 .rf-top b{font:800 20px var(--font-display);text-shadow:0 2px 6px rgba(0,0,0,.5)}
@@ -2539,7 +2539,7 @@ let rf=null;
 function fishMode(){try{return localStorage.getItem('kp_fishmode')||'real';}catch(e){return 'real';}}
 function setFishMode(m){try{localStorage.setItem('kp_fishmode',m);}catch(e){}}
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-function startFishing(o){tutMark('cast');if(fishMode()==='quick'||!G3.fpStart||!openRealFish(o))openMinigame(o);}
+function startFishing(o){tutMark('cast');if(pnlOpen)closePanel();G3.popClose&&G3.popClose();if(fishMode()==='quick'||!G3.fpStart||!openRealFish(o))openMinigame(o);}
 function openRealFish(o){let pi=S.pond[0]>0?0:activePonds()[0];if(pi==null)return false;
   const f=FISH[o.type],tl=lvl('toko');let ok=false;try{ok=G3.fpStart(pi,o);}catch(e){console.error(e);ok=false;}if(!ok)return false;
   mgOpen=true;const D=S.diff==='sulit'?1.18:S.diff==='normal'?1:0.82;
@@ -4825,7 +4825,7 @@ const ADV={kelola:['ujang','Jaga air kolam di atas 60% dan pakan jangan sampai h
   cerita:['aki','Setiap babak membawa Sukamaju selangkah lebih dekat menjadi desa wisata.'],
   catatan:['rara','Semua kejadian penting tercatat di sini, lengkap dengan hari dan jamnya.']};
 let HUD=null,pnlOpen=false;
-function openPanel(k){G3.popClose&&G3.popClose();pnlOpen=true;if(k&&k!==tab){const b=$('#tab-'+k);if(b)b.click();}else if(k){renderTabs();renderPane();}pnlOpen=true;document.body.classList.add('pnl-open');hudPanelHead();hudDock();}
+function openPanel(k){if(mgOpen)return;G3.popClose&&G3.popClose();pnlOpen=true;if(k&&k!==tab){const b=$('#tab-'+k);if(b)b.click();}else if(k){renderTabs();renderPane();}pnlOpen=true;document.body.classList.add('pnl-open');hudPanelHead();hudDock();}
 function closePanel(){if(pedit){pedit=null;document.body.classList.remove('pedit');G3.pondGhost(null);}pnlOpen=false;document.body.classList.remove('pnl-open');hudDock();}
 function hudPanelHead(){const d=DOCK.find(x=>x[0]===tab)||DOCK[0],a=ADV[tab]||ADV.kelola,c=CAST[a[0]];$('#pnIc').textContent=d[1];$('#pnTitle').textContent=d[2];
   $('#pnAdv').innerHTML='<span class="face" style="border-color:'+c.color+'">'+faceHTML(a[0])+'</span><p><b>'+esc(c.name)+':</b> '+esc(a[1])+'</p>';}
