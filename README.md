@@ -196,6 +196,8 @@ Di Normal dan Sulit kamu **kalah** jika kas minus 3 hari berturut-turut (bangkru
 - Bibit, restock, dan pesanan ikan dewasa hanya masuk ke kolam yang mengizinkan jenisnya, disebar sesuai ruang kosong. Kalau belum ada kolam untuk jenis itu, bibit masuk ke kolam campur dan muncul peringatan.
 - Pemancing menangkap ikan dari kolam tempat mereka duduk. Kolam khusus ikan mas berarti pemancing di kolam itu mendapat ikan mas.
 - Ikan 3D di tiap kolam mengikuti isi kolam tersebut.
+- Kapasitas tiap kolam ikut naik dengan upgrade Kolam Beton dan Dermaga/Keramba (kartu kolam menampilkan "isi / kapasitas" yang sebenarnya). Ikan baru mengisi ruang kosong dulu, dan kolam yang kelebihan otomatis memindah kelebihannya ke kolam lain yang mengizinkan jenisnya dan masih muat. Kolam yang ditutup atau berlumpur dikosongkan ke kolam lain.
+- Kalau tidak ada kolam lain yang bisa menampung (misalnya semua kolam lain khusus jenis berbeda), kartu kolam menampilkan "⚠ padat" dan muncul peringatan saat mengatur jenis ikan.
 
 ## Restock komposisi
 - Di Usaha › SOP karyawan, pilihan "Restock bibit otomatis" kini punya opsi **Komposisi campuran**. Atur porsi tiap jenis dengan slider (misalnya Nila 50%, Ikan Mas 30%, Gurame 20%).
