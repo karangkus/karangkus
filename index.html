@@ -1413,10 +1413,22 @@ const avgKg=t=>(FISH[t].kg[0]+FISH[t].kg[1])/2,ordNeed=o=>Math.ceil(o.kg/avgKg(o
 function newOrder(){const fs=FK.filter(k=>isUnlocked(FISH[k].unlock)&&!FISH[k].cr);if(!fs.length)return;const t=fs[Math.floor(rnd()*fs.length)],w=ORDW[Math.floor(rnd()*ORDW.length)];
   const kg=Math.max(5,Math.round((8+rnd()*32)*(0.6+capacity()/1500)/5)*5),days=2+Math.floor(rnd()*4);
   S.orders.push({id:++S.ordSeq,w:w[0],ic:w[1],t,kg,days,pay:kRound(kg*FISH[t].price*14*(1.25+0.08*(5-days))),st:'offer',exp:S.day+2});}
+const DROP=[[70,17.8,'ujung timur jalan desa'],[-72,17.8,'ujung barat, arah jalan raya'],[36,17.8,'rumah hajatan di timur'],[-72,17.8,'ujung barat, arah pasar'],[72,17.8,'ujung timur jalan desa'],[-44,17.8,'lapak pengepul di barat']];
+const ANTAR_BONUS=0.15;
+function ordSelf(id){const o=S.orders.find(x=>x.id===+id);if(!o||o.st!=='on'||S.orders.some(x=>x.st==='antar'))return;const n=ordNeed(o);if(S.fish[o.t]<n)return;
+  S.fish[o.t]-=n;o.n=n;o.st='antar';const i=Math.max(0,ORDW.findIndex(w=>w[0]===o.w)),d=DROP[i%DROP.length];o.dx=d[0];o.dz=d[1];o.dn=d[2];
+  addLog('Kamu menyiapkan '+n+' ekor '+FISH[o.t].name+' untuk diantar sendiri ke '+o.w.toLowerCase()+'.','');save();closePanel();if(!camFollow)$('#followBtn').click();
+  toast('Antar sendiri','Bawa ke '+o.dn+'. Ikuti penanda 📦 kuning, lalu tekan E. Bonus +'+Math.round(ANTAR_BONUS*100)+'% kalau diantar hari ini.');}
+function ordFinish(o,self){if(!o||o.st!=='antar')return;const pay=self?kRound(o.pay*(1+ANTAR_BONUS)):o.pay;earn(pay,'ikan');S.rep=clamp(S.rep+(self?0.05:0.03),0,5);S.stats.orders=(S.stats.orders||0)+1;S.orders=S.orders.filter(x=>x!==o);
+  if(self){const D=DS();D.rel=clamp(D.rel+1,0,100);gainXP(6);S.stats.antar=(S.stats.antar||0)+1;G3.floatAt(o.dx,2.2,o.dz,'📦 +'+fmtS(pay),true);
+    addLog('Kamu mengantar sendiri pesanan '+o.w.toLowerCase()+': '+o.n+' ekor '+FISH[o.t].name+'. Dibayar '+fmt(pay)+' termasuk bonus antar.','good');toast('Pesanan diterima!','+'+fmtS(pay)+' (bonus antar '+fmtS(pay-o.pay)+'), hubungan desa +1.');}
+  else{addLog('Pesanan '+o.w.toLowerCase()+' diserahkan ke kurir: '+o.n+' ekor '+FISH[o.t].name+', dibayar '+fmt(o.pay)+'.','good');toast('Diantar kurir','+'+fmtS(pay)+' dari '+o.w.toLowerCase()+'.');}
+  sfx('coin');save();if(pnlOpen)renderPane();}
 function ordAct(a,id){const o=S.orders.find(x=>x.id===+id);if(!o)return;
+  if(a==='ordself'){ordSelf(id);return;}if(a==='ordcour'){ordFinish(o,false);return;}
   if(a==='ordacc'){o.st='on';o.due=S.day+o.days;addLog('Menerima pesanan '+o.w.toLowerCase()+': '+o.kg+' kg '+FISH[o.t].name+' dalam '+o.days+' hari.','');}
   else if(a==='orddec'){S.orders=S.orders.filter(x=>x!==o);}
-  else if(a==='ordsend'){const n=ordNeed(o);if(S.fish[o.t]<n)return;S.fish[o.t]-=n;earn(o.pay,'ikan');S.rep=clamp(S.rep+0.03,0,5);S.stats.orders=(S.stats.orders||0)+1;S.orders=S.orders.filter(x=>x!==o);
+  else if(a==='ordsend'){if(o.st!=='on')return;const n=ordNeed(o);if(S.fish[o.t]<n)return;S.fish[o.t]-=n;earn(o.pay,'ikan');S.rep=clamp(S.rep+0.03,0,5);S.stats.orders=(S.stats.orders||0)+1;S.orders=S.orders.filter(x=>x!==o);
     addLog('Pesanan '+o.w.toLowerCase()+' terkirim: '+n+' ekor '+FISH[o.t].name+' ('+o.kg+' kg), dibayar '+fmt(o.pay)+'.','good');toast('Pesanan terkirim','+'+fmtS(o.pay)+' dari '+o.w.toLowerCase()+'.');sfx('coin');}
   save();renderPane();}
 
@@ -1517,6 +1529,7 @@ function chHour(){waterHour();if(S.guest&&S.guest.day===S.day&&S.hour>=S.guest.h
 function chDay(){if(!S.orders)S.orders=[];
   S.wk=S.wk||{v:0,sat:0,n:0};S.wk.v+=S.today.visitors;S.wk.sat+=S.today.satSum;S.wk.n+=S.today.satN;
   rateDay();if(S.viral>0)S.viral--;
+  S.orders.filter(o=>o.st==='antar').forEach(o=>ordFinish(o,false));
   S.orders=S.orders.filter(o=>{if(o.st==='offer'&&S.day>=o.exp)return false;if(o.st==='on'&&S.day>=o.due){const pn=kRound(o.pay*0.25);pay(pn,'ops');S.rep=clamp(S.rep-0.08,0,5);S.stats.ordFail=(S.stats.ordFail||0)+1;addLog('Pesanan '+o.w.toLowerCase()+' ('+o.kg+' kg '+FISH[o.t].name+') gagal dipenuhi. Denda '+fmt(pn)+', reputasi turun.','bad');toast('Pesanan gagal','Denda '+fmtS(pn)+'.');return false;}return true;});
   if(S.day>=3&&S.orders.length<3&&S.day>=(S.nextOrder||0)){newOrder();S.nextOrder=S.day+1+Math.floor(rnd()*3);}
   if(S.day%7===0)rivalWeek();
@@ -1532,11 +1545,17 @@ function chHTML(){let h='';const c=S.scn;
   // pesanan
   h+='<div class="sec"><h3>📦 Papan pesanan <small>'+(S.stats.orders||0)+' terkirim · '+(S.stats.ordFail||0)+' gagal</small></h3>';
   if(!(S.orders||[]).length)h+='<p class="hint">Belum ada pesanan. Rumah makan, hotel, dan tengkulak memesan ikan setiap beberapa hari.</p>';
-  (S.orders||[]).forEach(o=>{const n=ordNeed(o),have=S.fish[o.t],ok=have>=n,left=o.st==='on'?o.due-S.day:0;
+  const busy=(S.orders||[]).some(x=>x.st==='antar');
+  (S.orders||[]).forEach(o=>{const n=o.st==='antar'?o.n:ordNeed(o),have=S.fish[o.t],ok=o.st==='antar'||have>=n,left=o.st==='on'?o.due-S.day:0;
     h+='<div class="chc'+(o.st==='on'&&left<=1?' urg':'')+'"><div class="ch-h"><span class="ch-i">'+o.ic+'</span><span><b>'+o.kg+' kg '+FISH[o.t].name+'</b><small>'+esc(o.w)+'</small></span><span class="ch-p">'+fmtS(o.pay)+'</span></div>'
-      +'<div class="pc-m"><span class="chip">🐟 butuh '+n+' ekor</span><span class="chip'+(ok?'':' warn')+'">stok '+nf.format(have)+'</span><span class="chip'+(o.st==='on'&&left<=1?' warn':'')+'">⏳ '+(o.st==='on'?(left<=0?'hari ini':left+' hari lagi'):'tawaran, '+o.days+' hari')+'</span></div>'
-      +'<div class="pc-a">'+(o.st==='offer'?btn('ordacc',String(o.id),'Terima')+btn('orddec',String(o.id),'Tolak').replace('class="btn"','class="btn ghostb"'):'<button type="button" class="btn" data-act="ordsend" data-arg="'+o.id+'"'+(ok?'':' disabled')+'>'+(ok?'Kirim sekarang':'Stok belum cukup')+'</button>')+'</div></div>';});
-  h+='<p class="hint">Pesanan yang diterima tapi telat kena denda 25% dan reputasi turun.</p></div>';
+      +'<div class="pc-m"><span class="chip">🐟 butuh '+n+' ekor</span>'+(o.st==='antar'?'<span class="chip hot">📦 kamu antar ke '+esc(o.dn)+'</span>':'<span class="chip'+(ok?'':' warn')+'">stok '+nf.format(have)+'</span><span class="chip'+(o.st==='on'&&left<=1?' warn':'')+'">⏳ '+(o.st==='on'?(left<=0?'hari ini':left+' hari lagi'):'tawaran, '+o.days+' hari')+'</span>')+'</div>'
+      +'<div class="pc-a">'+(o.st==='offer'?btn('ordacc',String(o.id),'Terima')+btn('orddec',String(o.id),'Tolak').replace('class="btn"','class="btn ghostb"')
+        :o.st==='antar'?btn('ordcour',String(o.id),'Serahkan ke kurir (tanpa bonus)').replace('class="btn"','class="btn ghostb"')
+        :ok?'<button type="button" class="btn" data-act="ordself" data-arg="'+o.id+'"'+(busy?' disabled title="Selesaikan antaran yang sedang jalan dulu"':'')+'>'+(S.bike?'🚲':'🚶')+' Antar sendiri +'+fmtS(kRound(o.pay*ANTAR_BONUS))+'</button><button type="button" class="btn ghostb" data-act="ordsend" data-arg="'+o.id+'">Kirim kurir</button>'
+        :'<button type="button" class="btn" disabled>Stok belum cukup</button>')+'</div></div>';});
+  h+='<p class="hint">Pesanan yang diterima tapi telat kena denda 25% dan reputasi turun. Antar sendiri dapat bonus '+Math.round(ANTAR_BONUS*100)+'% dan hubungan desa; antaran yang belum sampai saat hari berganti diserahkan ke kurir.</p></div>';
+  h+='<div class="sec"><h3>🚲 Sepeda ontel <small>'+(S.bike?'milikmu':'belum punya')+'</small></h3>'+(S.bike?'<p class="hint">Naik atau turun lewat tombol 🚲 di samping layar atau tombol <kbd>B</kbd>. Jalan hampir dua kali lebih cepat, dan bel 🔔 menyapa banyak pemancing sekaligus.</p>'
+    :'<div class="pc-a">'+btn('bikebuy','','Beli sepeda · '+fmtS(bikeCost()),bikeCost())+'</div><p class="hint">Keliling kolam hampir dua kali lebih cepat, antar pesanan sendiri lebih cepat, dan sapa banyak pemancing sekaligus dengan bel.</p>')+'</div>';
   // turnamen
   const T=S.tour,t=TOUR[T.lv];h+='<div class="sec"><h3>🏆 Turnamen mancing <small>'+(T.lv?'juara '+TOUR[T.lv-1].n.toLowerCase():'belum pernah juara')+'</small></h3>';
   h+='<div class="tour">'+TOUR.map((x,i)=>'<span class="'+(i<T.lv?'won':i===T.lv?'cur':'')+'">'+(i<T.lv?'🏆':i===T.lv?'🎯':'🔒')+' '+x.n+'</span>').join('<i>›</i>')+'</div>';
@@ -1796,7 +1815,7 @@ function arrivalRate(){
   const dn=discNow(),priceF=clamp(1.6-0.6*S.price*(1-dn)/fairPrice(),0.05,1.3);
   const waterF=S.water<30?0.5:S.water<60?0.85:1;
   let m=CUACA[S.weather].f*(isWeekend()?1.5:1)*(HOUR_F[S.hour-6]||1);
-  if(S.promoDays>0)m*=1.6+0.15*lvl('studio'); m*=[1,1.2,1.35,1.5][lvl('parkir')]; m*=1+0.22*(activePonds().length-1)+0.08*lvl('hotel'); if(S.lombaToday)m*=2.5;
+  if(S.promoDays>0)m*=1.6+0.15*lvl('studio'); m*=[1,1.2,1.35,1.5][lvl('parkir')]; m*=1+0.22*(activePonds().length-1)+0.08*lvl('hotel'); if(S.lombaToday)m*=2.5*(S.today.mc?1.15:1);
   if(S.ev.persaingan>0)m*=S.rep>=3?0.85:0.7;
   m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;m*=greenArr();m*=desaArr();m*=legArr();
   m*=(1+dn*0.9)*(1+(S.promo.pel/100)*(libur()?0.8:0.4))*(S.promo.paket&&lvl('resto')?1.05:1);
@@ -2365,18 +2384,32 @@ const theftGuard=()=>S.built.karyawan&&(!S.unlocked.sop||S.sop.patrol)||S.preman
 const RONDA_H=1.5; /* jam game keliling kolam agar ronda tuntas */
 function heroActs(c){const A=[];if(!c)return A;
   if(c.thief&&S.today.thief)A.push({k:'thief',l:'🔦 Tegur maling',f:thiefCatch});
+  if(c.drop){const o=(S.orders||[]).find(q=>q.id===c.drop&&q.st==='antar');if(o)A.push({k:'drop',l:'📦 Serahkan pesanan · '+o.w,f:()=>ordFinish(o,true)});}
+  if(c.mc&&S.lombaToday&&!S.today.mc&&S.hour>=7&&S.hour<endHour())A.push({k:'mc',l:'🎤 Pandu lomba mancing',wl:'🎤 Memandu lomba',hold:4500,f:mcLomba});
   if(c.aer&&S.ev.aeratorRusak>0){const cost=kRound(80000*DF().cost);A.push({k:'aer',l:'🔧 Perbaiki dinamo aerator · '+fmtS(cost),wl:'🔧 Memperbaiki aerator',hold:4000,cost,f:()=>{S.ev.aeratorRusak=0;S.stats.fixSelf=(S.stats.fixSelf||0)+1;gainXP(6);after('Kamu mengganti dinamo aerator sendiri. Kincir berputar lagi.','Aerator jalan lagi','Hemat '+fmtS(kRound(250000*DF().cost)-cost)+' dibanding panggil bengkel.');}});}
   if(c.fix&&S.broken[c.fix]){const k=c.fix,full=bFixCost(k),cost=kRound(full*0.4),hv=S.broken[k]===2;A.push({k:'fix:'+k,l:'🔨 Perbaiki '+nameOf(k)+' · '+fmtS(cost),wl:'🔨 Memperbaiki '+nameOf(k),hold:hv?6500:3500,cost,f:()=>{if(!S.broken[k])return;delete S.broken[k];S.stats.fixSelf=(S.stats.fixSelf||0)+1;gainXP(hv?10:6);after(nameOf(k)+' kamu perbaiki sendiri.','Selesai diperbaiki','Cukup beli bahan '+fmtS(cost)+', hemat '+fmtS(full-cost)+' dibanding upah tukang.');}});}
   if(c.pond!=null&&S.pond[c.pond]===2){const i=c.pond,full=pondFixCost(i),cost=kRound(full*0.35);A.push({k:'mud'+i,l:'🪣 Keruk lumpur · '+fmtS(cost),wl:'🪣 Mengeruk '+pondName(i).toLowerCase(),hold:6000,cost,f:()=>{if(S.pond[i]!==2)return;S.pond[i]=1;S.water=Math.max(S.water,55);S.stats.fixSelf=(S.stats.fixSelf||0)+1;gainXP(10);after(pondName(i)+' selesai kamu keruk sendiri. Siap dipakai lagi.','Kolam bersih','Sewa alat dan karung '+fmtS(cost)+', hemat '+fmtS(full-cost)+'.');}});}
   if(c.proj){const p=(S.proj||[]).find(q=>q.id===c.proj),hp=S.today.help||(S.today.help={});if(p&&!p.rush){const n=hp[p.id]||0;
     if(n<2)A.push({k:'proj'+p.id,l:'🏗️ Bantu tukang · '+p.name+(n?' ('+(n+1)+'/2)':''),wl:'🏗️ Membantu tukang',hold:3000,f:()=>helpProj(p.id)});}}
   if(c.trash!=null)A.push({k:'trash',l:'♻️ Pungut sampah',f:()=>{const t=S.trash.splice(c.trash,1)[0];if(!t)return;S.stats.trash=(S.stats.trash||0)+1;const D=DS();D.rel=clamp(D.rel+0.2,0,100);gainXP(3);G3.trashSync();G3.floatAt(t.x,1.2,t.z,'♻️ Bersih!');}});
+  if(S.riding&&c.bell&&c.bell.length>=2&&(S.today.bellH==null||S.hour>=S.today.bellH+1)){const L=c.bell;A.push({k:'bell',l:'🔔 Bunyikan bel · sapa '+L.length+' pemancing',f:()=>ringBell(L)});}
   if(c.vis)A.push({k:'vis',l:'👋 Sapa pemancing',f:()=>{const v=c.vis;v.hi=1;v.sat+=0.06;gainXP(2);S.stats.greet=(S.stats.greet||0)+1;G3.floatAt(v.g3.g.position.x,2.2,v.g3.g.position.z,'😊',true);}});
   if(c.npc==='kades')A.push({k:'kades',l:'💬 Ngobrol dengan Pak Darsa',f:talkKades});
   if(c.npc==='siti')A.push({k:'siti',l:'💬 Ngobrol dengan Bu Siti',f:talkSiti});
   if(c.pond!=null&&!(S.today.fedP&&S.today.fedP[c.pond]))A.push({k:'feed'+c.pond,l:'🌾 Tabur pakan · '+pondName(c.pond),f:()=>{if(S.pakan<2){toast('Pakan kurang','Butuh 2 kg pakan. Beli di Kelola › Air & Pakan.');return;}S.pakan=Math.round((S.pakan-2)*10)/10;(S.today.fedP||(S.today.fedP={}))[c.pond]=1;G3.feedFx(c.pond);gainXP(3);addLog('Kamu menabur pakan sendiri di '+pondName(c.pond).toLowerCase()+'. Ikan lahap, pemancing di sana lebih sering strike sampai sore.','good');}});
   if(c.sawah)A.push({k:'sawah',l:'🌾 Cek sawah',f:cekSawah});
   return A;}
+const bikeCost=()=>kRound(1500000*DF().cost);
+function bikeBuy(){if(S.bike)return;const c=bikeCost();if(!spend(c,'bangun')){toast('Uang kurang','Butuh '+fmtS(c)+'.');return;}S.bike=1;addLog('Kamu membeli sepeda ontel bekas dari bengkel desa. Siap keliling kolam!','good');toast('Sepeda dibeli','Tekan 🚲 di samping layar atau tombol B untuk naik.');sfx('coin');save();if(pnlOpen)renderPane();bikeSync();}
+function bikeSet(on){on=!!(on&&S.bike);if(!!S.riding===on)return;if(on&&heroWork)heroWorkStop();S.riding=on?1:0;G3.setRide&&G3.setRide(on);bikeSync();}
+function bikeToggle(){if(!S.bike)return;if(!S.riding&&!camFollow)$('#followBtn').click();bikeSet(!S.riding);sfx('click');toast(S.riding?'Naik sepeda':'Turun dari sepeda',S.riding?'Jalan lebih cepat. Dekati pemancing lalu bunyikan bel 🔔 (E).':'Kembali jalan kaki.');}
+function bikeSync(){const b=$('#bikeBtn');if(!b)return;b.hidden=!S.bike;b.setAttribute('aria-pressed',!!S.riding);if(G3.ride&&G3.ride()!==!!(S.riding&&S.bike))G3.setRide(!!(S.riding&&S.bike));}
+function ringBell(L){let n=0;L.forEach(v=>{if(v.hi)return;v.hi=1;v.sat+=0.04;n++;G3.floatAt(v.g3.g.position.x,2.2,v.g3.g.position.z,'😊',true);});S.today.bellH=S.hour;gainXP(Math.min(4,1+n));S.stats.greet=(S.stats.greet||0)+n;S.stats.bell=(S.stats.bell||0)+1;sfx('level');
+  const c=G3.heroCtx&&G3.heroCtx();if(c)G3.floatAt(c.x,2.6,c.z,'🔔 Kring-kring!');toast('Kring-kring!',n+' pemancing kamu sapa sekaligus. Bel bisa dibunyikan lagi sejam kemudian.');}
+function mcLomba(){if(S.today.mc)return;S.today.mc=1;let n=0;(typeof V!=='undefined'?V:[]).forEach(v=>{v.sat+=0.08;n++;});S.rep=clamp(S.rep+0.04,0,5);const D=DS();D.rel=clamp(D.rel+1,0,100);gainXP(8);S.stats.mc=(S.stats.mc||0)+1;sfx('level');
+  const c=G3.heroCtx&&G3.heroCtx();if(c)G3.floatAt(c.x,2.6,c.z,'🎤 Selamat datang peserta!');
+  addLog('Kamu memandu lomba lewat pengeras suara: mengumumkan aturan, membacakan perolehan, dan menghibur penonton. '+n+' pengunjung makin semangat, kabar lomba menyebar ke desa sebelah.','star');
+  toast('Lomba makin meriah','Kepuasan '+n+' pengunjung naik, reputasi +0,04, dan pengunjung yang datang sisa hari ini lebih ramai.');}
 function helpProj(id){const p=(S.proj||[]).find(q=>q.id===id);if(!p)return;const hp=S.today.help||(S.today.help={});hp[id]=(hp[id]||0)+1;
   const add=Math.max(0.3,p.need*0.08),sv=kRound(p.cost*0.015);p.done=Math.min(p.need,p.done+add);if(sv>0)earn(sv,'lain');gainXP(4);S.stats.helpProj=(S.stats.helpProj||0)+1;
   if(p.done>=p.need-1e-6){S.proj=S.proj.filter(q=>q!==p);finishProj(p);}else{G3.syncBuilt();toast('Bantu tukang','Proyek '+p.name+' maju '+String(Math.round(add*10)/10).replace('.',',')+' hari-kerja ('+Math.round(p.done/p.need*100)+'%). Sisa bahan hemat '+fmtS(sv)+'.');}}
@@ -2384,8 +2417,11 @@ function thiefCatch(){if(!S.today.thief)return;G3.thiefGone(true);S.today.thief=
   addLog('Kamu memergoki orang yang mengendap membawa jaring. Ia kabur tanpa sempat mengambil ikan. Warga memuji kesigapanmu.','good');toast('Maling kabur!','Ikan aman malam ini. Reputasi +0,05, hubungan desa +2.');save();}
 function thiefEscape(){G3.thiefGone(false);const d=killPct(0.04);S.today.thief=null;S.today.thiefDone=1;addLog('Orang mencurigakan tadi sore ternyata maling: '+d+' ikan hilang. Lain kali datangi dan tegur.','bad');toast('Ikan dicuri',d+' ekor hilang. Maling tadi tidak sempat ditegur.');}
 let rondaPos=null,rondaT=0;
+function chipAlt(){const o=(S.orders||[]).find(x=>x.st==='antar');if(o){const c=G3.heroCtx&&G3.heroCtx();return '📦 Antar '+o.kg+' kg '+FISH[o.t].name+' ke '+esc(o.dn)+(c?' · '+Math.round(Math.hypot(o.dx-c.x,o.dz-c.z))+' m':' · aktifkan 🧍 Ikuti');}
+  if(S.lombaToday&&!S.today.mc&&S.hour>=7&&S.hour<endHour())return '🎤 Lomba hari ini! Pandu acara di gerbang kolam (E)';return '';}
 function rondaTick(){const ch=$('#rondaChip');if(!ch)return;const eh=endHour(),win=running&&!inTitle&&!S.lost&&S.day>3&&S.hour>=eh-3&&S.hour<eh&&!theftGuard()&&adults()>40;
-  const hide=!win||dlg||pnlOpen||mgOpen||(typeof rf!=='undefined'&&rf)||zedOpen;if(!win){ch.hidden=true;return;}
+  const ui=dlg||pnlOpen||mgOpen||(typeof rf!=='undefined'&&rf)||zedOpen,hide=!win||ui;
+  if(!win){const t2=running&&!inTitle&&!S.lost?chipAlt():'';if(!t2||ui){ch.hidden=true;return;}if(ch.dataset.t!==t2){ch.dataset.t=t2;ch.innerHTML=t2;}ch.hidden=false;return;}
   if(S.today.rondaRoll==null){S.today.rondaRoll=rnd()<Math.min(0.6,DF().theft*3.2)?1:0;if(S.today.rondaRoll&&!S.today.thief&&!S.today.thiefDone){const ap=activePonds();if(ap.length){const pi=ap[Math.floor(rnd()*ap.length)];S.today.thief={pi};G3.thiefSpawn(pi);toast('Ada yang mencurigakan','Seseorang berkerudung mengendap di '+pondName(pi).toLowerCase()+'. Datangi dengan 🧍 Ikuti, lalu tegur (E) sebelum hari berakhir.');}}}
   if(S.today.thief&&!G3.thiefOn())G3.thiefSpawn(S.today.thief.pi);
   const c=G3.heroCtx&&G3.heroCtx();
@@ -2411,10 +2447,10 @@ function talkSiti(){G3.npcFace('siti');const first=S.today.chatS!==1;S.today.cha
 function cekSawah(){const sw=SW(),ph=sawahPh(sw.c),left=24-sw.c;
   if(sw.on&&ph>=2&&ph<=4&&!S.today.jaga&&sw.jaga<3){S.today.jaga=1;sw.jaga++;gainXP(2);toast('Jaga sawah','Kamu mengusir burung dan merapikan pematang. Hasil panen +4% (dijaga '+sw.jaga+'/3 kali musim ini).');return;}
   toast('Sawah: '+SAWAH_PH[ph],'Panen sekitar '+left+' hari lagi.'+(sw.on?' Hasil saat ini '+Math.round(sawahMult()*100)+'% dari normal.':' Gabung kemitraan sawah di Usaha untuk ikut bagi hasil.'));}
-function heroActTick(){const b=$('#heroAct');if(!b)return;if(heroWork)return;const hide=!running||inTitle||dlg||pnlOpen||mgOpen||(typeof rf!=='undefined'&&rf)||zedOpen;
+function heroActTick(){bikeSync();const b=$('#heroAct');if(!b)return;if(heroWork)return;const hide=!running||inTitle||dlg||pnlOpen||mgOpen||(typeof rf!=='undefined'&&rf)||zedOpen;
   const A=hide?[]:heroActs(G3.heroCtx&&G3.heroCtx());heroA=A[0]||null;const l=heroA?heroA.l+' <kbd>E</kbd>':'';if(b.dataset.l!==l){b.dataset.l=l;b.innerHTML=l;}b.hidden=!heroA;}
 function heroActDo(){if(heroWork){heroWorkStop();return;}if(!heroA)return;sfx('click');
-  if(heroA.hold){const a=heroA;if(a.cost&&S.money<a.cost){toast('Uang kurang','Butuh '+fmtS(a.cost)+' untuk bahan.');return;}heroWork={k:a.k,f:a.f,dur:a.hold,t0:performance.now(),l:a.wl||a.l,cost:a.cost||0};G3.heroWork(true);const b=$('#heroAct');b.classList.add('work');b.textContent=heroWork.l+'… 0%';return;}
+  if(heroA.hold){const a=heroA;if(a.cost&&S.money<a.cost){toast('Uang kurang','Butuh '+fmtS(a.cost)+' untuk bahan.');return;}if(S.riding)bikeSet(false);heroWork={k:a.k,f:a.f,dur:a.hold,t0:performance.now(),l:a.wl||a.l,cost:a.cost||0};G3.heroWork(true);const b=$('#heroAct');b.classList.add('work');b.textContent=heroWork.l+'… 0%';return;}
   heroA.f();heroA=null;const b=$('#heroAct');b.dataset.l='';heroActTick();save();}
 function maybeEvent(){
   if(S.lost||S.day<(S.tut&&S.tut.learn?7:3))return;
@@ -3314,7 +3350,7 @@ function runAct(b){
   if(a==='pemv'){if(!pedit)return;const [dx,dz]=k.split(',').map(Number);pedit.x+=dx;pedit.z+=dz;peSync();return;}
   if(a==='peok'){peApply();return;}if(a==='pecancel'){peClose();return;}
   if(a==='pedit'){const i=+k;if(i>0&&S.pond[i]===1&&!projOf('pond',i))openPEdit(i,false);return;}
-  if(a==='ordacc'||a==='orddec'||a==='ordsend'){ordAct(a,k);return;}if(a==='tourreg'){tourReg();return;}
+  if(a==='ordacc'||a==='orddec'||a==='ordsend'||a==='ordself'||a==='ordcour'){ordAct(a,k);return;}if(a==='bikebuy'){bikeBuy();return;}if(a==='tourreg'){tourReg();return;}
   if(a==='zed'){openZed(false);return;}
   if(a==='pspo'){pspOpen=pspOpen===+k?-1:+k;renderPane();return;}
   if(a==='pspk'){const [pi,t]=k.split(':'),i=+pi;pfEnsure();let arr=S.pSp[i].slice();const un=FK.filter(x=>isUnlocked(FISH[x].unlock)&&!FISH[x].cr);
@@ -3388,7 +3424,7 @@ const G3=(function(){
   const BX=x=>clamp(x,MAP.x0+2,MAP.x1-2),BZ=z=>clamp(z,MAP.z0+2,MAP.z1-2);
   api.focusTo=function(x,z){if(camFollow&&hero&&!placing){heroGo=null;const p=walkable(BX(x),BZ(z));hero.position.set(p[0],0,p[1]);return;}focus=new THREE.Vector3(BX(x),controls.target.y,BZ(z));};
   function joyStep(dt){const j=api.joy;if(!j.x&&!j.y)return;jF.copy(controls.target).sub(camera.position);jF.y=0;if(jF.lengthSq()<1e-6)return;jF.normalize();jR.set(-jF.z,0,jF.x);
-    if(camFollow&&hero&&!placing){heroGo=null;const sp=dt*0.0062*Math.min(1,Math.hypot(j.x,j.y)),mv=jR.multiplyScalar(j.x).add(jF.multiplyScalar(-j.y));if(mv.lengthSq()<1e-6)return;mv.normalize();
+    if(camFollow&&hero&&!placing){heroGo=null;const sp=dt*0.0062*(bikeOn?1.85:1)*Math.min(1,Math.hypot(j.x,j.y)),mv=jR.multiplyScalar(j.x).add(jF.multiplyScalar(-j.y));if(mv.lengthSq()<1e-6)return;mv.normalize();
       heroMove(mv.x*sp,mv.z*sp,dt);return;}
     const sp=camera.position.distanceTo(controls.target)*0.0009*dt,mv=jR.multiplyScalar(j.x*sp).add(jF.multiplyScalar(-j.y*sp));
     const nx=BX(controls.target.x+mv.x)-controls.target.x,nz=BZ(controls.target.z+mv.z)-controls.target.z;controls.target.x+=nx;controls.target.z+=nz;camera.position.x+=nx;camera.position.z+=nz;focus=null;}
@@ -4437,9 +4473,9 @@ const G3=(function(){
     else{L[0].rotation.x=L[1].rotation.x=0;ar[0].rotation.x=ar[1].rotation.x=0;hero.position.y=0;hero.userData.head.rotation.y=Math.sin(heroT*0.0012)*0.4;}}
   function heroStep(dt){if(!hero)return;hero.visible=camFollow&&!FP;if(!camFollow)goMark.visible=false;heroT+=dt;heroTag.set(hero.position.x,2.45,hero.position.z);
     if(goMark.visible){goMark.userData.t+=dt;const k=goMark.userData.t/900;goMark.scale.setScalar(1+0.25*Math.sin(k*8));goMark.material.opacity=Math.max(0,0.9-(heroGo?0:k*0.9));if(!heroGo&&k>1)goMark.visible=false;}
-    thiefStep(dt);
-    if(camFollow){if(heroMv>0||heroGo)heroMvLast=performance.now();if(heroGo){const dx=heroGo[0]-hero.position.x,dz=heroGo[1]-hero.position.z,d=Math.hypot(dx,dz);if(d<0.2){heroGo=null;}else{const v=Math.min(d,dt*0.0055);if(!heroMove(dx/d*v,dz/d*v,dt))heroGo=null;}}
-      heroAnim(heroMv>0||!!heroGo);if(heroWorkOn&&!(heroMv>0)&&!heroGo){const ar=hero.userData.arms;ar[1].rotation.x=-1.3+Math.sin(heroT*0.02)*0.9;ar[0].rotation.x=-0.5;hero.position.y=Math.abs(Math.sin(heroT*0.02))*0.03;}heroMv=0;return;}
+    thiefStep(dt);dropStep(dt);
+    if(camFollow){if(heroMv>0||heroGo)heroMvLast=performance.now();if(heroGo){const dx=heroGo[0]-hero.position.x,dz=heroGo[1]-hero.position.z,d=Math.hypot(dx,dz);if(d<0.2){heroGo=null;}else{const v=Math.min(d,dt*0.0055*(bikeOn?1.85:1));if(!heroMove(dx/d*v,dz/d*v,dt))heroGo=null;}}
+      heroAnim(heroMv>0||!!heroGo);if(bikeOn)bikePose(heroMv>0||!!heroGo,dt);if(heroWorkOn&&!(heroMv>0)&&!heroGo){const ar=hero.userData.arms;ar[1].rotation.x=-1.3+Math.sin(heroT*0.02)*0.9;ar[0].rotation.x=-0.5;hero.position.y=Math.abs(Math.sin(heroT*0.02))*0.03;}heroMv=0;return;}
     const tgt=HERO_PTS[heroI],dx=tgt[0]-hero.position.x,dz=tgt[1]-hero.position.z,d=Math.hypot(dx,dz);
     if(d>0.15&&heroW<=0){const v=Math.min(d,dt*0.0021);if(!heroMove(dx/d*v,dz/d*v,dt)){heroI=(heroI+1)%HERO_PTS.length;}heroAnim(true);}
     else{if(heroW<=0)heroW=4000+rnd()*5000;heroW-=dt;heroAnim(false);
@@ -4599,12 +4635,36 @@ const G3=(function(){
   api.thiefGone=function(caught){if(!thief)return;const t=thief;thief=null;floatAt(t.position.x,2.3,t.position.z,caught?'🏃 Kabur!':'🕶️ …');let k=0;const a=Math.atan2(t.position.x,t.position.z);const iv=setInterval(()=>{k++;t.position.x+=Math.sin(a)*0.5;t.position.z+=Math.cos(a)*0.5;if(k>26){clearInterval(iv);scene.remove(t);}},40);};
   function thiefStep(dt){if(!thief)return;thiefT+=dt;const p=PONDS[thiefPi];if(!p)return;thiefA+=dt*0.00006;const q=ellPt(p,thiefA,1.6),q2=ellPt(p,thiefA+0.05,1.6);thief.position.x=q.x;thief.position.z=q.z;thief.rotation.y=Math.atan2(q2.x-q.x,q2.z-q.z)+Math.sin(thiefT*0.002)*0.6;
     const u=thief.userData;if(u.legs){const a=Math.sin(thiefT*0.006)*0.3;u.legs[0].rotation.x=a;u.legs[1].rotation.x=-a;}if(u.arms)u.arms[0].rotation.x=-0.9;}
+  let bikeOn=false,bikeG=null,bikeW=[],bikeCr=null,bikeA=0;
+  function bikeBuild(){const g=new THREE.Group(),tM=M(0x262626),fM=M(0x2f7fd0),sM=M(0xbfc4c8),wg=new THREE.TorusGeometry(0.25,0.045,6,20),sp=new THREE.CylinderGeometry(0.012,0.012,0.48,4);
+    [0.42,-0.4].forEach(z=>{const w=new THREE.Group();w.position.set(0,0.27,z);const t=new THREE.Mesh(wg,tM);t.rotation.y=Math.PI/2;w.add(t);for(let i=0;i<3;i++){const s=new THREE.Mesh(sp,sM);s.rotation.x=i*Math.PI/3;w.add(s);}g.add(w);bikeW.push(w);});
+    const bar=(a,b,r,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),L=A.distanceTo(B),c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,6),m);c.position.copy(A).add(B).multiplyScalar(0.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());g.add(c);return c;};
+    bar([0,0.27,-0.4],[0,0.3,0],0.03,fM);bar([0,0.3,0],[0,0.6,-0.1],0.03,fM);bar([0,0.6,-0.1],[0,0.62,0.34],0.03,fM);bar([0,0.3,0],[0,0.62,0.34],0.03,fM);bar([0,0.27,0.42],[0,0.86,0.33],0.028,sM);bar([-0.22,0.86,0.33],[0.22,0.86,0.33],0.022,tM);
+    bar([0,0.6,-0.1],[0,0.27,-0.4],0.022,fM);const seat=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.05,0.24),tM);seat.position.set(0,0.66,-0.12);g.add(seat);
+    const bk=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.03,0.26),sM);bk.position.set(0,0.58,-0.38);g.add(bk);const bx=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.2,0.22),M(0xd8a85a));bx.position.set(0,0.7,-0.38);bx.visible=false;g.add(bx);g.userData.box=bx;
+    bikeCr=new THREE.Group();bikeCr.position.set(0,0.3,0);g.add(bikeCr);const cr=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.03,0.26),sM);bikeCr.add(cr);
+    const bell=new THREE.Mesh(new THREE.SphereGeometry(0.04,8,6),M(0xffd34d));bell.position.set(0.16,0.89,0.33);g.add(bell);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});return g;}
+  const BIKE_LIFT=0.3;
+  api.setRide=function(v){v=!!v;if(!hero){bikeOn=v;return;}if(v&&!bikeG){bikeG=bikeBuild();}if(bikeG){if(v&&bikeG.parent!==hero)hero.add(bikeG);bikeG.visible=v;bikeG.position.y=-BIKE_LIFT;}bikeOn=v;if(!v&&hero){hero.position.y=0;}};
+  api.ride=()=>bikeOn;
+  function bikePose(mv,dt){if(!hero)return;if(bikeG&&bikeG.parent!==hero){hero.add(bikeG);bikeG.position.y=-BIKE_LIFT;bikeG.visible=true;}else if(!bikeG)api.setRide(true);
+    if(mv)bikeA+=dt*0.012;const L=hero.userData.legs,ar=hero.userData.arms;L[0].rotation.x=-0.9+Math.sin(bikeA)*0.45;L[1].rotation.x=-0.9-Math.sin(bikeA)*0.45;ar[0].rotation.x=ar[1].rotation.x=-1.05;
+    hero.position.y=BIKE_LIFT;bikeW.forEach(w=>w.rotation.x=bikeA*1.4);if(bikeCr)bikeCr.rotation.x=bikeA;if(bikeG)bikeG.userData.box.visible=(S.orders||[]).some(o=>o.st==='antar');}
+  const dropG=new THREE.Group();dropG.visible=false;scene.add(dropG);
+  {const pin=new THREE.Mesh(new THREE.ConeGeometry(0.45,0.9,4),new THREE.MeshBasicMaterial({color:0xffc83d}));pin.rotation.x=Math.PI;pin.position.y=3.2;dropG.add(pin);dropG.userData.pin=pin;
+    const bx=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.55,0.6),M(0xc98f4a));bx.position.y=0.28;dropG.add(bx);
+    const rg=new THREE.Mesh(new THREE.RingGeometry(1.6,2.0,32),new THREE.MeshBasicMaterial({color:0xffc83d,transparent:true,opacity:0.7,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.y=0.05;dropG.add(rg);dropG.userData.rg=rg;}
+  let dropT=0;function dropStep(dt){const o=(S.orders||[]).find(q=>q.st==='antar');dropG.visible=!!o;if(!o)return;dropT+=dt;dropG.position.set(o.dx,0,o.dz);const p=dropG.userData.pin;p.position.y=3.2+Math.sin(dropT*0.004)*0.3;p.rotation.y+=dt*0.002;dropG.userData.rg.scale.setScalar(1+0.08*Math.sin(dropT*0.006));}
+  api.dropPos=()=>{const o=(S.orders||[]).find(q=>q.st==='antar');return o?[o.dx,o.dz]:null;};
   api.heroCtx=function(){if(!hero||!camFollow||FP||!hero.visible)return null;const x=hero.position.x,z=hero.position.z,r={x,z};
     {let fd=99;Object.keys(S.broken||{}).forEach(k=>{if(!S.broken[k]||!exists(k))return;const b=siteOf(k);if(!b)return;const d=Math.hypot(b[0]-x,b[1]-z),R=BIGB[k]?7:4.6;if(d<R&&d<fd){fd=d;r.fix=k;}});}
     {let pd=99;(S.proj||[]).forEach(p=>{const s=projSite(p);if(!s)return;const d=Math.hypot(s[0]-x,s[1]-z);if(d<s[2]&&d<pd){pd=d;r.proj=p.id;}});}
     if(S.ev&&S.ev.aeratorRusak>0&&PONDS[0]&&pondIn(PONDS[0],x,z,3.2))r.aer=true;
     if(thief&&Math.hypot(thief.position.x-x,thief.position.z-z)<2.8)r.thief=true;
     r.nearPond=PONDS.some((p,i)=>S.pond[i]>=1&&pondIn(p,x,z,6));
+    {const o=(S.orders||[]).find(q=>q.st==='antar');if(o&&Math.hypot(o.dx-x,o.dz-z)<3)r.drop=o.id;}
+    if(S.lombaToday&&(Math.hypot(x-GATE.x,z-14.2)<5||(PONDS[0]&&pondIn(PONDS[0],x,z,3.5))))r.mc=true;
+    if(bikeOn){const L=[];(typeof V!=='undefined'?V:[]).forEach(v=>{if(!v.seated||!v.g3||v.hi)return;if(Math.hypot(v.g3.g.position.x-x,v.g3.g.position.z-z)<9)L.push(v);});if(L.length)r.bell=L;}
     let td=1.5;(S.trash||[]).forEach((t,i)=>{const d=Math.hypot(t.x-x,t.z-z);if(d<td){td=d;r.trash=i;}});
     let vd=2.6;(typeof V!=='undefined'?V:[]).forEach(v=>{if(!v.seated||!v.g3||v.hi)return;const d=Math.hypot(v.g3.g.position.x-x,v.g3.g.position.z-z);if(d<vd){vd=d;r.vis=v;}});
     ['kades','siti'].forEach(k=>{if(!r.npc&&npcNear(k,2.4))r.npc=k;});
@@ -4904,6 +4964,8 @@ function hudInit(){document.body.classList.add('hud-on');
   const side=$('#hudSide'),mk=(el,ic,l)=>{el.textContent=ic;el.dataset.l=l;el.setAttribute('aria-label',l);side.appendChild(el);};
   {const fb=document.createElement('button');fb.type='button';fb.id='followBtn';mk(fb,'🧍','Ikuti');const fs=()=>{fb.setAttribute('aria-pressed',camFollow);fb.textContent=camFollow?'🧍':'🎥';fb.dataset.l=camFollow?'Ikuti':'Bebas';fb.setAttribute('aria-label',fb.dataset.l);fb.title=camFollow?'Kamera mengikuti tokohmu. Ketuk untuk kamera bebas.':'Kamera bebas. Ketuk untuk mengikuti tokohmu.';};
     fs();fb.addEventListener('click',()=>{G3.setFollow&&G3.setFollow(!camFollow);fs();toast(camFollow?'Kamera ikuti tokoh':'Kamera bebas',camFollow?'Gerakkan tokohmu dengan joystick, WASD, atau ketuk tanah.':'Geser layar untuk melihat-lihat seluruh desa.');});}
+  {const bb=document.createElement('button');bb.type='button';bb.id='bikeBtn';bb.hidden=true;mk(bb,'🚲','Sepeda');bb.title='Naik/turun sepeda (B)';bb.addEventListener('click',bikeToggle);}
+  document.addEventListener('keydown',e=>{if((e.key==='b'||e.key==='B')&&!e.repeat&&S.bike&&!(e.target&&e.target.matches&&e.target.matches('input,textarea,select'))&&$('#title').hidden&&$('#pro').hidden&&!mgOpen&&!dlg){e.preventDefault();bikeToggle();}});
   mk($('#camReset'),'🎯','Kamera');mk($('#lblBtn'),'🏷️','Label');mk($('#sndBtn'),$('#sndBtn').textContent,'Suara');{const sb=document.createElement('button');sb.type='button';sb.id='setBtn';mk(sb,'⚙️','Atur');sb.addEventListener('click',()=>{sfx('click');showSet();});}porLbl();mk($('#btnMenu'),'☰','Menu');
   const dock=$('#hudDock');dock.innerHTML=DOCK.map(([k,i,l])=>'<button type="button" class="dk" data-k="'+k+'" aria-pressed="false"><span class="di" aria-hidden="true">'+i+'</span>'+l+'</button>').join('');
   dock.addEventListener('click',e=>{const b=e.target.closest('.dk');if(!b)return;const k=b.dataset.k;if(pnlOpen&&tab===k&&!placing){closePanel();return;}openPanel(k);});

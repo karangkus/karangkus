@@ -412,6 +412,13 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 - 🏗️ **Bantu tukang**: berdiri di lokasi proyek (perancah "Sedang dibangun"), maksimal 2 kali per proyek per hari. Setiap bantuan memajukan proyek ±8% (minimal 0,3 hari-kerja) dan menghemat 1,5% biaya bahan.
 - 🔦 **Ronda sore**: tiga jam terakhir sebelum tutup, selama belum ada penjaga malam. Berjalan keliling dekat kolam ±1,5 jam game, lalu maling enggan beraksi malam itu. Kadang muncul orang berkerudung membawa jaring di tepi kolam: datangi dan tegur (E) untuk reputasi +0,05 dan hubungan desa +2. Kalau dibiarkan sampai hari berakhir, ia mencuri ±4% ikan.
 
+### Tahap B: sepeda, antar pesanan, pembawa acara
+
+- 🚲 **Sepeda ontel**: beli di Kelola › Tantangan (bagian Sepeda, Rp 1,5 jt × tingkat kesulitan). Naik/turun dengan tombol 🚲 di samping layar atau tombol **B**. Jalan ±1,85× lebih cepat. Aksi tahan otomatis turun dari sepeda dulu.
+- 🔔 **Bel sepeda**: saat naik sepeda dan ada minimal 2 pemancing duduk dalam radius ±9 m yang belum disapa, tekan E untuk menyapa semuanya sekaligus (kepuasan +0,04 per orang). Bisa dibunyikan lagi sejam (jam game) kemudian.
+- 📦 **Antar pesanan sendiri**: pesanan yang sudah diterima dan stoknya cukup punya tombol *Antar sendiri* selain *Kirim kurir*. Ikan diambil dari stok, penanda 📦 kuning muncul di ujung jalan desa sesuai pemesan, dan chip di layar menunjukkan jaraknya. Serahkan dengan E: bayaran +15%, reputasi +0,05, hubungan desa +1. Hanya satu antaran sekaligus; antaran yang belum sampai saat hari berganti diserahkan ke kurir (bayaran normal, tanpa denda). Di sepeda, kardus ikut terlihat di boncengan.
+- 🎤 **Pandu lomba**: saat ada Lomba Mancing, datangi gerbang kolam (atau tepi kolam utama) lalu tahan E ±4,5 detik, sekali sehari. Kepuasan semua pengunjung yang ada +0,08, reputasi +0,04, hubungan desa +1, dan pengunjung yang datang sisa hari itu +15%.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
