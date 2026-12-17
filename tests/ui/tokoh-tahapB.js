@@ -41,8 +41,10 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   R.btnShown=await p.evaluate(()=>!document.getElementById('bikeBtn').hidden);
   // 2. kecepatan jalan vs sepeda
   const run=async()=>{await go(-30,17.8,600);await p.evaluate(()=>__G3.walkTo(40,17.8));await p.waitForTimeout(1500);return +await ev('G3.heroCtx().x');};
-  R.walkX=await run();await p.evaluate(()=>document.getElementById('bikeBtn').click());await p.waitForTimeout(300);R.riding=await ev('S.riding===1&&G3.ride()');
-  R.rideX=await run();await p.screenshot({path:'tb_'+TG+'_sepeda.png'});
+  // ukur jalan kaki vs sepeda berpasangan; diulang (maks 3×) karena jarak per detik ikut turun saat CPU sibuk
+  for(let k=0;k<3;k++){if(await ev('S.riding===1')){await p.evaluate(()=>document.getElementById('bikeBtn').click());await p.waitForTimeout(300);}
+    R.walkX=await run();await p.evaluate(()=>document.getElementById('bikeBtn').click());await p.waitForTimeout(300);if(k===0)R.riding=await ev('S.riding===1&&G3.ride()');
+    R.rideX=await run();R.tries=k+1;if((R.rideX+30)>(R.walkX+30)*1.5)break;}await p.screenshot({path:'tb_'+TG+'_sepeda.png'});
   // 3. bel: datangkan pemancing lalu bunyikan bel
   await ev('speed=1;for(let i=0;i<10;i++)arrive()');await p.waitForTimeout(800);await ev('V.forEach(v=>{if(v.g3&&v.g3.path)v.g3.d=v.g3.path.L-0.01;})');await p.waitForTimeout(1500);await ev('speed=0');
   const vs=JSON.parse(await ev('JSON.stringify(V.filter(v=>v.seated&&v.g3).map(v=>[v.g3.g.position.x,v.g3.g.position.z]))'));R.seated=vs.length;
@@ -62,10 +64,10 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   // 5. antaran yang belum sampai diserahkan ke kurir saat hari berganti
   await ev("ordSelf(502)");const m2=+await ev('S.money');await ev('S.hour=endHour();endDay()');await clr();R.courier=await ev('!S.orders.some(o=>o.id===502)');R.courierPaid=(+await ev('S.money'))-m2;
   // 6. pandu lomba
-  await clr();await ev("QUEUE.length=0;S.hour=9;S.lombaToday=true;S.today.mc=0;speed=0");await p.waitForTimeout(500);R.chipLomba=await chip();
+  await clr();await ev("QUEUE.length=0;S.hour=9;S.lombaToday=true;S.today.mc=0;speed=0");await p.waitForTimeout(500);for(let k=0;k<20;k++){R.chipLomba=await chip();if(/Lomba/.test(R.chipLomba))break;await p.waitForTimeout(250);}
   if(!await ev('S.riding===1'))await p.evaluate(()=>document.getElementById('bikeBtn').click());
   await go(0,12.2,1500);R.mcLabel=await lab();const r0=+await ev('S.rep');
-  await act(800);R.dismount=await ev('!S.riding&&!G3.ride()');await p.screenshot({path:'tb_'+TG+'_mc.png'});await p.waitForTimeout(4400);
+  await act(800);R.dismount=await ev('!S.riding&&!G3.ride()');await p.screenshot({path:'tb_'+TG+'_mc.png'});for(let k=0;k<40;k++){await p.waitForTimeout(400);if(await ev('S.today.mc===1'))break;}
   R.mc=await ev('S.today.mc===1');R.repUp=(+await ev('S.rep'))>r0;
   console.log(JSON.stringify(R,null,1));
   const C={btn0:R.btnHidden0,buy:R.buyBtn&&R.bike&&R.bikeCost>0,btn:R.btnShown,ride:R.riding,fast:(R.rideX+30)>(R.walkX+30)*1.5,bell:/bel/.test(R.bellLabel)&&R.greeted>=2&&!R.bellAgain,

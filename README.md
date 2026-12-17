@@ -477,6 +477,12 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
   - Selesai: hadiah (sekitar 12% pendapatan rata-rata harian), XP, reputasi +0,02, hubungan desa +2. Tiap 5 hari berturut-turut ada bonus 1,5× hadiah.
   - Terlewat sampai tutup hari: hubungan desa −1 dan hitungan beruntun kembali ke nol.
 
+## Pagar kolam & target pekan yang adil
+- **Pagar kolam modern (Kolam Beton level 3) tidak lagi saling tembus.** Pagar dibangun ulang tiap kali ada kolam yang digali, digeser, atau diubah bentuknya. Tiang yang jatuh di dalam cincin pagar kolam tetangga dibuang, jadi dua kolam yang berdekatan berbagi satu garis pagar luar dengan jalan setapak di antaranya. Lampu kolam yang berdiri di jalur kolam tetangga juga disembunyikan.
+- Letak kolam tidak harus sejajar. Lewat **✏️ Atur** di kartu kolam (Kelola › Kolam), kolam bisa digeser ke mana saja di lahan milikmu (ketuk peta atau tombol panah), dengan bentuk dan ukuran bebas.
+- **Target pekan pendapatan** sekarang diambil dari median pendapatan 4 pekan terakhir, bukan dari satu pekan yang mungkin melonjak (misalnya karena jual ikan besar-besaran). Hari kolam tutup (bencana atau libur) mengurangi target secara proporsional, dan teks progres menulis "(−n hari tutup)". Target yang sudah terlanjur melonjak di save lama dipangkas sekali ke batas wajar.
+- Judul di catatan HUD diberi jarak, jadi "Target pekan 10 · 7 hari lagi" tidak lagi terbaca "107 hari lagi".
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
