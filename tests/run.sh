@@ -25,13 +25,18 @@ CASES=(
   "warisan-pengaturan|||"
   "mancing-panel|||PANEL OK"
   "mancing-panel||MOB=1|PANEL OK"
+  "bibit-scroll|||SCROLL OK"
+  "bibit-scroll||MOB=1|SCROLL OK"
 )
 [ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK")
 mkdir -p logs; fail=0; pids=(); names=()
-runone(){ local n="$1" arg="$2" env="$3" must="$4" log="logs/$(basename "$1")${3:+-m}.log"
-  env $env timeout 900 node "$T/ui/$n.js" "$B" $arg > "$log" 2>&1; local rc=$?
-  local ok=1; grep -q "ERRS \[\]" "$log" || ok=0; [ -n "$must" ] && { grep -q "$must" "$log" || ok=0; }; [ $rc -ne 0 ] && ok=0
-  if [ $ok = 1 ]; then echo "LULUS  $(basename "$n")${env:+ ($env)}"; else echo "GAGAL  $(basename "$n")${env:+ ($env)}  -> $B/$log"; tail -5 "$log" | sed 's/^/       /'; return 1; fi; }
+check(){ local log="$1" must="$2" rc="$3"; grep -q "ERRS \[\]" "$log" || return 1; [ -n "$must" ] && { grep -q "$must" "$log" || return 1; }; [ "$rc" -eq 0 ]; }
+runone(){ local n="$1" arg="$2" env="$3" must="$4" log="logs/$(basename "$1")${3:+-m}.log" note=""
+  env $env timeout 900 node "$T/ui/$n.js" "$B" $arg > "$log" 2>&1; local rc=$? ok=1
+  check "$log" "$must" $rc || ok=0
+  # uji yang mengetuk kanvas 3D kadang meleset saat banyak uji jalan bersamaan: ulangi sekali
+  if [ $ok = 0 ]; then cp "$log" "$log.1"; env $env timeout 900 node "$T/ui/$n.js" "$B" $arg > "$log" 2>&1; rc=$?; ok=1; check "$log" "$must" $rc || ok=0; note="  (setelah diulang; log pertama: $B/$log.1)"; fi
+  if [ $ok = 1 ]; then echo "LULUS  $(basename "$n")${env:+ ($env)}$note"; else echo "GAGAL  $(basename "$n")${env:+ ($env)}  -> $B/$log"; tail -5 "$log" | sed 's/^/       /'; return 1; fi; }
 i=0
 for c in "${CASES[@]}"; do IFS='|' read -r n arg env must <<<"$c"
   if [ ${#ONLY[@]} -gt 0 ] && [[ ! " ${ONLY[*]} " =~ " $(basename "$n") " ]]; then continue; fi

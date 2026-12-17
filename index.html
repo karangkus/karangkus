@@ -580,7 +580,8 @@ body.hud-on.pnl-open .hud-left,body.hud-on.pnl-open .joy{opacity:.25}
 .fc-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}
 .fc-h>span:nth-child(2){flex:1;display:grid;line-height:1.2;min-width:0}.fc-h b{font-size:16px}.fc-h small{font-size:12px;color:var(--muted);font-weight:700}
 .fc-n{text-align:right;font:800 21px var(--font-body);font-variant-numeric:tabular-nums;line-height:1}.fc-n small{display:block;font-size:11px;color:var(--muted);font-weight:700}
-.fcard p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}.fcard>.btn{margin-top:auto}
+.fcard p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.fc-g{font-size:13px;line-height:1.35;height:calc(2.7em + 12px);overflow:hidden;padding:6px 9px;border-radius:9px;background:rgba(127,200,120,.12);color:var(--fg);display:flex;flex-direction:column}.fc-g>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fc-g .fg-0{color:var(--muted)}.fc-g small{color:var(--muted);font-size:12px}.fc-g small.w{color:var(--warn)}
 #pane{grid-auto-rows:max-content}
 .btn.ghostb{background:var(--surface-2);color:var(--fg);border:1.5px dashed var(--line);min-height:46px;width:100%}
 .pn-adv{cursor:pointer}
@@ -2828,6 +2829,9 @@ const lockedItem=(name,key,extra)=>'<div class="item locked"><div class="nm">'+n
 const needFac=(k,what)=>S.built[k]&&S.broken[k]?item(FAC[k].name,'<span class="tag">Rusak</span>',what+' Perbaiki dulu di tab Upgrade.','warnb'):isUnlocked(k)?item(FAC[k].name,'<span class="tag">Belum ada</span>',what+' Bangun dulu di tab Upgrade.'):lockedItem(FAC[k].name,k,what);
 const fnote=k=>{const f=FISH[k],n=['Tier '+f.tier,'besar '+(f.days+DF().grow)+' hari','air ≥'+f.minW+'%'];if(f.aer)n.push((f.aer===2?'aerator ganda':'butuh aerator')+(aerLv()<f.aer?' ⚠':''));if(f.feed>1)n.push('pakan '+String(f.feed).replace('.',',')+'×');return n.join(' · ')+'. '+f.role+'.';};
 
+function growOf(k){const bs=S.batches.filter(b=>b.type===k);if(!bs.length)return '<span class="fg-0">🌱 Belum ada bibit</span><small>Tebar untuk mulai</small>';
+  const n=bs.reduce((a,b)=>a+b.count,0),ds=bs.map(b=>Math.max(1,Math.ceil(b.days))),lo=Math.min(...ds),hi=Math.max(...ds),slow=FISH[k].aer>aerLv(),sup=bs.some(b=>b.sup);
+  return '<span>🌱 <b>'+nf.format(n)+'</b> bibit'+(sup?' ★':'')+'</span><small'+(slow?' class="w"':'')+'>siap '+(lo===hi?lo:lo+'–'+hi)+' hari'+(slow?' · lambat, perlu aerator':bs.length>1?' · '+bs.length+'× tebar':'')+'</small>';}
 function renderPane(){
   const pane=$('#pane');let h='';if(S.tut&&S.tut.on){if(tab==='kelola'&&ksub==='harga')tutMark('harga');else if(tab!=='kelola')tutMark(tab);}
   if(tab==='kelola'&&pedit){h+=peHTML();}
@@ -2854,10 +2858,10 @@ function renderPane(){
       if(f.feed>1)ch.push('<span class="chip">🍚 '+String(f.feed).replace('.',',')+'×</span>');
       const c=bibitCost(k),col='#'+f.color.toString(16).padStart(6,'0');
       h+='<div class="fcard"><div class="fc-h"><span class="fc-ic" style="background:'+col+'33;box-shadow:inset 0 0 0 2px '+col+'66">🐟</span><span><b>'+f.name+'</b><small>Tier '+f.tier+'</small></span><span class="fc-n">'+nf.format(S.fish[k])+'<small>ekor</small></span></div>'
-        +'<div class="fc-c">'+ch.join('')+'</div><p>'+f.role+'.</p>'+btn('bibit',k,'+'+f.batch+' bibit<small> · '+fmtS(c)+'</small>',c)+'</div>';}
+        +'<div class="fc-c">'+ch.join('')+'</div><p>'+f.role+'.</p><div class="fc-g" id="fg-'+k+'">'+growOf(k)+'</div>'+btn('bibit',k,'+'+f.batch+' bibit<small> · '+fmtS(c)+'</small>',c)+'</div>';}
     h+='</div>'+lk.join('');}
     const dv=diversity();h+='<p class="hint">Polikultur: '+dv+' jenis ikan aktif (≥20 ekor), pengunjung +'+Math.max(0,dv-1)*5+'%. '+(S.fish.gabus>=10||S.fish.bawal>=30?'<b style="color:var(--bad)">Ada predator di kolam: bibit kecil bisa dimangsa.</b>':'Gabus dan bawal memangsa bibit kecil, hati-hati mencampur.')+'</p>';
-    h+='<div class="grow" id="growList"></div></div>';
+    h+='</div>';
     }else if(ksub==='air'){
     h+='<div class="sec"><h3>Perawatan</h3><div class="grid2">'
       +btn('clean','','Kuras air +35%<br>'+fmt(cleanCost()),cleanCost())
@@ -3107,9 +3111,10 @@ function renderPane(){
     h+='<div class="sec"><h3>Simpanan</h3><p class="hint">Permainan tersimpan otomatis di peramban ini setiap akhir hari. Mulai ulang untuk memilih tingkat kesulitan lain.</p><div><button type="button" class="btn '+(resetArm?'danger':'ghost')+'" data-act="reset">'+(resetArm?'Yakin? Klik lagi untuk mulai ulang':'Mulai ulang dari awal')+'</button></div></div>';
   }
   const open=[...pane.querySelectorAll('details[open] summary')].map(s=>s.textContent);
-  pane.innerHTML=h;if(S.tut&&S.tut.on)setTimeout(tutGlow,0);
+  const st0=pane.scrollTop;pane.innerHTML=h;if(S.tut&&S.tut.on)setTimeout(tutGlow,0);
   if(open.length)pane.querySelectorAll('details summary').forEach(s=>{if(open.includes(s.textContent))s.parentElement.open=true;});
   updateUI();
+  if(st0)pane.scrollTop=st0; // kembalikan posisi gulir setelah isi statistik terisi, agar tidak melompat
 }
 function priceVerdict(){const r=S.price/fairPrice();if(r<0.8)return ['Murah meriah','good'];if(r<=1.1)return ['Harga pas','good'];if(r<=1.35)return ['Agak mahal','warn'];return ['Kemahalan','bad'];}
 const stat=(k,v,extra)=>'<div class="stat"><div class="k">'+k+'</div><div class="v" '+(extra||'')+'>'+v+'</div></div>';
@@ -3235,7 +3240,7 @@ function updateUI(){cashTick();hudUpdate();
     const need=feedNeed();
     kstatUpd();const ch=$('#careHint');if(ch)ch.textContent='Kebutuhan pakan ±'+need.toLocaleString('id-ID')+' kg per hari. Tanpa pakan bibit tidak tumbuh. pH '+fmtPh()+(S.ph<6.5?', terlalu asam!':' (ideal 6,5–8,5).');
     const cp=$('#capHint');if(cp)cp.textContent=nf.format(adults()+bibit())+' / '+capacity()+' ekor';
-    const gl=$('#growList');if(gl)gl.innerHTML=S.batches.map(b=>'<div><span>'+b.count+' '+FISH[b.type].name+(b.sup?' ★ Super':'')+'</span><span>siap '+Math.ceil(b.days)+' hari lagi'+(FISH[b.type].aer>aerLv()?' (lambat, butuh aerator)':'')+'</span></div>').join('');
+    document.querySelectorAll('#pane .fc-g[id^="fg-"]').forEach(e=>{const v=growOf(e.id.slice(3));if(e.innerHTML!==v)e.innerHTML=v;});
     const pb=$('#promoBtn [data-act]');if(pb&&S.promoDays>0){pb.disabled=true;pb.textContent='Sedang aktif';}
     const lb=$('#lombaBtn [data-act]');if(lb&&(S.lombaPlanned||S.lombaToday)){lb.disabled=true;lb.textContent=S.lombaToday?'Berlangsung':'Dijadwalkan';}
   }
