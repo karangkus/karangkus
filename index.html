@@ -1901,8 +1901,12 @@ function pfEnsure(){if(!Array.isArray(S.pf)||S.pf.length!==PONDS.length){const o
   pfBalance();}
 function pfTargets(t,ex){const open=PONDS.map((_,i)=>i).filter(i=>S.pond[i]===1&&i!==ex);let c=open.filter(i=>pAllow(i,t));if(!c.length&&ex!=null)return [];if(!c.length)c=open.filter(i=>!S.pSp[i].length);if(!c.length)c=open;if(!c.length)c=[0];return c;}
 function pfSplit(n,w){const W=w.reduce((x,y)=>x+y,0)||1,add=w.map(x=>Math.floor(n*x/W));let r=n-add.reduce((x,y)=>x+y,0);const ord=w.map((_,j)=>j).sort((p,q)=>w[q]-w[p]);for(let j=0;r>0&&ord.length;j=(j+1)%ord.length,r--)add[ord[j]]++;return add;}
-function pfAdd(t,n,c){c=c||pfTargets(t);if(n<=0||!c.length)return;const fr=c.map(i=>Math.max(0,pCap(i)-pTot(i))),F=fr.reduce((x,y)=>x+y,0);
-  const a1=pfSplit(Math.min(n,F),fr),rest=n-Math.min(n,F),a2=rest>0?pfSplit(rest,c.map(i=>pCap(i))):c.map(()=>0);c.forEach((i,j)=>S.pf[i][t]+=a1[j]+a2[j]);}
+/* ikan masuk: tanpa daftar kolam -> prioritas 1) kolam galatama, 2) kolam khusus jenis itu, 3) semua kolam yang memuat jenisnya */
+function pfTiers(t,c){const g=c.filter(i=>isGal(i)),sp=c.filter(i=>!isGal(i)&&S.pSp[i].length),rest=c.filter(i=>!isGal(i)&&!S.pSp[i].length);return [g,sp,rest].filter(x=>x.length);}
+function pfFill(t,n,c){const fr=c.map(i=>Math.max(0,pCap(i)-pTot(i))),F=fr.reduce((x,y)=>x+y,0),m=Math.min(n,F);if(m>0){const a=pfSplit(m,fr);c.forEach((i,j)=>S.pf[i][t]+=a[j]);}return n-m;}
+function pfAdd(t,n,c){const auto=!c;c=c||pfTargets(t);if(n<=0||!c.length)return;
+  let rest=n;if(auto)for(const tier of pfTiers(t,c)){rest=pfFill(t,rest,tier);if(!rest)return;}else rest=pfFill(t,rest,c);
+  if(rest>0){const a2=pfSplit(rest,c.map(i=>pCap(i)));c.forEach((i,j)=>S.pf[i][t]+=a2[j]);}}
 /* seimbangkan: kolam yang kelebihan memindah ikan ke kolam lain yang mengizinkan jenisnya dan masih ada ruang; kolam tutup/berlumpur dikosongkan */
 function pfBalance(){const open=PONDS.map((_,i)=>i).filter(i=>S.pond[i]===1);if(!open.length)return 0;let moved=0;
   PONDS.forEach((_,i)=>{if(S.pond[i]!==1){for(const k of FK){const n=S.pf[i][k];if(!n)continue;let c=open.filter(j=>pAllow(j,k));if(!c.length)c=open;S.pf[i][k]=0;pfAdd(k,n,c);moved+=n;}return;}

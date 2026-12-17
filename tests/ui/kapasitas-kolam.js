@@ -39,11 +39,20 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   await ev("S.pond[1]=2;pfEnsure()");R.c=await snap();R.mudEmpty=R.c[1][0]===0;
   // tambah bibit dewasa besar -> diisi ke ruang kosong dulu
   await ev("S.pond[1]=1;S.pSp=[[],[],[],[]];S.fish.nila+=300;pfEnsure()");R.d=await snap();R.overD=R.d.filter(x=>x[2]===1&&x[0]>x[1]).length;
+  // prioritas beli: galatama -> kolam khusus jenis -> semua kolam yang memuat
+  const setup=`S.unlocked.galatama=1;S.pond=S.pond.map((v,i)=>i<4?1:v);S.pondMode=S.pondMode.map((v,i)=>i===1?'g':'h');S.pSp=[[],[],['nila'],[]];FK.forEach(k=>{S.fish[k]=0;S.pf.forEach(p=>p[k]=0);});`;
+  const buy=n=>ev(`S.fish.nila+=${n};pfEnsure();JSON.stringify([0,1,2,3].map(i=>S.pf[i].nila))`).then(JSON.parse);
+  await ev(setup);R.cap1=+await ev('pCap(1)');R.cap2=+await ev('pCap(2)');
+  R.p1=await buy(100);                       // semua ke galatama
+  R.p2=await buy(R.cap1-100+50);             // galatama penuh, 50 ke kolam khusus nila
+  R.p3=await buy(R.cap2-50+60);              // khusus penuh, 60 ke kolam campur
+  await ev(setup+"S.pSp[1]=['lele'];");R.p4=await buy(40); // galatama khusus lele -> nila ke kolam khusus nila
+  await ev(setup);await buy(R.cap1+R.cap2+60);R.d=await snap();
   await p.evaluate(()=>{document.querySelector('#hudDock [data-k=kelola]').click();});await p.waitForTimeout(300);await ev("ksub='kolam';renderPane()");await p.waitForTimeout(300);
   R.chip=await p.evaluate(()=>{const c=[...document.querySelectorAll('.pc-m .chip')].find(e=>/ekor/.test(e.textContent));return c?c.textContent:'';});
   await p.screenshot({path:'kk_'+TG+'.png'});
   console.log(JSON.stringify(R));
-  const C={cap:R.capSum&&R.capMul>1,a:R.overA===0,b:R.overB===0,sum:R.sumOK,mud:R.mudEmpty,d:R.overD===0,chip:new RegExp('/ '+R.d[0][1].toLocaleString('id-ID')).test(R.chip)};
+  const C={cap:R.capSum&&R.capMul>1,a:R.overA===0,b:R.overB===0,sum:R.sumOK,mud:R.mudEmpty,d:R.overD===0,pr1:R.p1[1]===100&&R.p1[0]+R.p1[2]+R.p1[3]===0,pr2:R.p2[1]===R.cap1&&R.p2[2]===50&&R.p2[0]+R.p2[3]===0,pr3:R.p3[2]===R.cap2&&R.p3[0]+R.p3[3]===60&&R.p3[1]===R.cap1,pr4:R.p4[2]===40&&R.p4[1]===0,chip:new RegExp('/ '+R.d[0][1].toLocaleString('id-ID')).test(R.chip)};
   const bad=Object.keys(C).filter(k=>!C[k]);if(bad.length)console.log('gagal:',bad.join(','));
   console.log('KAPASITAS',!bad.length?'OK':'FAIL');
   console.log('ERRS',JSON.stringify(errs));await b.close();})();

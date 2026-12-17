@@ -194,6 +194,7 @@ Di Normal dan Sulit kamu **kalah** jika kas minus 3 hari berturut-turut (bangkru
 - Setiap kolam punya stok ikannya sendiri. Kartu kolam di Kelola › Kolam menampilkan isi kolam (misalnya "Nila 135 · Ikan Mas 37") dan jumlahnya dibanding kapasitas.
 - Tombol "Jenis ikan" di kartu kolam mengatur jenis yang boleh ada di kolam itu: "Campur semua" (bawaan) atau satu/beberapa jenis tertentu, misalnya kolam kedua khusus ikan mas. Ikan yang tidak diizinkan langsung dipindah ke kolam lain yang cocok.
 - Bibit, restock, dan pesanan ikan dewasa hanya masuk ke kolam yang mengizinkan jenisnya, disebar sesuai ruang kosong. Kalau belum ada kolam untuk jenis itu, bibit masuk ke kolam campur dan muncul peringatan.
+- Urutan prioritas ikan yang dibeli: (1) kolam galatama yang memuat jenis itu, (2) kolam khusus jenis itu, (3) baru semua kolam campur. Tingkat berikutnya baru diisi kalau tingkat sebelumnya penuh.
 - Pemancing menangkap ikan dari kolam tempat mereka duduk. Kolam khusus ikan mas berarti pemancing di kolam itu mendapat ikan mas.
 - Ikan 3D di tiap kolam mengikuti isi kolam tersebut.
 - Kapasitas tiap kolam ikut naik dengan upgrade Kolam Beton dan Dermaga/Keramba (kartu kolam menampilkan "isi / kapasitas" yang sebenarnya). Ikan baru mengisi ruang kosong dulu, dan kolam yang kelebihan otomatis memindah kelebihannya ke kolam lain yang mengizinkan jenisnya dan masih muat. Kolam yang ditutup atau berlumpur dikosongkan ke kolam lain.
