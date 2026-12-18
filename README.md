@@ -492,6 +492,12 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 - Pada keadaan terpadat (misi utama + permintaan + tantangan + target pekan), tinggi catatan turun dari ±372 px menjadi ±265 px di desktop dan dari ±371 px menjadi ±252 px di HP.
 - Tugas harian tidak lagi dobel dengan permintaan tokoh. Kalau Pak Darsa minta menyambut pemancing, tugas "Sambut … pemancing" yang generik disembunyikan; hal yang sama berlaku untuk layani dan jaga air.
 
+## Investasi besar (tempat menghabiskan uang)
+Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Investasi besar":
+- **Beli kolam pesaing**: harga Rp 60 jt + 50 jt per urutan pesaing (dikali kekuatan pesaing dan tingkat kesulitan). Pesaing yang dibeli jadi **cabang**: tidak lagi menyerang atau ikut peringkat, dan memberi setoran harian ±1% dari harga beli (naik dengan reputasi).
+- **Turnamen Mancing Provinsi**: biaya naik seiring hari, pengunjung ×1,7 selama 3 hari, reputasi +0,15 di akhir, jeda 14 hari. Butuh lomba sudah terbuka.
+- **Dana desa**: 4 tingkat donasi (Rp 20 jt → 400 jt) yang memberi reputasi, hubungan desa, dan gelar (Donatur Desa → Dermawan Priangan).
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
