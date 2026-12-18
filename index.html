@@ -1733,6 +1733,31 @@ function belangHTML(){const b=blg();if(b.st<1)return '';const np=belangNextP(),a
   else if(b.done==='pajang')h+='<p class="hint">Monumen Si Belang menarik turis: pengunjung +12% selamanya.</p>';
   else if(b.done==='lepas')h+='<p class="hint">Si Belang sudah dilepas '+b.lepas+'×. '+(b.berkah>S.day?'Berkah desa: pengunjung +10% sampai '+fmtDate(b.berkah)+'. ':'')+'Ia akan kembali '+fmtDate(b.back)+', lebih besar.</p>';
   return h+'</div>';}
+const GR_REL=40;
+const grN=()=>Math.floor(DS().rel/10)+(has('possiaga')?3:0);
+function grJobs(){const j=[];PONDS.forEach((p,i)=>{if(S.pond[i]===2)j.push({t:'mud',i,u:2,n:pondName(i)+' dikeruk'});});
+  Object.keys(S.broken||{}).forEach(k=>{if(S.broken[k]&&has(k))j.push({t:'fix',k,u:S.broken[k]===2?2:1,n:nameOf(k)+' diperbaiki'});});
+  PONDS.forEach((p,i)=>{if(S.pond[i]===0&&S.buried[i]&&!projOf('pond',i))j.push({t:'dig',i,u:4,n:pondName(i)+' mulai digali ulang (bahan ½ harga)'});});return j;}
+const grCost=n=>kRound(25000*n*DF().cost);
+function grOffer(){const D=DS();if(!grJobs().length)return;
+  if(D.rel<GR_REL){addLog('Tak ada warga yang datang membantu membereskan sisa bencana. Gotong royong butuh hubungan desa '+GR_REL+' (sekarang '+Math.round(D.rel)+').','bad');return;}
+  const n=grN(),c=grCost(n);S.gr={st:'offer',n,day:S.day+1};
+  QUEUE.push({ev:{id:'gotong',who:'kades',title:'Kerja bakti warga',text:'Pak Darsa datang bersama beberapa warga. "Kami sudah dengar musibahnya. Besok pagi '+n+' warga siap kerja bakti membereskan kolam dan bangunanmu. Cukup siapkan konsumsi saja."'+(has('possiaga')?' Pos Siaga Bencana ikut mengerahkan relawan.':''),
+    opts:[{l:'Terima, siapkan konsumsi',cost:()=>c,fx:s=>{if(!S.gr)return 'Kerja bakti batal.';S.gr.st='set';return n+' warga akan datang besok pagi jam 08.00.';}},
+          {l:'Terima kasih, kami urus sendiri',fx:s=>{S.gr=null;return 'Pak Darsa mengangguk. "Kalau butuh, kabari saja."';}}]}});}
+function grRun(){const g=S.gr;if(!g||g.st!=='set')return;S.gr=null;let u=g.n;const done=[];
+  for(const j of grJobs()){if(u<j.u)continue;
+    if(j.t==='mud'){S.pond[j.i]=1;S.water=Math.max(S.water,55);}
+    else if(j.t==='fix')delete S.broken[j.k];
+    else{const c=kRound(bCost(pondBuildCost(j.i))*0.5);if(!spend(c,'bangun'))continue;startProj('pond',j.i,c,pondName(j.i),{half:1});const p=S.proj[S.proj.length-1];p.done=p.need/2;}
+    u-=j.u;done.push(j.n);}
+  const D=DS();D.rel=clamp(D.rel+2,0,100);S.stats.gotong=(S.stats.gotong||0)+1;gainXP(10+done.length*4);
+  const msg=done.length?g.n+' warga kerja bakti: '+done.join(', ')+'.':'Warga datang, tapi pekerjaan sudah beres. Mereka tetap makan bersama.';
+  after(msg+' Hubungan desa +2.','Gotong royong',done.length?done.length+' pekerjaan selesai berkat warga.':'Terima kasih, warga!');
+  card('🤝','Gotong royong',msg,null,'good');renderPane();}
+function grHour(){if(S.gr&&S.gr.st==='set'&&(S.day>S.gr.day||(S.day===S.gr.day&&S.hour>=8)))grRun();}
+function grDay(){if(S.gr&&S.gr.st==='offer'&&S.day>S.gr.day)S.gr=null;if(S.gr&&S.gr.st==='set'&&S.day>S.gr.day)grRun();}
+function grHTML(){const D=DS(),ok=D.rel>=GR_REL;return '<p class="hint">🤝 Gotong royong: '+(ok?grN()+' warga siap kerja bakti setelah bencana (cukup sediakan konsumsi).':'belum ada warga yang mau membantu — butuh hubungan desa '+GR_REL+' (sekarang '+Math.round(D.rel)+').')+(has('possiaga')?' Pos Siaga menambah 3 relawan.':'')+'</p>';}
 function calEv(d){return CAL[calM(d)];}
 function calOn(d){const e=calEv(d),k=calK(d);return k>=e.a&&k<e.a+e.n2;}
 function calBoost(x){return x>1&&typeof has==='function'&&has('panggung')?1+(x-1)*1.3:x;}
@@ -2130,7 +2155,7 @@ function leave(v){
 function killPct(p){let dead=0;for(const k in FISH){const d=Math.floor(S.fish[k]*p);S.fish[k]-=d;dead+=d;}return dead;}
 
 function hourTick(){
-  pfEnsure();tabSync();pmCheck();dmTick();belangHour();
+  pfEnsure();tabSync();pmCheck();dmTick();belangHour();grHour();
   if(S.dis.plan&&S.dis.plan.day===S.day&&S.hour>=S.dis.plan.hour){const pl=S.dis.plan;S.dis.plan=null;S.dis.warn=null;
     if(pl.real!==false)triggerDisaster(validDisaster(pl.type));else{addLog('Tanda-tanda '+DIS[pl.type].n.toLowerCase()+' berlalu tanpa musibah. Alhamdulillah.','good');toast('Aman','Peringatan '+DIS[pl.type].n.toLowerCase()+' tidak terjadi.');}}
   if(!S.today.closed&&!S.racun&&S.day>=S.racunNext&&activePonds().length&&adults()>50&&rnd()<(RACUN_RATE[S.diff]||0.04)/12*(S.water<45?2:1)*(S.built.karyawan&&S.sop.patrol?0.7:1)*(satpamOn()?0.8:1))poison();
@@ -2239,7 +2264,7 @@ function endDay(){
   S.lombaToday=S.lombaPlanned;S.lombaPlanned=false;
   const r=rnd();S.weather=S.ev.kemarau>0?'cerah':(r<calRain()?'hujan':r<calRain()+0.23?'mendung':'cerah');
   if((S.day-1)%30===0&&S.day>1)auction();
-  festival();calDay();belangDay();
+  festival();calDay();belangDay();grDay();
   if(S.weather==='hujan')addLog('Hari ini hujan. Pemancing lebih sedikit, tapi air kolam lebih segar.','');
   if(isWeekend())addLog('Akhir pekan! Warga kota berdatangan.','good');
   if((S.day-1)%7===0){finWeek();weekBahan();const sw=sewaMinggu();pay(sw,'desa');addLog('Setoran ke kas desa: '+fmt(sw)+(S.story.seen.bumdes?' (sewa Rp 200.000 + bagi hasil BUMDes 10% dari pemasukan seminggu).':'.'),'');S.weekInc=0;
@@ -2959,6 +2984,7 @@ function triggerDisaster(type){
   const al=$('#alarm');al.hidden=false;clearTimeout(al._t);al._t=setTimeout(()=>{al.hidden=true;},3200);
   const ev={id:'bencana',who:'bencana',title:'Bencana: '+D.n,text:D.text+sum+help,opts:[{l:'Bangkit lagi',fx:()=>'Mulai membereskan sisa '+D.n.toLowerCase()+'. Perbaikan ada di tab Upgrade.'}]};
   if(dlg)QUEUE.unshift({ev});else openScene({ev});
+  grOffer();
   save();renderTabs();renderPane();
 }
 
@@ -3482,7 +3508,7 @@ function renderPane(){
     else for(const k in DECO){const d0=DECO[k],d=BIMG[k]?Object.assign({},d0,{desc:bImgHTML(k,S.deco[k]?0:0,null).replace(/<span[^>]*>→<\/span>.*?<\/figure>/,'')+d0.desc}):d0;h+=S.deco[k]?item(d.name,done+'Terpasang</span>',d.desc,'done'):item(d.name,S.plv<(DECO_LV[k]||1)?'<span class="tag">Level '+DECO_LV[k]+'</span>':btn('deco',k,'Pasang · '+fmtS(d.cost),d.cost),d.desc);}
     if(S.deco.papan)h+='<div class="item"><div class="nm">Tulisan papan nama</div>'+btn('sign','','Simpan')+'<input class="namein" id="signName" maxlength="28" value="'+esc(S.signName)+'" aria-label="Nama kolam di papan gerbang"></div>';
     h+='</div>';
-    h+='<div class="sec"><h3>Proteksi bencana <small>'+S.stats.disasters+' bencana dialami</small></h3><p class="hint">Banjir bandang, longsor, kebakaran, dan hujan badai biasanya didahului tanda-tanda 1–2 hari sebelumnya, tapi tetap bisa menghapus ikan dan merusak bangunan. Rusak berat butuh biaya renovasi 40% dari nilai bangunan.</p>';
+    h+='<div class="sec"><h3>Proteksi bencana <small>'+S.stats.disasters+' bencana dialami</small></h3><p class="hint">Banjir bandang, longsor, kebakaran, dan hujan badai biasanya didahului tanda-tanda 1–2 hari sebelumnya, tapi tetap bisa menghapus ikan dan merusak bangunan. Rusak berat butuh biaya renovasi 40% dari nilai bangunan.</p>'+grHTML();
     for(const k in PROT){const pt=PROT[k],ex=k==='asuransi'?' Premi sekarang '+fmtS(premium())+'/minggu.':'';
       h+=S.prot[k]?item(pt.name,done+'Terpasang</span>',pt.desc+ex,'done'):item(pt.name,btn('prot',k,'Pasang · '+fmtS(pt.cost),pt.cost),pt.desc+ex);}
     h+='</div>';

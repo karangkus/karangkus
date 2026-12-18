@@ -556,6 +556,13 @@ Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Inve
   - **Pajang** jadi monumen: reputasi +0,2, pengunjung +12% selamanya, tetapi hubungan desa −8.
 - Panel "🌕 Legenda Si Belang" ada di tab Misi: petunjuk, tenaga, purnama berikutnya, dan tombol racik umpan. Di hari purnama muncul chip "🌕 Malam purnama".
 
+## Gotong royong saat bencana
+
+- Setelah bencana yang merusak, Pak Darsa menawarkan kerja bakti warga keesokan paginya (jam 08.00). Kamu cukup menyediakan konsumsi (±Rp 25 rb per warga, mengikuti tingkat kesulitan).
+- Jumlah warga = hubungan desa ÷ 10 (Pos Siaga Bencana menambah 3 relawan). Di bawah hubungan **40** tidak ada yang datang.
+- Tiap warga = 1 tenaga. Kolam berlumpur dikeruk (2 tenaga), bangunan rusak diperbaiki (1 tenaga, rusak berat 2), kolam tertimbun mulai digali ulang setengah jadi dengan bahan ½ harga (4 tenaga).
+- Setelah kerja bakti, hubungan desa +2. Info jumlah warga yang siap ada di tab Upgrade → Proteksi bencana.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
