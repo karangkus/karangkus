@@ -24,7 +24,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   const st=base({hour:9,nextOffer:9999,money:50000000,orders:[],ordSeq:100});
   const p=await page(st,0);
   const ev=c=>p.evaluate(c=>__dbg.ev(c),c);
-  const clr=async()=>{for(let i=0;i<14;i++){await p.evaluate(()=>{const w=document.getElementById('win');if(w&&!w.hidden)w.hidden=true;const d=document.getElementById('dlg');if(d.hidden)return;const c=document.querySelector('#dlgChoices:not([hidden]) button.ghost')||document.getElementById('dlgNext');c&&c.click();});await p.waitForTimeout(80);}};
+  const clr=async()=>{for(let i=0;i<14;i++){await p.evaluate(()=>{const w=document.getElementById('win');if(w&&!w.hidden)w.hidden=true;const d=document.getElementById('dlg');if(d.hidden)return;const c=document.querySelector('#dlgChoices:not([hidden]) button.ghost')||document.querySelector('#dlgChoices:not([hidden]) button')||document.getElementById('dlgNext');c&&c.click();});await p.waitForTimeout(80);}};
   await clr();
   await p.evaluate(()=>{__G3.setFollow(true);});await p.waitForTimeout(300);
   const lab=()=>p.evaluate(()=>{const b=document.getElementById('heroAct');return b.hidden?'':b.textContent;});
@@ -64,7 +64,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   // 5. antaran yang belum sampai diserahkan ke kurir saat hari berganti
   await ev("ordSelf(502)");const m2=+await ev('S.money');await ev('S.hour=endHour();endDay()');await clr();R.courier=await ev('!S.orders.some(o=>o.id===502)');R.courierPaid=(+await ev('S.money'))-m2;
   // 6. pandu lomba
-  await clr();await ev("QUEUE.length=0;S.hour=9;S.lombaToday=true;S.today.mc=0;speed=0");await p.waitForTimeout(500);for(let k=0;k<20;k++){R.chipLomba=await chip();if(/Lomba/.test(R.chipLomba))break;await p.waitForTimeout(250);}
+  await clr();await ev("QUEUE.length=0;S.hour=9;S.lombaToday=true;S.today.mc=0;speed=0");await p.waitForTimeout(500);for(let k=0;k<20;k++){await clr();R.chipLomba=await chip();if(/Lomba/.test(R.chipLomba))break;await p.waitForTimeout(250);}
   if(!await ev('S.riding===1'))await p.evaluate(()=>document.getElementById('bikeBtn').click());
   await go(0,12.2,1500);R.mcLabel=await lab();const r0=+await ev('S.rep');
   await act(800);R.dismount=await ev('!S.riding&&!G3.ride()');await p.screenshot({path:'tb_'+TG+'_mc.png'});for(let k=0;k<40;k++){await p.waitForTimeout(400);if(await ev('S.today.mc===1'))break;}
