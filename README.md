@@ -563,6 +563,23 @@ Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Inve
 - Tiap warga = 1 tenaga. Kolam berlumpur dikeruk (2 tenaga), bangunan rusak diperbaiki (1 tenaga, rusak berat 2), kolam tertimbun mulai digali ulang setengah jadi dengan bahan ½ harga (4 tenaga).
 - Setelah kerja bakti, hubungan desa +2. Info jumlah warga yang siap ada di tab Upgrade → Proteksi bencana.
 
+## Usaha & fasilitas desa
+
+Delapan bangunan kecil untuk mengisi kavling pengembangan di seberang jalan (tab Upgrade → "Usaha & fasilitas desa"). Masing-masing 2 level, dipasang lewat pilih kavling seperti bangunan lain, dan bisa dipindah.
+
+| Bangunan | Terbuka dari | Efek |
+|---|---|---|
+| MCK & Tempat Bilas | Pemancing Pertama | Kepuasan +2%/level, sampah 20%/level lebih sedikit |
+| Pos Siaga Bencana | Kolam Kembar | Gotong royong +3 relawan/level; Lv 2 bantuan bencana +50% |
+| Lumbung Padi | Juragan Kecil | Harga pakan −8%/level |
+| Pondok Ikan Asap | Kolam Kembar | Tiap hari mengolah sampai 6/12 ikan kecil jadi ikan asap (+20% bila ada Kafe) |
+| Lapak Pasar Ikan | Pengusaha Desa | Menjual sampai 5/10 ikan segar per hari ke warga |
+| Kolam Terapi Ikan | Kolam Favorit | Pengunjung keluarga (+5%/level di akhir pekan & libur), kepuasan +2%/level, tiket terapi |
+| Homestay Warga | Kolam Favorit | 3/6 kamar; hampir penuh saat acara kalender & malam purnama; hubungan desa naik pelan |
+| Panggung Acara Desa | Ramai Pengunjung | Efek ramai acara kalender +30%/+50%; malam Minggu: pengunjung akhir pekan naik, hubungan desa naik |
+
+Pemasukan harian dicatat sekali sehari ("Usaha desa hari ini: …"), totalnya tampil di kepala bagian panel.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
