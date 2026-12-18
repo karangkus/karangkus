@@ -502,6 +502,9 @@ Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Inve
 `tests/sim/panjang.js` memainkan 80 hari di Normal dan 60 hari di Sulit dengan bencana, jual ikan besar-besaran, pindah kolam, ganti arah usaha, dan investasi, sambil memeriksa angka yang tidak masuk akal. Bug yang ditemukan dan diperbaiki:
 - **Target pendapatan setelah longsor**: kolam yang tertimbun membuat pendapatan anjlok, tetapi target pekan tetap dihitung dari median 4 pekan sebelumnya (62 jt, padahal pendapatan tinggal 34 jt). Akibatnya target gagal 3× dan permainan berakhir. Sekarang target pendapatan paling tinggi ±10% di atas pendapatan pekan lalu sebelum dikali faktor pertumbuhan.
 
+## Keterbacaan mode gelap
+- Kartu permintaan tokoh, misi utama, dan investasi sebelumnya selalu berlatar putih (token warna `--card` tidak ada), sehingga teks terang di mode gelap tidak terbaca. Sekarang kartu memakai warna permukaan tema. Kartu arah usaha yang belum dipilih tidak lagi dipudarkan dengan transparansi; teksnya memakai warna redup tema. Kontras teks terendah 6,7:1 (gelap) dan 5,6:1 (terang).
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
