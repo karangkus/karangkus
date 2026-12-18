@@ -787,6 +787,13 @@ img.chibi.px{image-rendering:pixelated}
 .dmc .dmf{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:36px;background:rgba(138,79,176,.1)}.dmc .dmf img{width:100%;height:100%;object-fit:cover}
 .dmc .dmb{flex:1;min-width:0}.dmc .dmb b small{font-weight:600;opacity:.7;margin-left:4px}.dmc .dmb p{margin:4px 0 6px;font-size:13px}
 .dmc .dmm{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin:4px 0 6px;flex-wrap:wrap}
+
+.note .nrs{margin-top:8px;padding-top:6px;border-top:1px dashed rgba(90,70,30,.35);display:grid;gap:5px}
+.note .nr{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:2px;font-size:11.5px;line-height:1.25}
+.note .nr i{font-style:normal;font-size:13px;text-align:center}.note .nr .nrt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.note .nr em{font-style:normal;font-size:10.5px;color:#7a5a2a;white-space:nowrap}.note .nr.bad em{color:#b8361f;font-weight:800}
+.note .nr .nrb{grid-column:2 / 4;height:4px;border-radius:3px;background:rgba(90,70,30,.15);overflow:hidden}.note .nr .nrb b{display:block;height:100%;background:linear-gradient(90deg,#f2a33a,#d0701a)}
+.note .npr .nrb{display:none}
 </style>
 <!--ARTIFACT-HEAD-END-->
 </head>
@@ -2570,6 +2577,20 @@ function pmCheck(){if(!S.path||!PM[S.path])return;const k=S.path,L=PM[k];if(!S.p
   if(fin){S.pmTitle=PM_TITLE[k];card('🏅','Misi utama tamat: '+PM_TITLE[k],'Kolammu resmi menyandang gelar ini. Hadiah '+fmtS(st.r)+'.','misi','win');}
   else{const nx=L[i+1];card(PATH[k].i,'Tahap '+(i+1)+' selesai: '+st.t,'Hadiah '+fmtS(st.r)+'. Berikutnya: <b>'+esc(nx.t)+'</b> — '+esc(nx.g.map(x=>x[0]).join(', '))+'.','misi','win');}
   save();if(pnlOpen&&tab==='misi')renderPane();}
+/* catatan HUD ramping: 1 blok utama + permintaan hari ini + maks. 2 baris ringkas */
+function achNext(){return ACH.find(x=>!S.ach[x.id]&&!x.final)||ACH.find(x=>!S.ach[x.id]);}
+function nRow(cls,ic,t,r,p,col){return '<div class="nr '+cls+'"><i aria-hidden="true">'+ic+'</i><span class="nrt">'+t+'</span><em>'+r+'</em><div class="nrb"><b style="width:'+Math.round(clamp(p,0,1)*100)+'%'+(col?';background:'+col:'')+'"></b></div></div>';}
+function noteHTML(){let h='';const a=achNext(),done=ACH.filter(x=>S.ach[x.id]).length;
+  if(S.path)h+=pmNote();
+  else{h+='<div class="nh"><span>🏆 Misi berikutnya</span><span>'+done+'/'+ACH.length+'</span></div>';
+    if(a){const pg=a.prog(S);h+='<b>'+esc(a.t)+'</b><p>'+esc(a.d)+'</p><div class="nbar"><em style="width:'+Math.round(pg.p*100)+'%"></em></div><div class="nm"><span>'+esc(pg.text)+'</span><span>'+(a.reward?'+'+fmtS(a.reward):'Akhir cerita')+'</span></div>';}
+    else h+='<b>Semua misi selesai!</b>';}
+  h+=dmNote();const rows=[];
+  if(S.contract){const c=S.contract,pg=contractProgress(c);rows.push(nRow('nrc','⏳',esc(c.title),'s.d. hr '+c.deadline,pg.p,'linear-gradient(90deg,#f2a33a,#d0701a)'));}
+  if(S.wt){const w=S.wt,pg=wtProg(w),dl=wtDaysLeft();rows.push(nRow('nwk'+(w.fails?' bad':''),'🎯','Target pekan '+w.w+': '+esc(WT_TX[w.k](wtGoal(w)).replace(/ pekan ini/,'')),(pg.ok?'✓ ':Math.round(pg.p*100)+'% · ')+(dl<=1?'hari terakhir':dl+' hr')+(w.fails?' · ⚠'+w.fails+'×':''),pg.p,pg.ok?'#4fb04a':''));}
+  if(!S.path)rows.push(nRow('npr','🧭','Misi utama · '+(S.day>=8?'Pilih arah usaha di tab Usaha':'Pilih arah usaha mulai hari ke-8'),'',0));
+  else if(a&&!S.contract){const pg=a.prog(S);rows.push(nRow('nac','🏆','Misi: '+esc(a.t),done+'/'+ACH.length,pg.p));}
+  return h+(rows.length?'<div class="nrs">'+rows.slice(0,2).join('')+'</div>':'');}
 function pmNote(){if(!S.path){const can=S.day>=8;return '<div class="nw npm"><div class="nh"><span>🧭 Misi utama</span><span>'+(can?'pilih sekarang':'hari ke-8')+'</span></div><b class="nwt">'+(can?'Pilih arah usaha di tab Usaha':'Wisata · Galatama · Juragan')+'</b><div class="nm"><span>'+(can?'Arah usaha menentukan misi utamamu':'Arah usaha dipilih mulai hari ke-8')+'</span></div></div>';}
   const k=S.path,L=PM[k],i=pmStage(k);if(i>=L.length)return '<div class="nw npm"><div class="nh"><span>🧭 Misi utama</span><span>4/4</span></div><b class="nwt">🏅 '+esc(PM_TITLE[k])+'</b></div>';
   const st=L[i],pg=pmProg(st),nx=pg.g.find(x=>x.p<1)||pg.g[0];
@@ -5320,13 +5341,9 @@ function hudUpdate(){if(!HUD)return;const full=Math.floor(S.rep),sc=spotCount(),
   T('rAir',Math.round(S.water)+'%');T('rAirS','pH '+fmtPh()+' · pakan '+S.pakan.toLocaleString('id-ID')+' kg');$('#rAir').className=S.water<40?'bad':S.water>=60?'ok':'';
   {const p=curProf();if(S.xp==null)xpInit();const L=S.plv,nd=xpNeed(L);T('hmName',p?p.name:CAST.kamu.name);T('hmRole','Pengelola · Lv '+L);$('#hmXp').style.width=(L>=LV_MAX?100:Math.round(S.xp/nd*100))+'%';
     const k=chKey('kamu');if($('#hmAv').dataset.k!==k){$('#hmAv').dataset.k=k;$('#hmAv').innerHTML=faceHTML('kamu');}}
-  {const a=ACH.find(x=>!S.ach[x.id]&&!x.final)||ACH.find(x=>!S.ach[x.id]);let h=pmNote()+dmNote()+'<div class="nh"><span>Catatan misi</span><span>'+ACH.filter(x=>S.ach[x.id]).length+'/'+ACH.length+'</span></div>';
-    if(a){const pg=a.prog(S);h+='<b>'+esc(a.t)+'</b><p>'+esc(a.d)+'</p><div class="nbar"><em style="width:'+Math.round(pg.p*100)+'%"></em></div><div class="nm"><span>'+esc(pg.text)+'</span><span>'+(a.reward?'+'+fmtS(a.reward):'Akhir cerita')+'</span></div>';}
-    else h+='<b>Semua misi selesai!</b><p>Sukamaju resmi jadi desa wisata.</p>';
-    wtEnsure();h+=wtNote();
-    if(S.contract){const c=S.contract,pg=contractProgress(c);h+='<div class="nc"><b style="font-size:13px">⏳ '+esc(c.title)+'</b><div class="nbar" style="margin-top:4px"><em style="width:'+Math.round(clamp(pg.p,0,1)*100)+'%;background:linear-gradient(90deg,#f2a33a,#d0701a)"></em></div><div class="nm"><span>'+esc(pg.text)+'</span><span>s.d. hari '+c.deadline+'</span></div></div>';}
+  {wtEnsure();const h=noteHTML();
     if(HUD.note!==h){HUD.note=h;$('#hudNote').innerHTML=h;}}
-  {const tv=Math.max(10,Math.min(200,Math.round(sc*1.5))),q=[...(S.dm&&!S.dm.skip&&S.dm.day===S.day?[[CAST[S.dm.who].face,S.dm.title,S.dm.done?1:0,1]]:[]),['👥','Sambut '+tv+' pemancing',S.today.visitors,tv],['🙋','Layani pemancing',S.today.served||0,5],['💧','Jaga air kolam ≥ 60%',S.water>=60?1:0,1]];
+  {const tv=Math.max(10,Math.min(200,Math.round(sc*1.5))),dk=S.dm&&!S.dm.skip&&S.dm.day===S.day?S.dm.k:'',q=[...(dk?[[CAST[S.dm.who].face,S.dm.title,S.dm.done?1:0,1]]:[]),...(dk==='sambut'?[]:[['👥','Sambut '+tv+' pemancing',S.today.visitors,tv]]),...(dk==='layani'?[]:[['🙋','Layani pemancing',S.today.served||0,5]]),...(dk==='air'?[]:[['💧','Jaga air kolam ≥ 60%',S.water>=60?1:0,1]])];
     let n=0;const h='<h4>Tugas harian <small>Hari ke-'+S.day+'</small></h4>'+q.map(([i,t,c,m])=>{const d=c>=m;if(d)n++;return '<div class="dq'+(d?' done':'')+'"><i>'+(d?'✓':i)+'</i><span>'+t+'</span><em>'+(m>1?Math.min(c,m)+'/'+m:(d?'Aman':'Kurang'))+'</em></div>';}).join('');
     if(HUD.daily!==h){HUD.daily=h;$('#hudDaily').innerHTML=h;}
     const L=prioList(),urg=L.filter(p=>p.sev>=6).length;$('#hudPrio').classList.toggle('urg',urg>0);

@@ -483,6 +483,15 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
 - **Target pekan pendapatan** sekarang diambil dari median pendapatan 4 pekan terakhir, bukan dari satu pekan yang mungkin melonjak (misalnya karena jual ikan besar-besaran). Hari kolam tutup (bencana atau libur) mengurangi target secara proporsional, dan teks progres menulis "(−n hari tutup)". Target yang sudah terlanjur melonjak di save lama dipangkas sekali ke batas wajar.
 - Judul di catatan HUD diberi jarak, jadi "Target pekan 10 · 7 hari lagi" tidak lagi terbaca "107 hari lagi".
 
+## Tujuan dirampingkan
+- Catatan kiri atas HUD sekarang paling banyak berisi:
+  - **1 blok utama**: misi utama arah usaha, atau "Misi berikutnya" sebelum arah usaha dipilih;
+  - **permintaan hari ini** dari tokoh desa;
+  - **2 baris ringkas** satu baris, dengan prioritas tantangan warga yang sedang berjalan → target pekan → misi berikutnya atau ajakan memilih arah usaha.
+- Daftar lengkap tetap ada di tab Misi.
+- Pada keadaan terpadat (misi utama + permintaan + tantangan + target pekan), tinggi catatan turun dari ±372 px menjadi ±265 px di desktop dan dari ±371 px menjadi ±252 px di HP.
+- Tugas harian tidak lagi dobel dengan permintaan tokoh. Kalau Pak Darsa minta menyambut pemancing, tugas "Sambut … pemancing" yang generik disembunyikan; hal yang sama berlaku untuk layani dan jaga air.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).

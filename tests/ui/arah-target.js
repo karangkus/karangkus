@@ -27,7 +27,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   const clr=async()=>{for(let i=0;i<14;i++){await p.evaluate(()=>{const w=document.getElementById('win');if(w&&!w.hidden)w.hidden=true;const d=document.getElementById('dlg');if(d.hidden)return;const c=document.querySelector('#dlgChoices:not([hidden]) button.ghost')||document.getElementById('dlgNext');c&&c.click();});await p.waitForTimeout(80);}};
   await clr();await ev('updateUI()');await p.waitForTimeout(400);
   const R={};
-  R.note=await p.evaluate(()=>{const n=document.querySelector('#hudNote .nw:not(.npm)');return n?n.textContent:'';});await p.screenshot({path:'at_'+TG+'_target.png'});
+  R.note=await p.evaluate(()=>{const n=document.querySelector('#hudNote .nwk');return n?n.textContent:'';});await p.screenshot({path:'at_'+TG+'_target.png'});
   R.wt=JSON.parse(await ev('JSON.stringify({k:S.wt.k,goal:S.wt.goal,w:S.wt.w})'));
   // tawaran arah usaha
   await ev('pathOffer()');R.offer=await ev("S.pathAsk===S.day+5&&(QUEUE.some(q=>q.ev&&q.ev.id==='arah')||!document.getElementById('dlg').hidden)");await ev("QUEUE.length=0");for(let i=0;i<5;i++){await p.evaluate(()=>{const d=document.getElementById('dlg');if(d.hidden)return;const bs=document.querySelectorAll('#dlgChoices:not([hidden]) button');const c=bs.length?bs[bs.length-1]:document.getElementById('dlgNext');c&&c.click();});await p.waitForTimeout(100);}await ev("S.path=null");
