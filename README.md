@@ -520,6 +520,29 @@ Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Inve
   - Paket yang lebih besar dari sisa ruang tidak lagi dikunci; tombolnya menjadi "Isi N kg" dengan harga sebanding.
 - **Kontras**: label "Tujuan sekarang" di tab Cerita, bintang kosong karyawan, dan keahlian terkunci kini terbaca di mode gelap/terang.
 
+## Kalender desa
+- **Satu pekan permainan = satu bulan**, 12 pekan = satu tahun desa. Hari ke-1 = 1 Juli 2026. Tanggal tiap hari dalam pekan: Senin 1, Selasa 5, Rabu 10, Kamis 15, Jumat 17, Sabtu 22, Minggu 27. Jadi 17 Agustus selalu jatuh pada hari Jumat di pekan Agustus.
+- Tiap bulan punya acara khas dengan efek nyata:
+
+| Bulan | Acara | Efek |
+|---|---|---|
+| Jan | 🎆 Tahun Baru | pengunjung +40% (1 hari) |
+| Feb | 🌧️ Puncak Musim Hujan | hujan lebih sering, pengunjung −10%, bibit −15% |
+| Mar | 🕌 Mudik Lebaran | pengunjung +80% (4 hari), pilihan THR karyawan |
+| Apr | 🌾 Panen Raya Padi | pakan −30%, pengunjung −10% |
+| Mei | 🐟 Musim Pemijahan | bibit −20% |
+| Jun | ⛺ Kemah Pramuka | pengunjung +20% (3 hari) |
+| Jul | 🎒 Libur Sekolah | pengunjung +15% (3 hari) + bonus libur |
+| Agu | 🇮🇩 Agustusan | pengunjung +25% (2 hari) + tawaran Lomba 17-an |
+| Sep | ☀️ Puncak Kemarau | kemarau 7 hari, hampir tanpa hujan |
+| Okt | 🍚 Sedekah Bumi | permintaan sumbangan 40 ikan (hubungan desa +6), pengunjung +10% |
+| Nov | 🎣 Pekan Ikan Nasional | pengunjung +20% (3 hari) |
+| Des | 🎉 Libur Akhir Tahun | pengunjung +30% (2 hari) + bonus libur |
+
+- Musim hujan (Nov–Mar) lebih sering hujan; musim kemarau (Jun–Sep) jarang hujan.
+- Di awal tiap bulan muncul kartu dan catatan. Saat acara berlangsung ada chip di jam (misalnya "🕌 Mudik Lebaran · 3 hari"). Panel lengkap ada di tab Usaha › Kalender desa.
+- Lelang Ikan Raksasa tetap tiap 30 hari.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).

@@ -800,6 +800,14 @@ img.chibi.px{image-rendering:pixelated}
 .invc{border:1.5px solid var(--line,#ddd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}.invc>b{font-size:14px}.invc p{margin:0;font-size:12.5px}
 .invr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}.invr span{min-width:0}.invr small{display:block;opacity:.7}.invr.ok em{font-style:normal;color:var(--good,#2f7a2a);font-weight:800;white-space:nowrap}.invr .btn{white-space:nowrap}
 .invn{font-size:11.5px;opacity:.8}.invl{margin:0;padding-left:18px;font-size:12px;display:grid;gap:2px}.invl li.ok{opacity:.6}.invl li.cur{font-weight:800}
+.calnow{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--surface-2);margin:8px 0}
+.calnow>i{font-style:normal;font-size:30px;line-height:1}
+.calnow b{display:block;font-size:14px}.calnow span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.calnow em{display:block;font-style:normal;font-weight:800;font-size:12px;color:var(--accent);margin-top:4px}
+.calg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;display:grid;gap:1px;background:var(--surface)}
+.calc b{font-size:11px;color:var(--muted)}.calc i{font-style:normal;font-size:18px}.calc span{font-size:10.5px;line-height:1.2;color:var(--fg)}
+.calc.on{border:2px solid var(--accent);background:var(--accent-soft)}
+@media (max-width:560px){.calg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <!--ARTIFACT-HEAD-END-->
 </head>
@@ -1111,9 +1119,9 @@ const PROMO_OPTS=[0,10,20,30,50],PROMO_MED=[{d:2,c:150000},{d:5,c:330000},{d:7,c
 const PAKAN_PK=[[10,0],[50,0.05],[100,0.1],[250,0.15]];
 /* gudang pakan: 150 kg per kolam aktif (minimal 400 kg); bangunan gudang menambah 60% */
 const pakanCap=()=>Math.round(Math.max(400,150*activePonds().length)*(has('gudang')?1.6:1)/10)*10;
-const pakanCost=kg=>{kg=+kg||10;const p=PAKAN_PK.find(x=>x[0]===kg)||[kg,0];return kRound((S.ev.pakanMahal>0?7800:6000)*kg*(1-p[1])*DF().cost*desaFeed());};
+const pakanCost=kg=>{kg=+kg||10;const p=PAKAN_PK.find(x=>x[0]===kg)||[kg,0];return kRound((S.ev.pakanMahal>0?7800:6000)*kg*(1-p[1])*DF().cost*desaFeed()*calPakan());};
 const cleanCost=()=>kRound(25000*DF().cost*(1+0.3*Math.max(0,activePonds().length-1)));
-const bibitCost=k=>kRound(FISH[k].cost*DF().cost*(S&&S.path==='juragan'?0.8:1));
+const bibitCost=k=>kRound(FISH[k].cost*DF().cost*(S&&S.path==='juragan'?0.8:1)*calBibit());
 const FISH_PRICE={};FK.forEach(k=>FISH_PRICE[k]=FISH[k].price);
 const relSewa=()=>{const r=DS().rel;return r>=80?0.75:r>=65?0.9:r<30?1.25:1;};
 const sewaMinggu=()=>kRound((S.story.seen.bumdes?200000+kRound((S.weekInc||0)*0.1):100000)*relSewa());
@@ -1409,7 +1417,7 @@ const SCENES=[
     ['narr','Gudang Racik Pakan terbuka di tab Upgrade. Racik pakan dan Umpan Spesial dari tab Usaha.']]},
   {id:'akuarium',ch:0,title:'Akuarium Balai Desa',cond:s=>s.ach.babon,lines:[
     ['kades','Ikan babon tangkapanmu jadi buah bibir. Bagaimana kalau dipajang di akuarium besar di balai desa? Biar jadi kebanggaan.'],
-    ['narr','Akuarium Balai Desa terbuka. Pakai Ikut Mancing di tab Kelola untuk mencari ikan raksasa. Ikan di atas 7 kg bisa dilelang tiap bulan.']]},
+    ['narr','Akuarium Balai Desa terbuka. Pakai Ikut Mancing di tab Kelola untuk mencari ikan raksasa. Ikan di atas 7 kg bisa dilelang tiap 30 hari.']]},
   {id:'surya',ch:0,title:'Listrik dari matahari',cond:s=>s.ach.lima,lines:[
     ['rara','Kak, tagihan listrik kita besar. Ada program panel surya dari kabupaten. Hemat 60%!'],
     ['narr','Panel Surya terbuka di tab Upgrade.']]},
@@ -1655,8 +1663,57 @@ const aerLv=()=>has('aerator')&&!(S.ev.aeratorRusak>0)?(has('aerator2')?2:1):0;
 const endHour=()=>S.night&&has('lampu')?23:18;
 const isGal=i=>S.pondMode[i]==='g'&&S.pond[i]===1;
 const galCount=()=>activePonds().filter(isGal).length;
-const dateOf=d=>new Date(2026,6,5+d);
+/* Kalender desa: satu pekan permainan = satu bulan, 12 pekan = satu tahun. Hari ke-1 = 1 Juli 2026.
+   Tanggal tiap hari dalam pekan: Senin 1, Selasa 5, Rabu 10, Kamis 15, Jumat 17, Sabtu 22, Minggu 27. */
+const CAL_SLOT=[1,5,10,15,17,22,27],BULAN_P=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function calW(d){return Math.floor((d-1)/7);}function calM(d){return ((6+calW(d))%12+12)%12;}function calK(d){return ((d-1)%7+7)%7;}
+const dateOf=d=>new Date(2026+Math.floor((6+calW(d))/12),calM(d),CAL_SLOT[calK(d)]);
 const fmtDate=d=>{const x=dateOf(d);return x.getDate()+' '+BULAN[x.getMonth()];};
+/* acara tiap bulan: a = hari mulai dalam pekan (0 = Senin), n = lama hari. arr/pakan/bibit = pengali selama acara */
+const CAL=[
+ {i:'🎆',n:'Tahun Baru',a:0,n2:1,arr:1.4,d:'Keluarga berlibur di hari pertama tahun baru. Pengunjung +40%.'},
+ {i:'🌧️',n:'Puncak Musim Hujan',a:0,n2:7,arr:0.9,bibit:0.85,rain:0.35,d:'Hujan hampir tiap hari: pengunjung −10%, tapi bibit ikan 15% lebih murah.'},
+ {i:'🕌',n:'Mudik Lebaran',a:2,n2:4,arr:1.8,d:'Perantau pulang kampung dan mengajak keluarga mancing. Pengunjung +80% selama 4 hari. Karyawan menunggu THR.'},
+ {i:'🌾',n:'Panen Raya Padi',a:0,n2:7,arr:0.9,pakan:0.7,d:'Dedak dan sisa panen melimpah: pakan 30% lebih murah. Warga sibuk di sawah, pengunjung −10%.'},
+ {i:'🐟',n:'Musim Pemijahan',a:0,n2:7,bibit:0.8,d:'Ikan induk sedang bertelur di mana-mana: bibit 20% lebih murah sebulan penuh.'},
+ {i:'⛺',n:'Kemah Pramuka',a:4,n2:3,arr:1.2,d:'Regu pramuka berkemah di lapangan desa dan mampir mancing. Pengunjung +20% di akhir bulan.'},
+ {i:'🎒',n:'Libur Sekolah',a:0,n2:3,arr:1.15,d:'Anak-anak libur dan ikut orang tua mancing. Pengunjung +15% di awal bulan (ditambah bonus libur sekolah).'},
+ {i:'🇮🇩',n:'Agustusan',a:3,n2:2,arr:1.25,d:'Desa berhias merah putih. Pengunjung +25% menjelang dan saat 17 Agustus; ada tawaran jadi tuan rumah lomba.'},
+ {i:'☀️',n:'Puncak Kemarau',a:0,n2:7,rain:0.03,d:'Hampir tak ada hujan: air kolam cepat surut selama sepekan. Siapkan kuras dan aerator.'},
+ {i:'🍚',n:'Sedekah Bumi',a:2,n2:3,arr:1.1,d:'Syukuran panen desa. Pak Kades minta sumbangan ikan untuk makan bersama; warga berkumpul, pengunjung +10%.'},
+ {i:'🎣',n:'Pekan Ikan Nasional',a:4,n2:3,arr:1.2,d:'Kampanye makan ikan: pengunjung +20% dan pemancing lebih mudah puas.'},
+ {i:'🎉',n:'Libur Akhir Tahun',a:5,n2:2,arr:1.3,d:'Libur panjang akhir tahun. Pengunjung +30% (ditambah bonus libur sekolah).'}];
+function calEv(d){return CAL[calM(d)];}
+function calOn(d){const e=calEv(d),k=calK(d);return k>=e.a&&k<e.a+e.n2;}
+function calBoost(x){return x>1&&typeof has==='function'&&has('panggung')?1+(x-1)*1.3:x;}
+function calArr(){return calOn(S.day)?calBoost(calEv(S.day).arr||1):1;}
+function calPakan(){return S&&calOn(S.day)?calEv(S.day).pakan||1:1;}
+function calBibit(){return S&&calOn(S.day)?calEv(S.day).bibit||1:1;}
+function calRain(){const m=calM(S.day),e=CAL[m];return e.rain!=null&&calOn(S.day)?e.rain:[10,11,0,1,2].includes(m)?0.24:[5,6,7,8].includes(m)?0.1:0.17;}
+function calStart(d){return d-calK(d)+calEv(d).a;}
+/* dipanggil di awal tiap hari */
+function calDay(){const d=S.day,m=calM(d),e=CAL[m],k=calK(d);
+  if(k===0){addLog('📅 Memasuki '+BULAN_P[m]+'. Acara desa bulan ini: '+e.i+' '+e.n+'. '+e.d,'star');
+    card(e.i,BULAN_P[m]+': '+e.n,esc(e.d)+(e.a?' Mulai '+HARI[e.a]+', '+fmtDate(calStart(d))+'.':''),'usaha','new');}
+  else if(k===e.a){addLog(e.i+' '+e.n+' dimulai hari ini.','good');}
+  if(m===8&&k===0)S.ev.kemarau=Math.max(S.ev.kemarau||0,7);
+  if(m===2&&k===1&&(S.staff||[]).length){const thr=kRound((S.staff||[]).reduce((a,x)=>a+(x.gaji||0),0)*7);
+    QUEUE.push({ev:{id:'cal_thr',who:'ujang',title:'THR Lebaran',text:'Besok mulai musim mudik. Karyawan berharap THR sebelum pulang kampung, kira-kira gaji seminggu per orang.',
+      opts:[{l:'Bayar THR '+fmtS(thr),cost:()=>thr,fx:s=>{s.staff.forEach(x=>x.morale=clamp((x.morale||50)+20,0,100));return 'THR dibagikan. Karyawan pulang kampung dengan senang dan semangat kerja naik.';},tone:'good'},
+        {l:'Tidak ada THR tahun ini',fx:s=>{s.staff.forEach(x=>x.morale=clamp((x.morale||50)-25,0,100));return 'Karyawan kecewa. Semangat kerja turun tajam.';},tone:'bad'}]}});}
+  if(m===9&&k===2&&adults()>=80)QUEUE.push({ev:{id:'cal_sedekah',who:'kades',title:'Sedekah Bumi',text:'Desa mengadakan syukuran panen. Boleh kolammu menyumbang 40 ekor ikan untuk makan bersama warga?',
+      opts:[{l:'Sumbang 40 ekor',fx:s=>{removeFish(40);const D=DS();D.rel=clamp(D.rel+6,0,100);s.rep=clamp(s.rep+0.05,0,5);return 'Ikan dibakar bersama di balai desa. Hubungan desa +6, reputasi +0,05.';},tone:'good'},
+        {l:'Maaf, stok sedang tipis',fx:s=>{const D=DS();D.rel=clamp(D.rel-3,0,100);return 'Pak Kades mengerti, tapi beberapa warga berbisik-bisik. Hubungan desa −3.';},tone:'bad'}]}});}
+function calChip(){const d=S.day,e=calEv(d);if(calOn(d)){const left=calStart(d)+e.n2-d;return '<span class="chip">'+e.i+' '+e.n+(left>1?' · '+left+' hari':' · hari terakhir')+'</span>';}
+  const st=calStart(d);if(st>d&&st-d<=2)return '<span class="chip">'+e.i+' '+e.n+' '+(st-d===1?'besok':'lusa')+'</span>';return '';}
+function calHTML(){const d=S.day,m=calM(d),e=CAL[m],on=calOn(d),st=calStart(d),x=dateOf(d);
+  let n17=d;while(n17<d+400&&!(dateOf(n17).getMonth()===7&&dateOf(n17).getDate()===17))n17++;
+  const stat=on?'Berlangsung, '+(st+e.n2-d)+' hari lagi':st>d?'Mulai '+HARI[e.a]+', '+fmtDate(st)+' (H-'+(st-d)+')':'Sudah lewat. Bulan depan: '+CAL[(m+1)%12].i+' '+CAL[(m+1)%12].n+' ('+fmtDate(d-calK(d)+7)+')';
+  return '<div class="sec"><h3>Kalender desa <small>'+HARI[calK(d)]+', '+x.getDate()+' '+BULAN_P[m]+' '+x.getFullYear()+'</small></h3>'
+   +'<p class="hint">Satu pekan permainan = satu bulan, 12 pekan = satu tahun. Setiap bulan punya acara khas desa'+(has('panggung')?'; Panggung Acara menambah 30% efek ramai.':'.')+'</p>'
+   +'<div class="calnow"><i aria-hidden="true">'+e.i+'</i><div><b>'+BULAN_P[m]+': '+e.n+'</b><span>'+esc(e.d)+'</span><em>'+stat+'</em></div></div>'
+   +'<div class="calg" role="list">'+CAL.map((c,j)=>'<div role="listitem" class="calc'+(j===m?' on':'')+'" title="'+esc(c.d)+'"><b>'+BULAN[j]+'</b><i aria-hidden="true">'+c.i+'</i><span>'+c.n+'</span></div>').join('')+'</div>'
+   +'<dl class="kv"><dt>Libur sekolah</dt><dd>'+(libur()?'Berlangsung, pengunjung +30%':'Akhir Juni–awal Juli, akhir Desember')+'</dd><dt>Lomba 17 Agustus</dt><dd>'+(n17===d?'Hari ini':fmtDate(n17)+' (H-'+(n17-d)+')')+'</dd><dt>Lelang Ikan Raksasa</dt><dd>'+fmtDate(nextLelang())+'</dd></dl></div>';}
 const libur=()=>{const d=dateOf(S.day),m=d.getMonth(),t=d.getDate();return (m===6&&t<=12)||(m===5&&t>=22)||(m===11&&t>=20)||(m===0&&t<=4);};
 const fmtKg=x=>(Math.round(x*10)/10).toLocaleString('id-ID');
 const rollKg=t=>{const f=FISH[t];return Math.round((f.kg[0]+(f.kg[1]-f.kg[0])*rnd()**1.6)*10)/10;};
@@ -1893,7 +1950,7 @@ function arrivalRate(){
   let m=CUACA[S.weather].f*(isWeekend()?1.5:1)*(HOUR_F[S.hour-6]||1);
   if(S.promoDays>0)m*=1.6+0.15*lvl('studio'); m*=[1,1.2,1.35,1.5][lvl('parkir')]; m*=1+0.22*(activePonds().length-1)+0.08*lvl('hotel'); if(S.lombaToday)m*=(pathIs('galatama')?3.2:2.5)*(S.today.mc?1.15:1);m*=pathArr();
   if(S.ev.persaingan>0)m*=S.rep>=3?0.85:0.7;
-  m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;m*=greenArr();m*=desaArr();m*=legArr();m*=provArr();
+  m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;m*=calArr();if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;m*=greenArr();m*=desaArr();m*=legArr();m*=provArr();
   m*=(1+dn*0.9)*(1+(S.promo.pel/100)*(libur()?0.8:0.4))*(S.promo.paket&&lvl('resto')?1.05:1);
   m*=(1+0.06*lvl('wahana')*(libur()?1.5:1))*(1+0.08*lvl('studio'))*(1+0.1*lvl('armada')+(isWeekend()?0:0.1*lvl('armada')))*(lvl('menara')?1.1:1);
   m*=Math.pow(spotMult(),0.7)*chArrF();if(S.ev.preman>0)m*=0.7;
@@ -2130,9 +2187,9 @@ function endDay(){
   projDay();
   S.day++;S.hour=6;
   S.lombaToday=S.lombaPlanned;S.lombaPlanned=false;
-  const r=rnd();S.weather=S.ev.kemarau>0?'cerah':(r<0.17?'hujan':r<0.4?'mendung':'cerah');
+  const r=rnd();S.weather=S.ev.kemarau>0?'cerah':(r<calRain()?'hujan':r<calRain()+0.23?'mendung':'cerah');
   if((S.day-1)%30===0&&S.day>1)auction();
-  festival();
+  festival();calDay();
   if(S.weather==='hujan')addLog('Hari ini hujan. Pemancing lebih sedikit, tapi air kolam lebih segar.','');
   if(isWeekend())addLog('Akhir pekan! Warga kota berdatangan.','good');
   if((S.day-1)%7===0){finWeek();weekBahan();const sw=sewaMinggu();pay(sw,'desa');addLog('Setoran ke kas desa: '+fmt(sw)+(S.story.seen.bumdes?' (sewa Rp 200.000 + bagi hasil BUMDes 10% dari pemasukan seminggu).':'.'),'');S.weekInc=0;
@@ -2186,10 +2243,10 @@ function hatch(){const k=S.spawn.type,f=FISH[k],room=Math.max(0,capacity()-adult
   toast('Telur menetas',n+' bibit '+f.name+(sup?' Super':'')+' gratis.',true);}
 function auction(){if(!S.giants.length)return;let tot=0;const parts=S.giants.map(g=>{const v=kRound(g.kg*(60000+rnd()*70000)*Math.sqrt(FISH[g.t].appeal/1.7));tot+=v;return FISH[g.t].name+' '+fmtKg(g.kg)+' kg';});
   earn(tot,'ikan');S.stats.auctions++;S.rep=clamp(S.rep+0.08*S.giants.length,0,5);S.giants=[];
-  addLog('Lelang Ikan Raksasa bulanan: '+parts.join(', ')+'. Terjual total '+fmt(tot)+'.','star');toast('Lelang Ikan Raksasa','Terjual '+fmt(tot)+'.',true);}
+  addLog('Lelang Ikan Raksasa: '+parts.join(', ')+'. Terjual total '+fmt(tot)+'.','star');toast('Lelang Ikan Raksasa','Terjual '+fmt(tot)+'.',true);}
 function festival(){const d=dateOf(S.day),m=d.getMonth(),t=d.getDate();
-  if(m===7&&t===15&&!QUEUE.some(q=>q.ev&&q.ev.id==='fest17'))QUEUE.push({ev:{id:'fest17',who:'kades',title:'Lomba 17 Agustus',text:'Panitia Agustusan minta kolam kita jadi tempat Lomba Mancing 17-an, lusa tanggal 17. Hadiahnya kita yang siapkan. Warga satu kecamatan pasti datang.',
-    opts:[{l:'Siap jadi tuan rumah',cost:()=>kRound(200000*DF().cost),fx:s=>{s.fest17=s.day+2;return 'Lomba Mancing 17-an dijadwalkan tanggal 17 Agustus.';},tone:'star'},{l:'Tolak',fx:s=>{s.rep=clamp(s.rep-0.1,0,5);return 'Panitia kecewa, lomba 17-an pindah ke Cibeber.';},tone:'bad'}]}});
+  if(m===7&&t===15&&!QUEUE.some(q=>q.ev&&q.ev.id==='fest17'))QUEUE.push({ev:{id:'fest17',who:'kades',title:'Lomba 17 Agustus',text:'Panitia Agustusan minta kolam kita jadi tempat Lomba Mancing 17-an, besok tanggal 17. Hadiahnya kita yang siapkan. Warga satu kecamatan pasti datang.',
+    opts:[{l:'Siap jadi tuan rumah',cost:()=>kRound(200000*DF().cost),fx:s=>{s.fest17=s.day+1;return 'Lomba Mancing 17-an dijadwalkan tanggal 17 Agustus.';},tone:'star'},{l:'Tolak',fx:s=>{s.rep=clamp(s.rep-0.1,0,5);return 'Panitia kecewa, lomba 17-an pindah ke Cibeber.';},tone:'bad'}]}});
   if(S.fest17&&S.fest17===S.day){S.lombaToday=true;S.fest17=0;addLog('Dirgahayu RI! Lomba Mancing 17-an hari ini. Bendera merah putih berkibar di tepi kolam.','star');}
   if(m===6&&t===6&&S.day>1||m===11&&t===20||m===5&&t===22)addLog('Libur sekolah dimulai. Keluarga dari kota berdatangan.','good');}
 function validDisaster(t){if(!t)return pickDisaster();if(t==='kebakaran'&&!BURNABLE.some(exists))return pickDisaster();if(t==='longsor'&&!activePonds().length)return pickDisaster();return t;}
@@ -3466,8 +3523,7 @@ function renderPane(){
     h+='<div class="sec"><h3>Pelanggan</h3>';
     h+=!S.unlocked.member?lockedItem('Kartu member','member','Pelanggan setia: diskon 10% dan lebih sering datang.'):S.member?item('Kartu member',done+'Aktif</span>','30% pemancing adalah member: bayar 90% dan lebih puas. Pengunjung +10%, reputasi turun lebih pelan. Kang Dedi kadang membawa rombongan member.','done'):item('Kartu member',btn('member','','Buat · '+fmtS(COST.member),COST.member),'30% pemancing jadi member: bayar 90% dan lebih puas. Pengunjung +10%, reputasi turun lebih pelan.');
     h+='</div>';
-    let n17=S.day;while(n17<S.day+400&&!(dateOf(n17).getMonth()===7&&dateOf(n17).getDate()===17))n17++;
-    h+='<div class="sec"><h3>Kalender desa <small>'+fmtDate(S.day)+'</small></h3><dl class="kv"><dt>Libur sekolah</dt><dd>'+(libur()?'Berlangsung, pengunjung +30%':'Akhir Juni–awal Juli, akhir Desember')+'</dd><dt>Lomba 17 Agustus</dt><dd>'+(n17===S.day?'Hari ini':fmtDate(n17)+' (H-'+(n17-S.day)+')')+'</dd><dt>Lelang Ikan Raksasa</dt><dd>'+fmtDate(nextLelang())+'</dd></dl></div>';
+    h+=calHTML();
   }else if(tab==='misi'){
     h+=dmHTML()+pmHTML();
     {if(S.xp==null)xpInit();const L=S.plv,nd=xpNeed(L),pc=L>=LV_MAX?100:Math.round(S.xp/nd*100),nx=[];for(let j=L+1;j<=Math.min(LV_MAX,L+4);j++){const u=lvUnlocks(j);if(u.length)nx.push([j,u]);}
@@ -3640,6 +3696,7 @@ function updateUI(){cashTick();hudUpdate();
   if(S.preman.mitra)c+='<span class="chip">Juru parkir: Bang Jago</span>';
   if(S.lombaToday)c+='<span class="chip hot">Lomba hari ini</span>';
   if(S.lombaPlanned)c+='<span class="chip">Lomba besok</span>';
+  c+=calChip();
   if(S.provUntil>S.day)c+='<span class="chip">🏆 Turnamen provinsi '+(S.provUntil-S.day)+' hari</span>';
   if(S.ev.kemarau>0)c+='<span class="chip bad">Kemarau '+S.ev.kemarau+' hari</span>';
   if(S.ev.persaingan>0)c+='<span class="chip bad">Diskon Cibeber '+S.ev.persaingan+' hari</span>';
