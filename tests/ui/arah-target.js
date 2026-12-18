@@ -45,10 +45,16 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   await ev("S.wt={...S.wt,k:'serve',goal:3,s0:(S.stats.served||0)-3,fails:1}");const m1=+await ev('S.money');await ev('wtEval()');await clr();
   R.okPaid=(+await ev('S.money'))>m1;R.okFails=+await ev('S.wt.fails');R.newWt=await ev('!!S.wt&&!S.wt.done');
   // gagal tiga kali (normal) -> diambil alih
+  // Normal: gagal 3x -> teguran keras, tidak kalah
+  const rp0=+await ev('S.rep');
+  for(let i=0;i<3;i++){await ev("S.wt.k='serve';S.wt.goal=999;wtEval()");await clr();}
+  R.normLost=await ev('S.lost||null');R.tegur=+await ev('S.stats.wtTegur||0');R.tegurRep=Math.round((rp0-(+await ev('S.rep')))*100)/100;R.failsReset=+await ev('S.wt.fails');
+  // Sulit: gagal 3x -> diambil alih
+  await ev("S.diff='sulit'");
   for(let i=0;i<3;i++){await ev("S.wt.k='serve';S.wt.goal=999;wtEval()");await clr();}
   R.lost=await ev('S.lost');await p.screenshot({path:'at_'+TG+'_kalah.png'});
   console.log(JSON.stringify(R,null,1));
-  const C={note:/Target pekan/.test(R.note),offer:R.offer,cards:R.cards===3,pick:R.path==='wisata'&&R.arrUp&&R.onCard===1,sw:R.switched==='galatama'&&R.switchCost>=10000000&&R.repDrop>0.25&&R.lombaCheap,ok:R.okPaid&&R.okFails===0&&R.newWt,lose:R.lost==='target'};
+  const C={note:/Target pekan/.test(R.note),offer:R.offer,cards:R.cards===3,pick:R.path==='wisata'&&R.arrUp&&R.onCard===1,sw:R.switched==='galatama'&&R.switchCost>=10000000&&R.repDrop>0.25&&R.lombaCheap,ok:R.okPaid&&R.okFails===0&&R.newWt,lose:R.lost==='target',tegur:!R.normLost&&R.tegur===1&&R.tegurRep>=0.6&&R.failsReset===0};
   const bad=Object.keys(C).filter(k=>!C[k]);if(bad.length)console.log('gagal:',bad.join(','));
   console.log('ARAH',!bad.length?'OK':'FAIL');
   console.log('ERRS',JSON.stringify(errs));await b.close();})();

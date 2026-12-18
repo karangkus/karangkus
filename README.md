@@ -505,6 +505,21 @@ Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Inve
 ## Keterbacaan mode gelap
 - Kartu permintaan tokoh, misi utama, dan investasi sebelumnya selalu berlatar putih (token warna `--card` tidak ada), sehingga teks terang di mode gelap tidak terbaca. Sekarang kartu memakai warna permukaan tema. Kartu arah usaha yang belum dipilih tidak lagi dipudarkan dengan transparansi; teksnya memakai warna redup tema. Kontras teks terendah 6,7:1 (gelap) dan 5,6:1 (terang).
 
+## Target adil, reputasi yang harus dijaga, gudang pakan
+- **Target pekan**:
+  - Target kepuasan maksimal 0,72 (Santai), 0,75 (Normal), 0,80 (Sulit).
+  - Target kirim pesanan paling banyak 1 di atas jumlah yang terkirim pekan lalu.
+  - Gagal 3× berturut-turut hanya mengakhiri permainan di **Sulit**. Di **Normal** berubah jadi teguran keras BUMDes (reputasi −0,3, hubungan desa −8) lalu hitungan diulang.
+- **Reputasi**:
+  - Di bawah 4 naik seperti biasa.
+  - Di atas 4, hasil bersih harian dari pengunjung dibatasi 0,15 dan menyusut sampai 0,05 di dekat bintang 5.
+  - Di atas 4,5 reputasi pelan-pelan turun (8% dari kelebihannya per hari). Bintang 5 harus dijaga dengan kepuasan tinggi.
+  - Bot 80 hari kini bertahan di 4,2–4,8 (sebelumnya mentok 4,9–5,0 sejak hari ke-16).
+- **Gudang pakan**:
+  - Kapasitas 150 kg per kolam aktif (minimal 400 kg), +60% dengan bangunan gudang.
+  - Paket yang lebih besar dari sisa ruang tidak lagi dikunci; tombolnya menjadi "Isi N kg" dengan harga sebanding.
+- **Kontras**: label "Tujuan sekarang" di tab Cerita, bintang kosong karyawan, dan keahlian terkunci kini terbaca di mode gelap/terang.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
