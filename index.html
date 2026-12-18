@@ -808,6 +808,9 @@ img.chibi.px{image-rendering:pixelated}
 .calc b{font-size:11px;color:var(--muted)}.calc i{font-style:normal;font-size:18px}.calc span{font-size:10.5px;line-height:1.2;color:var(--fg)}
 .calc.on{border:2px solid var(--accent);background:var(--accent-soft)}
 @media (max-width:560px){.calg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.blgc{margin:6px 0 8px;padding-left:20px;display:grid;gap:6px}.blgc li{font-size:13px;color:var(--muted)}.blgc li b{color:var(--muted)}.blgc li.got b,.blgc li.ok b{color:var(--fg)}.blgc li.ok b{color:var(--good)}
+.blgc li span{display:block;font-size:12px;color:var(--muted)}
+.blgs{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:4px 0 8px}.blgs b{color:var(--accent)}
 </style>
 <!--ARTIFACT-HEAD-END-->
 </head>
@@ -1683,6 +1686,53 @@ const CAL=[
  {i:'🍚',n:'Sedekah Bumi',a:2,n2:3,arr:1.1,d:'Syukuran panen desa. Pak Kades minta sumbangan ikan untuk makan bersama; warga berkumpul, pengunjung +10%.'},
  {i:'🎣',n:'Pekan Ikan Nasional',a:4,n2:3,arr:1.2,d:'Kampanye makan ikan: pengunjung +20% dan pemancing lebih mudah puas.'},
  {i:'🎉',n:'Libur Akhir Tahun',a:5,n2:2,arr:1.3,d:'Libur panjang akhir tahun. Pengunjung +30% (ditambah bonus libur sekolah).'}];
+
+/* ===== Legenda Si Belang: ikan mas belang raksasa penunggu kolam utama =====
+   st 0 belum dengar, 1 sudah dengar mitos. clues 1..3. Muncul malam purnama (Kamis tgl 15) jam 19.
+   hp 3: tiap duel yang dimenangkan membuatnya lolos tapi melemah; duel saat hp 1 = tertangkap. */
+const BELANG_CLUE=[
+ {who:'oman',t:'Malam purnama',d:'Ia hanya naik ke permukaan di malam bulan purnama, Kamis tanggal 15, selepas Isya (jam 19).'},
+ {who:'dedi',t:'Umpan Belang',d:'Umpan biasa tak dilirik. Racik Umpan Belang dari lumut kolam dan kroto (sekali pakai).'},
+ {who:'ujang',t:'Air kolam utama jernih',d:'Ia tak mau keluar kalau airnya keruh. Kualitas air minimal 75% dan kolam utama harus aktif.'}];
+const BELANG_BAIT=250000;
+function blg(){if(!S.belang)S.belang={st:0,clues:0,bait:0,hp:3,kg:14.2,met:0,done:null,back:0,berkah:0,gen:1};return S.belang;}
+const belangPurnama=d=>calK(d)===3;
+function belangNextP(){let d=S.day+(S.hour>=22?1:0);while(!belangPurnama(d))d++;return d;}
+function belangActive(){const b=blg();return b.st>=1&&(b.done==null||(b.done==='lepas'&&S.day>=b.back));}
+function belangWhy(){const b=blg(),w=[];if(b.clues<3)w.push('petunjuk belum lengkap');if(!b.bait)w.push('belum ada Umpan Belang');if(S.water<75)w.push('air kolam '+Math.round(S.water)+'% (perlu 75%)');if(S.pond[0]!==1)w.push('kolam utama tidak aktif');return w;}
+function belangArr(){const b=blg();return (b.done==='pajang'?1.12:1)*(b.berkah>S.day?1.1:1);}
+function belangDay(){const b=blg();
+  if(b.st===0&&S.day>=14&&activePonds().length){b.st=1;b.clues=1;b.nextClue=S.day+3;
+    QUEUE.push({ev:{id:'belang_mitos',who:'oman',title:'Legenda Si Belang',text:'Almarhum kakekmu, Aki Darma, dulu sering bercerita: waktu kolam ini masih rawa, ada ikan mas belang sebesar anak kambing. Orang tua menyebutnya Si Belang, penunggu kolam. Saya sendiri pernah melihat siripnya waktu kecil. Katanya ia masih hidup di dasar kolam utama. '+BELANG_CLUE[0].d,
+      opts:[{l:'Saya akan mencarinya',fx:()=>'Legenda Si Belang dicatat di tab Misi. Kumpulkan petunjuk berikutnya dari warga.',tone:'star'}]}});}
+  else if(b.st===1&&b.clues<3&&S.day>=(b.nextClue||0)){const c=BELANG_CLUE[b.clues];b.clues++;b.nextClue=S.day+3;
+    QUEUE.push({ev:{id:'belang_clue'+b.clues,who:c.who,title:'Petunjuk Si Belang ('+b.clues+'/3)',text:c.d,opts:[{l:'Dicatat',fx:()=>'Petunjuk Si Belang: '+c.t+'.',tone:'star'}]}});}
+  if(b.done==='lepas'&&S.day===b.back){addLog('🌕 Kabar dari Pak Haji Oman: Si Belang terlihat lagi di kolam utama, lebih besar dari tahun lalu ('+fmtKg(b.kg)+' kg).','star');card('🌕','Si Belang kembali!','Lebih besar dari tahun lalu: ±'+fmtKg(b.kg)+' kg. Tunggu malam purnama berikutnya.','misi','new');}
+  if(belangActive()&&belangPurnama(S.day)&&b.clues>=1)card('🌕','Malam purnama nanti','Si Belang mungkin naik jam 19.'+(belangWhy().length?' Belum siap: '+belangWhy().join(', ')+'.':' Semua syarat terpenuhi.'),'misi','new');}
+function belangHour(){const b=blg();if(!belangActive()||!belangPurnama(S.day)||S.hour!==19||b.lastP===S.day)return;b.lastP=S.day;
+  const why=belangWhy();if(why.length){addLog('🌕 Malam purnama. Permukaan kolam utama tenang… Si Belang tidak muncul ('+why.join(', ')+').','');return;}
+  b.met++;b.bait=0;
+  QUEUE.push({ev:{id:'belang_muncul',who:'oman',title:'Si Belang muncul!',text:'Air kolam utama beriak besar di bawah cahaya purnama. Sisik belang kuning-hitam terlihat sekilas. '+(b.hp>1?'Ia masih kuat ('+b.hp+' tenaga). Kalau kamu menang adu tarik, ia akan lolos tapi melemah.':'Ia sudah kelelahan. Ini kesempatan menaklukkannya!'),
+    opts:[{l:'🎣 Pancing sekarang',fx:()=>{setTimeout(()=>startFishing({type:'mas',kg:b.kg,giant:true,src:'belang',rn:'Si Belang'}),300);return null;},tone:'star'},{l:'Biarkan malam ini',fx:()=>'Si Belang menyelam lagi. Umpan Belang hanyut. Coba di purnama berikutnya.'}]}});}
+function belangResult(win){const b=blg();
+  if(!win){addLog('🌕 Si Belang memutus senar dan menghilang ke dasar kolam. Siapkan Umpan Belang untuk purnama berikutnya.','bad');return;}
+  if(b.hp>1){b.hp--;addLog('🌕 Si Belang sempat terangkat, lalu meloncat lepas! Ia kelelahan ('+b.hp+' tenaga tersisa). Purnama berikutnya lebih mudah.','star');S.rep=clamp(S.rep+0.05,0,5);gainXP(30);return;}
+  S.stats.belang=(S.stats.belang||0)+1;gainXP(150);S.stats.monsters++;addHof({type:'mas',kg:b.kg});
+  QUEUE.push({ev:{id:'belang_akhir',who:'oman',title:'Si Belang tertangkap!',text:'Si Belang, '+fmtKg(b.kg)+' kg, terbaring di serokan. Warga berkerumun. Pak Haji Oman menatapmu: "Mau kau apakan dia, Nak?"',
+    opts:[{l:'Lepaskan kembali (berkah desa)',fx:s=>{const D=DS();D.rel=clamp(D.rel+10,0,100);s.rep=clamp(s.rep+0.3,0,5);b.done='lepas';b.back=s.day+84;b.kg=Math.round((b.kg+3)*10)/10;b.hp=3;b.berkah=s.day+14;b.gen++;b.lepas=(b.lepas||0)+1;
+        return 'Si Belang dilepas kembali. Warga bersorak: berkah untuk desa. Reputasi +0,3, hubungan desa +10, pengunjung +10% selama 14 hari. Setahun lagi ia akan kembali, lebih besar.';},tone:'good'},
+      {l:'Pajang jadi monumen kolam',fx:s=>{const D=DS();D.rel=clamp(D.rel-8,0,100);s.rep=clamp(s.rep+0.2,0,5);b.done='pajang';b.hp=0;
+        return 'Si Belang diawetkan dan dipajang di tepi kolam. Turis berdatangan untuk berfoto (pengunjung +12% selamanya), tapi Pak Haji Oman dan warga tua kecewa. Hubungan desa −8.';},tone:'star'}]}});}
+function belangBait(){const b=blg();if(b.clues<2||b.bait)return;const c=kRound(BELANG_BAIT*DF().cost);if(!spend(c,'lain'))return;b.bait=1;addLog('Umpan Belang diracik: lumut kolam dan kroto. Simpan untuk malam purnama.','good');}
+function belangHTML(){const b=blg();if(b.st<1)return '';const np=belangNextP(),act=belangActive();
+  let h='<div class="sec blg"><h3>🌕 Legenda Si Belang <small>'+(b.done==='pajang'?'Dipajang di tepi kolam':b.done==='lepas'&&!act?'Dilepas · kembali '+fmtDate(b.back):'±'+fmtKg(b.kg)+' kg')+'</small></h3>';
+  h+='<ol class="blgc">'+BELANG_CLUE.map((c,i)=>{const got=i<b.clues,ok=i===0?true:i===1?!!b.bait:S.water>=75&&S.pond[0]===1;return '<li class="'+(got?(ok?'ok':'got'):'')+'"><b>'+(got?(ok?'✓ ':'• ')+c.t:'Petunjuk '+(i+1)+' belum didapat')+'</b>'+(got?'<span>'+esc(c.d)+'</span>':'')+'</li>';}).join('')+'</ol>';
+  if(act){h+='<div class="blgs"><span>Tenaga Si Belang: <b>'+'●'.repeat(b.hp)+'○'.repeat(3-b.hp)+'</b></span><span>Purnama berikutnya: <b>'+(np===S.day?'malam ini jam 19':HARI[calK(np)]+', '+fmtDate(np)+' (H-'+(np-S.day)+')')+'</b></span></div>';
+    if(b.clues>=2)h+=b.bait?'<p class="hint">✓ Umpan Belang siap dipakai di purnama berikutnya.</p>':btn('belangbait','','Racik Umpan Belang · '+fmtS(kRound(BELANG_BAIT*DF().cost)),kRound(BELANG_BAIT*DF().cost));
+    const w=belangWhy();h+='<p class="hint">'+(w.length?'Belum siap: '+w.join(', ')+'.':'Semua syarat terpenuhi. Tunggu jam 19 di malam purnama.')+'</p>';}
+  else if(b.done==='pajang')h+='<p class="hint">Monumen Si Belang menarik turis: pengunjung +12% selamanya.</p>';
+  else if(b.done==='lepas')h+='<p class="hint">Si Belang sudah dilepas '+b.lepas+'×. '+(b.berkah>S.day?'Berkah desa: pengunjung +10% sampai '+fmtDate(b.berkah)+'. ':'')+'Ia akan kembali '+fmtDate(b.back)+', lebih besar.</p>';
+  return h+'</div>';}
 function calEv(d){return CAL[calM(d)];}
 function calOn(d){const e=calEv(d),k=calK(d);return k>=e.a&&k<e.a+e.n2;}
 function calBoost(x){return x>1&&typeof has==='function'&&has('panggung')?1+(x-1)*1.3:x;}
@@ -1950,7 +2000,7 @@ function arrivalRate(){
   let m=CUACA[S.weather].f*(isWeekend()?1.5:1)*(HOUR_F[S.hour-6]||1);
   if(S.promoDays>0)m*=1.6+0.15*lvl('studio'); m*=[1,1.2,1.35,1.5][lvl('parkir')]; m*=1+0.22*(activePonds().length-1)+0.08*lvl('hotel'); if(S.lombaToday)m*=(pathIs('galatama')?3.2:2.5)*(S.today.mc?1.15:1);m*=pathArr();
   if(S.ev.persaingan>0)m*=S.rep>=3?0.85:0.7;
-  m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;m*=calArr();if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;m*=greenArr();m*=desaArr();m*=legArr();m*=provArr();
+  m*=perkVis();m*=1+0.05*Math.max(0,diversity()-1);if(libur())m*=1.3;m*=calArr()*belangArr();if(S.member)m*=1.1;if(has('akuarium'))m*=1+0.02*S.hof.length*locF('akuarium');if(S.deco.gapura)m*=1.04;m*=greenArr();m*=desaArr();m*=legArr();m*=provArr();
   m*=(1+dn*0.9)*(1+(S.promo.pel/100)*(libur()?0.8:0.4))*(S.promo.paket&&lvl('resto')?1.05:1);
   m*=(1+0.06*lvl('wahana')*(libur()?1.5:1))*(1+0.08*lvl('studio'))*(1+0.1*lvl('armada')+(isWeekend()?0:0.1*lvl('armada')))*(lvl('menara')?1.1:1);
   m*=Math.pow(spotMult(),0.7)*chArrF();if(S.ev.preman>0)m*=0.7;
@@ -2080,7 +2130,7 @@ function leave(v){
 function killPct(p){let dead=0;for(const k in FISH){const d=Math.floor(S.fish[k]*p);S.fish[k]-=d;dead+=d;}return dead;}
 
 function hourTick(){
-  pfEnsure();tabSync();pmCheck();dmTick();
+  pfEnsure();tabSync();pmCheck();dmTick();belangHour();
   if(S.dis.plan&&S.dis.plan.day===S.day&&S.hour>=S.dis.plan.hour){const pl=S.dis.plan;S.dis.plan=null;S.dis.warn=null;
     if(pl.real!==false)triggerDisaster(validDisaster(pl.type));else{addLog('Tanda-tanda '+DIS[pl.type].n.toLowerCase()+' berlalu tanpa musibah. Alhamdulillah.','good');toast('Aman','Peringatan '+DIS[pl.type].n.toLowerCase()+' tidak terjadi.');}}
   if(!S.today.closed&&!S.racun&&S.day>=S.racunNext&&activePonds().length&&adults()>50&&rnd()<(RACUN_RATE[S.diff]||0.04)/12*(S.water<45?2:1)*(S.built.karyawan&&S.sop.patrol?0.7:1)*(satpamOn()?0.8:1))poison();
@@ -2189,7 +2239,7 @@ function endDay(){
   S.lombaToday=S.lombaPlanned;S.lombaPlanned=false;
   const r=rnd();S.weather=S.ev.kemarau>0?'cerah':(r<calRain()?'hujan':r<calRain()+0.23?'mendung':'cerah');
   if((S.day-1)%30===0&&S.day>1)auction();
-  festival();calDay();
+  festival();calDay();belangDay();
   if(S.weather==='hujan')addLog('Hari ini hujan. Pemancing lebih sedikit, tapi air kolam lebih segar.','');
   if(isWeekend())addLog('Akhir pekan! Warga kota berdatangan.','good');
   if((S.day-1)%7===0){finWeek();weekBahan();const sw=sewaMinggu();pay(sw,'desa');addLog('Setoran ke kas desa: '+fmt(sw)+(S.story.seen.bumdes?' (sewa Rp 200.000 + bagi hasil BUMDes 10% dari pemasukan seminggu).':'.'),'');S.weekInc=0;
@@ -2966,8 +3016,8 @@ function openMinigame(o){
 }
 function mgEnd(win,msg){
   mg.done=true;mg.hold=false;$('#mgReel').classList.remove('on');$('#mgMsg').textContent=msg;$('#mgReel').hidden=true;$('#mgClose').hidden=false;$('#mgReal').hidden=true;
-  catchResult(mg.o,win,msg);if(win)mg.result=mg.o;}
-function catchResult(o,win,msg){const f=FISH[o.type];
+  catchResult(mg.o,win,msg);if(win&&mg.o.src!=='belang')mg.result=mg.o;}
+function catchResult(o,win,msg){const f=FISH[o.type];if(o.src==='belang'){if(win){S.stats.selfCatch++;dexAdd(o);}belangResult(win);save();return;}
   if(win){S.stats.selfCatch++;S.stats.caughtBy[o.type]++;dexAdd(o);
     if(o.giant){S.stats.monsters++;S.rep=clamp(S.rep+(o.src==='babon'?0.2:0.1),0,5);S.promoDays=Math.max(S.promoDays,1);}
     if(o.src==='babon'){earn(200000,'hadiah');addLog('Kamu menaklukkan ikan babon '+fmtKg(o.kg)+' kg! Fotonya viral dan sponsor memberi Rp 200.000.','star');}
@@ -3008,7 +3058,7 @@ function openRealFish(o){let pi=S.pond[0]>0?0:activePonds()[0];if(pi==null)retur
   const f=FISH[o.type],tl=lvl('toko');let ok=false;try{ok=G3.fpStart(pi,o);}catch(e){console.error(e);ok=false;}if(!ok)return false;
   mgOpen=true;const D=S.diff==='sulit'?1.18:S.diff==='normal'?1:0.82;
   rf={o,f,pi,phase:'aim',t:0,hold:false,steer:0,steerIn:0,keyL:0,keyR:0,padOn:false,charge:0,chDir:1,castK:0,castD:0,castLat:0,floatD:0.5,floatLat:0,dip:0,
-    tgtD:0.42+rnd()*0.42,tgtLat:(rnd()-0.5)*1.1,tries:0,maxTries:o.src==='babon'?4:2,wait:0,nib:[],biteT:0,biteW:Math.round(1000/D)+(o.um?150:0),
+    tgtD:0.42+rnd()*0.42,tgtLat:(rnd()-0.5)*1.1,tries:0,maxTries:o.src==='babon'||o.src==='belang'?4:2,wait:0,nib:[],biteT:0,biteW:Math.round(1000/D)+(o.um?150:0),
     T:0,fishD:0,fishLat:0,fishDepth:0,fishVis:false,St:o.giant?100:55,run:false,runDir:0,next:0,slack:0,ftime:0,reeling:false,
     landT:0,ring:0,miss:0,lift:0,ev:[],D,gear:1-Math.min(0.3,tl*0.06),kgF:o.giant?1:clamp(0.35+o.kg*0.12,0.35,0.9),done:false,result:null,msgT:0};
   $('#rf').hidden=false;document.body.classList.add('rf-on');$('#rfDone').hidden=true;
@@ -3054,11 +3104,12 @@ function rfScoop(){const r=rf.ring,ok=r>0.38&&r<0.62;
     setTimeout(()=>{if(rf&&rf.phase==='lift')rfFinish(true,'');},1500);return;}
   rf.miss++;rf.phase='fight';rf.fishD=0.26;rf.T=62;rf.run=true;rf.runDir=rnd()<0.5?-1:1;rf.next=1300;rf.St=Math.min(100,rf.St+12);rf.ev.push({k:'splash',d:0.06,lat:rf.fishLat,n:14,p:1});sfx('drag');vib(100);
   rfMsg('Meleset! Ikan meronta dan lari lagi.','bad',1800);}
-function rfFinish(win,msg){rf.done=true;if(!win)rfMsg('','');rf.hold=false;rf.reeling=false;const o=rf.o,f=FISH[o.type];
-  if(!win)rf.phase='end';const nm=(o.rn||f.name)+(o.giant?' babon':'');
+function rfFinish(win,msg){rf.done=true;if(!win)rfMsg('','');rf.hold=false;rf.reeling=false;const o=rf.o,f=FISH[o.type],blgEsc=o.src==='belang'&&win&&blg().hp>1;
+  if(!win)rf.phase='end';const nm=(o.rn||f.name)+(o.giant&&o.src!=='belang'?' babon':'');
   if(win)msg='Kamu menaikkan '+nm+' seberat '+fmtKg(o.kg)+' kg'+(o.giant?'!':'.')+(rf.miss?' (setelah '+rf.miss+'× meleset menyerok)':'');
-  catchResult(o,win,win?'':msg);if(win){rf.result=o;sfx('level');}
-  $('#rfDoneTag').textContent=win?(o.giant?'Ikan babon ditaklukkan':'Tangkapan'):'Gagal';$('#rfDoneT').textContent=win?'Berhasil! 🎣':'Lepas…';$('#rfDoneP').textContent=msg;
+  if(blgEsc)msg='Si Belang sempat terangkat ke tepi… lalu meloncat lepas! Ia kelelahan. Purnama berikutnya ia lebih mudah ditaklukkan.';
+  catchResult(o,win,win?'':msg);if(win){rf.result=o.src==='belang'?null:o;sfx('level');}
+  $('#rfDoneTag').textContent=blgEsc?'Hampir!':win?(o.src==='belang'?'Si Belang ditaklukkan':o.giant?'Ikan babon ditaklukkan':'Tangkapan'):'Gagal';$('#rfDoneT').textContent=blgEsc?'Si Belang lolos… 🌕':win?'Berhasil! 🎣':'Lepas…';$('#rfDoneP').textContent=msg;
   $('#rfDoneB').textContent=win?'Lanjut':'Kembali ke kolam';setTimeout(()=>{if(rf)$('#rfDone').hidden=false;},win?300:900);rfUI();}
 function rfClose(quick){if(!rf)return;const r=rf.result,o=rf.o;try{G3.fpEnd&&G3.fpEnd();}catch(e){console.error(e);}
   $('#rf').hidden=true;document.body.classList.remove('rf-on');mgOpen=false;rf=null;
@@ -3525,7 +3576,7 @@ function renderPane(){
     h+='</div>';
     h+=calHTML();
   }else if(tab==='misi'){
-    h+=dmHTML()+pmHTML();
+    h+=dmHTML()+belangHTML()+pmHTML();
     {if(S.xp==null)xpInit();const L=S.plv,nd=xpNeed(L),pc=L>=LV_MAX?100:Math.round(S.xp/nd*100),nx=[];for(let j=L+1;j<=Math.min(LV_MAX,L+4);j++){const u=lvUnlocks(j);if(u.length)nx.push([j,u]);}
     h+='<div class="sec"><h3>Level pengelola <small>'+(L>=LV_MAX?'Maksimal':nf.format(S.xp)+' / '+nf.format(nd)+' XP')+'</small></h3><div class="lvrow"><div class="lvp-badge">'+L+'</div><div style="flex:1"><div class="goalbar"><em style="width:'+pc+'%;background:var(--accent)"></em></div><p class="hint" style="margin:6px 0 0">XP dari setiap pemancing (+1), pemasukan harian, proyek selesai, transaksi ikan, tantangan (+50), dan misi (+60). Naik level memberi bonus kas dan membuka upgrade tingkat lanjut, dekorasi, slot karyawan, dan keahlian.</p></div></div>';
     h+='<div class="lvlist">'+nx.map(([j,u])=>'<div><b>Lv '+j+'</b><span>'+esc(u.join(', '))+'</span></div>').join('')+'</div>';
@@ -3697,6 +3748,7 @@ function updateUI(){cashTick();hudUpdate();
   if(S.lombaToday)c+='<span class="chip hot">Lomba hari ini</span>';
   if(S.lombaPlanned)c+='<span class="chip">Lomba besok</span>';
   c+=calChip();
+  if(S.belang&&belangActive()&&belangPurnama(S.day))c+='<span class="chip">🌕 Malam purnama</span>';
   if(S.provUntil>S.day)c+='<span class="chip">🏆 Turnamen provinsi '+(S.provUntil-S.day)+' hari</span>';
   if(S.ev.kemarau>0)c+='<span class="chip bad">Kemarau '+S.ev.kemarau+' hari</span>';
   if(S.ev.persaingan>0)c+='<span class="chip bad">Diskon Cibeber '+S.ev.persaingan+' hari</span>';
@@ -3777,6 +3829,7 @@ function runAct(b){
   else if(a==='dolomit')doDolomit(false);else if(a==='panen')doPanen();else if(a==='cast')doCast();else if(a==='spawn')doSpawn(k);else if(a==='bahan')doBahan(k);else if(a==='racik')doRacik(k);
   else if(a==='pmgo'){openPanel('usaha');return;}
   else if(a==='acq'){acqBuy(+k);return;}
+  else if(a==='belangbait')belangBait();
   else if(a==='prov'){provRun();return;}
   else if(a==='dana'){danaGive();return;}
   else if(a==='dmgive'){dmGive();return;}

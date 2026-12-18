@@ -543,6 +543,19 @@ Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Inve
 - Di awal tiap bulan muncul kartu dan catatan. Saat acara berlangsung ada chip di jam (misalnya "🕌 Mudik Lebaran · 3 hari"). Panel lengkap ada di tab Usaha › Kalender desa.
 - Lelang Ikan Raksasa tetap tiap 30 hari.
 
+## Legenda Si Belang
+- Mulai hari ke-14, Pak Haji Oman menceritakan legenda yang dulu sering dituturkan almarhum Aki Darma: **Si Belang**, ikan mas belang raksasa (±14 kg) penunggu kolam utama.
+- **3 petunjuk** datang selang 3 hari:
+  1. Si Belang hanya muncul di **malam purnama**, yaitu Kamis tanggal 15 tiap bulan, jam 19.
+  2. Ia hanya mau **Umpan Belang**, diracik di tab Misi seharga Rp 250 rb dan habis sekali pakai.
+  3. Air **kolam utama** harus jernih (≥ 75%) dan kolam utama harus aktif.
+- Kalau syarat belum lengkap, malam purnama berlalu tanpa Si Belang dan catatan menyebut syarat yang kurang.
+- **Duel beberapa malam**: Si Belang punya 3 tenaga. Menang adu tarik saat tenaganya masih 3 atau 2 membuatnya lolos tapi melemah. Ia baru tertangkap saat tenaga tinggal 1.
+- **Akhir**:
+  - **Lepaskan**: reputasi +0,3, hubungan desa +10, pengunjung +10% selama 14 hari. Ia kembali setahun kemudian (84 hari), 3 kg lebih besar.
+  - **Pajang** jadi monumen: reputasi +0,2, pengunjung +12% selamanya, tetapi hubungan desa −8.
+- Panel "🌕 Legenda Si Belang" ada di tab Misi: petunjuk, tenaga, purnama berikutnya, dan tombol racik umpan. Di hari purnama muncul chip "🌕 Malam purnama".
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
