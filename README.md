@@ -498,6 +498,10 @@ Terbuka di hari ke-30 atau saat kas Rp 50 jt, di tab **Usaha** bagian "💼 Inve
 - **Turnamen Mancing Provinsi**: biaya naik seiring hari, pengunjung ×1,7 selama 3 hari, reputasi +0,15 di akhir, jeda 14 hari. Butuh lomba sudah terbuka.
 - **Dana desa**: 4 tingkat donasi (Rp 20 jt → 400 jt) yang memberi reputasi, hubungan desa, dan gelar (Donatur Desa → Dermawan Priangan).
 
+## Uji main panjang (bot 80 hari)
+`tests/sim/panjang.js` memainkan 80 hari di Normal dan 60 hari di Sulit dengan bencana, jual ikan besar-besaran, pindah kolam, ganti arah usaha, dan investasi, sambil memeriksa angka yang tidak masuk akal. Bug yang ditemukan dan diperbaiki:
+- **Target pendapatan setelah longsor**: kolam yang tertimbun membuat pendapatan anjlok, tetapi target pekan tetap dihitung dari median 4 pekan sebelumnya (62 jt, padahal pendapatan tinggal 34 jt). Akibatnya target gagal 3× dan permainan berakhir. Sekarang target pendapatan paling tinggi ±10% di atas pendapatan pekan lalu sebelum dikali faktor pertumbuhan.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).

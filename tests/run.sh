@@ -48,7 +48,7 @@ CASES=(
   "investasi|||INVESTASI OK"
   "investasi||MOB=1|INVESTASI OK"
 )
-[ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK")
+[ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK" "../sim/panjang|||PANJANG OK")
 mkdir -p logs; fail=0; pids=(); names=()
 check(){ local log="$1" must="$2" rc="$3"; grep -q "ERRS \[\]" "$log" || return 1; [ -n "$must" ] && { grep -q "$must" "$log" || return 1; }; [ "$rc" -eq 0 ]; }
 runone(){ local n="$1" arg="$2" env="$3" must="$4" log="logs/$(basename "$1")${3:+-m}.log" note=""

@@ -44,6 +44,7 @@ Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
 | `ui/mancing-panel.js` | panel menu tertutup otomatis saat mancing dimulai, tidak bisa terbuka selama mancing, dan bisa dibuka/ditutup lagi setelahnya |
 | `sim/ekonomi.js` | (bot bermain aktif: melayani pemancing dan mengirim pesanan; mencetak hasil target pekan) | 30 hari otomatis per tingkat kesulitan (bot memakai SOP dan memilih opsi pertama di setiap kejadian); lulus bila Santai & Normal tidak kalah, semua tingkat untung, dan reputasi Santai tetap ≥ 1,5. Angka penghasilan per hari dicetak untuk penyetelan. |
 | `sim/sampah.js` | ±19 hari dengan dan tanpa penjaga; lulus bila rata-rata tumpukan sampah di jam buka ≤ 1,5 saat ada penjaga dan tidak pernah melewati batas |
+| `sim/panjang.js` | bot main panjang: 80 hari Normal + 60 hari Sulit dengan bencana tiap ±9 hari, jual ikan besar-besaran, beli ikan, pindah/ubah ukuran kolam, ganti jenis khusus kolam, gali kolam baru/ulang, pilih lalu ganti arah usaha, investasi besar. Tiap 3 jam diperiksa: angka NaN, reputasi di luar 0–5, kas di bawah −30 jt, ikan negatif, jumlah ikan per kolam ≠ stok, kolam tidak aktif masih berisi, kolam kelewat padat padahal ada ruang, target pendapatan > 2,6× rata-rata pekanan. Kalah karena bot kurang pintar hanya dicatat (permainan dilanjutkan) |
 
 Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria lulusnya dibuat cukup longgar agar tidak gagal karena kebetulan.
 | `ui/_view.js` | alat bantu tangkapan layar kamera bebas (bukan uji) |

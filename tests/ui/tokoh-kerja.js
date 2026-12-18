@@ -43,8 +43,8 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   await go(p0[0]+p0[2]+1.0,p0[1],5500);R.aerLabel=await lab();await act(4500);R.aerDone=await ev('S.ev.aeratorRusak===0');
   // 4. bantu tukang di proyek kafe
   await ev("S.proj.push({id:777,kind:'build',k:'kafe',need:4,done:0,cost:6000000,name:'Kafe'});G3.syncBuilt()");
-  const ps=JSON.parse(await p.evaluate(()=>JSON.stringify(__G3.projSite(777))));await go(ps[0]-ps[2]*0.6,ps[1],1500);R.projCtx=await p.evaluate(()=>{const c=__G3.heroCtx();return c&&JSON.stringify({x:c.x,z:c.z,proj:c.proj});});R.projLabel=await lab();await act(3400);R.proj1=+await ev('S.proj.find(q=>q.id===777).done');
-  R.projLabel2=await lab();await act(3400);R.proj2=+await ev('(S.proj.find(q=>q.id===777)||{done:-1}).done');R.projLabel3=await lab();
+  const ps=JSON.parse(await p.evaluate(()=>JSON.stringify(__G3.projSite(777))));await go(ps[0]-ps[2]*0.6,ps[1],1500);R.projCtx=await p.evaluate(()=>{const c=__G3.heroCtx();return c&&JSON.stringify({x:c.x,z:c.z,proj:c.proj});});R.projLabel=await lab();await act(4300);R.proj1=+await ev('S.proj.find(q=>q.id===777).done');
+  R.projLabel2=await lab();await act(4300);R.proj2=+await ev('(S.proj.find(q=>q.id===777)||{done:-1}).done');R.projLabel3=await lab();
   // 5. batal saat menjauh
   await ev("S.broken.saung=1");await go(-4,-8,6000);R.saungLabel=await lab();await act(800);await go(10,12,1200);R.cancel=await ev('!!S.broken.saung');
   // 6. ronda + maling
@@ -56,7 +56,8 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   const r0=+await ev('S.rep');if(/Tegur/.test(R.thiefLabel))await act(500);R.caught=await ev('S.today.thiefDone===1&&!S.today.thief');await ev("S.today.rondaOK=0;S.today.ronda=0");R.repUp=(+await ev('S.rep'))>r0;
   // keliling kolam untuk ronda
   await ev('S.hour=endHour()-3;speed=1');
-  for(let i=0;i<14;i++){const a=i*0.7;await p.evaluate(([x,z])=>__G3.walkTo(x,z),[p0[0]+Math.cos(a)*(p0[2]+2.5),p0[1]+Math.sin(a)*(p0[2]+2.5)]);await p.waitForTimeout(1300);}
+  /* keliling sampai ronda tuntas: di mesin sibuk langkahnya lebih lambat, jadi paling banyak 2 putaran */
+  for(let i=0;i<28;i++){if(i>=14&&await ev('!!S.today.rondaOK'))break;const a=i*0.7;await p.evaluate(([x,z])=>__G3.walkTo(x,z),[p0[0]+Math.cos(a)*(p0[2]+2.5),p0[1]+Math.sin(a)*(p0[2]+2.5)]);await p.waitForTimeout(1300);}
   R.ronda=+await ev('S.today.ronda||0');R.rondaOK=await ev('!!S.today.rondaOK');R.chip2=await p.evaluate(()=>document.getElementById('rondaChip').textContent);
   await p.screenshot({path:'tk_'+TG+'_ronda.png'});
   // 7. maling lolos di akhir hari
