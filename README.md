@@ -59,6 +59,7 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - Malam lebih terang: enam lampu sorot hangat (kolam 1–3, jalan masuk, warung, parkir), lampion batu ikut menyala sebelum Lampu Malam dibeli (cahayanya lebih redup), dan cahaya bulan kebiruan supaya area jauh tetap terlihat.
 - Versi uji untuk pemain lain: https://kolampancing.vercel.app (alamat lama kolam-pancing-sukamaju.vercel.app tetap jalan).
   Vercel hanya menyajikan pemuat kecil (`vercel/index.html`); game diambil dari CDN jsDelivr yang dikunci ke satu commit, dengan cadangan fastly.jsdelivr dan GitHub. Rilis: ganti `V` di `vercel/index.html` dengan commit terbaru, lalu deploy ulang file itu ke Vercel. Tanpa langkah ini pemain tetap mendapat versi sebelumnya.
+  Vercel Web Analytics aktif: pemuat memasang `/_vercel/insights/script.js` setelah game tertulis ke halaman, jadi setiap game yang berhasil dimuat tercatat sebagai satu kunjungan (negara, perangkat, asal rujukan). Lihat di dashboard Vercel → Analytics. Browser otomatis (Playwright/headless) tidak ikut terhitung.
 
 ## Tempo waktu & Mode Belajar
 

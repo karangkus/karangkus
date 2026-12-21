@@ -12,7 +12,9 @@
 var R='karangkus/karangkus',V='40bf52e0a91ae372968a46d34da2ca86b9d0203c',B='claude/fishing-pond-simulation-game-uq8yxj';
 var SRC=['https://cdn.jsdelivr.net/gh/'+R+'@'+V+'/index.html','https://fastly.jsdelivr.net/gh/'+R+'@'+V+'/index.html',
   'https://raw.githubusercontent.com/'+R+'/'+V+'/index.html','https://cdn.jsdelivr.net/gh/'+R+'@'+B+'/index.html'];
+// Vercel Web Analytics: dipasang setelah game tertulis supaya tidak ikut terhapus oleh document.open().
+function pasangVA(){try{window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);}catch(e){}}
 function go(i){if(i>=SRC.length){document.getElementById('m').innerHTML='Gagal memuat game. Periksa koneksi internet.<br><button onclick="location.reload()">Coba lagi</button>';return;}
-fetch(SRC[i]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){if(h.length<100000)throw 0;document.open();document.write(h);document.close();}).catch(function(){go(i+1);});}
+fetch(SRC[i]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){if(h.length<100000)throw 0;document.open();document.write(h);document.close();pasangVA();}).catch(function(){go(i+1);});}
 go(0);
 </script></body></html>
