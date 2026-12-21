@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kolam Pancing Sukamaju</title>
+<meta name="description" content="Game simulasi kolam pancing 3D khas desa Indonesia. Main gratis di browser.">
 <style>html,body{margin:0;height:100%;background:#f3ead6;font:600 16px system-ui,sans-serif;color:#5b3a1e}
 .l{height:100%;display:grid;place-items:center;text-align:center}.s{width:44px;height:44px;border:5px solid #e3cfa6;border-top-color:#b0742f;border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}button{margin-top:12px;padding:10px 18px;border:0;border-radius:12px;background:#b0742f;color:#fff;font:inherit}</style></head>
 <body><div class="l"><div><div class="s"></div><div id="m">Memuat Kolam Pancing Sukamaju…</div></div></div>
 <script>
-// Pemuat: ambil game terbaru dari repo GitHub (publik) lalu jalankan di halaman ini.
-var B='claude/fishing-pond-simulation-game-uq8yxj',SRC=['https://raw.githubusercontent.com/karangkus/karangkus/'+B+'/index.html','https://cdn.jsdelivr.net/gh/karangkus/karangkus@'+B+'/index.html'];
+// Pemuat: ambil game dari CDN, dikunci ke satu commit (V) supaya bisa di-cache browser & CDN.
+// Setiap rilis: ganti V dengan commit terbaru lalu deploy ulang file ini.
+var R='karangkus/karangkus',V='4b0d777912eb95ed336d0e9c90c8379796e706cf',B='claude/fishing-pond-simulation-game-uq8yxj';
+var SRC=['https://cdn.jsdelivr.net/gh/'+R+'@'+V+'/index.html','https://fastly.jsdelivr.net/gh/'+R+'@'+V+'/index.html',
+  'https://raw.githubusercontent.com/'+R+'/'+V+'/index.html','https://cdn.jsdelivr.net/gh/'+R+'@'+B+'/index.html'];
 function go(i){if(i>=SRC.length){document.getElementById('m').innerHTML='Gagal memuat game. Periksa koneksi internet.<br><button onclick="location.reload()">Coba lagi</button>';return;}
-fetch(SRC[i]+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){document.open();document.write(h);document.close();}).catch(function(){go(i+1);});}
+fetch(SRC[i]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){if(h.length<100000)throw 0;document.open();document.write(h);document.close();}).catch(function(){go(i+1);});}
 go(0);
 </script></body></html>
