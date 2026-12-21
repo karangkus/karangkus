@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kancil Sang Petualang Cilik – Mockup Dunia 1–3</title>
+<meta name="claude:search" content="Mockup layar game edukasi anak Kancil Sang Petualang Cilik: layar judul, adegan cerita, Peta Nusantara, pilih tiga level, Tap & Go di Hutan Ujung Kulon, pondok bernomor di sawah Jatiluwih, nampan belanja di Pasar Terapung, kartu kata, kepingan peta, Buku Jelajah, kemah istirahat, cek cahaya, dan panel orang tua.">
+<style>
+:root{--sea:#d7ece6;--deep:#1f5560;--ink:#24312a;--muted:#56665c;--gold:#f2b93b;--bark:#7a3f12;--leaf:#3f7a4a;--bezel:#26353a;
+  font-family:ui-rounded,'SF Pro Rounded','Nunito','Baloo 2','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sea);color:var(--ink);line-height:1.5}
+a{color:var(--deep)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+header{padding:56px 0 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+header h1{font-size:clamp(40px,6vw,76px);line-height:.95;margin:0;color:var(--bark);letter-spacing:-.02em}
+header h1 small{display:block;font-size:.42em;color:var(--leaf);letter-spacing:0;margin-top:12px}
+header p{font-size:18px;color:var(--muted);max-width:46ch}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:8px;background:#2f9a5c;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:18px;box-shadow:0 5px 0 #23764a}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #23764a}
+.tablet{background:var(--bezel);border-radius:34px;padding:16px;box-shadow:0 18px 40px rgba(31,85,96,.25)}
+.tablet img{display:block;width:100%;height:auto;border-radius:20px}
+.phone{background:var(--bezel);border-radius:40px;padding:12px;box-shadow:0 14px 30px rgba(31,85,96,.22)}
+.phone img{display:block;width:100%;height:auto;border-radius:30px}
+
+/* rute: alur anak dari layar judul sampai kemah */
+.trail{position:relative;margin:40px 0 0;padding:0;list-style:none}
+.trail::before{content:'';position:absolute;left:28px;top:0;bottom:0;border-left:5px dotted #d9644a}
+.stop{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;padding:26px 0}
+.stop .pin{width:56px;height:56px;border-radius:50%;background:#fff8e1;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:var(--bark);z-index:1}
+.stop h3{margin:0 0 6px;font-size:24px;color:var(--bark)}
+.stop p{margin:0 0 8px;color:var(--muted);max-width:52ch}
+.stop .why{font-size:15px;color:var(--leaf)}
+.stop:nth-child(even) .txt{order:3}.stop:nth-child(even) .tablet{order:2}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--deep);margin:70px 0 6px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 24px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:start}
+.phones figure,.duo figure{margin:0}
+figcaption{margin-top:12px;color:var(--muted);font-size:15px}
+figcaption b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.parent{max-height:640px;overflow:hidden;position:relative}
+.parent::after{content:'';position:absolute;left:16px;right:16px;bottom:16px;height:90px;border-radius:0 0 20px 20px;background:linear-gradient(transparent,#efe6d3)}
+footer{margin:80px 0 50px;padding-top:24px;border-top:3px dotted #9fc7bd;color:var(--muted);font-size:15px}
+@media (max-width:860px){
+  header{grid-template-columns:1fr}
+  .stop{grid-template-columns:44px minmax(0,1fr)}
+  .stop .pin{width:44px;height:44px;font-size:18px}
+  .trail::before{left:22px}
+  .stop .tablet,.stop:nth-child(even) .tablet{grid-column:2;order:3}
+  .stop:nth-child(even) .txt{order:2}
+  .phones,.duo{grid-template-columns:1fr}
+  .phones figure{max-width:340px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Kancil<small>Sang Petualang Cilik</small></h1>
+    <p>Contoh layar dari prototipe Dunia 1–3: Hutan Ujung Kulon, Sawah Jatiluwih, dan Pasar Terapung. Semua gambar diambil langsung dari prototipe yang bisa dimainkan.</p>
+    <a class="cta" id="playLink" href="https://claude.ai/artifact/PCkJy3C2dRpNqvatMh72oC" target="_blank" rel="noopener">Mainkan prototipenya</a>
+  </div>
+  <div class="tablet"><img src="mockup/06-dunia2-pondok-bernomor.jpg" alt="Level Dunia 2: Kancil di kantor pos, pondok bernomor 1 sampai 9, surat untuk pondok nomor 9" width="1180" height="820"></div>
+</header>
+
+<h2>Satu sesi bermain, dari awal sampai berkemah</h2>
+<p class="lead">Anak tidak perlu membaca. Semua petunjuk dibacakan, dan satu sesi berisi tiga level, sekitar 15 menit.</p>
+<ol class="trail">
+  <li class="stop"><span class="pin">1</span><div class="txt"><h3>Layar judul</h3><p>Hanya dua tombol: Main (hijau) dan Buku Jelajah (kuning). Tombol roda gigi kecil di pojok untuk orang tua.</p><p class="why">Target sentuh minimal 80 px.</p></div><div class="tablet"><img src="mockup/01-judul.jpg" alt="Layar judul dengan Kancil membawa tas hijau, tombol main dan Buku Jelajah" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">2</span><div class="txt"><h3>Adegan pembuka</h3><p>Angin meniup Peta Nusantara Ajaib sampai sobek. Kakatua membawa kabar bahwa festival tahun ini di Raja Ampat. Diputar sekali, lalu bisa dilewati.</p><p class="why">Teks kecil di bawah hanya untuk orang tua; anak mendengar suaranya.</p></div><div class="tablet"><img src="mockup/02-adegan-pembuka.jpg" alt="Adegan Kancil dan Kakatua di padang rumput" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">3</span><div class="txt"><h3>Peta Nusantara</h3><p>Pulau yang selesai berubah hijau, garis merah menunjukkan rute yang sudah terbuka, dan kepingan peta terkumpul di atas. Dunia yang belum dibuka hanya berupa titik kecil.</p><p class="why">Pengganti "pembangun kota": kemajuan terlihat sebagai perjalanan.</p></div><div class="tablet"><img src="mockup/03-peta-nusantara.jpg" alt="Peta Nusantara dengan dunia 1 dan 2" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">4</span><div class="txt"><h3>Rencana tiga level</h3><p>Sepuluh batu loncatan per dunia. Tiga level berikutnya sudah dipilihkan dan bernomor 1-2-3; anak boleh menggantinya. Bekal hari ini terlihat di bawah.</p><p class="why">Pola Plan &amp; Play: anak tahu kapan sesi selesai.</p></div><div class="tablet"><img src="mockup/04-pilih-3-level.jpg" alt="Layar Dunia 2 dengan sepuluh batu bergambar pondok" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">5</span><div class="txt"><h3>Dunia 1 · Tap &amp; Go</h3><p>Setiap ketukan panah langsung menggerakkan Kancil satu petak, dan Kukang ikut membilang. Panah dikenalkan satu per satu; batang kayu menahan langkah.</p><p class="why">Belum ada pita program: sebab-akibat dulu.</p></div><div class="tablet"><img src="mockup/05-dunia1-tap-go.jpg" alt="Papan 3x3 hutan dengan Kancil, batang kayu, dan kilau di tujuan" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">6</span><div class="txt"><h3>Dunia 2 · Pondok bernomor</h3><p>Jalak Bali memberi surat bernomor dengan titik-titik di sebelahnya. Anak menyusun paling banyak empat kartu, lalu menekan Jalan. Bila berhenti di pondok lain, Jalak menyebut nomornya.</p><p class="why">Mengenal angka 1–9 sambil menyusun urutan.</p></div><div class="tablet"><img src="mockup/06-dunia2-pondok-bernomor.jpg" alt="Sawah dengan pondok bernomor 1 sampai 9 dan tiga kartu tersusun" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">7</span><div class="txt"><h3>Dunia 3 · Nampan belanja</h3><p>Perahu-perahu pasar terapung menjadi papan. Barang yang dilewati masuk ke nampan di atas, jadi anak melihat berapa yang sudah dan belum terambil.</p><p class="why">Beberapa tujuan dalam satu program.</p></div><div class="tablet"><img src="mockup/07-dunia3-nampan.jpg" alt="Papan perahu di sungai dengan nampan ikan dan pisang" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">8</span><div class="txt"><h3>Kartu kata</h3><p>Suku kata TA lalu HU diambil berurutan, lalu dibacakan menjadi TAHU. Mengambil HU lebih dulu membuat Kancil berhenti: "Ambil ta dulu, ya."</p></div><div class="tablet"><img src="mockup/08-kartu-kata.jpg" alt="Kartu kata bergambar tahu dengan suku kata TA HU" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">9</span><div class="txt"><h3>Kepingan peta</h3><p>Di akhir setiap dunia, teman baru menyerahkan kepingan dan ikut bergabung. Pulau di peta menyala.</p></div><div class="tablet"><img src="mockup/09-kepingan-peta.jpg" alt="Kancil, kepingan peta, dan Kukang di hutan" loading="lazy"></div></li>
+  <li class="stop"><span class="pin">10</span><div class="txt"><h3>Berkemah (jeda istirahat)</h3><p>Setelah tiga level, rombongan berkemah. Jam menunjukkan kapan petualangan lanjut; lama jeda sama dengan lama main, minimal 10 menit.</p><p class="why">Diajak main di luar: "Coba cari tiga daun yang berbeda."</p></div><div class="tablet"><img src="mockup/12-kemah-istirahat.jpg" alt="Perkemahan malam dengan tenda, api unggun, dan teman-teman tidur" loading="lazy"></div></li>
+</ol>
+
+<h2>Buku Jelajah</h2>
+<p class="lead">Setiap teman punya kartu kenalan yang dibacakan: asal, makanan, satu fakta, dan cara menjaganya. Dunia yang belum dikunjungi masih berupa kepingan kosong.</p>
+<div class="duo">
+  <figure class="tablet"><img src="mockup/10-buku-jelajah.jpg" alt="Buku Jelajah dengan kartu Kancil, Kukang, Jalak Bali, Bekantan" loading="lazy"></figure>
+  <figure class="tablet"><img src="mockup/11-kartu-teman.jpg" alt="Kartu kenalan Kukang" loading="lazy"></figure>
+</div>
+
+<h2>Di ponsel</h2>
+<p class="lead">Tata letak yang sama menyesuaikan layar tegak: papan di atas, tombol di bawah jangkauan ibu jari.</p>
+<div class="phones">
+  <figure><div class="phone"><img src="mockup/p1-judul.jpg" alt="Layar judul di ponsel" loading="lazy"></div><figcaption><b>Judul.</b> Tombol main tetap besar.</figcaption></figure>
+  <figure><div class="phone"><img src="mockup/p2-dunia2.jpg" alt="Level Dunia 2 di ponsel" loading="lazy"></div><figcaption><b>Dunia 2.</b> Surat bernomor 9 dengan sembilan titik.</figcaption></figure>
+  <figure><div class="phone"><img src="mockup/p3-pilih-level.jpg" alt="Pilih level Dunia 3 di ponsel" loading="lazy"></div><figcaption><b>Dunia 3.</b> Tiga level terpilih, bekal di bawah.</figcaption></figure>
+</div>
+
+<h2>Untuk orang tua</h2>
+<p class="lead">Ruangan gelap menjeda game sampai lampu menyala. Pengaturan terkunci di balik soal perkalian.</p>
+<div class="duo">
+  <figure><div class="tablet"><img src="mockup/13-ruangan-gelap.jpg" alt="Layar nyalakan lampu dulu" loading="lazy"></div><figcaption><b>Cek cahaya.</b> Di bawah 50 lux layar berganti; kembali sendiri saat terang.</figcaption></figure>
+  <figure><div class="tablet parent"><img src="mockup/14-panel-orang-tua.jpg" alt="Panel orang tua: ringkasan, perkembangan per dunia, batas main" loading="lazy"></div><figcaption><b>Panel orang tua.</b> Ringkasan hari ini, perkembangan per dunia, batas main, dan privasi.</figcaption></figure>
+</div>
+
+<footer>Prototipe berisi 30 level (Dunia 1–3). Gambar tokoh adalah sketsa SVG sederhana untuk uji coba, bukan aset final. Data hanya tersimpan di perangkat.</footer>
+</div>
+</body>
+</html>
