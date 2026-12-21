@@ -364,12 +364,14 @@ for (const L of LEVELS){
 
 /* ================= PENYIMPANAN ================= */
 const KEY='langkahUli.v1';
-const DEF_SETTINGS={dailyMin:45,sessionMin:15,cooldownMin:120,bedtime:'20:00',eyeBreak:true,lightMode:'auto',darkLux:50,dimLux:150};
+const DEF_SETTINGS={dailyMin:45,sessionMin:15,cooldownMin:0,bedtime:'20:00',eyeBreak:true,lightMode:'auto',darkLux:50,dimLux:150};
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function load(){
   let s; try{ s=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
   s = s||{};
   s.settings = Object.assign({},DEF_SETTINGS,s.settings||{});
+  // v2: jeda bawaan berubah dari 2 jam tetap menjadi sebanding lama main
+  if(!s.v){ if(s.settings.cooldownMin===120){ s.settings.cooldownMin=0; if(s.cooldownUntil>Date.now()) s.cooldownUntil=Math.min(s.cooldownUntil,Date.now()+15*60000); } s.v=2; }
   s.done = s.done||[]; s.stickers = s.stickers||[];
   if(!s.day||s.day.date!==today()) s.day={date:today(),playedSec:0,sessions:0};
   s.cooldownUntil = s.cooldownUntil||0; s.lastWall = s.lastWall||0;
@@ -523,12 +525,14 @@ function updateSun(){
   $('sun').setAttribute('transform',`translate(${x},${y})`);
   $('sun').firstChild.setAttribute('fill', t>.8?'#f09a4a':'#ffc94a');
 }
+// jeda = sama dengan lama main (minimal 10 menit, ala aturan 30-10 Taiwan), kecuali orang tua memilih angka tetap
+function restMinutes(playedSec){ const c=S.settings.cooldownMin; return c>0?c:Math.max(10,Math.ceil(playedSec/60)); }
 function endSession(early){
   if(!session) return;
   const played=session.elapsed;
   session=null; running=false; hideHand();
   if(!(early && played<180)){
-    S.cooldownUntil=Date.now()+S.settings.cooldownMin*60000; S.day.sessions++;
+    S.cooldownUntil=Date.now()+restMinutes(played)*60000; S.day.sessions++;
   }
   save();
   if(early && played<180){ show('start'); return; }
@@ -880,10 +884,10 @@ function openParent(){
   <div class="pcard"><h3>Batas main</h3>
     ${opt('Kuota harian','dailyMin',[30,45,60],v=>v+' menit')}
     ${opt('Panjang satu sesi','sessionMin',[10,15,20],v=>v+' menit')}
-    ${opt('Jeda antar sesi','cooldownMin',[10,60,120,180],v=>v<60?v+' menit':(v/60)+' jam')}
+    ${opt('Jeda antar sesi','cooldownMin',[0,30,60,120],v=>v===0?'Sebanding lama main':v<60?v+' menit':(v/60)+' jam')}
     ${opt('Jam tidur anak (layar mati 1 jam sebelumnya)','bedtime',['19:00','19:30','20:00','20:30','21:00'])}
     ${opt('Istirahat mata 20 detik di tengah sesi','eyeBreak',[true,false],v=>v?'Nyala':'Mati')}
-    <p>Dasar angka: WHO, AAP, dan IDAI menganjurkan layar ≤1 jam/hari untuk usia 2–5 tahun dan tanpa layar 1 jam sebelum tidur; China CDC menyarankan ≤15 menit sekali pakai. <b>Jeda antar sesi 1–3 jam adalah pilihan desain game ini, bukan anjuran medis.</b> Waktu di luar ruangan ±2 jam/hari adalah bukti terkuat untuk mencegah rabun jauh.</p>
+    <p>Dasar angka: WHO, AAP, dan IDAI menganjurkan layar ≤1 jam/hari untuk usia 2–5 tahun dan tanpa layar 1 jam sebelum tidur; China CDC menyarankan ≤15 menit sekali pakai. Jeda bawaan sama dengan lama main, minimal 10 menit (main 15 menit → istirahat 15 menit), mengikuti semangat aturan 30-10 Taiwan (30 menit kerja dekat, 10 menit istirahat). Total main tetap dibatasi kuota harian. <b>Pilihan jeda 30 menit–2 jam adalah pilihan desain game ini, bukan anjuran medis.</b> Waktu di luar ruangan ±2 jam/hari adalah bukti terkuat untuk mencegah rabun jauh.</p>
   </div>
   <div class="pcard"><h3>Cahaya ruangan</h3>
     ${opt('Cek cahaya','lightMode',['auto','ask','off'],v=>({auto:'Otomatis',ask:'Selalu tanya',off:'Mati'})[v])}
