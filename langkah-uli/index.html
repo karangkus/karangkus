@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Langkah Uli</title>
+<meta name="claude:search" content="Game coding bergambar untuk anak prasekolah: anak menyusun panah agar penyu kurir mengantar paket ke hewan tetangga, sambil berhitung langkah dan mengumpulkan suku kata. Instruksi lewat suara Bahasa Indonesia, dengan batas waktu main, jeda mata, dan panel orang tua. Mirip puzzle pemrograman robot lantai untuk anak.">
 <meta name="theme-color" content="#f3ead8">
 <style>
 /* Langkah Uli – prototipe web. Warna lembut (tanpa putih menyala), target sentuh >= 2 cm. */
@@ -856,7 +857,7 @@ function openParent(){
   });
   $('pUnlock').onclick=()=>{ S.cooldownUntil=0; S.day.playedSec=Math.min(S.day.playedSec,(st.dailyMin-5)*60); S.bedOverride=today(); save(); openParent(); };
   if($('pEnd')) $('pEnd').onclick=()=>{ gateFrom='start'; endSession(); };
-  $('pReset').onclick=()=>{ if(confirm('Hapus semua progres dan stiker?')){ S.done=[]; S.stickers=[]; save(); openParent(); } };
+  $('pReset').onclick=e=>{ const b=e.currentTarget; if(b.dataset.sure){ S.done=[]; S.stickers=[]; save(); openParent(); } else { b.dataset.sure='1'; b.textContent='Ketuk sekali lagi untuk menghapus'; } };
   $('pClose').onclick=backFromParent;
 }
 // izinkan orang tua membuka kunci jam tidur untuk hari ini
