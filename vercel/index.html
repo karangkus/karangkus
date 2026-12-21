@@ -9,7 +9,7 @@
 <script>
 // Pemuat: ambil game dari CDN, dikunci ke satu commit (V) supaya bisa di-cache browser & CDN.
 // Setiap rilis: ganti V dengan commit terbaru lalu deploy ulang file ini.
-var R='karangkus/karangkus',V='4b0d777912eb95ed336d0e9c90c8379796e706cf',B='claude/fishing-pond-simulation-game-uq8yxj';
+var R='karangkus/karangkus',V='40bf52e0a91ae372968a46d34da2ca86b9d0203c',B='claude/fishing-pond-simulation-game-uq8yxj';
 var SRC=['https://cdn.jsdelivr.net/gh/'+R+'@'+V+'/index.html','https://fastly.jsdelivr.net/gh/'+R+'@'+V+'/index.html',
   'https://raw.githubusercontent.com/'+R+'/'+V+'/index.html','https://cdn.jsdelivr.net/gh/'+R+'@'+B+'/index.html'];
 function go(i){if(i>=SRC.length){document.getElementById('m').innerHTML='Gagal memuat game. Periksa koneksi internet.<br><button onclick="location.reload()">Coba lagi</button>';return;}
