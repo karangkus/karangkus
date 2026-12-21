@@ -60,6 +60,7 @@ Setiap fitur baru diperkenalkan lewat adegan singkat (mujair, bawal, SOP, pemija
 - Versi uji untuk pemain lain: https://kolampancing.vercel.app (alamat lama kolam-pancing-sukamaju.vercel.app tetap jalan).
   Vercel hanya menyajikan pemuat kecil (`vercel/index.html`); game diambil dari CDN jsDelivr yang dikunci ke satu commit, dengan cadangan fastly.jsdelivr dan GitHub. Rilis: ganti `V` di `vercel/index.html` dengan commit terbaru, lalu deploy ulang file itu ke Vercel. Tanpa langkah ini pemain tetap mendapat versi sebelumnya.
   Vercel Web Analytics aktif: pemuat memasang `/_vercel/insights/script.js` setelah game tertulis ke halaman, jadi setiap game yang berhasil dimuat tercatat sebagai satu kunjungan (negara, perangkat, asal rujukan). Lihat di dashboard Vercel → Analytics. Browser otomatis (Playwright/headless) tidak ikut terhitung.
+  Link per platform untuk tes pasar: https://kolampancing.vercel.app/threads dan https://kolampancing.vercel.app/ig (diatur di `vercel/vercel.json`, membuka game yang sama). Di Analytics, pilah dengan dimensi halaman/path; rincian UTM tidak tersedia di paket Hobby. Deploy `vercel/index.html` dan `vercel/vercel.json` bersama.
 
 ## Tempo waktu & Mode Belajar
 

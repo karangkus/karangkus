@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/threads", "destination": "/index.html" },
+    { "source": "/ig", "destination": "/index.html" }
+  ]
+}
