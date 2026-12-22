@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b47238" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/sprites/kancil.png" />
+  <title>Kancil Sang Petualang Cilik — Jelajah Nusantara (Web Prototype v4)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="world-1">
+
+  <!-- ==================== START SCREEN ==================== -->
+  <div id="start-screen" class="screen active">
+    <button class="hud-icon-btn start-parent-corner" title="Panel Orang Tua" onclick="openParentGate()">⚙️</button>
+
+    <div class="start-header">
+      <div class="wood-banner">
+        <img src="assets/sprites/peta_utuh.png" alt="" style="width:36px;height:36px;object-fit:contain;" />
+        Kancil Sang Petualang Cilik
+      </div>
+      <div class="tagline-pill">Jelajah Nusantara · Main Coding, Berhitung &amp; Huruf</div>
+    </div>
+
+    <div class="start-hero">
+      <img class="hero-kancil-img" src="assets/sprites/kancil.png" alt="Kancil" />
+      <div style="text-align:left; flex:1;">
+        <div style="font-size:17px; font-weight:900;">Kumpulkan 7 Kepingan Peta Nusantara!</div>
+        <div style="font-size:12.5px; color:#6e4f34; font-weight:700; margin-top:2px;">
+          Tanpa iklan · Tanpa game over · Ramah mata anak
+        </div>
+        <div class="hero-friends-strip" id="hero-friends-strip"></div>
+      </div>
+      <button class="btn-green btn-start-big" id="btn-start-play" onclick="handleStartPlay()">▶️ MULAI</button>
+    </div>
+
+    <div class="world-grid" id="world-grid"></div>
+
+    <div class="start-actions">
+      <button class="btn-wood" onclick="openStoryModal()">📖 Cerita</button>
+      <button class="btn-wood" onclick="openJournalModal('map')">
+        <img src="assets/sprites/buku_jelajah.png" alt="" style="width:22px;height:22px;object-fit:contain;" />
+        Peta &amp; Stiker
+      </button>
+      <button class="btn-wood" onclick="openMiniGame()">🛶 Pesanan Teman</button>
+    </div>
+  </div>
+
+  <!-- ==================== GAME SCREEN ==================== -->
+  <div id="game-screen" class="screen">
+    <!-- Top Wooden HUD -->
+    <div class="top-hud">
+      <div class="hud-left">
+        <button class="hud-icon-btn home" title="Beranda" onclick="goHome()">🏠</button>
+        <button class="hud-wood-pill" onclick="openLevelModal()" title="Pilih Level">
+          <img src="assets/sprites/peta_utuh.png" alt="" />
+          <span id="hud-level-txt">LEVEL 1</span>
+        </button>
+      </div>
+
+      <div class="world-ribbon">
+        <span class="id-flag"></span>
+        <span id="world-ribbon-txt">HUTAN UJUNG KULON — JAWA</span>
+      </div>
+
+      <div class="hud-right">
+        <button class="hud-icon-btn sound" id="btn-bgm" title="Musik Latar (Nyala/Mati)" onclick="toggleBgm()">🎵</button>
+        <button class="hud-icon-btn sound" title="Dengar Suara Misi" onclick="speakMission()">🔊</button>
+        <div class="hud-wood-pill" onclick="openLevelModal()" title="Level Selesai">
+          <span>⭐</span>
+          <span id="hud-stars">0 / 70</span>
+        </div>
+        <div class="hud-wood-pill" onclick="openJournalModal()" title="Peta Nusantara & Buku Jelajah">
+          <img src="assets/sprites/peta_1.png" alt="" />
+          <span id="hud-maps">0 / 7</span>
+        </div>
+        <button class="hud-icon-btn" title="Ulangi Level" onclick="loadLevel()">🔄</button>
+        <button class="hud-icon-btn" title="Panel Orang Tua" onclick="openParentGate()">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Center Stage: Board + Companion -->
+    <div class="stage-area">
+      <div class="board-column">
+        <div class="tray-bar" id="tray-bar"></div>
+        <div class="board-frame">
+          <div class="board-inner">
+            <div class="board-grid" id="board-grid"></div>
+            <div class="kancil-actor" id="kancil-actor"><img src="assets/sprites/kancil.png" alt="Kancil" /></div>
+            <div class="fx-layer" id="fx-layer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="companion-panel">
+        <div class="speech-bubble">
+          <div class="speech-title">
+            <span id="speech-world">Dunia 1 · Level 1</span>
+            <span style="cursor:pointer;" onclick="speakMission()">🔊 Dengar</span>
+          </div>
+          <div class="speech-text" id="speech-text">Pe-lan, pe-lan… Kancil ke semak satu langkah ke kanan!</div>
+          <div class="speech-hint" id="speech-hint"></div>
+        </div>
+        <div class="companion-stage">
+          <img class="companion-avatar" id="companion-avatar" src="assets/sprites/kukang.png" alt="Teman Hewan" />
+          <div class="companion-name" id="companion-name">Kukang · Tap &amp; Go</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Wooden Control Dock -->
+    <div class="control-dock">
+      <div class="eye-badge" onclick="openEyeBreak()" title="Kesehatan Mata & Waktu Sesi">
+        <img src="assets/sprites/icon_mata_15m.png" alt="15m" />
+        <span id="eye-timer-label">15m</span>
+      </div>
+
+      <div class="wood-dock">
+        <div class="cmd-group">
+          <button class="cmd-btn" id="cmd-U" onclick="handleDir('U')" title="Atas">
+            <img src="assets/sprites/btn_up.png" alt="Atas" />
+          </button>
+          <button class="cmd-btn" id="cmd-D" onclick="handleDir('D')" title="Bawah">
+            <img src="assets/sprites/btn_down.png" alt="Bawah" />
+          </button>
+          <button class="cmd-btn" id="cmd-L" onclick="handleDir('L')" title="Kiri">
+            <img src="assets/sprites/btn_left.png" alt="Kiri" />
+          </button>
+          <button class="cmd-btn" id="cmd-R" onclick="handleDir('R')" title="Kanan">
+            <img src="assets/sprites/btn_right.png" alt="Kanan" />
+          </button>
+        </div>
+
+        <div class="dice-group" id="dice-group">
+          <button class="cmd-btn" id="dice-2" onclick="handleDice(2)" title="Ulang 2x">
+            <img src="assets/sprites/btn_x2.png" alt="x2" />
+          </button>
+          <button class="cmd-btn" id="dice-3" onclick="handleDice(3)" title="Ulang 3x">
+            <img src="assets/sprites/btn_x3.png" alt="x3" />
+          </button>
+          <button class="cmd-btn" id="dice-4" onclick="handleDice(4)" title="Ulang 4x">
+            <img src="assets/sprites/btn_x4.png" alt="x4" />
+          </button>
+          <button class="cmd-btn" id="dice-5" onclick="handleDice(5)" title="Ulang 5x">
+            <img src="assets/sprites/btn_x5.png" alt="x5" />
+          </button>
+        </div>
+
+        <div class="special-group" id="special-group">
+          <button class="cmd-btn" id="cmd-J" onclick="handleSpecial('J')" title="Lompat melewati 1 rintangan">
+            <img src="assets/sprites/btn_jump.png" alt="Lompat" />
+          </button>
+          <button class="cmd-btn" id="cmd-S" onclick="handleSpecial('S')" title="Jurus ⭐ (Combo gerakan)">
+            <img src="assets/sprites/btn_jurus.png" alt="Jurus" />
+          </button>
+        </div>
+
+        <div class="ribbon-box" id="ribbon-box"></div>
+
+        <button class="cmd-btn" id="btn-undo" onclick="undoLast()" title="Hapus Kartu Terakhir">
+          <img src="assets/sprites/btn_undo.png" alt="Hapus" />
+        </button>
+      </div>
+
+      <button class="jalan-btn" id="btn-jalan" onclick="runProgram()" title="Jalankan Program!">
+        <img src="assets/sprites/btn_jalan.png" alt="JALAN!" />
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== WIN MODAL ==================== -->
+  <div id="win-modal" class="modal-bg">
+    <div class="modal-card">
+      <img class="modal-art" id="win-art" src="assets/sprites/kancil.png" alt="Berhasil" />
+      <h2 id="win-title">Hebat, Kancil!</h2>
+      <p id="win-msg">Level selesai!</p>
+      <div class="win-sticker-pill" id="win-sticker-pill">
+        <img id="win-sticker-img" src="assets/sprites/kancil.png" alt="" />
+        <span id="win-sticker-txt">🎁 Stiker Baru Terbuka!</span>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn-blue" onclick="closeModal('win-modal'); loadLevel()">🔄 Ulangi</button>
+        <button class="btn-green" onclick="nextLevel()">Lanjut ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STORY INTRO MODAL ==================== -->
+  <div id="story-modal" class="modal-bg">
+    <div class="modal-card">
+      <h2 id="story-title">Peta Nusantara Ajaib Sobek!</h2>
+      <div class="story-stage" id="story-stage">
+        <img src="assets/sprites/peta_utuh.png" alt="" />
+        <img src="assets/sprites/kakatua.png" alt="" />
+        <img src="assets/sprites/kancil.png" alt="" />
+      </div>
+      <p id="story-text">Suatu pagi, angin kencang meniup Peta Nusantara Ajaib milik Kancil hingga sobek menjadi 7 kepingan!</p>
+      <div class="story-dots" id="story-dots"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn-wood" onclick="skipStory()">Lewati</button>
+        <button class="btn-green" id="story-next-btn" onclick="nextStorySlide()">Lanjut ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WORLD INTRO MODAL ==================== -->
+  <div id="world-intro-modal" class="modal-bg">
+    <div class="modal-card">
+      <img class="modal-art" id="wi-art" src="assets/sprites/kukang.png" alt="" />
+      <h2 id="wi-title">Selamat Datang di Ujung Kulon!</h2>
+      <p id="wi-text">Halo Kancil!</p>
+      <button class="btn-green" onclick="closeModal('world-intro-modal'); speakMission()">▶️ Ayo Main!</button>
+    </div>
+  </div>
+
+  <!-- ==================== MINI-GAME: PESANAN TEMAN (PASAR TERAPUNG) ==================== -->
+  <div id="minigame-modal" class="modal-bg">
+    <div class="modal-card mg-card">
+      <div class="mg-top">
+        <div class="mg-title">🛶 Pesanan Teman</div>
+        <div class="mg-stars" id="mg-stars"></div>
+        <button class="mg-x" onclick="closeMiniGame()" title="Tutup">✕</button>
+      </div>
+
+      <div class="mg-stage">
+        <div class="mg-order">
+          <img class="mg-friend" id="mg-friend" src="assets/sprites/bekantan.png" alt="Teman" />
+          <div class="mg-bubble" onclick="replayMgOrder()" title="Dengar pesanan lagi">
+            <div class="mg-bubble-main">
+              <span class="mg-num" id="mg-num">3</span>
+              <img id="mg-order-img" src="assets/sprites/kerang.png" alt="" />
+            </div>
+            <div class="mg-bubble-txt" id="mg-order-txt">Aku mau 3 kerang!</div>
+            <div class="mg-replay">🔊 Dengar lagi</div>
+          </div>
+        </div>
+        <div class="mg-boat-wrap" id="mg-boat-wrap">
+          <div class="mg-slots" id="mg-slots"></div>
+          <img class="mg-boat" src="assets/sprites/perahu_pasar.png" alt="Perahu" />
+        </div>
+      </div>
+
+      <div class="mg-river" id="mg-river"></div>
+      <div class="mg-feedback" id="mg-feedback">Ketuk barang yang lewat di sungai!</div>
+
+      <div class="mg-overlay show" id="mg-intro">
+        <div class="mg-ov-art">
+          <img src="assets/sprites/bekantan.png" alt="" />
+          <img src="assets/sprites/perahu_pasar.png" alt="" />
+          <img src="assets/sprites/kerang.png" alt="" style="height:60px;" />
+        </div>
+        <h2>Pesanan Teman di Pasar Terapung!</h2>
+        <p>Teman-teman hewan mau belanja. <b>Dengarkan pesanannya</b>, lalu <b>ketuk barang yang benar</b> saat lewat di sungai sampai perahunya penuh!</p>
+        <div class="mg-howto"><span>👂 Dengar</span><span>👆 Ketuk</span><span>🛶 Antar</span></div>
+        <button class="btn-green" onclick="beginMgRounds()">▶️ Ayo Mulai!</button>
+      </div>
+
+      <div class="mg-overlay" id="mg-result">
+        <img class="modal-art" id="mg-result-art" src="assets/sprites/trophy.png" alt="" />
+        <h2>Hore! 3 Pesanan Selesai!</h2>
+        <p id="mg-result-txt">Semua teman senang belanja bersama Kancil!</p>
+        <button class="btn-green" onclick="closeMiniGame()">Lanjut ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-layer" id="confetti-layer"></div>
+
+  <!-- ==================== REST MODAL (EYE HEALTH) ==================== -->
+  <div id="rest-modal" class="modal-bg">
+    <div class="modal-card">
+      <img class="modal-art" style="width:165px;height:140px;" src="assets/sprites/kemah_tidur.png" alt="Istirahat" />
+      <h2>Waktunya Istirahat!</h2>
+      <p id="rest-msg">Kancil dan Kukang berkemah dulu ya. Yuk istirahatkan mata dan cari 3 benda bulat di sekitarmu!</p>
+      <p id="rest-wake" style="font-weight:900;"></p>
+      <button class="btn-green" id="rest-done-btn" onclick="finishRest()">👍 Selesai Istirahat</button>
+      <p style="font-size:12px;margin-top:10px;">Ayah/Bunda bisa membuka lewat <a href="#" onclick="openParentGate();return false;">panel orang tua</a>.</p>
+    </div>
+  </div>
+
+  <!-- ==================== LEVEL SELECT MODAL ==================== -->
+  <div id="level-modal" class="modal-bg">
+    <div class="modal-card">
+      <h2>🗺️ Pilih Dunia &amp; Level</h2>
+      <div class="lvl-world-tabs" id="lvl-world-tabs"></div>
+      <div class="lvl-grid" id="lvl-grid"></div>
+      <button class="btn-wood" onclick="closeModal('level-modal')">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ==================== BUKU JELAJAH & STIKER MODAL ==================== -->
+  <div id="journal-modal" class="modal-bg">
+    <div class="modal-card">
+      <img class="modal-art" id="journal-art" style="width:130px;height:96px;" src="assets/sprites/peta_utuh.png" alt="Peta Nusantara" />
+      <h2>Peta Nusantara &amp; Buku Stiker</h2>
+      <div class="journal-tabs">
+        <button class="lvl-tab active" id="jtab-map" onclick="switchJournalTab('map')">🗺️ Peta Menyala</button>
+        <button class="lvl-tab" id="jtab-sticker" onclick="switchJournalTab('sticker')">⭐ Buku Stiker (<span id="sticker-count-lbl">0</span>)</button>
+      </div>
+      <div id="journal-map-pane">
+        <p style="margin-bottom:6px;">Ketuk pulau untuk mendengar cerita teman hewan Nusantara!</p>
+        <div class="map-pieces-grid" id="map-pieces-grid"></div>
+      </div>
+      <div id="journal-sticker-pane" style="display:none;">
+        <p style="margin-bottom:6px;">Kumpulkan stiker lucu setiap selesai level &amp; mini-game!</p>
+        <div class="sticker-grid" id="sticker-grid"></div>
+      </div>
+      <button class="btn-wood" onclick="closeModal('journal-modal')">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ==================== PARENT GATE MODAL ==================== -->
+  <div id="parent-gate-modal" class="modal-bg">
+    <div class="modal-card" style="max-width:400px;">
+      <img class="modal-art" style="width:110px;height:90px;" src="assets/sprites/panel_ortu.png" alt="Panel Orang Tua" />
+      <h2>Panel Orang Tua</h2>
+      <p>Jawab soal perkalian berikut untuk membuka laporan &amp; pengaturan:</p>
+      <div id="gate-q" style="font-size:26px; font-weight:900; margin:6px 0 12px;"></div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-bottom:14px;">
+        <input id="gate-input" type="number" inputmode="numeric" style="width:96px; padding:8px; font-size:20px; font-weight:800; text-align:center; border-radius:14px; border:3px solid #d4b895;" />
+        <button class="btn-green" style="padding:8px 18px; font-size:15px;" onclick="checkParentGate()">Buka</button>
+      </div>
+      <button class="btn-wood" onclick="closeModal('parent-gate-modal')">Batal</button>
+    </div>
+  </div>
+
+  <!-- ==================== PARENT PANEL MODAL ==================== -->
+  <div id="parent-modal" class="modal-bg">
+    <div class="modal-card">
+      <img class="modal-art" style="width:82px;height:82px;" src="assets/sprites/laporan.png" alt="Laporan" />
+      <h2>Laporan Belajar &amp; Pengaturan</h2>
+      <div class="parent-row"><span>Level selesai</span><span id="p-done-count">0 / 70</span></div>
+      <div class="parent-row"><span>Kepingan Peta Nusantara</span><span id="p-map-count">0 / 7</span></div>
+      <div class="parent-row"><span>Total langkah dibilang</span><span id="p-steps-count">0</span></div>
+      <div class="parent-row"><span>Suku kata &amp; vokal dipelajari</span><span id="p-words-count">-</span></div>
+      <div class="parent-row"><span>Program diperbaiki (Debugging)</span><span id="p-debug-count">0</span></div>
+      <div class="parent-row">
+        <span>Berkemah setelah</span>
+        <select id="p-session-sel" onchange="changeSessionLimit(this.value)" style="padding:4px 8px;border-radius:8px;border:2px solid #d4b895;font-weight:800;">
+          <option value="3">Tiap 3 level (disarankan)</option>
+          <option value="5">Tiap 5 level</option>
+          <option value="10">Tiap 10 level</option>
+        </select>
+      </div>
+      <div class="parent-row">
+        <span>Kunci jam tidur 🌙</span>
+        <select id="p-bedtime-sel" onchange="changeBedtime(this.value)" style="padding:4px 8px;border-radius:8px;border:2px solid #d4b895;font-weight:800;">
+          <option value="19">19.00 (kunci mulai 18.00)</option>
+          <option value="19.5">19.30 (kunci mulai 18.30)</option>
+          <option value="20">20.00 (kunci mulai 19.00)</option>
+          <option value="20.5">20.30 (kunci mulai 19.30)</option>
+          <option value="21">21.00 (kunci mulai 20.00)</option>
+          <option value="0">Mati</option>
+        </select>
+      </div>
+      <div class="parent-row"><span>Main hari ini</span><span id="p-today">-</span></div>
+      <div class="parent-row">
+        <span>Kuota harian</span>
+        <select id="p-daily-sel" onchange="changeHealthSetting('dailyMin', this.value)" style="padding:4px 8px;border-radius:8px;border:2px solid #d4b895;font-weight:800;">
+          <option value="30">30 menit</option><option value="45">45 menit (disarankan)</option><option value="60">60 menit</option>
+        </select>
+      </div>
+      <div class="parent-row">
+        <span>Panjang satu sesi</span>
+        <select id="p-sessmin-sel" onchange="changeHealthSetting('sessionMin', this.value)" style="padding:4px 8px;border-radius:8px;border:2px solid #d4b895;font-weight:800;">
+          <option value="10">10 menit</option><option value="15">15 menit (disarankan)</option><option value="20">20 menit</option>
+        </select>
+      </div>
+      <div class="parent-row">
+        <span>Tahap Lanjut (Dunia 10, untuk 6–7 tahun)</span>
+        <select id="p-adv-sel" onchange="changeHealthSetting('advanced', this.value)" style="padding:4px 8px;border-radius:8px;border:2px solid #d4b895;font-weight:800;">
+          <option value="false">Terkunci</option><option value="true">Dibuka</option>
+        </select>
+      </div>
+      <div class="parent-row"><span>Istirahat/jam tidur aktif?</span><button class="btn-wood" style="padding:4px 10px;font-size:12px;" onclick="parentUnlockNow()">Buka kunci sekarang</button></div>
+      <p style="font-size:11.5px;color:#6e4f34;margin:6px 0 0;">Jeda antarsesi sama dengan lama main, minimal 10 menit. Dasar angka: WHO, AAP, dan IDAI menganjurkan layar ≤1 jam/hari untuk usia 2–5 tahun dan tanpa layar 1 jam sebelum tidur; China CDC menyarankan ≤15 menit sekali pakai. Data hanya tersimpan di perangkat ini.</p>
+      <div class="parent-row">
+        <span>Cek cahaya sore/malam 💡</span>
+        <button class="btn-wood" style="padding:4px 10px;font-size:12px;" onclick="openLightCheckModal()">Tes Prompt</button>
+      </div>
+      <div class="parent-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Catatan Uji Orang Tua (Observasi)</span>
+          <button class="btn-blue" style="padding:3px 10px;font-size:11px;" onclick="copyTestReport()">📋 Salin Log</button>
+        </div>
+        <div id="p-obs-summary" style="font-size:11.5px;color:#6e4f34;font-weight:700;">Belum ada data percobaan.</div>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
+        <button class="btn-wood" onclick="resetAllProgress()">Reset Progres</button>
+        <button class="btn-green" style="padding:9px 22px; font-size:15px;" onclick="closeModal('parent-modal')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHT CHECK MODAL ==================== -->
+  <div id="light-check-modal" class="modal-bg">
+    <div class="modal-card" style="max-width:410px;">
+      <img class="modal-art" src="assets/sprites/icon_cahaya.png" alt="Cek Cahaya" />
+      <h2>Lampu Ruangan Sudah Nyala?</h2>
+      <p>Sekarang sudah sore/malam. Untuk menjaga kesehatan mata anak, pastikan bermain di ruangan yang terang ya Ayah/Bunda!</p>
+      <button class="btn-green" onclick="confirmLightBright()">💡 Ya, Ruangan Sudah Terang</button>
+    </div>
+  </div>
+
+  <!-- ==================== BEDTIME LOCK MODAL ==================== -->
+  <div id="bedtime-modal" class="modal-bg">
+    <div class="modal-card" style="max-width:410px;">
+      <img class="modal-art" src="assets/sprites/icon_tidur.png" alt="Jam Tidur" />
+      <h2>Waktunya Tidur, Kancil!</h2>
+      <p>Kukang dan Kancil sudah mengantuk. Yuk gosok gigi, baca dongeng, dan kita lanjut bertualang besok pagi ya!</p>
+      <button class="btn-wood" onclick="closeModal('bedtime-modal'); goHome()">🌙 Selamat Malam</button>
+    </div>
+  </div>
+
+  <!-- ==================== JEDA MATA 20 DETIK ==================== -->
+  <div id="eye-modal" class="modal-bg">
+    <div class="modal-card" style="max-width:420px;">
+      <img class="modal-art" src="assets/sprites/icon_mata_15m.png" alt="Istirahat Mata" />
+      <h2>Istirahat Mata: Lihat Jauh!</h2>
+      <p>Lihat benda jauh di luar jendela sambil kita hitung sampai 20.</p>
+      <div class="eye-dots" id="eye-dots"></div>
+    </div>
+  </div>
+
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

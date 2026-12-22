@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5ec2ff"/><stop offset="100%" stop-color="#fff0cc"/>
+    </linearGradient>
+    <linearGradient id="sav6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3c068"/><stop offset="100%" stop-color="#a87c31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky6)"/>
+  <circle cx="1280" cy="145" r="78" fill="#fff59d" opacity="0.8"/>
+  
+    <g opacity="0.92">
+      <g fill="#ffffff">
+        <ellipse cx="220" cy="140" rx="90" ry="34"/><ellipse cx="170" cy="146" rx="52" ry="26"/><ellipse cx="275" cy="148" rx="58" ry="25"/>
+        <ellipse cx="780" cy="110" rx="115" ry="38"/><ellipse cx="715" cy="118" rx="64" ry="28"/><ellipse cx="850" cy="120" rx="66" ry="28"/>
+        <ellipse cx="1360" cy="150" rx="95" ry="34"/><ellipse cx="1300" cy="156" rx="55" ry="25"/><ellipse cx="1425" cy="158" rx="55" ry="24"/>
+      </g>
+    </g>
+  <!-- Turquoise Ocean Bay -->
+  <rect x="0" y="380" width="1600" height="320" fill="#46bede"/>
+  <!-- Pink Beach Cove -->
+  <path d="M0,560 Q320,520 640,580 Q1050,515 1600,565 L1600,660 L0,660 Z" fill="#f7c8c8"/>
+  <!-- Iconic Padar Island Golden-Green Savanna Hills -->
+  <path d="M0,440 Q240,260 520,470 L520,900 L0,900 Z" fill="#9cb84f"/>
+  <path d="M1600,430 Q1350,245 1080,470 L1080,900 L1600,900 Z" fill="#9cb84f"/>
+  <path d="M0,620 Q400,540 800,610 Q1200,540 1600,620 L1600,900 L0,900 Z" fill="url(#sav6)"/>
+</svg>

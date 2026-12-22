@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ba6e8"/><stop offset="60%" stop-color="#bfe8d9"/><stop offset="100%" stop-color="#76c48c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky7)"/>
+  
+    <g opacity="0.92">
+      <g fill="#ffffff">
+        <ellipse cx="220" cy="140" rx="90" ry="34"/><ellipse cx="170" cy="146" rx="52" ry="26"/><ellipse cx="275" cy="148" rx="58" ry="25"/>
+        <ellipse cx="780" cy="110" rx="115" ry="38"/><ellipse cx="715" cy="118" rx="64" ry="28"/><ellipse cx="850" cy="120" rx="66" ry="28"/>
+        <ellipse cx="1360" cy="150" rx="95" ry="34"/><ellipse cx="1300" cy="156" rx="55" ry="25"/><ellipse cx="1425" cy="158" rx="55" ry="24"/>
+      </g>
+    </g>
+  <!-- Distant North Sulawesi Sea & Volcano Cone -->
+  <polygon points="800,220 560,440 1040,440" fill="#5e998e" opacity="0.8"/>
+  <rect x="0" y="420" width="1600" height="140" fill="#3da4d4" opacity="0.75"/>
+  <!-- Coastal Banyan Forest -->
+  <path d="M0,500 Q400,440 800,500 Q1200,440 1600,500 L1600,900 L0,900 Z" fill="#3b8f55"/>
+  <g fill="#256b3c">
+    <circle cx="110" cy="360" r="170"/><circle cx="1490" cy="360" r="170"/>
+    <ellipse cx="200" cy="840" rx="280" ry="100"/><ellipse cx="1400" cy="840" rx="280" ry="100"/>
+  </g>
+</svg>

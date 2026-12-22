@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ac9ff"/><stop offset="55%" stop-color="#c9f1ff"/><stop offset="100%" stop-color="#e8fad2"/>
+    </linearGradient>
+    <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6fb89d"/><stop offset="100%" stop-color="#a6d6b0"/>
+    </linearGradient>
+    <linearGradient id="terL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b4e864"/><stop offset="100%" stop-color="#76bf36"/>
+    </linearGradient>
+    <linearGradient id="terD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ed448"/><stop offset="100%" stop-color="#589e24"/>
+    </linearGradient>
+    <linearGradient id="ground2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9be053"/><stop offset="100%" stop-color="#4e9421"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky2)"/>
+  <circle cx="800" cy="190" r="90" fill="#fff9c4" opacity="0.55"/>
+  
+    <g opacity="0.92">
+      <g fill="#ffffff">
+        <ellipse cx="220" cy="140" rx="90" ry="34"/><ellipse cx="170" cy="146" rx="52" ry="26"/><ellipse cx="275" cy="148" rx="58" ry="25"/>
+        <ellipse cx="780" cy="110" rx="115" ry="38"/><ellipse cx="715" cy="118" rx="64" ry="28"/><ellipse cx="850" cy="120" rx="66" ry="28"/>
+        <ellipse cx="1360" cy="150" rx="95" ry="34"/><ellipse cx="1300" cy="156" rx="55" ry="25"/><ellipse cx="1425" cy="158" rx="55" ry="24"/>
+      </g>
+    </g>
+  <!-- Distant Bali Volcano & Hills -->
+  <path d="M0,410 Q240,240 480,360 Q760,210 1050,350 Q1320,230 1600,370 L1600,520 L0,520 Z" fill="url(#mt2)" opacity="0.85"/>
+  <path d="M0,450 Q320,330 640,420 Q960,340 1280,410 Q1460,370 1600,420 L1600,900 L0,900 Z" fill="url(#ground2)"/>
+  <!-- Curving Terraced Rice Paddies (Terasering Jatiluwih) Left -->
+  <path d="M-40,430 Q260,390 520,470 Q340,515 -40,510 Z" fill="url(#terL)" stroke="#5fa826" stroke-width="5"/>
+  <path d="M-40,490 Q280,450 560,545 Q360,595 -40,585 Z" fill="url(#terD)" stroke="#4c8c1c" stroke-width="5"/>
+  <path d="M-40,565 Q300,525 580,635 Q360,695 -40,685 Z" fill="url(#terL)" stroke="#5fa826" stroke-width="6"/>
+  <path d="M-40,660 Q280,630 560,740 Q320,820 -40,810 Z" fill="url(#terD)" stroke="#48851a" stroke-width="6"/>
+  <!-- Curving Terraced Rice Paddies Right -->
+  <path d="M1640,430 Q1340,390 1080,470 Q1260,515 1640,510 Z" fill="url(#terL)" stroke="#5fa826" stroke-width="5"/>
+  <path d="M1640,490 Q1320,450 1040,545 Q1240,595 1640,585 Z" fill="url(#terD)" stroke="#4c8c1c" stroke-width="5"/>
+  <path d="M1640,565 Q1300,525 1020,635 Q1240,695 1640,685 Z" fill="url(#terL)" stroke="#5fa826" stroke-width="6"/>
+  <path d="M1640,660 Q1320,630 1040,740 Q1280,820 1640,810 Z" fill="url(#terD)" stroke="#48851a" stroke-width="6"/>
+  <!-- Soft water pools on side terraces -->
+  <ellipse cx="260" cy="690" rx="115" ry="26" fill="#7fd8f5" opacity="0.65"/>
+  <ellipse cx="1340" cy="690" rx="115" ry="26" fill="#7fd8f5" opacity="0.65"/>
+  <!-- Distant thatched Pondok Sawah -->
+  <g transform="translate(170,395)">
+    <rect x="-26" y="0" width="52" height="36" fill="#9e622d" rx="4"/>
+    <polygon points="-44,4 0,-36 44,4" fill="#d9a44e" stroke="#9e622d" stroke-width="3"/>
+  </g>
+  <g transform="translate(1430,385) scale(0.9)">
+    <rect x="-26" y="0" width="52" height="36" fill="#9e622d" rx="4"/>
+    <polygon points="-44,4 0,-36 44,4" fill="#d9a44e" stroke="#9e622d" stroke-width="3"/>
+  </g>
+  <!-- Balinese Shrines (Pelangkiran/Pelinggih) left & right -->
+  <g transform="translate(205,575)">
+    <rect x="-18" y="0" width="36" height="44" fill="#7c756c" rx="4"/>
+    <rect x="-18" y="10" width="36" height="16" fill="#f7c93e"/>
+    <polygon points="-28,2 0,-28 28,2" fill="#5e574f"/>
+  </g>
+  <g transform="translate(1395,575)">
+    <rect x="-18" y="0" width="36" height="44" fill="#7c756c" rx="4"/>
+    <rect x="-18" y="10" width="36" height="16" fill="#f7c93e"/>
+    <polygon points="-28,2 0,-28 28,2" fill="#5e574f"/>
+  </g>
+  
+    <g transform="translate(85,535) scale(1.15,1.15)">
+      <path d="M0,0 Q14,-90 28,-190" stroke="#8c5828" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M0,0 Q14,-90 28,-190" stroke="#b3753a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <g transform="translate(28,-190)">
+        <path d="M0,0 Q-55,-38 -105,-8 Q-55,-6 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q-70,6 -108,45 Q-52,22 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q-20,-65 -45,-100 Q-10,-52 0,0Z" fill="#68c942"/>
+        <path d="M0,0 Q45,-52 95,-30 Q42,-16 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q68,-8 106,36 Q52,16 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q32,26 52,72 Q22,38 0,0Z" fill="#3c8726"/>
+        <circle cx="-6" cy="8" r="8" fill="#7a4c1d"/><circle cx="7" cy="10" r="8" fill="#6b4016"/>
+      </g>
+    </g>
+  
+    <g transform="translate(285,445) scale(-0.85,0.85)">
+      <path d="M0,0 Q14,-90 28,-190" stroke="#8c5828" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M0,0 Q14,-90 28,-190" stroke="#b3753a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <g transform="translate(28,-190)">
+        <path d="M0,0 Q-55,-38 -105,-8 Q-55,-6 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q-70,6 -108,45 Q-52,22 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q-20,-65 -45,-100 Q-10,-52 0,0Z" fill="#68c942"/>
+        <path d="M0,0 Q45,-52 95,-30 Q42,-16 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q68,-8 106,36 Q52,16 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q32,26 52,72 Q22,38 0,0Z" fill="#3c8726"/>
+        <circle cx="-6" cy="8" r="8" fill="#7a4c1d"/><circle cx="7" cy="10" r="8" fill="#6b4016"/>
+      </g>
+    </g>
+  
+    <g transform="translate(1515,555) scale(-1.18,1.18)">
+      <path d="M0,0 Q14,-90 28,-190" stroke="#8c5828" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M0,0 Q14,-90 28,-190" stroke="#b3753a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <g transform="translate(28,-190)">
+        <path d="M0,0 Q-55,-38 -105,-8 Q-55,-6 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q-70,6 -108,45 Q-52,22 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q-20,-65 -45,-100 Q-10,-52 0,0Z" fill="#68c942"/>
+        <path d="M0,0 Q45,-52 95,-30 Q42,-16 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q68,-8 106,36 Q52,16 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q32,26 52,72 Q22,38 0,0Z" fill="#3c8726"/>
+        <circle cx="-6" cy="8" r="8" fill="#7a4c1d"/><circle cx="7" cy="10" r="8" fill="#6b4016"/>
+      </g>
+    </g>
+  
+    <g transform="translate(1315,440) scale(0.82,0.82)">
+      <path d="M0,0 Q14,-90 28,-190" stroke="#8c5828" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M0,0 Q14,-90 28,-190" stroke="#b3753a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <g transform="translate(28,-190)">
+        <path d="M0,0 Q-55,-38 -105,-8 Q-55,-6 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q-70,6 -108,45 Q-52,22 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q-20,-65 -45,-100 Q-10,-52 0,0Z" fill="#68c942"/>
+        <path d="M0,0 Q45,-52 95,-30 Q42,-16 0,0Z" fill="#58b538"/>
+        <path d="M0,0 Q68,-8 106,36 Q52,16 0,0Z" fill="#46992e"/>
+        <path d="M0,0 Q32,26 52,72 Q22,38 0,0Z" fill="#3c8726"/>
+        <circle cx="-6" cy="8" r="8" fill="#7a4c1d"/><circle cx="7" cy="10" r="8" fill="#6b4016"/>
+      </g>
+    </g>
+  <!-- Soft Foreground Grass Framing -->
+  <path d="M0,790 Q240,740 500,820 Q800,775 1100,820 Q1360,740 1600,790 L1600,900 L0,900 Z" fill="#468c1d"/>
+  <path d="M0,830 Q300,795 600,850 Q980,820 1320,855 Q1480,815 1600,835 L1600,900 L0,900 Z" fill="#387514"/>
+</svg>
