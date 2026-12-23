@@ -32,7 +32,7 @@ function ucap(id) {
     const gagal = () => { if (selesaiBicara !== beres) return; clearTimeout(jam); jam = setTimeout(beres, 900 + NASKAH[id].length * 65); };
     selesaiBicara = beres;
     pemutar.onended = beres; pemutar.onerror = gagal;
-    pemutar.src = `suara/${id}.mp3`;
+    pemutar.src = window.SUARA?.[id] || `suara/${id}.mp3`; // SUARA hanya ada di versi satu berkas
     pemutar.play().catch(e => { if (e.name !== "AbortError") gagal(); });
     jam = setTimeout(beres, 20000);
   });
