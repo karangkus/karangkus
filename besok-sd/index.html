@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Besok Aku SD</title>
+<meta name="claude:search" content="Game latihan berbahasa Indonesia untuk anak 5-6 tahun yang akan masuk SD. Anak memilih kapten berseragam merah putih, lalu berlatih menyiapkan tas, menunggu tanda, meminta bantuan guru, dan mengurutkan kegiatan. Tiap latihan ditutup misi nyata bersama orang dewasa. Bergambar halaman sekolah dengan kotak engklek, bersuara, tanpa iklan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@700;800&display=swap">
+<style>
+:root{--tinta:#1b2a41;--merah:#db2b34;--kuning:#ffc42e;--hijau:#1f9e89;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#7fd0ee;color:var(--tinta);font:18px/1.45 Andika,"Trebuchet MS",sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:5px solid var(--merah);outline-offset:3px}
+svg{display:block;width:100%;height:100%}
+#layar{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.latar{position:absolute;inset:0;z-index:-1}
+h1{font:800 clamp(42px,11vmin,92px)/1 Grandstander,sans-serif;margin:0;text-align:center}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.bulat{flex:none;width:64px;height:64px;border-radius:50%;background:var(--kuning);border:4px solid var(--tinta);padding:10px}
+.bulat:disabled{opacity:.4}
+#teks{flex:1;min-height:56px;display:grid;place-items:center;text-align:center;background:#fff;border:4px solid var(--tinta);border-radius:20px;padding:6px 14px;font-size:clamp(15px,2.6vmin,22px);line-height:1.25}
+.isi{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px);padding:4px 14px 34px}
+.besar{font:800 26px/1.1 Grandstander,sans-serif;background:var(--merah);color:#fff;border:4px solid var(--tinta);border-radius:24px;padding:20px 34px;min-height:80px;box-shadow:0 7px 0 var(--tinta)}
+.besar:active{transform:translateY(5px);box-shadow:0 2px 0 var(--tinta)}
+.lain{background:#fff;color:var(--tinta);font-size:18px;min-height:56px;padding:12px 22px;box-shadow:0 5px 0 var(--tinta)}
+.baris{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap}
+/* judul */
+.pilih{display:flex;justify-content:center;gap:clamp(4px,3vw,40px);width:100%}
+.pilih button{width:min(30vw,38vh,240px);aspect-ratio:200/290;transition:transform .15s}
+.pilih button{transform:scale(.82);transform-origin:50% 100%}.pilih button[aria-pressed=true]{transform:none;background:radial-gradient(ellipse 50% 7% at 50% 96%,#fff 98%,#0000)}
+.ortu{position:absolute;right:12px;bottom:12px;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:9px 16px;font-size:16px;min-height:44px}
+/* peta: kotak engklek */
+.umbul{position:absolute;left:0;right:0;top:78px;display:flex;justify-content:center;gap:10px;pointer-events:none}
+.umbul::before{content:"";position:absolute;left:-10px;right:-10px;top:0;border-top:4px solid var(--tinta)}
+.umbul i{width:clamp(40px,9vmin,72px);aspect-ratio:1/1.15;clip-path:polygon(0 0,100% 0,50% 100%);background:#ffffff80}
+.umbul i.ada{background:var(--w)}
+.peta{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 12px 66px}
+.peta .anak{height:min(24vh,220px);width:auto;margin-bottom:-6px}
+.engklek{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,940px);background:#d9774a}
+.kotak{position:relative;border:6px solid #fff;margin:-3px;display:flex;flex-direction:column}
+.kotak>.main{flex:1;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;color:#fff;font:800 clamp(17px,2.6vmin,24px)/1.1 Grandstander,sans-serif;text-align:center;gap:6px;text-shadow:0 2px 0 #0006}
+.kotak>.main svg{width:min(74%,17vh,130px);height:auto}
+.kotak>.main:active svg{transform:scale(.92)}
+.rumah{background:var(--kuning);border:3px solid var(--tinta);border-radius:12px;margin:0 6px 8px;padding:6px;font-size:15px;line-height:1.15;min-height:46px}
+.rumah.sudah{background:#fff}
+@media(max-aspect-ratio:1/1){.engklek{grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px}.peta .anak{height:16vh}}
+@media(max-aspect-ratio:1/1) and (max-height:740px){.peta .anak{display:none}}
+@media(max-height:480px){.peta .anak{display:none}.peta{padding-bottom:56px}.umbul{top:62px}.umbul i{width:26px}.kotak>.main{padding:6px 4px}}
+/* kartu barang & pilihan */
+.kartu{background:#fff;border:4px solid var(--tinta);border-radius:22px;padding:10px;box-shadow:0 6px 0 var(--tinta);transition:transform .15s,opacity .2s}
+.kartu:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--tinta)}
+.kartu:disabled{cursor:default}
+.barang .kartu{width:clamp(104px,20vmin,170px);aspect-ratio:1}
+.dengar .kartu{opacity:.45}
+.kartu.bantu{animation:bantu 1s infinite}
+.kartu.goyang{animation:goyang .4s}
+.kartu.hilang{visibility:hidden}
+.kartu.redup{opacity:.35}
+.slot{width:clamp(56px,11vmin,92px);aspect-ratio:1;border:4px dashed var(--tinta);border-radius:18px;background:#ffffffb0;padding:6px;display:grid;place-items:center;font:800 28px Grandstander,sans-serif}
+.slot.isi2{border-style:solid;background:#fff}
+.slot.contoh svg{opacity:.55}
+.tas{height:min(27vh,240px);aspect-ratio:1}
+.tas.telan{animation:telan .35s}
+/* baris */
+.jalur{border-bottom:6px solid var(--tinta);position:relative;width:min(100%,900px);height:min(40vh,320px)}
+.jalur .orang{position:absolute;bottom:0;height:88%;aspect-ratio:200/290;left:0;transition:left .5s}
+.jalur .pintu{position:absolute;right:0;bottom:0;height:100%;width:22%;background:#a5673a;border:5px solid var(--tinta);border-bottom:0}
+.jalur .pintu::after{content:"Kelas 1";position:absolute;left:8%;right:8%;top:12%;background:#fff;border:3px solid var(--tinta);text-align:center;font:800 clamp(13px,2.4vmin,22px)/1.6 Grandstander,sans-serif}
+.tanda{display:flex;align-items:flex-end;height:min(24vh,210px)}
+.tanda .guru{width:auto;height:100%}
+.papan{width:min(20vh,170px);aspect-ratio:1;background:#fff;border:5px solid var(--tinta);border-radius:20px;padding:10px;align-self:center;margin-left:-10px}
+.aturan{display:flex;gap:4px;align-items:center;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:4px 10px;font-size:16px}
+.aturan svg{width:34px;height:34px}
+.injak{width:clamp(130px,24vmin,190px);height:clamp(110px,18vmin,150px);background:var(--kuning);border:5px solid var(--tinta);border-radius:34px;box-shadow:0 8px 0 var(--tinta);padding:10px}
+.injak:active{transform:translateY(6px);box-shadow:0 2px 0 var(--tinta)}
+/* bicara */
+.adegan{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:min(34vh,300px)}
+.adegan>svg{height:100%;width:auto}
+.pikir{align-self:flex-start;width:min(19vh,170px);aspect-ratio:1;background:#fff;border:4px solid var(--tinta);border-radius:50%;padding:7%}
+.pilihan{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);width:100%}
+.pilihan .kartu{flex:0 1 230px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(15px,2.4vmin,19px);line-height:1.2}
+.pilihan .gbr{position:relative;width:min(100%,16vh,140px);aspect-ratio:1}
+.pilihan .gbr>svg:first-child{width:76%;height:76%;position:absolute;left:0;bottom:0}
+.pilihan .gbr>svg:last-child{width:46%;height:46%;position:absolute;right:0;top:0}
+.kartu.sorot{background:#fff0b8;transform:translateY(-6px)}
+.kata{background:#fff;border:5px solid var(--tinta);border-radius:30px;padding:16px 26px;font:800 clamp(26px,5.4vmin,44px)/1.15 Grandstander,sans-serif;text-align:center;max-width:94%}
+.balon{width:min(46vmin,340px);aspect-ratio:1;border-radius:50%;background:var(--merah);border:5px solid var(--tinta);transform:scale(.45);transition:transform 3s ease-in-out;display:grid;place-items:center}
+.balon svg{width:62%;height:62%}
+.balon.penuh{transform:scale(1)}
+/* misi rumah = selembar buku penghubung */
+.surat{background:repeating-linear-gradient(#fff 0 34px,#b9d9f2 34px 36px);border:4px solid var(--tinta);border-left:14px solid var(--merah);border-radius:6px 18px 18px 6px;padding:20px 24px;max-width:620px;width:100%;display:flex;gap:18px;align-items:center;transform:rotate(-1deg)}
+.surat>div{flex:0 0 min(30%,130px)}
+.surat h2{font:800 30px/36px Grandstander,sans-serif;margin:0}
+.surat p{margin:0;line-height:36px;font-size:19px}
+/* halaman orang tua */
+.lembar{position:absolute;inset:0;background:#fff;overflow-y:auto;padding:20px max(20px,calc(50% - 340px)) 60px;user-select:text;-webkit-user-select:text}
+.lembar h1{font-size:40px;text-align:left}
+.lembar h2{font:800 25px/1.2 Grandstander,sans-serif;margin:30px 0 6px}
+.lembar p,.lembar li{font-size:17px;max-width:66ch}
+.lembar li{margin-bottom:8px}
+@keyframes goyang{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes bantu{50%{background:var(--kuning)}}
+@keyframes telan{50%{transform:scale(1.12,.92)}}
+@keyframes lompat{50%{transform:translateY(-16px)}}
+@keyframes kedip{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.lompat{animation:lompat .5s 2}
+.mata{transform-origin:100px 88px;animation:kedip 4.5s infinite}
+@media(max-width:480px){.surat{padding:16px;gap:10px}.surat h2{font-size:25px}.surat p{font-size:17px}.isi{padding-inline:10px}.pilihan .kartu{padding:8px 5px}}
+@media(max-height:480px){.bar{padding:5px 10px}.bulat{width:54px;height:54px}#teks{min-height:46px}.isi{gap:6px;padding-bottom:12px}.besar{min-height:62px;padding:10px 26px}.injak{position:absolute;right:14px;bottom:16px;width:150px}.jalur{align-self:flex-start;width:calc(100% - 180px);height:46vh}.surat p{line-height:28px;font-size:16px}.surat{padding:10px 18px}}
+@media(prefers-reduced-motion:reduce){.mata,.lompat,.kartu.bantu,.kartu.goyang,.tas.telan{animation:none}.kartu.bantu{background:#ffe07a}}
+</style>
+</head>
+<body>
+<main id="layar"></main>
+<script src="naskah.js"></script>
+<script src="gambar.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

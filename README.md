@@ -2,6 +2,8 @@
 
 Game simulasi 3D: kelola kolam pemancingan di sebuah desa sampai jadi desa wisata yang ramai pemancing.
 
+> Repo ini juga memuat game terpisah untuk anak yang akan masuk SD: [Besok Aku SD](besok-sd/README.md).
+
 Buka `index.html` di peramban. Tampilan 3D memakai Three.js dari CDN, jadi butuh koneksi internet. Permainan tersimpan otomatis di peramban.
 
 ## Tampilan dalam game (HUD)
