@@ -94,4 +94,50 @@ const NASKAH = {
   "urut_selesai": "Urutannya pas! Kamu bisa melakukannya sendiri.",
   "misi_urut": "Sekarang misi sungguhan! Buka dan tutup kotak bekalmu sendiri, lima kali. Hitung keras-keras, ya!"
 };
+
+/* ---------- Di kelas: huruf, angka, menulis, membaca ---------- */
+const HURUF = { a:"apel", b:"buku", c:"cangkir", d:"dadu", e:"ember", f:"foto", g:"gelas", h:"hujan", i:"ikan", j:"jeruk", k:"kaki", l:"lilin", m:"meja", n:"nanas", o:"orang", p:"pensil", q:"", r:"roti", s:"sapu", t:"topi", u:"ular", v:"vas", w:"wortel", x:"", y:"yoyo", z:"" };
+const ANGKA = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
+const KATA = [["bu","ku"], ["to","pi"], ["bo","la"], ["me","ja"], ["ro","ti"], ["da","du"], ["sa","pu"], ["su","su"], ["ka","ki"], ["ba","ju"]];
+Object.assign(NASKAH, {
+  "kelas": "Ini kelasmu. Mau latihan apa?",
+  "nama_label": "Ini label nama. Yang mana namamu?",
+  "nama_label_x": "Itu nama temanmu. Lihat huruf pertamanya.",
+  "nama_susun": "Sekarang susun namamu. Mulai dari huruf pertama.",
+  "nama_susun_x": "Hampir. Lihat label namamu, lalu coba lagi.",
+  "huruf_x": "Belum pas. Dengarkan lagi, ya.",
+  "nama_selesai": "Kamu mengenali huruf-huruf di namamu.",
+  "misi_nama": "Sekarang misi sungguhan! Cari huruf pertama namamu di rumah. Coba lihat di buku atau bungkus makanan.",
+  "angka_x": "Belum pas. Dengarkan lagi, ya.",
+  "ambil_kurang": "Masih kurang. Ambil lagi, ya.",
+  "ambil_lebih": "Kebanyakan. Ketuk pensil di kotak untuk mengembalikannya.",
+  "ambil_ok": "Jumlahnya pas!",
+  "engklek": "Sekarang main engklek!",
+  "engklek_x": "Lihat kotak sesudahnya. Yang mana, ya?",
+  "angka_selesai": "Kamu berhitung satu per satu sampai pas.",
+  "misi_angka": "Sekarang misi sungguhan! Buat engklek sepuluh kotak, lalu lompat sambil berhitung.",
+  "tulis": "Ikuti garisnya dengan jarimu. Mulai dari titik merah.",
+  "tulis_lagi": "Sekarang yang ini.",
+  "tulis_selesai": "Jarimu sudah hafal jalannya. Nanti coba dengan pensil, ya.",
+  "misi_tulis": "Sekarang misi sungguhan! Tulis namamu di kertas dengan pensil. Lalu tempel di pintu kamar.",
+  "baca": "Dengarkan dua bunyi ini. Kalau digabung, jadi apa?",
+  "baca_sendiri": "Ketuk hurufnya untuk mendengar bunyinya. Lalu pilih gambarnya.",
+  "baca_x": "Belum pas. Kita gabungkan pelan-pelan.",
+  "baca_selesai": "Kamu menggabungkan bunyi jadi kata. Itu awal dari membaca!",
+  "misi_baca": "Sekarang misi sungguhan! Pilih tiga benda di rumah. Ucapkan namanya sambil bertepuk tangan. Me, ja. Meja!"
+});
+for (const [h, k] of Object.entries(HURUF)) {
+  const H = h.toUpperCase();
+  NASKAH["h_" + h] = `${H}.`;
+  NASKAH["c_" + h] = `Cari huruf ${H}.`;
+  NASKAH["w_" + h] = k ? `Ya, ini huruf ${H}. ${H}, ${k}.` : `Ya, ini huruf ${H}.`;
+}
+ANGKA.forEach((n, i) => {
+  if (!i) return;
+  NASKAH["n_" + i] = n[0].toUpperCase() + n.slice(1) + ".";
+  NASKAH["a_" + i] = `Cari angka ${n}.`;
+  NASKAH["p_" + i] = `Ambil ${n} pensil.`;
+  if (i < 4) NASKAH["m_" + i] = `Maju ${n} langkah.`;
+});
+for (const k of KATA) { NASKAH["kt_" + k.join("")] = `Digabung jadi ${k.join("")}!`; for (const s of k) NASKAH["sk_" + s] = s + "."; }
 if (typeof module !== "undefined") module.exports = NASKAH;
