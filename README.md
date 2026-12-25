@@ -650,6 +650,14 @@ Delapan bangunan kecil untuk mengisi kavling pengembangan di seberang jalan (tab
 
 Pemasukan harian dicatat sekali sehari ("Usaha desa hari ini: …"), totalnya tampil di kepala bagian panel.
 
+## Kehidupan desa: hati, hadiah, antar ke rumah
+Buka lewat tab **Cerita › 💞 Warga**.
+- **12 warga** punya hubungan 0–10 hati. Mereka berdiri di tempatnya sesuai jam (pagi dan sore di rumah, siang di tempat kerja; Bu Ratna, Koh Ahan, dan Pak Bambang datang di hari tertentu). Dekati lalu tekan **E** untuk mengobrol.
+- Hati naik dari sapaan (sekali sehari), hadiah (sekali sehari, dua kali seminggu per orang), permintaan harian, dan pesanan yang diantar. Hadiah yang diberikan langsung lebih berkesan daripada yang dititipkan.
+- **Pesanan ke rumah:** mulai hari ke-5, warga kadang memesan ikan pagi hari dengan batas jam. Ikuti penanda 📦 ke rumahnya.
+- **Peristiwa hati:** 40 adegan pendek, terbuka di 2/4/6/8 hati (3/6 untuk tamu desa).
+- **Sahabat (5 hati)** memberi manfaat tetap, misalnya Mang Ujang −20% biaya kuras dan Koh Ahan −8% bibit. Setiap sahabat juga memotong biaya perbaikan bangunan 5% (paling banyak 30%).
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
