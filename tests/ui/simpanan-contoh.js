@@ -1,0 +1,12 @@
+// contoh/simpanan-babak-6.json: bisa dibuka dan setiap fitur Babak 4-6 langsung bisa dicoba.
+const {open}=require('./lib.js');const fs=require('fs');
+const st=JSON.parse(fs.readFileSync(__dirname+'/../../contoh/simpanan-babak-6.json')).state;
+(async()=>{const {p,ev,clr,shot,done}=await open(st,0);const R={};await p.waitForTimeout(1500);R.kas=await ev("S.money");R.ch=await ev("currentChapter().n");R.antre=await ev("QUEUE.length+(dlg?1:0)");await shot('contoh_awal');
+  await ev("openPanel('usaha:mana')");await p.waitForTimeout(300);R.rapat=await p.evaluate(()=>document.querySelectorAll('[data-act=mjya]').length);R.gmBtn=await p.evaluate(()=>document.querySelectorAll('[data-act=mjgm]').length);R.angkat=await p.evaluate(()=>document.querySelectorAll('[data-act=mjang]').length);await shot('contoh_mana');
+  await p.evaluate(()=>document.querySelector('[data-act=mjya]').click());await p.evaluate(()=>document.querySelector('[data-act=mjgm]').click());R.gm=await ev("gmOk()");
+  await ev("openPanel('usaha:budi')");R.panen=await p.evaluate(()=>document.querySelectorAll('[data-act=bdpanen]').length);R.sort=await p.evaluate(()=>document.querySelectorAll('[data-act=bdsort]').length);R.tebar=await p.evaluate(()=>document.querySelectorAll('[data-act=bdtebar]').length);R.kota=await p.evaluate(()=>[...document.querySelectorAll('[data-act=bdjual]:not([disabled])')].some(b=>/Kota/.test(b.textContent)));
+  await ev("openPanel('usaha:badan')");R.pilih=await p.evaluate(()=>document.querySelectorAll('[data-act=bupilih]').length);R.j2=await p.evaluate(()=>document.querySelectorAll('[data-act=bujalur]').length);
+  R.lok=await ev("Object.keys(ALOK).filter(l=>ALOK[l].buka()).length");R.ris=await ev("Object.keys(S.rs.done).length");R.cerita=await ev("['ujang','siti'].every(k=>wgEvNext(k))");
+  await ev("buPilih('koperasi');jalur2('sungai');S.hour=7;for(let i=0;i<18;i++)hourTick()");R.kt=await ev("S.kt.no");
+  for(let d=0;d<8;d++){await ev("for(let i=0;i<18;i++)hourTick()");R.kota2=R.kota2||await ev("QUEUE.some(q=>q.ev&&q.ev.id==='kota')||!!(dlg&&dlg.ev&&dlg.ev.id==='kota')");await clr(60);}R.day=await ev("S.day");R.kas2=await ev("S.money");R.lost=await ev("S.lost");
+  await done(R,{kas:R.kas===60000000,ch:R.ch===6,rapat:R.rapat>=2,gm:R.gmBtn>=1&&R.gm,angkat:R.angkat>=2,budi:R.panen===2&&R.sort===1&&R.tebar>=1&&R.kota,badan:R.pilih===3&&R.j2===3,lok:R.lok===4,ris:R.ris===4,cerita:R.cerita,kota:R.kota2,day:R.day>=92&&!R.lost&&isFinite(R.kas2)},'CONTOH OK');})();

@@ -72,6 +72,7 @@ CASES=(
   "manajemen||MOB=1|MANAJEMEN OK"
   "popup-kas-kosong|||POPUP OK"
   "popup-kas-kosong||MOB=1|POPUP OK"
+  "simpanan-contoh|||CONTOH OK"
   "aset-blender|||ASETBLENDER OK"
 )
 [ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK" "../sim/panjang|||PANJANG OK")
