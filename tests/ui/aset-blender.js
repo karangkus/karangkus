@@ -1,4 +1,4 @@
-// Aset Blender di game: data lele & saung terbaca utuh, saung sawah memakai model baru, lele tertangkap memakai model baru
+// Aset Blender di game: data lele, saung, padi, pematang, rumput, dan latar gunung terbaca utuh, saung sawah memakai model baru, lele tertangkap memakai model baru
 // (ikan lain tetap model lama), shader goyang ekor terpasang, dan render tanpa error.
 const {chromium}=require('playwright');const fs=require('fs');const D=process.argv[2];
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const errs=[];
@@ -14,6 +14,15 @@ const r=await p.evaluate(()=>{const out=[];const L=__BLD.geo('lele'),Sg=__BLD.ge
     for(let i=0;i<pa.count*3;i++)if(!isFinite(pa.array[i])){out.push(n+' posisi NaN');break;}};
   chk('lele',L,2258,4412,[0.331,0.22,0.993]);chk('saung',Sg,4273,6806,[3.5,3.4,3.08]);if(Math.abs(Sg.boundingBox.min.y)>0.05)out.push('saung tidak berdiri di tanah ('+Sg.boundingBox.min.y.toFixed(3)+')');
   if(__BLD.geo('lele')!==L)out.push('cache geometri tidak dipakai');
+  // sawah: rumpun padi 3 fase, pematang, rumput tepi
+  [['padi_daun',35,21],['padi_bunting',62,42],['padi_panen',75,53],['pematang',16,14],['rumput',15,5]].forEach(([n,nv,nt])=>{const g=__BLD.geo(n);if(g.attributes.position.count!==nv||g.index.count/3!==nt)out.push(n+' '+g.attributes.position.count+'/'+g.index.count/3);
+    g.computeBoundingBox();if(g.boundingBox.min.y<-0.03)out.push(n+' tenggelam di bawah tanah');});
+  {const b=__BLD.geo('padi_panen').boundingBox,d=__BLD.geo('padi_daun').boundingBox;if(b.max.y<0.6||b.max.y>0.95)out.push('tinggi padi panen '+b.max.y.toFixed(2));if(d.max.y<0.5||d.max.y>0.8)out.push('tinggi padi daun '+d.max.y.toFixed(2));}
+  // gunung: grid polar 8.800 titik, gunung api tertinggi di utara (z negatif, di belakang sawah), kaki tenggelam di bawah tanah pulau
+  {const gm=__BLD.gunung(),pa=gm.geometry.attributes.position;if(!gm.parent)out.push('gunung tidak ada di scene');if(pa.count!==8800)out.push('gunung titik '+pa.count);
+   let top=-1e9,tz=0,lo=1e9;for(let i=0;i<pa.count;i++){const y=pa.getY(i);if(y>top){top=y;tz=pa.getZ(i);}lo=Math.min(lo,y);}
+   if(top<140||top>170)out.push('puncak '+top.toFixed(1));if(tz>-250)out.push('puncak tidak di utara (z '+tz.toFixed(0)+')');if(lo>-15)out.push('kaki gunung tidak masuk kabut ('+lo.toFixed(1)+')');
+   if(gm.material.fog!==false||!gm.material.vertexColors)out.push('bahan gunung');}
   const FM=__BLD.fm(),a=FM.mesh('lele',true),n=FM.mesh('nila',true),lo=FM.mesh('lele',false);
   if(a.userData.m.geometry!==L)out.push('lele tertangkap bukan model Blender');if(n.userData.m.geometry===L)out.push('nila ikut berubah');if(lo.userData.m.geometry===L)out.push('lele kolam (instanced) ikut berubah');
   const mt=a.userData.m.material;if(!mt.vertexColors||!mt.userData.u||!mt.userData.u.uT)out.push('material lele tanpa warna verteks/goyang ekor');

@@ -14,7 +14,7 @@ sed '/^function faceHTML(who)/i window.__dbg={ev:c=>eval(c),S:()=>S,hour:()=>hou
   | awk "$G3EXP" \
   | sed "s/^  return api;\$/  api.__cam=(a,b,c,d,e)=>{camera.position.set(a,b,c);controls.target.set(d,0,e);focus=null;controls.update();};\n  return api;/" > "$B/t22.html"
 # t23: t22 + akses ke aset Blender (blendGeo) dan FISHM
-sed 's/^  const FISHM=(function(){/  window.__BLD={geo:n=>blendGeo(n),fm:()=>FISHM};\n&/' "$B/t22.html" > "$B/t23.html"
+sed 's/^  const FISHM=(function(){/  window.__BLD={geo:n=>blendGeo(n),fm:()=>FISHM,gunung:()=>gunung};\n&/' "$B/t22.html" > "$B/t23.html"
 grep -q 'window.__BLD' "$B/t23.html" || { echo "build: kait aset Blender gagal dipasang"; exit 1; }
 grep -q 'window.__dbg' "$B/t22.html" && grep -q 'window.__G3=G3' "$B/t22.html" || { echo "build: kait debug gagal dipasang (struktur index.html berubah?)"; exit 1; }
 echo "build OK -> $B"
