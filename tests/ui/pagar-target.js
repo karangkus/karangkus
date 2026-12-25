@@ -30,7 +30,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
     act.forEach(i=>{const r=info[i];posts+=r.pts.length;cut+=r.cut;if(r.vis)vis++;r.pts.forEach(([x,z])=>{act.forEach(j=>{if(j!==i&&pondIn(PONDS[j],x,z,2.9))bad++;});});});return JSON.stringify({act:act.length,bad,posts,cut,vis});})()`));
   R.a=await check();
   // geser kolam 3 mendekat ke kolam 2 -> pagar dibangun ulang, tetap tidak tembus
-  await ev("S.pondLay=S.pondLay||[];S.pondLay[3]={x:38,z:-1,sh:'bulat',sz:'M'};applyLay();G3.syncBuilt()");await p.waitForTimeout(300);R.b=await check();
+  await ev("S.pondLay=S.pondLay||[];S.pondLay[3]={x:38,z:-1,sh:'bulat',sz:'M',mc:1};applyLay();G3.syncBuilt()");await p.waitForTimeout(300);R.b=await check();
   await ev("G3.focusTo(33,0)");await p.waitForTimeout(800);await p.screenshot({path:'pg_'+TG+'.png'});
   // beton belum level 3: pagar tidak tampil
   await ev("S.up.beton=2;G3.syncBuilt()");R.c=await check();await ev("S.up.beton=3;G3.syncBuilt()");
