@@ -40,6 +40,7 @@ for(let i=0;i<4;i++){if(await p.isVisible('#ngClose')){await p.click('#ngClose')
 console.log('chip',await p.locator('.chip.lv').innerText());
 await p.click('[data-speed="4"]');for(let i=0;i<40;i++){await p.waitForTimeout(500);if(await p.isVisible('#lvpop'))break;await p.evaluate(()=>{const d=document.querySelector('#dlg');if(!d.hidden){const b=document.querySelector('#dlgChoices:not([hidden]) button:not([disabled])');if(b)b.click();else document.querySelector('#dlgCard').click();}});}
 console.log('pop',await p.isVisible('#lvpop')?await p.locator('#lvpop').innerText():'none');await p.screenshot({path:D+'/n2.png'});
+for(let i=0;i<8&&await p.isVisible('#nego');i++){if(await p.isVisible('#ngClose'))await p.click('#ngClose');else if(await p.isVisible('#ngNo'))await p.click('#ngNo');await p.waitForTimeout(200);}
 await p.click('[data-speed="0"]');await p.click('.dk[data-k="misi"]');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('#pane').scrollTop=0);await p.screenshot({path:D+'/n3.png'});
 await p.click('.dk[data-k="bangun"]');await p.waitForTimeout(200);console.log('locked:',(await p.locator('.item:has-text("Butuh level pengelola")').count()));
 console.log('ERRS',errs.slice(0,5));await b.close();})();

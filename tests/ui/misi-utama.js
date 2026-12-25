@@ -62,7 +62,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   console.log(JSON.stringify(R));
   const C={old:R.oldDock.split(',').length===7,newOnly:R.newDock==='kelola',sub:!/promo|tantang/.test(R.sub),d4:R.d4Dock==='kelola,bangun,uang,misi,cerita,catatan',d4cards:R.d4Cards.filter(t=>/Baru terbuka/.test(t)).length===1&&/Misi.*Catatan.*Cerita.*Upgrade.*Keuangan/.test(R.d4Cards.find(t=>/Baru terbuka/.test(t))||''),badge:R.newBadge,shown:/Baru terbuka/.test(R.cardShown),go:/^true:/.test(R.cardGo),d6:R.d6Dock.split(',').length===7,
     noPath:/Misi utama/.test(R.noteNoPath)&&/Pilih arah usaha/.test(R.noteNoPath),pick:R.pickCards.some(t=>/Misi utama: Pemasok Desa/.test(t)),pm:R.pm===1&&R.gain>=1e6,stage:R.stageCards.some(t=>/Tahap 1 selesai/.test(t)),note:/Langganan Pasar/.test(R.note)&&/Tahap 2\/4/.test(R.note),
-    tab:R.pmc===3&&/Langganan Pasar/.test(R.pmOn),ach:R.achCards.some(t=>/Misi selesai: Bisa Diandalkan/.test(t)),sell:R.sellR===0.85,tax:R.tax.santai===0&&R.tax.normal===0.1&&R.tax.sulit===0.22};
+    tab:R.pmc===4&&/Langganan Pasar/.test(R.pmOn),ach:R.achCards.some(t=>/Misi selesai: Bisa Diandalkan/.test(t)),sell:R.sellR===0.85,tax:R.tax.santai===0&&R.tax.normal===0.1&&R.tax.sulit===0.22};
   const bad=Object.keys(C).filter(k=>!C[k]);if(bad.length)console.log('gagal:',bad.join(','));
   console.log('MISIUTAMA',!bad.length?'OK':'FAIL');
   console.log('ERRS',JSON.stringify(errs));await b.close();})();

@@ -21,6 +21,7 @@ const W=async()=>JSON.parse(await ev('JSON.stringify({sifat:S.w7&&S.w7.sifat,q:S
 await ev('speed=0');let w=await W();R.start=w;R.heart=await ev('pathHeart()');R.bukuKenangan=await ev('bukuHas("kenangan")');
 const clr=async(n,pick)=>{for(let i=0;i<(n||25);i++){await ev('qPump(true)');const st=await p.evaluate(pick=>{const z=document.getElementById('zed');if(z&&!z.hidden){const k=document.querySelector('[data-z=ok]');k&&k.click();return 1;}const d=document.getElementById('dlg');if(d.hidden)return 0;const c=document.querySelectorAll('#dlgChoices:not([hidden]) button:not([disabled])');if(c.length){(c[pick||0]||c[0]).click();return 2;}document.getElementById('dlgNext').click();return 1;},pick);if(!st&&i>2)break;await p.waitForTimeout(70);}};
 const day=async()=>{await ev('{const d=S.day;for(let i=0;i<40&&S.day===d;i++)hourTick();}');await clr(30);};
+R.introLama=await p.evaluate(()=>{const d=document.getElementById('dlg');return !d.hidden&&/seharian kemarin/.test(document.getElementById('dlgText').textContent);});
 await clr(20);
 // panel Kelola hari ke-1
 await ev('openPanel("kelola")');await p.waitForTimeout(500);await p.screenshot({path:'th_'+TG+'_kelola_h1.png'});R.box=await p.evaluate(()=>{const b=document.querySelector('.w7box');return b?b.innerText.slice(0,200):'';});await ev('closePanel()');
@@ -57,5 +58,5 @@ await p.evaluate(()=>{const d=document.querySelector('.buku details');if(d)d.ope
 // simpanan lama: hari ke-20 tanpa w7 → Buku Aki terisi, jalur sungai tampil di Usaha
 await ev('S.w7=null;S.buku=null;S.day=20;hourTick()');await clr(10);R.old={buku:+await ev('Object.keys(S.buku.p).length'),sungaiCard:await ev('pathHTML().includes("Penjaga Sungai")')};
 console.log(JSON.stringify(R));
-const ok=R.picks===5&&R.jang&&R.start.sifat==='rindu'&&R.start.q.sungai===3&&R.heart==='sungai'&&R.bukuKenangan&&R.box.includes('Hari ke-1')&&/eceng/i.test(R.heroLab)&&R.eceng3d>=1&&R.d1.c.eceng===12&&R.d1.vis===0&&R.malam1&&R.d2start.day===2&&R.d3.water>=90&&R.d3.konsumsi&&R.d4.bibit>=50&&R.d5.saung&&R.d5.warung&&R.antarN===3&&R.visBefore7===0&&R.open&&R.rate7>0&&/💛/.test(R.pathOpts.split(';')[2]||'')&&R.end.path==='sungai'&&R.end.fin&&R.end.stars===3&&R.end.hari7&&R.d8.day===8&&R.d8.wt&&R.old.buku>=6&&R.old.sungaiCard&&!errs.length;
+const ok=!R.introLama&&R.picks===5&&R.jang&&R.start.sifat==='rindu'&&R.start.q.sungai===3&&R.heart==='sungai'&&R.bukuKenangan&&R.box.includes('Hari ke-1')&&/eceng/i.test(R.heroLab)&&R.eceng3d>=1&&R.d1.c.eceng===12&&R.d1.vis===0&&R.malam1&&R.d2start.day===2&&R.d3.water>=90&&R.d3.konsumsi&&R.d4.bibit>=50&&R.d5.saung&&R.d5.warung&&R.antarN===3&&R.visBefore7===0&&R.open&&R.rate7>0&&/💛/.test(R.pathOpts.split(';')[2]||'')&&R.end.path==='sungai'&&R.end.fin&&R.end.stars===3&&R.end.hari7&&R.d8.day===8&&R.d8.wt&&R.old.buku>=6&&R.old.sungaiCard&&!errs.length;
 console.log(ok?'TUJUH HARI OK':'TUJUH HARI GAGAL');console.log('ERRS',JSON.stringify(errs));await b.close();})();

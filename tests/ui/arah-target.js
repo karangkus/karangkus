@@ -54,7 +54,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   for(let i=0;i<3;i++){await ev("S.wt.k='serve';S.wt.goal=999;wtEval()");await clr();}
   R.lost=await ev('S.lost');await p.screenshot({path:'at_'+TG+'_kalah.png'});
   console.log(JSON.stringify(R,null,1));
-  const C={note:/Target pekan/.test(R.note),offer:R.offer,cards:R.cards===3,pick:R.path==='wisata'&&R.arrUp&&R.onCard===1,sw:R.switched==='galatama'&&R.switchCost>=10000000&&R.repDrop>0.25&&R.lombaCheap,ok:R.okPaid&&R.okFails===0&&R.newWt,lose:R.lost==='target',tegur:!R.normLost&&R.tegur===1&&R.tegurRep>=0.6&&R.failsReset===0};
+  const C={note:/Target pekan/.test(R.note),offer:R.offer,cards:R.cards===4,pick:R.path==='wisata'&&R.arrUp&&R.onCard===1,sw:R.switched==='galatama'&&R.switchCost>=10000000&&R.repDrop>0.25&&R.lombaCheap,ok:R.okPaid&&R.okFails===0&&R.newWt,lose:R.lost==='target',tegur:!R.normLost&&R.tegur===1&&R.tegurRep>=0.6&&R.failsReset===0};
   const bad=Object.keys(C).filter(k=>!C[k]);if(bad.length)console.log('gagal:',bad.join(','));
   console.log('ARAH',!bad.length?'OK':'FAIL');
   console.log('ERRS',JSON.stringify(errs));await b.close();})();
