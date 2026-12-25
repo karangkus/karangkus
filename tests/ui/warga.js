@@ -31,4 +31,4 @@ const {open,base}=require('./lib.js');
   // simulasi 10 hari tanpa galat
   await clr();await ev("S.hour=9;for(let i=0;i<180;i++)hourTick()");await clr(60);R.day=await ev('S.day');
   await done(R,{ada:R.di.filter(x=>x[1]).length>=8,lab:/Mang Ujang/.test(R.lab),hi:R.hi>0&&R.hi2===R.hi,menu:R.menu===2,g:R.g1>=R.hi+0.4&&R.g1b===R.g1,ibu:R.ibu===0.42||R.ibu>0.4,minggu:+R.minggu<=2,evs:R.evs==='ujang2,ujang4,ujang6',semua:R.semua,
-    kuras:+R.kuras.split(',')[0]>+R.kuras.split(',')[1],petak:+R.petak===850000,panel:R.panel==='12,true,2',lebar:R.lebar<=0,jalan:+R.jalan===1,drop:/Serahkan pesanan/.test(R.dropLab),antar:R.antar[0]>=0.55&&R.antar[1]>0&&R.antar[2]===1,telat:R.telat==='1,0',day:R.day>=45},'WARGA OK');})();
+    kuras:+R.kuras.split(',')[0]>+R.kuras.split(',')[1],petak:+R.petak===850000,panel:R.panel==='12,true,3',lebar:R.lebar<=0,jalan:+R.jalan===1,drop:/Serahkan pesanan/.test(R.dropLab),antar:R.antar[0]>=0.55&&R.antar[1]>0&&R.antar[2]===1,telat:R.telat==='1,0',day:R.day>=45},'WARGA OK');})();
