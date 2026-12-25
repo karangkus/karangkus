@@ -31,3 +31,4 @@ Dasar rancangannya ada di `../reports/Game transisi TK ke SD.md`.
 - `alat/buat-suara.py`: membuat ulang rekaman. Model suara `vits-piper-id_ID-news_tts-medium` datang dengan kartu model yang keliru, jadi **lisensinya belum jelas**. Periksa dulu, atau ganti dengan rekaman sendiri, sebelum game ini dijual.
 - `node alat/uji.js [folder]`: bot memainkan semua latihan di lima ukuran layar (butuh Playwright).
 - `node alat/satu-berkas.js hasil.html`: menggabungkan game dan suaranya jadi satu berkas.
+- `cetak/kartu-dapur-kode-rahasia.pdf`: kartu A4 untuk uji kertas Dapur Kode Rahasia (belum ada di game). Dibuat ulang dengan `node cetak/buat-pdf.js`.
