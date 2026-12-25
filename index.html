@@ -1180,7 +1180,7 @@ const HWY={rx:ISLE.rx+8,rz:ISLE.rz+8,w:6.4,a0:62,a1:124};
 const LAY_SLOT={"A":[-19.5,19,2.55],"B":[18,19,-2.6],"C":[-40,-12.5,-2.901],"D":[52,40.5,-2.76],"V":[-31,-15,-2.968],"W":[37,-9,-0.197],"X":[-60,-9,-2.662],"Y":[60,-9,2.662],"Z":[-71,10,-1.144]};
 const LAY_LOT={"6,0":[-66,2,-2.257],"1,1":[-38,-31,0.198],"7,0":[-66,-22,0.465],"5,0":[66,2,2.257],"3,0":[30,-15,2.976],"2,1":[59,-25,-0.373],"4,1":[64,14,0.796],"6,1":[-26,-33,0.128],"0,0":[-27,25,-2.744],"2,0":[-14,28,2.892],"1,0":[-51,42,2.784],"4,0":[-34,47,2.923],"0,1":[-68,34,2.559],"5,1":[8,33,-1.529],"8,0":[-63,45,2.681],"7,1":[-63,15,-0.752],"9,1":[-43,55,2.873],"9,0":[27,25,2.788],"9,2":[63,37,-2.638],"3,2":[26,-33,-0.128],"8,1":[31,48,-2.942],"8,2":[43,47,-2.862],"7,2":[59,49,-2.735],"0,2":[-55,54,2.784],"1,2":[-79,39,2.47],"2,2":[50,57,-2.83],"4,2":[38,58,-2.913],"5,2":[-55,-27,0.328],"6,2":[50,-33,-0.277],"3,1":[-81,-11,0.872]};
 /* desa seberang sungai, tugu nama dusun di tiap simpang, pujasera di Dusun Barat */
-const CIBEBER=[[95.5,-10,-1.4],[97.5,0,-1.7],[95.5,10,-1.5],[91.5,24,-1.2]];
+const CIBEBER=[[95.5,-10,-1.4],[97.5,0,-1.7],[95.5,10,-1.5],[94.5,21.5,-1.3]];
 const TUGU=[[4.6,-22,'DUSUN UTARA','Sawah & Bibit','#4f7a2a'],[-31.6,-3.4,'DUSUN BARAT','Kuliner','#a8621a'],[31.6,-3.4,'DUSUN TIMUR','Wisata','#1f7d76'],[-31.4,11.4,'DUSUN SELATAN','Desa','#a8443c'],[31.4,11.4,'DUSUN TENGGARA','Penginapan','#6a4aa0']];
 const FOODC=[-55,10.8];
 const LAY_FIX={"menara":[-72,-15,0.616],"armada":[-6,34,1.612]};
@@ -4596,7 +4596,7 @@ const G3=(function(){
   {const W=MAP.x1-MAP.x0,H=MAP.z1-MAP.z0,cx=(MAP.x0+MAP.x1)/2,cz=(MAP.z0+MAP.z1)/2;
     const rivM=new THREE.MeshPhongMaterial({color:0x3f9fb4,shininess:80,specular:0xddeeff,normalMap:waterN,normalScale:new THREE.Vector2(0.35,0.35)});
     /* pita mengikuti garis: dipakai sungai dan jalan */
-    const ribbon=(P,hw,y,mat,closed)=>{const pos=[],idx=[],uv=[];let acc=0;for(let i=0;i<P.length;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],q=P[i];let dx=b[0]-a[0],dz=b[1]-a[1];const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;
+    const ribbon=(P,hw,y,mat,closed)=>{const pos=[],idx=[],uv=[];let acc=0;const NP=P.length,cl=NP>3&&Math.hypot(P[0][0]-P[NP-1][0],P[0][1]-P[NP-1][1])<0.01;for(let i=0;i<P.length;i++){const a=cl&&!i?P[NP-2]:P[Math.max(0,i-1)],b=cl&&i===NP-1?P[1]:P[Math.min(NP-1,i+1)],q=P[i];let dx=b[0]-a[0],dz=b[1]-a[1];const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;
         if(i)acc+=Math.hypot(q[0]-P[i-1][0],q[1]-P[i-1][1]);const h=typeof hw==='function'?hw(i):hw;pos.push(q[0]-dz*h,y,q[1]+dx*h,q[0]+dz*h,y,q[1]-dx*h);uv.push(0,acc/7,1,acc/7);if(i){const k=(i-1)*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
       mat.side=THREE.DoubleSide;const m=new THREE.Mesh(g,mat);m.receiveShadow=true;m.raycast=()=>{};scene.add(m);return m;};
