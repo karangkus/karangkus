@@ -1044,10 +1044,10 @@ const DIS_SIGN={banjir:'awan hitam pekat menggantung di hulu Kali Cikalong',long
 /* ponds: index 0 = kolam utama, 1 = kolam kedua, 2..9 sit on purchased land plots (petak) */
 const PONDS=[
   {x:-5,z:0,rx:10,rz:6.5,cap:400,petak:0},{x:14,z:0,rx:6.5,rz:5,cap:400,petak:0},
-  {x:41,z:0,rx:4.5,rz:3.6,cap:250,petak:1},{x:53,z:0,rx:4.5,rz:3.6,cap:250,petak:1},
-  {x:-41,z:0,rx:4.5,rz:3.6,cap:250,petak:2},{x:-53,z:0,rx:4.5,rz:3.6,cap:250,petak:2},
-  {x:40.5,z:22,rx:4.5,rz:3.6,cap:250,petak:3},{x:51.5,z:22,rx:4.5,rz:3.6,cap:250,petak:3},
-  {x:-40.5,z:22,rx:4.5,rz:3.6,cap:250,petak:4},{x:-51.5,z:22,rx:4.5,rz:3.6,cap:250,petak:4}
+  {x:41.8,z:0,rx:4.5,rz:3.6,cap:250,petak:1},{x:53.4,z:0,rx:4.5,rz:3.6,cap:250,petak:1},
+  {x:-41.8,z:0,rx:4.5,rz:3.6,cap:250,petak:2},{x:-53.4,z:0,rx:4.5,rz:3.6,cap:250,petak:2},
+  {x:40.2,z:22,rx:4.5,rz:3.6,cap:250,petak:3},{x:51.8,z:22,rx:4.5,rz:3.6,cap:250,petak:3},
+  {x:-40.2,z:22,rx:4.5,rz:3.6,cap:250,petak:4},{x:-51.8,z:22,rx:4.5,rz:3.6,cap:250,petak:4}
 ];
 const PDEF=PONDS.map(p=>Object.assign({},p));
 const PSH={oval:'Oval',bulat:'Bulat',persegi:'Persegi',panjang:'Memanjang',tegak:'Melintang'};
@@ -1056,7 +1056,7 @@ function pondDims(i,sh,sz){const d=PDEF[i],R0=Math.sqrt(d.rx*d.rz),f=PSZ[sz][1];
   if(sh==='bulat')rx=rz=R0*f;else if(sh==='persegi')rx=rz=R0*f*0.92;else if(sh==='panjang'){rx=R0*f*1.45;rz=R0*f/1.45;}else if(sh==='tegak'){rx=R0*f/1.45;rz=R0*f*1.45;}else{rx=d.rx*f;rz=d.rz*f;}
   return {rx:Math.round(rx*10)/10,rz:Math.round(rz*10)/10,cap:Math.round(d.cap*f*f*(sh==='persegi'?1.1:1)/10)*10};}
 function applyLay(){PONDS.forEach((p,i)=>{const L=(typeof S!=='undefined'&&S&&S.pondLay||[])[i],d=PDEF[i],sh=L?L.sh:'oval',sz=L?L.sz:'M',m=pondDims(i,sh,sz);
-  p.x=L?L.x:d.x;p.z=L?L.z:d.z;p.rx=m.rx;p.rz=m.rz;p.cap=m.cap;p.sh=sh;p.sz=sz;});}
+  const LC=L&&L.mc;p.x=LC?L.x:d.x;p.z=LC?L.z:d.z;p.rx=m.rx;p.rz=m.rz;p.cap=m.cap;p.sh=sh;p.sz=sz;});}
 const PN=p=>p.sh==='persegi'?4:2;
 const pondIn=(p,x,z,pad)=>{const n=PN(p);return Math.abs((x-p.x)/(p.rx+pad))**n+Math.abs((z-p.z)/(p.rz+pad))**n<1;};
 function pondPt(p,a,off){const c=Math.cos(a),s=Math.sin(a);if(PN(p)===2)return [p.x+c*(p.rx+off),p.z+s*(p.rz+off)];
@@ -1940,7 +1940,7 @@ function peTap(x,z){if(!pedit)return;pedit.x=Math.round(x/2)*2;pedit.z=Math.roun
 function peCost(){const e=pedit,f=PSZ[e.sz][1]**2;if(e.dig)return kRound(bCost(pondBuildCost(e.i))*Math.max(0.8,f));
   const o=e.o,mv=o.x!==e.x||o.z!==e.z,rs=o.sh!==e.sh||o.sz!==e.sz;if(!mv&&!rs)return 0;return kRound(pondBuildCost(e.i)*((mv?0.22:0)+(rs?0.15:0)+0.3*Math.max(0,f-PSZ[o.sz][1]**2)));}
 function peApply(){const e=pedit;if(!e||e.why)return;const c=peCost(),i=e.i;if(!e.dig&&!c){peClose();return;}
-  if(!spend(c,'bangun'))return;S.pondLay=S.pondLay||[];S.pondLay[i]={x:e.x,z:e.z,sh:e.sh,sz:e.sz};const nm=pondName(i),d=pondDims(i,e.sh,e.sz);
+  if(!spend(c,'bangun'))return;S.pondLay=S.pondLay||[];S.pondLay[i]={x:e.x,z:e.z,sh:e.sh,sz:e.sz,mc:1};const nm=pondName(i),d=pondDims(i,e.sh,e.sz);
   peClose();if(e.dig){startProj('pond',i,c,nm);after('Mulai menggali '+nm.toLowerCase()+' ('+PSH[e.sh].toLowerCase()+', '+PSZ[e.sz][0].toLowerCase()+').');}
   else after(nm+' ditata ulang: '+PSH[e.sh].toLowerCase()+', '+PSZ[e.sz][0].toLowerCase()+', '+nf.format(d.cap)+' ekor.','Kolam ditata',nm+' sudah di tempat barunya.');}
 const PSVG={oval:'<ellipse cx="16" cy="11" rx="12" ry="8"/>',bulat:'<circle cx="16" cy="11" r="9"/>',persegi:'<rect x="6" y="2" width="20" height="18" rx="5"/>',panjang:'<ellipse cx="16" cy="11" rx="14" ry="5"/>',tegak:'<ellipse cx="16" cy="11" rx="6" ry="10"/>'};
@@ -4611,7 +4611,7 @@ const G3=(function(){
         const sh=new THREE.Shape();bp.forEach((q,i)=>i?sh.lineTo(q[0],-q[1]):sh.moveTo(q[0],-q[1]));
         const f=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:new THREE.Color(zn.c),transparent:true,opacity:0.12,depthWrite:false}));f.rotation.x=-Math.PI/2;f.position.y=0.045;f.renderOrder=2;f.raycast=()=>{};scene.add(f);
         let acc=0;for(let i=0;i<bp.length;i++){const a=bp[i],b=bp[(i+1)%bp.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let d=acc;d<L;d+=1.5){const t=d/L,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;
-          if(onRoad(x,z,0.3)||polyD(x,z,RIVER)<RIV_W/2+0.6)continue;dots.push([x,z]);}acc=(acc-L)%1.5;if(acc<0)acc+=1.5;}});
+          if(onRoad(x,z,0.3)||polyD(x,z,RIVER)<RIV_W/2+0.6||(x>PKR[0]&&x<PKR[1]&&z>PKR[2]&&z<PKR[3]))continue;dots.push([x,z]);}acc=(acc-L)%1.5;if(acc<0)acc+=1.5;}});
       const dm=new THREE.InstancedMesh(new THREE.CircleGeometry(0.26,10).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xfff8e6,transparent:true,opacity:0.85,depthWrite:false}),dots.length);
       const o=new THREE.Object3D();dots.forEach(([x,z],i)=>{o.position.set(x,0.06,z);o.updateMatrix();dm.setMatrixAt(i,o.matrix);});dm.renderOrder=3;dm.raycast=()=>{};scene.add(dm);}}
   const goMark=new THREE.Mesh(new THREE.RingGeometry(0.5,0.75,28),new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.9,depthWrite:false}));goMark.rotation.x=-Math.PI/2;goMark.visible=false;scene.add(goMark);
