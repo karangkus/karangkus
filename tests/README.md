@@ -47,6 +47,7 @@ Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
 | `ui/gotong-royong.js` | gotong royong: info di tab Upgrade, banjir → tawaran kerja bakti Pak Darsa (6 warga di hubungan 60), konsumsi dibayar, warga datang besok jam 08.00 dan mengeruk 3 kolam, hubungan +2; longsor → kolam tertimbun mulai digali ulang setengah jadi dengan bahan ½ harga; hubungan 30 → tak ada yang datang |
 | `ui/bangunan-desa.js` | 8 bangunan desa: terkunci sebelum syarat, tombol Bangun → pilih kavling → proyek, model 3D tampil di 8 kavling berbeda tanpa bentrok, Lumbung memurahkan pakan 8%, Pos Siaga +3 relawan, Panggung memperkuat acara kalender, pemasukan harian (ikan asap, lapak, terapi, homestay) tercatat, tombol level 2 tampil |
 | `ui/hud-hp-layout.js` | HUD di HP tegak (411, 360 px) dan mendatar (746×340, 844×390, 667×320), di awal permainan dan hari ke-30: profil, sumber daya, kecepatan, jam, catatan misi, Tugas, peta mini, tombol samping, joystick, dok, dan Lempar kail tidak saling bertumpuk, tidak keluar layar, dan nilai sumber daya tidak terpotong |
+| `ui/aset-blender.js` | aset dari Blender: data lele (2.258 verteks, 4.412 segitiga) dan saung (4.273 verteks, 6.806 segitiga) terbaca utuh dengan ukuran dan warna verteks yang benar, saung berdiri di tanah, lele tertangkap memakai model baru sedangkan nila dan lele di kolam tetap model lama, shader goyang ekor terkompilasi dan lele tergambar |
 | `ui/bibit-scroll.js` | beli bibit berulang di tab Ikan: posisi gulir dan tinggi panel tidak melompat, ringkasan bibit tumbuh per jenis ikan |
 | `ui/mancing-panel.js` | panel menu tertutup otomatis saat mancing dimulai, tidak bisa terbuka selama mancing, dan bisa dibuka/ditutup lagi setelahnya |
 | `sim/ekonomi.js` | (bot bermain aktif: melayani pemancing dan mengirim pesanan; mencetak hasil target pekan) | 30 hari otomatis per tingkat kesulitan (bot memakai SOP dan memilih opsi pertama di setiap kejadian); lulus bila Santai & Normal tidak kalah, semua tingkat untung, dan reputasi Santai tetap ≥ 1,5. Angka penghasilan per hari dicetak untuk penyetelan. |
@@ -56,4 +57,4 @@ Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
 Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria lulusnya dibuat cukup longgar agar tidak gagal karena kebetulan.
 | `ui/_view.js` | alat bantu tangkapan layar kamera bebas (bukan uji) |
 
-`build.sh` membuat varian `index.html` dengan kait debug (`window.__dbg`, `window.__G3`) di `tests/.build/`; berkas asli tidak diubah.
+`build.sh` membuat varian `index.html` dengan kait debug (`window.__dbg`, `window.__G3`, dan `window.__BLD` untuk aset Blender di `t23.html`) di `tests/.build/`; berkas asli tidak diubah.
