@@ -66,6 +66,10 @@ CASES=(
   "warga||MOB=1|WARGA OK"
   "alam|||ALAM OK"
   "alam||MOB=1|ALAM OK"
+  "budidaya|||BUDIDAYA OK"
+  "budidaya||MOB=1|BUDIDAYA OK"
+  "manajemen|||MANAJEMEN OK"
+  "manajemen||MOB=1|MANAJEMEN OK"
   "aset-blender|||ASETBLENDER OK"
 )
 [ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK" "../sim/panjang|||PANJANG OK")

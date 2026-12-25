@@ -666,6 +666,20 @@ Buka lewat tab **Cerita › Alam**.
 - **Enam riset** dibeli dengan poin riset. Riset terakhir membuka pencarian ikan dewa.
 - **Program ikan dewa:** tangkap sepasang induk pada pagi berkabut (sebelum pukul 09.00), rawat di bak dingin berarus, pijahkan, besarkan anakannya, lalu lepas ke Kali Cikalong.
 
+## Budidaya dan badan usaha
+Buka lewat tab **Usaha › Budidaya** dan **Usaha › Badan usaha**.
+- **Budidaya** (Babak 3, atau hari ke-10 di jalur Juragan Ikan): kolam terpal, beton, bioflok, dan keramba sungai. Tebar, atur pakan, sortir, obati, lalu panen.
+- Hasil panen dijual ke pasar (harga berubah tiap hari), kontrak rumah makan, atau dikirim ke kota. **Gudang pendingin** menahan susut, **rumah olahan** membuat ikan asap, nugget, dan abon.
+- **Badan usaha:** perorangan, lalu UMKM (Babak 2: pinjaman bank dan pameran). Di Babak 4 pilih satu: **Koperasi Warga**, **PT bersama Dimas**, atau **Kemitraan BUMDes**.
+- **Jalur kedua** terbuka di Babak 4. Efek kedua arah usaha berlaku bersamaan.
+
+## Manajemen dan akhir cerita
+Buka lewat tab **Usaha › Manajemen**.
+- **Kepala bagian** (Babak 4, butuh 4 hati): Kolam, Wisata, Dapur, Budidaya, Riset. Masing-masing punya kelebihan, kelemahan, gaji, dan semangat. Semangat di bawah 25% membuat bagiannya berhenti.
+- **Rapat Senin:** kepala bagian mengajukan usulan yang bisa disetujui atau ditolak.
+- **Manajer umum** (Babak 6) menjalankan pekerjaan harian dan menyetujui usulan kecil sesuai batas belanja.
+- **Empat akhir cerita:** Desa Wisata Nasional, Juragan Ikan Priangan, Penjaga Kali Cikalong, dan satu akhir tersembunyi. Permainan boleh dilanjutkan setelahnya.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).

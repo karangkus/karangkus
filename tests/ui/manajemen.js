@@ -1,0 +1,28 @@
+// Kepala bagian, rapat Senin, manajer umum, tawaran kota, dan empat akhir cerita.
+const {open,base}=require('./lib.js');
+(async()=>{const B=base({path:'wisata',pathDay:9,day:29});const {p,ev,clr,shot,done}=await open(B,0);const R={};await clr();
+  R.kunci=await ev("(kbAngkat('kolam'),Object.keys(MJ().k).length)");await ev("['ujang','siti','rara','dedi','nining'].forEach(k=>{WG();S.wg.h[k]=5;});S.money=3e8;bdBuy('terpal');const c0=0;cleanCost()");
+  const c0=await ev("cleanCost()"),a0=await ev("arrivalRate()");await ev("['kolam','wisata','dapur','budidaya','riset'].forEach(kbAngkat)");R.k=await ev("Object.keys(MJ().k).length");R.efek=(await ev("cleanCost()"))<c0&&(await ev("arrivalRate()"))>a0;
+  R.makan=await ev("(()=>{const m=S.money;earn(100000,'makan');return S.money-m;})()");
+  await ev("S.water=40;mjHour()");R.kuras=await ev("S.water>55");
+  // budidaya otomatis
+  await ev("bdTebar(BD().u[0].id+':nila');BD().u[0].g=0.99;BD().u[0].so=1;BD().px.nila=1.1;S.weather='cerah'");const s0=await ev("BD().tot");await ev("bdDay()");R.auto=(await ev("BD().tot"))>s0&&await ev("(BD().stok.nila||0)===0");
+  // rapat
+  await ev("S.water=60;S.pakan=20;S.day=36;rapatBuat()");R.rap=await ev("MJ().rap.L.length");await ev("CQ.length=0;cardHide();openPanel('usaha:mana')");await p.waitForTimeout(300);await shot('mana_rapat');R.tab=await p.evaluate(()=>{const b=document.querySelector('.subtabs [aria-selected=true]').getBoundingClientRect();return b.right<=innerWidth&&b.left>=0;});
+  const md=await ev("MJ().k[MJ().rap.L[0].k].m");await p.evaluate(()=>document.querySelector('[data-act=mjya]').click());R.ya=await ev("MJ().rap.L[0].st");R.naik=(await ev("MJ().k[MJ().rap.L[0].k].m"))>md;await p.evaluate(()=>document.querySelector('[data-act=mjno]').click());R.no=await ev("MJ().rap.L[1].st");
+  R.semua=await ev("USUL.filter(u=>u.k!=='*').map(u=>{S.money=3e8;MJ().rap={d:S.day,L:[{k:u.k,id:u.id,c:u.c(),st:0}]};rapatJawab(0,1);const q=MJ().rap.L[0];return q.st===1&&/\\S/.test(q.r)&&!/undefined|NaN/.test(q.r+q.c);}).every(Boolean)");
+  await clr();R.lebar=await p.evaluate(()=>{const e=document.querySelector('#pane');return e.scrollWidth-e.clientWidth;});await ev("CQ.length=0;cardHide()");await p.evaluate(()=>{const h=[...document.querySelectorAll('#pane h3')].find(x=>/Kepala bagian/.test(x.textContent));h&&h.scrollIntoView();});await shot('mana_kepala');
+  // mogok, manajer umum
+  await ev("MJ().k.riset.m=20");R.mogok=await ev("kbOk('riset')");await ev("kbTraktir('riset')");R.pulih=await ev("kbOk('riset')");
+  await ev("MJ().k.wisata.m=80;gmAngkat('wisata')");R.gm=await ev("gmOk()");await ev("S.broken={warung:1};S.pakan=0;S.hour=7;S.money=3e8;mjHour()");R.gmk=await ev("!S.broken.warung&&S.pakan>0");
+  await ev("mjWeek();S.water=60;S.promoDays=0;rapatBuat()");R.gmauto=await ev("MJ().rap.L.every(q=>q.st||q.id==='gaji'||q.id==='festival'||q.c>MJ().lim)");await ev("CQ.length=0;cardHide();renderPane()");await p.evaluate(()=>{const h=[...document.querySelectorAll('#pane h3')].find(x=>/Manajer umum/.test(x.textContent));h&&h.scrollIntoView();});await shot('mana_gm');
+  // tawaran kota ditolak dua kali
+  await ev("S.day=36;kotaTawar();qPump(true)");await p.waitForTimeout(300);await shot('mana_kota');await p.evaluate(()=>document.querySelector('#dlgChoices button').click());await clr();await ev("S.day=60;kotaTawar();qPump(true)");await p.waitForTimeout(200);await p.evaluate(()=>document.querySelector('#dlgChoices button').click());await clr();R.kt=await ev("S.kt.no");await ev("S.day=99;kotaTawar()");R.kt3=await ev("QUEUE.length");
+  // empat akhir
+  R.belum=await ev("(akhirCek(),QUEUE.length)");R.ak={};const syarat={wisata:"S.path='wisata';S.rep=5;MJ().festOk=1",juragan:"S.path='juragan';BD().kota=10;BU().t='koperasi';S.bu.shu=1.1e7",sungai:"S.path='sungai';RS().st=5;AL().eko=90",pulang:"WGC.forEach(k=>S.wg.h[k]=8.2)"};
+  for(const k of Object.keys(syarat)){await ev(syarat[k]+";akhirCek();qPump(true)");await p.waitForTimeout(500);const t=await p.evaluate(()=>document.getElementById('dlgText').textContent.length>5&&!document.getElementById('dlg').hidden);if(k==='pulang')await shot('akhir_cerita');for(let i=0;i<20;i++){const h=await p.evaluate(()=>{const d=document.getElementById('dlg');if(d.hidden)return true;document.getElementById('dlgNext').click();return false;});if(h)break;await p.waitForTimeout(60);}await p.waitForTimeout(250);
+    const w=await p.evaluate(()=>{const w=document.getElementById('win');return w.hidden?'':w.querySelector('h2').textContent;});await shot('akhir_'+k);await p.evaluate(()=>{const b=document.getElementById('akGo');b&&b.click();});R.ak[k]=[t,w];await clr();}
+  R.ends=await ev("Object.keys(S.ends).length");R.buku=await ev("bukuHas('pulang')");R.ulang=await ev("(akhirCek(),QUEUE.length)");await ev("renderPane()");await p.evaluate(()=>{const h=[...document.querySelectorAll('#pane h3')].find(x=>/Akhir cerita/.test(x.textContent));h&&h.scrollIntoView();});await ev("CQ.length=0;cardHide()");await shot('mana_akhir');
+  await ev("S.hour=9;S.day=100;for(let i=0;i<150;i++)hourTick()");await clr(60);R.day=await ev("S.day");R.nan=await ev("isFinite(S.money)");
+  await done(R,{kunci:R.kunci===0,k:R.k===5,efek:R.efek,makan:R.makan===112000,kuras:R.kuras,auto:R.auto,rap:R.rap>=2,ya:R.ya===1&&R.naik,no:R.no===2,semua:R.semua,lebar:R.lebar<=0,tab:R.tab,mogok:!R.mogok&&R.pulih,gm:R.gm&&R.gmk&&R.gmauto,kt:R.kt===2&&R.kt3===0,belum:R.belum===0,
+    ak:['Desa Wisata Nasional','Juragan Ikan Priangan','Penjaga Kali Cikalong','Pulang'].every((n,i)=>{const x=Object.values(R.ak)[i];return x[0]&&x[1]===n;}),ends:R.ends===4&&R.buku&&R.ulang===0,day:R.day>105&&R.nan},'MANAJEMEN OK');})();
