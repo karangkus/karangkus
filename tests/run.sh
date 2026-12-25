@@ -64,6 +64,8 @@ CASES=(
   "hud-hp-layout|||HUDHP OK"
   "warga|||WARGA OK"
   "warga||MOB=1|WARGA OK"
+  "alam|||ALAM OK"
+  "alam||MOB=1|ALAM OK"
   "aset-blender|||ASETBLENDER OK"
 )
 [ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK" "../sim/panjang|||PANJANG OK")

@@ -58,5 +58,6 @@ Log dan tangkapan layar tersimpan di `tests/.build/` (tidak ikut di-commit).
 Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria lulusnya dibuat cukup longgar agar tidak gagal karena kebetulan.
 | `ui/_view.js` | alat bantu tangkapan layar kamera bebas (bukan uji) |
 | `ui/warga.js` | hati warga, sapaan, hadiah, peristiwa hati, pesanan antar ke rumah (`ui/lib.js` = alat bersama) |
+| `ui/alam.js` | mancing di Kali Cikalong, Situ, muara, dan hulu (mode asli dan cepat), keranjang, lima petunjuk, enam riset, menangkap sepasang ikan dewa, merawat bak induk, pemijahan, adegan pelepasan |
 
 `build.sh` membuat varian `index.html` dengan kait debug (`window.__dbg`, `window.__G3`, dan `window.__BLD` untuk aset Blender dan latar gunung di `t23.html`) di `tests/.build/`; berkas asli tidak diubah.

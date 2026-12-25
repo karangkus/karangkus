@@ -658,6 +658,14 @@ Buka lewat tab **Cerita › 💞 Warga**.
 - **Peristiwa hati:** 40 adegan pendek, terbuka di 2/4/6/8 hati (3/6 untuk tamu desa).
 - **Sahabat (5 hati)** memberi manfaat tetap, misalnya Mang Ujang −20% biaya kuras dan Koh Ahan −8% bibit. Setiap sahabat juga memotong biaya perbaikan bangunan 5% (paling banyak 30%).
 
+## Mancing di alam, riset, dan ikan dewa
+Buka lewat tab **Cerita › Alam**.
+- **Empat lokasi:** Kali Cikalong (hari ke-2), Situ Sukamaju (Babak 2), Muara & Pantai Selatan (Babak 4 dan Armada Wisata), Hulu Sungai (Babak 5, atau hari ke-15 di jalur Penjaga Sungai). Tiap lokasi punya ikan, biaya jalan, dan arus sendiri.
+- Hasil tangkapan bisa dijual, disimpan di keranjang (untuk hadiah atau dimasak), dijadikan induk kolam, atau dilepas.
+- **Lima petunjuk** ikan dewa tersebar di buku Aki, warga, dan sungai.
+- **Enam riset** dibeli dengan poin riset. Riset terakhir membuka pencarian ikan dewa.
+- **Program ikan dewa:** tangkap sepasang induk pada pagi berkabut (sebelum pukul 09.00), rawat di bak dingin berarus, pijahkan, besarkan anakannya, lalu lepas ke Kali Cikalong.
+
 ## Uji otomatis
 
 Uji regresi Playwright ada di folder [`tests/`](tests/README.md): `bash tests/run.sh` (UI desktop + HP) dan `bash tests/run.sh --sim` (ditambah simulasi ekonomi dan sampah).
