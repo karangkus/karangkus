@@ -32,7 +32,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   const act=async(ms)=>{await p.evaluate(()=>document.getElementById('heroAct').click());await p.waitForTimeout(ms);};
   const R={};
   // 1. perbaiki warung
-  await go(-20,8,5500);R.fixLabel=await lab();const m0=+await ev('S.money');
+  {const w=JSON.parse(await ev("JSON.stringify(posOf('warung'))"));await go(w[0],w[1],5500);}R.fixLabel=await lab();const m0=+await ev('S.money');
   await act(1500);R.fixMid=await lab();await p.screenshot({path:'tk_'+TG+'_fix.png'});await p.waitForTimeout(2600);
   R.fixDone=await ev('!S.broken.warung');R.fixCost=m0-(+await ev('S.money'));R.fixFull=+await ev('bFixCost("warung")||0');
   // 2. keruk lumpur kolam 2
