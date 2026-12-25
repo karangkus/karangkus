@@ -30,8 +30,53 @@ Seluruh permainan berlangsung di **satu peta 160 × 96 m** yang dibagi petak gri
 ## Menu utama & akun
 Saat dibuka, permainan menampilkan layar judul bergambar. Pemain membuat **akun lokal** (nama, pilihan wajah, PIN 4 angka opsional) lalu masuk. Setelah masuk tersedia **▶ Lanjutkan** (menunjukkan hari dan kas simpanan terakhir), **Main baru**, dan **Ganti akun**. Tiap akun punya simpanan sendiri. Semua tersimpan di peramban (localStorage), tanpa server, jadi PIN hanya pengunci ringan antarpemain di perangkat yang sama. Simpanan lama dari versi sebelumnya otomatis dipindah ke akun pertama yang dibuat. Tombol **Menu** di kanan atas kembali ke layar judul kapan saja.
 
-## Prolog
-Permainan baru dibuka dengan prolog bergaya novel visual: 14 adegan dengan ilustrasi SVG beranimasi (kota hujan, surat dari kampung, kenangan bersama Aki Darma, perjalanan naik elf, gapura desa, kolam yang tertutup eceng gondok, pagi pertama di rumah panggung). Teks muncul huruf demi huruf, nama pemain dipakai di dialog, dan prolog bisa dilewati. Di akhir prolog pemain memberi nama kolam (dipasang di gapura) dan memilih tingkat kesulitan.
+## Prolog "Pulang"
+Permainan baru dibuka dengan prolog bergaya novel visual tentang pekerja kantor di Jakarta yang pulang ke Sukamaju setelah Aki Darma wafat.
+- Sekitar 45 baris dengan ilustrasi SVG beranimasi: kantor lantai 12 saat hujan, ponsel yang bergetar (telepon Pak Darsa), kamar kos pukul 04.10, kenangan bersama Aki, bus antarkota, gapura desa, dan kolam yang tertutup eceng gondok.
+- Pesan suara bos punya kotak bergaya pesan suara. Saat Pak Darsa menelepon, labelnya "di telepon".
+- Sapaan warga mengikuti wajah yang dipilih: *Jang* untuk wajah laki-laki, *Neng* untuk wajah perempuan.
+- **Pilihan pemain:**
+  - Sifat awal di telepon:
+    - Rendah Hati: hubungan desa +3.
+    - Ambisius: modal +Rp 150.000.
+    - Rindu Kampung: dua halaman Buku Aki langsung terbuka.
+  - Tiga pertanyaan di bus. Jawabannya menentukan tanda 💛 Saran hati di hari ke-7, tanpa mengunci apa pun.
+- Di akhir prolog pemain memberi nama kolam dan memilih tingkat kesulitan. Prolog bisa dilewati.
+
+## Tujuh Hari Pertama
+Minggu pertama adalah babak membereskan kolam warisan. **Kolam masih tutup**, sehingga belum ada pemancing, target pekan, permintaan harian, kejadian acak, maling, pesanan, atau penurunan reputasi.
+- Tugas harian tampil di atas tab Kelola, di catatan HUD, dan di chip jarak. Setiap pagi Pak Darsa, Bu Siti, atau Mang Ujang membuka hari dengan kartu tugas.
+- Tugas utama yang belum selesai pindah ke hari berikutnya.
+- **Tenaga** 100 per hari. Pekerjaan fisik menguranginya. Kalau habis, lanjutkan besok.
+- Tugas fisik dikerjakan tokoh utama di dunia 3D: dekati objeknya, lalu tahan E. Tombol 🧍 Datangi mengantar tokoh ke objek terdekat.
+
+| Hari | Tugas utama | Tambahan |
+|---|---|---|
+| 1 · Lautan Eceng Gondok | angkat 12 rumpun eceng gondok (air +3% per rumpun) | pungut 6 sampah, ngobrol dengan Pak Darsa |
+| 2 · Pematang yang Jebol | tambal 2 pematang | perbaiki pintu air, temui Pak Haji Oman (pilihan dialog) |
+| 3 · Gotong Royong | kerja bakti menguras kolam (air 92%, +15 lele sisa) | sediakan konsumsi, temukan joran bambu Aki |
+| 4 · Ke Pasar Kecamatan | beli 50 bibit lele dan 10 kg pakan dari Koh Ahan (bisa menawar) | tebar bibit, kenalan dengan Koh Ahan |
+| 5 · Warung Bu Siti | bangun ulang saung (gratis, bambu dari warga) | buka lagi warung Bu Siti, pasang papan nama kolam |
+| 6 · Uji Mancing & Antar Ikan | pancing 3 ikan sendiri, antar ikan ke 3 rumah tetangga | ngobrol dengan Asep (gratis seumur hidup, atau membantu memungut sampah tiap pagi) |
+| 7 · Syukuran | tetapkan harga tiket, syukuran pukul 08.00 (kolam resmi buka) | layani 10 pemancing pertama |
+
+- **Malam hari ke-1:** adegan di rumah panggung Aki membuka **📖 Buku Catatan Aki**.
+- **Malam hari ke-7:** penilaian bintang.
+  - ⭐⭐⭐ "Seperti Aki dulu": semua tugas selesai dan minimal 5 warga disapa. Hadiah Rp 300 rb, 50 bibit nila, hubungan desa +5.
+  - ⭐⭐ "Sudah bagus": semua tugas utama selesai. Hadiah Rp 150 rb dan 50 bibit nila.
+  - ⭐ "Pelan-pelan saja": Rp 50 rb.
+
+## Persimpangan jalur & Buku Catatan Aki
+- Setelah penilaian, tiga tamu datang ke saung:
+  - Neng Rara mengusulkan Desa Wisata.
+  - Koh Ahan mengusulkan Juragan Ikan.
+  - Bu Ratna (Dinas Perikanan) mengusulkan Penjaga Sungai dan bercerita soal ikan dewa Kali Cikalong.
+- Pemain memilih arah usaha, dan pilihan pertama ini gratis. Kartu yang cocok dengan jawaban di bus diberi tanda 💛.
+- Jalur baru **🏞️ Penjaga Sungai**:
+  - air lebih awet jernih (penurunan −20%), bibit −10%, hasil penetasan +30%, pengunjung −5%;
+  - misi utama 4 tahap: Sahabat Kali Cikalong → Pembenihan Rakyat → Konservasi Desa → Penjaga Sungai Cikalong.
+- **Buku Catatan Aki** (tab Cerita) berisi 8 halaman yang terbuka sepanjang minggu pertama: merawat air, ikan dewa, ikan mas pertama cucu, resep pakan dedak, harga bibit dari tahun ke tahun, pemancing langganan, dan dua halaman yang ditulis pemain sendiri.
+- **Simpanan lama** tidak mengulang prolog maupun tujuh hari. Enam halaman awal Buku Aki langsung terbuka, dan jalur Penjaga Sungai bisa dipilih di tab Usaha.
 
 ## Cerita
 Kamu baru di-PHK dari pabrik di Bekasi, lalu mewarisi kolam tua Aki Darma di Desa Sukamaju. Pak Darsa, kepala desa, memintamu menghidupkannya lagi; tanahnya milik desa dengan sewa Rp 100.000/minggu. Cerita berjalan dalam 7 babak:
@@ -460,10 +505,11 @@ Dengan mode 🧍 Ikuti, tokoh utama bisa mengerjakan hal-hal berikut. Aksi berla
   - Besarnya mengikuti kinerja pekan lalu (Santai ×0,9, Normal ×1, Sulit ×1,06), jadi tidak bisa dibiarkan menurun.
   - Berhasil: bonus uang (naik tiap pekan) dan reputasi +0,05. Gagal: reputasi −0,12 dan hubungan desa −4.
   - Di Normal dan Sulit, gagal 3 pekan berturut-turut membuat BUMDes mengambil alih pengelolaan (permainan berakhir). Santai tidak bisa kalah.
-- 🧭 **Arah usaha** (tab Usaha, terbuka hari ke-8; Pak Darsa juga menawarkannya): pilih satu dari tiga, saling mengecualikan.
+- 🧭 **Arah usaha** (dipilih di Persimpangan malam hari ke-7; simpanan lama lewat tab Usaha mulai hari ke-8): pilih satu dari empat, saling mengecualikan.
   - 👨‍👩‍👧 Wisata Keluarga: pengunjung +20%, kepuasan +0,05, warung lebih laris; tiket galatama ×0,7.
   - 🏆 Pusat Galatama: tiket galatama ×1,5, lomba lebih ramai dan 30% lebih murah, peluang ikan babon naik; pengunjung harian −10%.
   - 🐟 Juragan Ikan: pesanan +30% dan lebih sering, bibit −20%, jual ikan +25%; pengunjung −10%.
+  - 🏞️ Penjaga Sungai: air lebih awet jernih, bibit −10%, penetasan +30%; pengunjung −5%.
   - Arah juga menentukan jenis target pekan yang paling sering muncul. Ganti arah: Rp 10 jt dan reputasi −0,3.
 
 ## Ritme notifikasi

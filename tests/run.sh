@@ -58,6 +58,8 @@ CASES=(
   "gotong-royong|||GOTONG OK"
   "gotong-royong||MOB=1|GOTONG OK"
   "bangunan-desa|||BANGUNAN OK"
+  "tujuh-hari|||TUJUH HARI OK"
+  "tujuh-hari||MOB=1|TUJUH HARI OK"
   "bangunan-desa||MOB=1|BANGUNAN OK"
   "hud-hp-layout|||HUDHP OK"
   "aset-blender|||ASETBLENDER OK"

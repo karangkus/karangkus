@@ -9,10 +9,9 @@ await p.screenshot({path:'p_'+tag+'_login.png'});
 await p.fill('#tName','Asep');await p.click('.avb[data-i="0"]');await p.click('[data-t="create"]');await p.waitForTimeout(400);
 await p.screenshot({path:'p_'+tag+'_menu.png'});
 await p.click('[data-t="new"]');
-const shots={0:'kota',3:'surat',6:'kenangan',7:'bus',8:'desa',10:'kolam',13:'pagi'};
-for(let i=0;i<14;i++){await p.waitForTimeout(1400);if(shots[i]&&(tag==='d'||i==3||i==8))await p.screenshot({path:'p_'+tag+'_'+i+'_'+shots[i]+'.png'});await p.click('#proBox');await p.waitForTimeout(60);if(await p.evaluate(()=>{const t=document.getElementById('proText');return t&&t.textContent.length>0&&false;}));
-  // ensure text completes then advance
-  const typing=await p.evaluate(()=>!!document.querySelector('#proText'));if(typing)await p.click('#proBox');}
+const shots={0:'kantor',6:'telepon',20:'kamar',26:'bus',36:'desa',42:'kolam'};
+for(let i=0;i<170;i++){if(await p.$('#proPond'))break;await p.waitForTimeout(shots[i]?1400:90);if(shots[i]&&(tag==='d'||i==6||i==36))await p.screenshot({path:'p_'+tag+'_'+i+'_'+shots[i]+'.png'});
+  const ch=await p.$('.pro-ch button');if(ch){await ch.click();continue;}await p.click('#proBox');}
 await p.waitForTimeout(1300);await p.screenshot({path:'p_'+tag+'_form.png'});
 await p.fill('#proPond','KOLAM ASEP JAYA');await p.click('[data-d="normal"]');await p.click('#proGo');await p.waitForTimeout(1500);
 await p.screenshot({path:'p_'+tag+'_game.png'});
