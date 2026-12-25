@@ -1361,7 +1361,7 @@ const CHAPTERS=[
   {n:7,t:'Desa Wisata Sukamaju',scene:'ending'}
 ];
 const SCENES=[
-  {id:'intro',ch:1,title:'Kolam tua di pinggir sawah',cond:s=>!s.w7,lines:[
+  {id:'intro',ch:1,title:'Kolam tua di pinggir sawah',cond:s=>!s.w7&&!w7Pending,lines:[
     ['narr','Pagi pertama di Sukamaju. Eceng gondok sudah kamu angkat seharian kemarin, dan Pak Kades datang membawa dua gelas kopi.'],
     ['kades','Tanah kolam ini milik desa, jadi tetap ada sewa ringan: Rp 100.000 per minggu masuk kas desa, dibayar tiap Senin. Masih ada sekitar 100 ekor lele sisa bantuan dinas tahun lalu.'],
     ['kamu','Siap, Pak. Saya hidupkan lagi kolam Aki, pelan-pelan.'],
@@ -5920,7 +5920,7 @@ function proForm(){clearInterval(pro.tw);pro.tw=null;pro.form=true;proBg('pagi')
   box.innerHTML='<h2>Beri nama kolammu</h2><label class="tl" style="color:#e9dcc0">Nama ini dipasang di gapura depan<input class="tin" id="proPond" maxlength="28" value="KOLAM PANCING AKI DARMA"></label><div class="tl" style="color:#e9dcc0" id="proDL">Tingkat kesulitan (tidak bisa diganti nanti)</div><div class="pro-diffs" role="group" aria-labelledby="proDL">'+Object.keys(DIFF).map(k=>'<button type="button" data-d="'+k+'" aria-pressed="'+(k===df)+'"><b>'+DIFF[k].n+(k==='normal'?' (disarankan)':'')+'</b><span>'+DIFF[k].d+'</span></button>').join('')+'</div><button type="button" class="tbtn" id="proGo">▶ Mulai mengelola kolam</button>';
   box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{df=b.dataset.d;box.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx('click');});
   $('#proGo').onclick=()=>{const nm=($('#proPond').value||'').replace(/[<>]/g,'').trim().toUpperCase().slice(0,28)||'KOLAM PANCING AKI DARMA';proDone(df,nm);};}
-function proDone(diff,pond){const w=pro&&pro.w7;$('#pro').hidden=true;$('#proStage').innerHTML='';pro=null;inTitle=false;picking=false;clearWorld();newGame(diff);S.pname=CAST.kamu.name;S.signName=pond;w7Start(w||{sifat:'',q:{wisata:0,juragan:0,sungai:0}});G3.syncBuilt();save();sfx('level');}
+function proDone(diff,pond){const w=pro&&pro.w7;$('#pro').hidden=true;$('#proStage').innerHTML='';pro=null;inTitle=false;picking=false;clearWorld();w7Pending=true;newGame(diff);w7Pending=false;S.pname=CAST.kamu.name;S.signName=pond;w7Start(w||{sifat:'',q:{wisata:0,juragan:0,sungai:0}});G3.syncBuilt();save();sfx('level');}
 $('#tCard').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;sfx('click');titleAct(b.dataset.t,b);});
 $('#tCard').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;e.preventDefault();const b=$('#tCard').querySelector('.tbtn');if(b)b.click();});
 $('#proBox').addEventListener('click',e=>{if(e.target.closest('.form'))return;proNext();});
@@ -5931,6 +5931,7 @@ $('#btnMenu').addEventListener('click',()=>{if(mgOpen)return;save();tMode='';sho
 updWho();
 
 /* ================= TUJUH HARI PERTAMA · BUKU CATATAN AKI · PERSIMPANGAN ================= */
+var w7Pending=false;
 const w7On=()=>!!(S&&S.w7&&!S.w7.fin);
 const w7Closed=()=>!!(S&&S.w7&&!S.w7.fin&&!S.w7.open);
 const w7Tx=t=>String(t).replace(/\{nama\}/g,(S&&S.pname)||CAST.kamu.name||'kamu').replace(/\{Jang\}/g,proJang()).replace(/\{kolam\}/g,(S&&S.signName)||'kolam');
@@ -5969,7 +5970,7 @@ function w7V(id){const W=S.w7,K=W7K[id];if(!W||!K)return 0;return Math.max(0,Mat
 const w7Ok=id=>w7V(id)>=W7K[id].n;
 function w7Tasks(){const W=S.w7;if(!W)return [];const L=[];for(let d=1;d<=Math.min(7,S.day);d++){const D=W7D[d];D.main.forEach(id=>{if(d===S.day||!w7Ok(id))L.push({id,d,m:1});});D.extra.forEach(id=>{if(d===S.day)L.push({id,d,m:0});});}return L;}
 function w7Start(w){S.w7={sifat:w.sifat||'',q:w.q||{wisata:0,juragan:0,sungai:0},c:{},obj:[],st:W7_ST,stDay:1,spawned:{},said:{},open:0,fin:0,tr0:S.stats.trash||0,sc0:0,sv0:0,dayFin:{}};
-  S.story.seen.intro=1;S.story.seen.dedi=1;S.water=30;S.fish.lele=60;S.price=10000;
+  S.story.seen.intro=1;S.story.seen.dedi=1;for(let i=QUEUE.length-1;i>=0;i--){const q=QUEUE[i];if(q&&(q.id==='intro'||q.id==='dedi'))QUEUE.splice(i,1);}if(dlg&&dlg.sc&&(dlg.sc.id==='intro'||dlg.sc.id==='dedi')){dlg=null;$('#dlg').hidden=true;}S.water=30;S.fish.lele=60;S.price=10000;
   if(w.sifat==='ambisius'){S.money+=150000;}if(w.sifat==='rendah'){const D=DS();D.rel=clamp(D.rel+3,0,100);}
   bukuEnsure();if(w.sifat==='rindu'){bukuOpen('kenangan',1);bukuOpen('pakan',1);}
   w7Spawn();G3.w7Sync&&G3.w7Sync();w7Morning();}
