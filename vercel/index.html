@@ -9,7 +9,7 @@
 <script>
 // Pemuat: ambil game dari CDN, dikunci ke satu commit (V) supaya bisa di-cache browser & CDN.
 // Setiap rilis: ganti V dengan commit terbaru lalu deploy ulang file ini.
-var R='karangkus/karangkus',V='8251c29793d0810d40efee5d24819f2bfea3a563',B='claude/fishing-pond-simulation-game-uq8yxj';
+var R='karangkus/karangkus',V='6e23190a1d77db14f45a80c6129395512f41bba9',B='claude/fishing-pond-simulation-game-uq8yxj';
 var SRC=['https://cdn.jsdelivr.net/gh/'+R+'@'+V+'/index.html','https://fastly.jsdelivr.net/gh/'+R+'@'+V+'/index.html',
   'https://raw.githubusercontent.com/'+R+'/'+V+'/index.html','https://cdn.jsdelivr.net/gh/'+R+'@'+B+'/index.html'];
 // Vercel Web Analytics: dipasang setelah game tertulis supaya tidak ikut terhapus oleh document.open().
