@@ -18,6 +18,15 @@ const r=await p.evaluate(()=>{const out=[];const L=__BLD.geo('lele'),Sg=__BLD.ge
   [['padi_daun',35,21],['padi_bunting',62,42],['padi_panen',75,53],['pematang',16,14],['rumput',15,5]].forEach(([n,nv,nt])=>{const g=__BLD.geo(n);if(g.attributes.position.count!==nv||g.index.count/3!==nt)out.push(n+' '+g.attributes.position.count+'/'+g.index.count/3);
     g.computeBoundingBox();if(g.boundingBox.min.y<-0.03)out.push(n+' tenggelam di bawah tanah');});
   {const b=__BLD.geo('padi_panen').boundingBox,d=__BLD.geo('padi_daun').boundingBox;if(b.max.y<0.6||b.max.y>0.95)out.push('tinggi padi panen '+b.max.y.toFixed(2));if(d.max.y<0.5||d.max.y>0.8)out.push('tinggi padi daun '+d.max.y.toFixed(2));}
+  // bangunan Blender (saung kolam, pondok, rumah, masjid, gapura, 8 bangunan desa, gudang, bak pemijahan, mushola):
+  // jumlah titik/segitiga cocok, berdiri di tanah, tinggi wajar (bagian _l2/_dinding/_atap boleh lebih pendek)
+  [['saung_kolam',3288,4974],['pondok_warung',5304,7626],['pondok_toko',4662,6820],['rumah',3526,4154],['rumah_dinding',72,120],['rumah_atap',879,1280],['masjid',3161,4322],['gerbang',4814,3492],['mck_l1',1287,1144],['mck_l2',1256,1162],['possiaga_l1',491,700],['possiaga_l2',744,1400],['lumbung_l1',2544,4076],['lumbung_l2',2854,4636],['asap_l1',1278,1104],['asap_l2',932,1670],['lapak_l1',1872,3396],['lapak_l2',3372,4516],['terapi_l1',970,868],['terapi_l2',1570,2172],['homestay_l1',1232,1840],['panggung_l1',862,1256],['panggung_l2',474,760],['gudang_l1',985,1728],['hatchery_l1',2071,2408],['mushola_l1',672,894],['mushola_l2',569,592]].forEach(([n,nv,nt])=>{const g=__BLD.geo(n);if(g.attributes.position.count!==nv||g.index.count/3!==nt)out.push(n+' '+g.attributes.position.count+'/'+g.index.count/3);
+    g.computeBoundingBox();const bb=g.boundingBox,part=/_l2|_dinding|_atap|hatchery|gudang/.test(n);
+    if(!/_dinding|_atap|panggung_l2/.test(n)&&Math.abs(bb.min.y)>0.08)out.push(n+' tidak di tanah '+bb.min.y.toFixed(2));
+    if(bb.max.y<(part?1.5:2.5)||bb.max.y>9)out.push(n+' tinggi '+bb.max.y.toFixed(2));});
+  // bangunan desa level 2 & fasilitas benar-benar memakai mesh Blender di scene
+  {const hit={};__BLD.scene().traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.userData&&o.geometry.userData.blend)hit[o.geometry.userData.blend]=1;});
+    ['saung_kolam','pondok_warung','rumah','rumah_atap','masjid','gerbang','lumbung_l1','homestay_l1','mushola_l2','gudang_l1'].forEach(n=>{if(!hit[n])out.push('tak dipakai di scene: '+n);});}
   // gunung: grid polar 8.800 titik, gunung api tertinggi di utara (z negatif, di belakang sawah), kaki tenggelam di bawah tanah pulau
   {const gm=__BLD.gunung(),pa=gm.geometry.attributes.position;if(!gm.parent)out.push('gunung tidak ada di scene');if(pa.count!==8800)out.push('gunung titik '+pa.count);
    let top=-1e9,tz=0,lo=1e9;for(let i=0;i<pa.count;i++){const y=pa.getY(i);if(y>top){top=y;tz=pa.getZ(i);}lo=Math.min(lo,y);}
