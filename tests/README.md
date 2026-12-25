@@ -61,5 +61,6 @@ Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria 
 | `ui/alam.js` | mancing di Kali Cikalong, Situ, muara, dan hulu (mode asli dan cepat), keranjang, lima petunjuk, enam riset, menangkap sepasang ikan dewa, merawat bak induk, pemijahan, adegan pelepasan |
 | `ui/budidaya.js` | empat jenis unit budidaya, tebar/pakan/sortir/obat/panen, olahan, kontrak, kirim ke kota, UMKM, pinjaman, pameran, koperasi/PT/BUMDes, jalur kedua |
 | `ui/manajemen.js` | lima kepala bagian, semua usulan rapat Senin, mogok, manajer umum, tawaran kota, empat akhir cerita |
+| `ui/popup-kas-kosong.js` | setiap pop-up pilihan dibuka dengan kas Rp 0 dan harus bisa ditutup dengan klik sungguhan; utang ke Koh Ahan di pasar; notifikasi tidak menutupi tombol pop-up |
 
 `build.sh` membuat varian `index.html` dengan kait debug (`window.__dbg`, `window.__G3`, dan `window.__BLD` untuk aset Blender dan latar gunung di `t23.html`) di `tests/.build/`; berkas asli tidak diubah.

@@ -1,0 +1,29 @@
+// Tidak ada pop-up yang mengunci pemain: setiap pop-up dibuka dengan kas Rp 0 dan harus bisa ditutup lewat klik sungguhan.
+const {open,base}=require('./lib.js');
+(async()=>{const st=base({money:0,day:5});st.w7={sifat:'',q:{wisata:0,juragan:0,sungai:0},c:{},obj:[],st:100,stDay:5,spawned:{},said:{},open:0,fin:0,tr0:0,sc0:0,sv0:0,dayFin:{}};
+  const {p,ev,clr,shot,done}=await open(st,0);const R={n:0,buruk:[]};await clr();
+  // klik pilihan terakhir yang aktif di titik layarnya; elemen teratas harus tombol itu
+  const tutup=async(nama)=>{await p.waitForTimeout(60);const b=await p.evaluate(()=>{const d=document.getElementById('dlg');if(d.hidden)return 'tidak terbuka';const L=[...document.querySelectorAll('#dlgChoices:not([hidden]) button:not([disabled])')],x=L.pop();if(!x)return 'terkunci';x.scrollIntoView({block:'nearest'});const r=x.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t&&(t===x||x.contains(t))?[r.left+r.width/2,r.top+r.height/2,x.textContent]:'tertutup elemen lain';});
+    R.n++;if(typeof b==='string'){R.buruk.push(nama+': '+b);return '';}await p.mouse.click(b[0],b[1]);await p.waitForTimeout(40);const o=await ev('!!(dlg&&dlg.ev&&dlg.ev.__t==='+JSON.stringify(nama)+')');if(o)R.buruk.push(nama+': tidak tertutup');return b[2];};
+  const bersih="QUEUE.length=0;dlg=null;$('#dlg').hidden=true;if(rf)rfAbort();nego=null;$('#nego').hidden=true;TQ.length=0;document.getElementById('toasts').innerHTML='';CQ.length=0;cardHide();S.money=0;";
+  // pasar hari ke-5 (laporan pemain: kas 52 rb, semua pilihan mati)
+  await ev(bersih+"S.money=52000;w7Act('pasar')");await p.waitForTimeout(200);await shot('popup_pasar');R.pasar=await p.evaluate(()=>[...document.querySelectorAll('#dlgChoices button')].map(b=>(b.disabled?'x ':'')+b.textContent));
+  await ev("dlg.ev.__t='pasar'");R.nanti=await tutup('pasar');R.belum=await ev("!S.w7.c.pasar");
+  const pk=await ev("S.pakan");await ev(bersih+"S.money=52000;w7Act('pasar')");await p.evaluate(()=>[...document.querySelectorAll('#dlgChoices button')].find(b=>/bayar nanti/.test(b.textContent)).click());R.utang=await ev("S.utangAhan>0&&!!S.w7.c.pasar&&S.pakan>="+pk+"+10&&S.money===52000");await p.waitForTimeout(500);await clr();
+  await ev("S.day=9;S.money=60000;ahanDay()");R.tahan=await ev("S.utangAhan>0");await ev("S.money=1e6;ahanDay()");R.lunas=await ev("S.utangAhan===0&&S.money<1e6");
+  await ev(bersih+"S.money=5e6;S.w7.c.pasar=0;w7Act('pasar')");R.kaya=await p.evaluate(()=>[...document.querySelectorAll('#dlgChoices button')].some(b=>/bayar nanti/.test(b.textContent)));await ev("dlg.ev.__t='pasar2'");await tutup('pasar2');await ev("S.day=5");
+  for(const k of ['oman','kuras','asep']){await ev(bersih+"S.w7.c={};w7Act('"+k+"');dlg.ev.__t='w7"+k+"'");await tutup('w7'+k);}
+  await ev("S.w7.fin=1;S.day=30");
+  // semua kejadian acak dan musyawarah desa
+  const L=await ev("JSON.stringify([EVENTS.map(e=>e.id),MD.map(m=>m.id)])").then(JSON.parse);R.jml=[L[0].length,L[1].length];
+  for(let i=0;i<L[0].length;i++){await ev(bersih+"S.ev={kemarau:0,persaingan:0,pakanMahal:0,preman:0,aeratorRusak:0};openScene({ev:Object.assign({},EVENTS["+i+"],{__t:'"+L[0][i]+"'})})");await tutup(L[0][i]);}
+  for(let i=0;i<L[1].length;i++){await ev(bersih+"openScene({ev:Object.assign(mdEvent(MD["+i+"]),{__t:'md"+L[1][i]+"'})})");await tutup('md'+L[1][i]);}
+  // kejadian yang dibuat fungsi sendiri
+  const F={racun:"S.racun=null;poison()",preman:"S.preman={next:0,paid:0};S.incAvg=1e6;premanCheck()",kota:"S.kt=null;kotaTawar()",badan:"BU().t='umkm';S.bu.ask=0;buAsk()",rat:"BU().t='koperasi';S.bu.rat=0;buRat()",arah:"S.path=null;S.pathAsk=0;pathOffer()"};
+  for(const k in F){await ev(bersih+F[k]+";const q=QUEUE.find(q=>q.ev);if(q){QUEUE.length=0;q.ev.__t='"+k+"';openScene(q);}");if(k==='racun'){await p.waitForTimeout(200);await shot('popup_racun');R.tumpang=await p.evaluate(()=>{const d=document.querySelector('#dlgChoices').getBoundingClientRect();return [...document.querySelectorAll('#toasts .toast')].some(t=>{const r=t.getBoundingClientRect();return r.left<d.right&&r.right>d.left&&r.top<d.bottom&&r.bottom>d.top;});});}await tutup(k);}
+  // jaring pengaman untuk pop-up mana pun yang semua pilihannya berbayar
+  await ev(bersih+"openScene({ev:{id:'x',__t:'x',who:'kades',title:'Uji',text:'Uji',opts:[{l:'A',cost:()=>9e9,fx:()=>''},{l:'B',cost:()=>9e8,fx:()=>''}]}})");R.jaring=await tutup('x');
+  // nego dan layar penuh
+  await ev(bersih+"S.path='wisata';openNego({who:'ahan',side:'buy',t:'lele',n:50,offer:2000,market:1800,pat:3,limit:1700})");await p.evaluate(()=>document.getElementById('ngNo').click());await p.evaluate(()=>document.getElementById('ngClose').click());R.nego=await p.evaluate(()=>document.getElementById('nego').hidden);
+  R.layar={};for(const [k,f,x,id] of [['panduan','showGuide()','#guideX','guide'],['atur','showSet()','#setX','setg'],['akhir',"akhirWin('sungai')",'#akGo','win'],['tamat','showWin()','#winGo','win']]){await ev(bersih+f);await p.waitForTimeout(80);const r=await p.evaluate(([x])=>{const b=document.querySelector(x);if(!b)return null;b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t&&(t===b||b.contains(t))?[r.left+r.width/2,r.top+r.height/2]:null;},[x]);if(r)await p.mouse.click(r[0],r[1]);await p.waitForTimeout(60);R.layar[k]=!!r&&await p.evaluate(i=>document.getElementById(i).hidden,id);}
+  await done(R,{buruk:R.buruk.length===0,pasar:R.pasar.length===4&&R.pasar.filter(x=>/^x /.test(x)).length===2,nanti:/Nanti saja/.test(R.nanti)&&R.belum,utang:R.utang,tahan:R.tahan,lunas:R.lunas,kaya:!R.kaya,jml:R.n===R.jml[0]+R.jml[1]+12,tumpang:!R.tumpang,jaring:/Belum dulu/.test(R.jaring),nego:R.nego,layar:Object.values(R.layar).every(Boolean)},'POPUP OK');})();

@@ -198,7 +198,7 @@ details.scene div{padding:0 12px 10px;display:grid;gap:5px;font-size:13px}
 .log .good span{color:var(--good)} .log .bad span{color:var(--bad)} .log .star span{color:var(--accent);font-weight:800}
 .kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px;font-variant-numeric:tabular-nums}
 .kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:700;text-align:right}
-#toasts{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:20;width:min(340px,calc(100vw - 28px))}
+#toasts{pointer-events:none;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:20;width:min(340px,calc(100vw - 28px))}
 .toast{background:var(--fg);color:var(--bg);border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .35s ease-out}
 .toast b{font-family:var(--font-display);font-size:17px;display:block}
 .toast.star{background:var(--accent);color:var(--accent-fg)}
@@ -559,6 +559,7 @@ body.hud-on.pnl-open .hud-left,body.hud-on.pnl-open .joy{opacity:.25}
   .hud-dock{justify-content:flex-start}.dk{width:56px;height:52px;font-size:9.5px}.dk .di{font-size:21px}
   body.hud-on .dlg{bottom:calc(var(--botH,130px) + 4px)}
   body.hud-on #toasts{bottom:calc(var(--botH,130px) + 8px)}
+  body.hud-on:has(#dlg:not([hidden])) #toasts{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 104px)}
   body.hud-on .panel{top:auto;bottom:0;left:0;transform:translateY(20px);width:100%;max-height:82dvh;border-radius:18px 18px 0 0;margin:0}
   body.hud-on.pnl-open .panel{transform:none}
   body.hud-on.placing .panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:44dvh}
@@ -2446,7 +2447,7 @@ function endDay(){
     if(S.streak.neg)toast('Peringatan kas','Kas minus '+S.streak.neg+' hari berturut-turut. Hari ke-3 kamu bangkrut.');
     if(S.streak.rep)toast('Peringatan Pak Kades','Reputasi di bawah 0,5 selama '+S.streak.rep+' hari. Hari ke-3 sewa kolam dicabut.');
   }
-  staffDay();wgDay();alDay();bdDay();buDay();mjDay();
+  staffDay();ahanDay();wgDay();alDay();bdDay();buDay();mjDay();
   checkContract('morning');
   premanCheck();
   desaDay();
@@ -2534,6 +2535,8 @@ function showChoice(){
   const p=$('#dlgText');p.textContent=typeof ev.text==='function'?ev.text():ev.text;p.className=dlg.who==='narr'?'narr':'';
   $('#dlgStep').textContent='Pilih tindakanmu';$('#dlgNext').hidden=true;
   const ch=$('#dlgChoices');ch.hidden=false;
+  // jangan sampai pemain terkunci: kalau tidak ada pilihan yang terjangkau, selalu ada jalan keluar gratis
+  if(!ev.opts.some(o=>!(o.cost&&o.cost()>0&&o.cost()>S.money)))ev.opts=ev.opts.concat([{l:'Belum dulu, uangnya kurang',fx:()=>''}]);
   ch.innerHTML=ev.opts.map((o,i)=>{const cost=o.cost?o.cost():0;return '<button type="button" class="btn'+(i?' ghost':'')+'" data-opt="'+i+'"'+(cost>0&&cost>S.money?' disabled':'')+'>'+esc(o.l)+(cost?' · '+fmtS(cost):'')+'</button>';}).join('');
   setTimeout(()=>{const b=ch.querySelector('button:not([disabled])');if(b)try{b.focus({preventScroll:true});}catch(e){}},30);
 }
@@ -3845,7 +3848,7 @@ function renderPane(){
       +'<dt>Tagihan listrik</dt><dd>'+fmt(listrik())+' / hari</dd><dt>Tangkapan sendiri · lelang</dt><dd>'+st.selfCatch+' · '+st.auctions+'</dd><dt>pH air</dt><dd>'+fmtPh()+'</dd>'
       +'<dt>Total pemasukan</dt><dd>'+fmt(st.income)+'</dd><dt>Hari paling ramai</dt><dd>'+st.maxDay+' orang</dd>'
       +'<dt>Setoran ke kas desa</dt><dd>'+(S.story.seen.bumdes&&!buIs('koperasi')&&!buIs('pt')?'Rp 200.000 + 10% pemasukan (minggu ini ±'+fmtS(sewaMinggu())+')':fmt(sewaMinggu())+' / minggu')+'</dd>'
-      +'<dt>Tingkat kesulitan</dt><dd>'+DF().n+'</dd><dt>Utang koperasi</dt><dd>'+fmt(S.loan)+'</dd>'
+      +'<dt>Tingkat kesulitan</dt><dd>'+DF().n+'</dd><dt>Utang koperasi</dt><dd>'+fmt(S.loan)+'</dd>'+(S.utangAhan?'<dt>Utang ke Koh Ahan</dt><dd>'+fmt(S.utangAhan)+' (dibayar otomatis saat kas longgar)</dd>':'')
       +'<dt>Tantangan berhasil · gagal</dt><dd>'+st.contractsDone+' · '+st.contractsFailed+'</dd><dt>Ikan babon ditaklukkan</dt><dd>'+st.monsters+'</dd>'
       +'<dt>Kolam aktif · petak tanah</dt><dd>'+activePonds().length+' / 10 · '+S.petak+' / 4</dd><dt>Bencana dialami</dt><dd>'+st.disasters+'</dd><dt>Ganti rugi asuransi</dt><dd>'+fmt(st.insured)+'</dd></dl></div>';
     h+='<div class="sec"><h3>Catatan kolam</h3><div class="log">'+(S.log.length?S.log.slice(0,40).map(l=>'<div class="'+l.type+'"><time>H'+l.d+' '+String(l.h).padStart(2,'0')+'.00</time><span>'+esc(l.t)+'</span></div>').join(''):'<p class="hint">Belum ada catatan.</p>')+'</div></div>';
@@ -6367,7 +6370,7 @@ function w7Act(k){const W=S.w7;if(!W)return;
       {l:'Langsung kerja saja',fx:()=>w7Kuras(8)}]}});qPump(true);return;}
   if(k==='pasar'){if(W.c.pasar)return;const c1=kRound(38000*DF().cost),c0=kRound(40000*DF().cost),pk=pakanCost(10);QUEUE.unshift({ev:{id:'w7pasar',who:'ahan',title:'Pasar kecamatan',text:'"Lele? Bisa, bisa. Lima puluh ekor empat puluh ribu. Pakan pelet sepuluh kilo '+fmtS(pk)+'."',opts:[
       {l:'"Untuk cucu Aki Darma, kurang sedikit, Koh?"',cost:()=>c1+pk,fx:()=>w7Pasar(true),tone:'good'},
-      {l:'Bayar sesuai harga',cost:()=>c0+pk,fx:()=>w7Pasar(false)}]}});qPump(true);return;}
+      {l:'Bayar sesuai harga',cost:()=>c0+pk,fx:()=>w7Pasar(false)}].concat(S.money<c1+pk?[{l:'"Uang saya kurang. Boleh bayar nanti, Koh?"',tone:'good',fx:()=>w7Pasar('utang',c0+pk)}]:[],[{l:'Nanti saja',fx:()=>''}])}});qPump(true);return;}
   if(k==='saung'){if(W.c.saung)return;S.built.saung=true;delete S.ruin.saung;computeSpots();G3.syncBuilt();G3.celebrate&&G3.celebrate('saung');sfx('build');W.c.saung=1;addLog('Warga RT 03 menyumbang bambu. Saung lesehan berdiri lagi di tepi kolam.','good');
     QUEUE.unshift({id:'w7saung',chat:1,title:'Saung berdiri lagi',lines:[['siti','"Nah, begini kan enak dilihat. Nanti pemancing bisa ngopi sambil nunggu umpan dimakan."'],['siti','"Dulu Aki sering bilang, orang datang ke kolam bukan cuma buat ikan, tapi buat ngobrol."']]});w7Check();qPump(true);save();return;}
   if(k==='warung'){if(W.c.warung)return;if(!S.place.warung||!slotOk(S.place.warung,'warung'))S.place.warung=DEF_PLACE.warung;S.built.warung=true;delete S.ruin.warung;computeSpots();G3.syncBuilt();sfx('build');W.c.warung=1;W.sapa=(W.sapa||0)+1;addLog('Lapak Bu Siti diperbaiki bersama. Warung kopi siap buka saat kolam dibuka.','good');w7Check();save();if(pnlOpen)renderPane();return;}
@@ -6380,9 +6383,11 @@ function w7Act(k){const W=S.w7;if(!W)return;
 function w7Kuras(n){const W=S.w7;W.c.kuras=1;W.c.joran=1;S.water=Math.max(S.water,92);S.ph=7.2;S.fish.lele+=15;const D=DS();D.rel=clamp(D.rel+(W.c.konsumsi?3:1),0,100);W.sapa=(W.sapa||0)+2;S.stats.gotong=(S.stats.gotong||0)+1;
   QUEUE.unshift({id:'w7kurasL',chat:1,title:'Kerja bakti',lines:[['narr',n+' warga ikut menguras kolam. Lumpur diangkat, pintu air dibuka, dan air baru dialirkan dari saluran sawah.'],['ujang','"Dulu tiap tahun kami kuras bareng Aki, habis itu bakar ikan di pematang. Rasanya sudah lama sekali."'],['asep','"Kak! Ada ikan lele sebesar paha di lumpur!"'],['narr',w7Tx('Di dasar lumpur, {nama} menemukan joran bambu tua bertuliskan "D." di gagangnya. Joran Aki. (+15 lele sisa ditemukan hidup)')]]});
   w7Check();setTimeout(()=>qPump(true),300);return n+' warga kerja bakti menguras kolam. Air kembali jernih.';}
-function w7Pasar(nego){const W=S.w7;W.c.pasar=1;W.c.ahan=1;W.sapa=(W.sapa||0)+1;S.pakan=Math.round((S.pakan+10)*10)/10;w7Spawn();w7Check();
-  QUEUE.unshift({id:'w7pasarL',chat:1,title:'Koh Ahan',lines:[['ahan',nego?'"Tiga puluh delapan deh. Darma dulu langganan saya, bayarnya selalu tepat."':'"Pas. Darma dulu langganan saya, bayarnya selalu tepat."'],['ahan','"Kalau nanti ikanmu banyak, jual ke saya. Harga pasar, tidak saya akali. Ya, paling sedikit."'],['narr','Bibit lele sudah di ember. Tebar di tepi kolam (penanda merah).']]});setTimeout(()=>qPump(true),300);
-  return 'Membeli 50 bibit lele dan 10 kg pakan di pasar kecamatan.';}
+function w7Pasar(nego,ut){const W=S.w7;if(ut)S.utangAhan=(S.utangAhan||0)+ut;W.c.pasar=1;W.c.ahan=1;W.sapa=(W.sapa||0)+1;S.pakan=Math.round((S.pakan+10)*10)/10;w7Spawn();w7Check();
+  QUEUE.unshift({id:'w7pasarL',chat:1,title:'Koh Ahan',lines:[['ahan',ut?'"Bawa saja dulu. Aki Darma kalau beli juga cukup salaman. Bayar kalau kolammu sudah ramai."':nego?'"Tiga puluh delapan deh. Darma dulu langganan saya, bayarnya selalu tepat."':'"Pas. Darma dulu langganan saya, bayarnya selalu tepat."'],['ahan','"Kalau nanti ikanmu banyak, jual ke saya. Harga pasar, tidak saya akali. Ya, paling sedikit."'],['narr','Bibit lele sudah di ember. Tebar di tepi kolam (penanda merah).']]});setTimeout(()=>qPump(true),300);
+  return 'Membeli 50 bibit lele dan 10 kg pakan di pasar kecamatan.'+(ut?' Utang ke Koh Ahan '+fmt(ut)+', tanpa bunga.':'');}
+/* utang ke Koh Ahan dilunasi sendiri begitu kas cukup longgar */
+function ahanDay(){const u=S.utangAhan;if(!u||S.day<8||S.money<u*2)return;pay(u,'bibit');S.utangAhan=0;wgAdd('ahan',0.3);addLog('Utang ke Koh Ahan '+fmt(u)+' lunas. "Sama seperti Aki-mu," katanya.','good');}
 function w7Syukuran(){const W=S.w7;if(W.open)return;W.open=1;W.c.syukur=1;W.sv0=S.stats.served||0;W.sv0Set=1;S.story.seen.dedi=S.day;if(!W.c.harga){const fp=kRound(Math.max(10000,Math.min(20000,fairPrice()))/1000)*1000;S.price=fp;}
   addLog('🍚 Syukuran pembukaan kolam. Kolam resmi dibuka untuk pemancing!','star');
   QUEUE.unshift({id:'w7syukur',chat:1,title:'Syukuran pembukaan kolam',lines:[['narr','Tumpeng nasi kuning diletakkan di tengah saung. Hampir separuh desa datang, sebagian karena ingin melihat kolam, sebagian karena tumpeng.'],
