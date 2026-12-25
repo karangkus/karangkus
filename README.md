@@ -14,12 +14,15 @@ Dunia 3D memenuhi layar, dan semua kontrol melayang di atasnya seperti game mobi
 - **Kamera bebas:** tombol 🧍/🎥 di sisi kanan mengganti mode. Di mode bebas, joystick dan geseran layar menggeser kamera seperti biasa. Saat memilih kavling, jendela pindah ke samping supaya peta tetap terlihat.
 
 ## Peta desa
-Seluruh permainan berlangsung di **satu peta 160 × 96 m** yang dibagi petak grid 4 m:
-- **Batas peta:** Kali Cikalong di utara, pagar bambu di barat, timur, dan selatan (dengan gerbang tempat jalan desa masuk). Di luar batas hanya ada kabut tipis, sawah, dan siluet gunung. Kamera tidak bisa keluar batas.
-- **Zona bernama** yang tertulis di tanah dan di peta mini: Area Kolam (tengah), Pusat Usaha (dekat gerbang dan seberang jalan), Penginapan (barat), Wisata (timur), dan Sawah Desa (utara).
+Seluruh permainan berlangsung di **satu pulau desa berbentuk elips** (sekitar 208 x 140 m) dengan alun-alun kolam di tengah dan lima dusun di sekelilingnya:
+- **Alur datang:** jalan raya kabupaten di luar tepi selatan → gapura desa → kantong parkir (motor di kiri, mobil dan bus di kanan) → jalan utama lurus ke alun-alun.
+- **Hirarki jalan:** jalan lingkar besar dan jalan utama lebar beraspal dengan marka dan pohon peneduh, lingkar alun-alun berpaving, jalan penghubung ke dusun lebih sempit dari batu. Program desa "jalan" memperhalus ketiganya.
+- **Kolam khas tiap dusun:** Kolam Galatama dan pujasera (Barat), Kolam Wisata dan Kolam Sentuh (Timur), Kolam Pemula (Selatan), Kolam Malam berlampu (Tenggara).
+- **Penanda:** tugu nama dusun berdiri di tiap simpang; tulisan di tanah hanya tampil saat menata.
+- **Kavling** hanya terlihat saat memilih lokasi bangunan atau mengatur zona. Di luar itu kavling kosong tampil sebagai kebun warga. Bangunan menghadap jalan terdekat dan mendapat setapak pendek.
 - **Lahan yang belum dibeli** tampak abu-abu bergaris dengan tulisan *Terkunci*.
-- **Garis grid** samar saat bermain dan menebal saat memilih kavling. Kavling ditampilkan sebagai kotak kuning yang pas dengan petak grid.
-- Pohon dan rumput hias dikurangi sekitar 70% supaya peta lapang. Pohon yang tersisa ada di tepi peta dan di antara zona.
+- **Taman bunga** mengisi ruang di antara dua jalan lingkar.
+- **Sungai Cikalong** berkelok di timur; jembatan gantung menuju Desa Cibeber di seberang.
 - **Peta Desa** (kanan atas) menampilkan seluruh peta: grid, batas zona, sungai, lahan terkunci, kolam, bangunan, pemancing, dan tokohmu.
 - **Ketuk bangunan atau kolam** untuk memunculkan kartu info (level, lokasi, kondisi air) beserta tombol cepat: Upgrade, Perbaiki, Pindahkan, Kuras air, Keruk lumpur, ubah mode galatama, atau buka detail. Di desktop, arahkan kursor untuk melihat info singkat.
 - Label nama di atas bangunan **mati secara bawaan** supaya layar bersih; nyalakan lewat tombol Label bila perlu.
