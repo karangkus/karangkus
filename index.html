@@ -1338,7 +1338,7 @@ const CHIBI={
   kamu2:{skin:0xc68b59,hair:'short',hc:0x1b1410,hat:'caping',shirt:0x2b6fa8,pants:0x2d3a4a,must:0x1b1410},
   kamu3:{skin:0xe0aa74,hijab:0x2f7a6a,shirt:0x3a8f80,pants:0x2d3a4a,fem:1},
   kamu4:{skin:0xb98055,hair:'short',hc:0x1b1410,shirt:0xd94b3d,pants:0x2d3a4a,beard:0x1b1410},
-  kamu5:{skin:0xe6b382,hair:'short',acak:1,hc:0x3a2416,shirt:0xf2c230,pants:0x2b5f9a},
+  kamu5:{skin:0xe6b382,hair:'short',acak:1,hc:0x3a2416,shirt:0xf2c230,pants:0x2b5f9a,pendek:1},
   aki:{skin:0xc89464,hair:'side',hc:0xe9e6df,hat:'peci',shirt:0x6b5a44,pants:0x3a2e22,must:0xf2f0ea,old:1,glasses:0x8a6a3a},
   kades:{skin:0xc68b59,hair:'short',hc:0x3a3a3a,hat:'peci',shirt:0x8a5a2a,batik:1,pants:0x2a2a2a,must:0x222222},
   siti:{skin:0xe0aa74,hijab:0x9a2f55,shirt:0xd46a8a,pants:0x5a2a3a,fem:1},
@@ -1370,7 +1370,7 @@ const CHB=(function(){
     shoe:new THREE.BoxGeometry(0.13,0.08,0.2),cap:new THREE.SphereGeometry(0.365,22,14,0,Math.PI*2,0,Math.PI*0.5),neck:new THREE.CylinderGeometry(0.08,0.09,0.08,8),
     peci:new THREE.CylinderGeometry(0.27,0.29,0.17,20),brow:new THREE.BoxGeometry(0.1,0.022,0.02),mouth:new THREE.TorusGeometry(0.045,0.012,6,14,Math.PI),
     blush:new THREE.CircleGeometry(0.045,12),ring:new THREE.TorusGeometry(0.07,0.011,6,18)};
-  G.leg.translate(0,-0.17,0);G.arm.translate(0,-0.16,0);
+  G.pendek=new THREE.CylinderGeometry(0.095,0.112,0.17,12);G.leg.translate(0,-0.17,0);G.arm.translate(0,-0.16,0);
   const blushM=new THREE.MeshBasicMaterial({color:0xff8a8a,transparent:true,opacity:0.45,depthWrite:false});
   function add(g,geo,mat,x,y,z,sx,sy,sz){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(sx!=null)m.scale.set(sx,sy,sz);m.castShadow=true;g.add(m);return m;}
   function batikTex(base){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#'+base.toString(16).padStart(6,'0');x.fillRect(0,0,64,64);
@@ -1379,7 +1379,8 @@ const CHB=(function(){
   let batikM=null;
   function build(sp,lite){sp=sp||{};const g=new THREE.Group(),skin=M(sp.skin||0xd9a066),hc=M(sp.hc||0x1b1410),HY=1.2;
     // kaki & sepatu
-    const pm=M(sp.pants||0x2d3a4a),legL=add(g,G.leg,pm,-0.1,0.38,0),legR=add(g,G.leg,pm,0.1,0.38,0);
+    const pm=M(sp.pants||0x2d3a4a),legM=sp.pendek?skin:pm,legL=add(g,G.leg,legM,-0.1,0.38,0),legR=add(g,G.leg,legM,0.1,0.38,0);
+    if(sp.pendek)for(const l of [legL,legR])add(l,G.pendek,pm,0,-0.075,0);
     if(!lite){add(legL,G.shoe,M(0x2a2420),0,-0.33,0.03);add(legR,G.shoe,M(0x2a2420),0,-0.33,0.03);}
     // badan
     let shirtM=M(sp.suit||sp.shirt||0x2b7fbd);if(sp.batik&&!lite){batikM=batikM||batikTex(sp.shirt);shirtM=batikM;}
