@@ -58,6 +58,8 @@ CASES=(
   "gotong-royong|||GOTONG OK"
   "gotong-royong||MOB=1|GOTONG OK"
   "bangunan-desa|||BANGUNAN OK"
+  "prolog|||PROLOG OK"
+  "prolog||MOB=1|PROLOG OK"
   "tujuh-hari|||TUJUH HARI OK"
   "tujuh-hari||MOB=1|TUJUH HARI OK"
   "bangunan-desa||MOB=1|BANGUNAN OK"

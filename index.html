@@ -796,7 +796,8 @@ img.chibi.px{image-rendering:pixelated}
 .pro-box.letter{background:#f4e8cc;border-color:#b8925a;color:#3b2a18;box-shadow:0 0 0 4px rgba(59,42,24,.35),0 18px 40px rgba(0,0,0,.45)}
 .pro-box.letter .pro-text{color:#3b2a18;font-family:Georgia,'Times New Roman',serif;font-style:italic}.pro-box.letter .pro-name{color:#8a4a12}.pro-box.letter .pro-face{background:#e6d2a6}
 .pro-next{position:absolute;right:16px;bottom:8px;color:#ffcf6e;font-size:14px;animation:pnb 1s ease-in-out infinite}
-.pro-box.letter .pro-next{color:#8a4a12}
+.pro-box.letter .pro-next{color:#8a4a12}.pro-box.letter .pro-name small{color:#6b4a26}
+.pro-box .pro-ch{background:none;border-radius:0}
 @keyframes pnb{50%{transform:translateY(3px)}}
 .pro-box.form{cursor:default;grid-template-columns:minmax(0,1fr);gap:10px}
 .pro-box.form h2{margin:0;font:800 22px var(--font-display);color:#ffcf6e}
@@ -3888,6 +3889,7 @@ function showSet(){const g=$('#setg');const ch=(grp,v,cur,l)=>'<button type="but
    +'<h3>Grafik</h3><div class="chips">'+ch('gfx','hi',gfxLowP?'lo':'hi','✨ Tinggi')+ch('gfx','lo',gfxLowP?'lo':'hi','🔋 Rendah')+'</div><p>Rendah: bayangan dimatikan, resolusi 1×, 30 fps. Cocok untuk HP lama atau hemat baterai.</p>'
    +'<h3>Musik latar</h3><div class="chips">'+ch('mus','1',musOn?'1':'0','🎵 Nyala')+ch('mus','0',musOn?'1':'0','🔇 Mati')+'</div><div style="display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px"><span>Volume</span><input type="range" id="musVol" aria-label="Volume musik" min="0" max="100" value="'+Math.round(musVol*100)+'" style="flex:1"></div><p>Alunan kecapi dan gamelan yang berganti suasana: pagi, malam, dan hujan. Ikut mati bila tombol Suara dimatikan.</p>'
    +'<h3>Gaya potret tokoh</h3><div class="chips">'+ch('por','i',porStyle,'🖌️ Ilustrasi')+ch('por','p',porStyle,'👾 Pixel')+'</div>'
+   +(curProf()?'<h3>Panggilan dari warga</h3><div class="chips">'+ch('pg','Jang',proJang(),'Jang')+ch('pg','Neng',proJang(),'Neng')+'</div>':'')
    +'<h3>Simpanan</h3><p>Pindahkan permainan ke HP atau laptop lain. Ekspor menghasilkan file atau kode; impor menimpa simpanan akun ini.</p><div class="chips"><button type="button" class="btn" id="sgExp">⬇️ Ekspor file</button><button type="button" class="btn ghost" id="sgCopy">📋 Salin kode</button><button type="button" class="btn ghost" id="sgImpF">⬆️ Impor file</button></div>'
    +'<input type="file" id="sgFile" accept=".json,application/json,text/plain" hidden><textarea id="sgCode" class="tin" rows="3" placeholder="…atau tempel kode simpanan di sini" style="width:100%;margin-top:8px;font-size:12px"></textarea><div class="chips"><button type="button" class="btn ghost" id="sgImpC">Muat dari kode</button></div><p id="sgMsg" role="status"></p>'
    +'<div class="row" style="margin-top:14px"><button type="button" class="btn" id="setX">Tutup</button></div></div>';
@@ -3895,7 +3897,7 @@ function showSet(){const g=$('#setg');const ch=(grp,v,cur,l)=>'<button type="but
   g.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const k=b.dataset.sg,v=b.dataset.v;
     if(k==='gfx'){gfxLowP=v==='lo';try{localStorage.setItem('kp_gfx',gfxLowP?'low':'high');}catch(e){}G3.setGfx&&G3.setGfx(gfxLowP);}
     else if(k==='mus'){musOn=v==='1';try{localStorage.setItem('kp_mus',musOn?'1':'0');}catch(e){}if(musOn)acEnsure();}
-    else if(k==='por'){setPor(v);}showSet();});
+    else if(k==='por'){setPor(v);}else if(k==='pg'){curProf().pg=v;profSave();}showSet();});
   $('#musVol').oninput=e=>{musVol=e.target.value/100;try{localStorage.setItem('kp_musv',String(musVol));}catch(_){}};
   const msg=t=>{$('#sgMsg').textContent=t;};
   const code=()=>{const j=JSON.stringify({app:'kolam-pancing-sukamaju',v:1,at:Date.now(),state:S});return 'KPS1.'+btoa(unescape(encodeURIComponent(j)));};
@@ -6032,7 +6034,7 @@ function hudUpdate(){if(!HUD)return;const full=Math.floor(S.rep),sc=spotCount(),
 hudInit();
 
 /* ================= AKUN, LAYAR JUDUL & PROLOG ================= */
-let PROF={list:[],cur:null},tMode='',tAv=0,pro=null;
+let PROF={list:[],cur:null},tMode='',tAv=0,tPg='',pro=null;
 try{const o=JSON.parse(localStorage.getItem('kp_prof')||'null');if(o&&Array.isArray(o.list))PROF=o;}catch(e){}
 const profSave=()=>{try{localStorage.setItem('kp_prof',JSON.stringify(PROF));}catch(e){}};
 const curProf=()=>PROF.list.find(p=>p.id===PROF.cur)||null;
@@ -6117,14 +6119,28 @@ function bgSVG(kind){const id='g'+(++svgN)+'_';let d='',b='',cls='';const R=rngS
     b+='<circle cx="800" cy="330" r="62" fill="#3b5a7c"/><circle cx="800" cy="312" r="24" fill="#9db6cf"/><path d="M752 368 q48 -46 96 0" fill="#9db6cf"/><text x="800" y="440" text-anchor="middle" fill="#fff" style="font:700 30px sans-serif">Nomor tak dikenal</text><text x="800" y="480" text-anchor="middle" fill="#a9c3dc" style="font:500 22px sans-serif">+62 265 ••• ••••</text><text x="800" y="512" text-anchor="middle" fill="#a9c3dc" style="font:500 18px sans-serif">Jawa Barat</text>';
     b+='<circle cx="720" cy="640" r="38" fill="#e8503a"/><circle cx="880" cy="640" r="38" fill="#3fae5a"/><path d="M706 640 h28 M866 632 q14 16 28 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>';
     b+='<g stroke="#bfe2ff" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"><path d="M580 300 q-30 40 0 80"/><path d="M548 280 q-44 60 0 120"/><path d="M1020 300 q30 40 0 80"/><path d="M1052 280 q44 60 0 120"/></g>';}
-  else if(kind==='rumahaki'){d+=skyG(id+'s',[[0,'#3a2414'],[1,'#5a3a20']])+glowG(id+'l','#ffd88a');
+  else if(kind==='makam'){d+=skyG(id+'s',[[0,'#9fb0b4'],[.6,'#cdd6cf'],[1,'#e3e6d6']]);
+    b+='<rect width="1600" height="900" fill="url(#'+id+'s)"/><path d="'+ridgeP(470,40,4,[2,5,9])+'" fill="#8fa39a"/>';for(let x=0;x<1600;x+=80+R()*70)b+=treeB(x,560+R()*20,0.9+R()*0.5,'#46653f');
+    b+='<path d="'+ridgeP(580,14,3,[3,7])+'" fill="#6f8c50"/><rect y="620" width="1600" height="280" fill="#64814a"/>';
+    for(const [x,y,k] of [[250,600,.7],[470,590,.65],[1130,590,.65],[1370,604,.72]])b+='<g transform="translate('+x+' '+y+') scale('+k+')"><ellipse cx="0" cy="40" rx="120" ry="24" fill="#57703f"/><path d="M-92 40 V-14 Q-78 -40 -64 -14 V40Z" fill="#a9aca0"/><path d="M64 40 V-14 Q78 -40 92 -14 V40Z" fill="#a9aca0"/></g>';
+    b+='<g transform="translate(800 640) scale(.7) translate(-800 -640)"><ellipse cx="800" cy="640" rx="290" ry="58" fill="#4d3420"/><ellipse cx="800" cy="622" rx="250" ry="44" fill="#6e4a2c"/><path d="M548 630 V500 Q572 460 596 500 V630Z" fill="#8a6238"/><path d="M1004 630 V500 Q1028 460 1052 500 V630Z" fill="#8a6238"/>';
+    for(let i=0;i<46;i++){const a=R()*6.28,q=Math.sqrt(R());b+='<ellipse cx="'+(800+Math.cos(a)*q*200).toFixed(0)+'" cy="'+(616+Math.sin(a)*q*30).toFixed(0)+'" rx="7" ry="4" fill="'+(R()<0.6?'#d8506a':'#f6efe2')+'"/>';}
+    b+='</g><ellipse cx="190" cy="800" rx="90" ry="16" fill="#48613a"/>'+palm(120,800,1.5,'#3a5a34')+palm(1510,810,1.4,'#3a5a34');}
+  else if(kind==='teras'){d+=skyG(id+'s',[[0,'#0c1530'],[.7,'#24365a'],[1,'#3c5272']])+glowG(id+'m','#f3ecd2')+glowG(id+'l','#ffcf7a');
+    b+='<rect width="1600" height="900" fill="url(#'+id+'s)"/>';for(let i=0;i<70;i++)b+='<circle cx="'+(R()*1600).toFixed(0)+'" cy="'+(R()*400).toFixed(0)+'" r="'+(1+R()*1.6).toFixed(1)+'" fill="#fff" opacity="'+(.3+R()*.6).toFixed(2)+'"/>';
+    b+='<circle cx="980" cy="210" r="170" fill="url(#'+id+'m)" opacity=".35"/><circle cx="980" cy="210" r="48" fill="#f4eed8"/><path d="'+ridgeP(470,50,3,[2,5,9])+'" fill="#1c2c44"/><path d="'+ridgeP(540,20,6,[3,7])+'" fill="#17261f"/><rect y="560" width="1600" height="340" fill="#1a2c1e"/><ellipse cx="820" cy="630" rx="430" ry="62" fill="#34506e"/>';
+    for(let i=0;i<9;i++)b+='<rect class="shim" x="'+(900+R()*110).toFixed(0)+'" y="'+(590+i*9)+'" width="'+(30+R()*90).toFixed(0)+'" height="3" fill="#f4eed8" opacity=".6" style="animation-delay:'+(R()*3).toFixed(1)+'s"/>';
+    for(let i=0;i<14;i++)b+='<circle class="shim" cx="'+(300+R()*1000).toFixed(0)+'" cy="'+(520+R()*130).toFixed(0)+'" r="4" fill="#e8f58a" style="animation-delay:'+(R()*3).toFixed(1)+'s"/>';
+    b+='<circle cx="560" cy="150" r="330" fill="url(#'+id+'l)" opacity=".4"/><path d="M0 0 H1600 V56 H0Z" fill="#3a2414"/><path d="M0 56 H1600 V74 H0Z" fill="#23150a"/><line x1="560" y1="70" x2="560" y2="130" stroke="#1a1208" stroke-width="4"/><path d="M536 130 H584 L592 184 H528Z" fill="#ffe3a3"/><rect x="532" y="124" width="56" height="8" fill="#5a3a20"/>';
+    for(const x of [420,1190])b+='<rect x="'+x+'" y="60" width="30" height="690" fill="#4a2e18"/>';b+='<rect y="700" width="1600" height="16" fill="#6a4526"/><rect y="716" width="1600" height="184" fill="#4a2e18"/>';for(let x=0;x<1600;x+=110)b+='<rect x="'+x+'" y="716" width="4" height="184" fill="#2e1c0e"/>';}
+  else if(kind==='rumahaki'||kind==='wasiat'){d+=skyG(id+'s',[[0,'#3a2414'],[1,'#5a3a20']])+glowG(id+'l','#ffd88a');
     b+='<rect width="1600" height="900" fill="url(#'+id+'s)"/>';for(let x=0;x<1600;x+=64)b+='<rect x="'+x+'" y="0" width="60" height="900" fill="'+(R()<0.5?'#6a4526':'#5f3d21')+'"/><rect x="'+(x+60)+'" y="0" width="4" height="900" fill="#2e1c0e"/>';
     b+='<circle cx="800" cy="250" r="520" fill="url(#'+id+'l)" opacity=".55"/><line x1="800" y1="0" x2="800" y2="200" stroke="#1a1208" stroke-width="4"/><circle cx="800" cy="220" r="26" fill="#fff1c0"/><circle cx="800" cy="220" r="60" fill="#ffe7a0" opacity=".35"/>';
     b+='<g transform="translate(330 300)"><path d="M-120 40 L0 -40 L120 40Z" fill="#d8b06a"/><path d="M-120 40 L0 -40 L120 40" stroke="#8a6a3a" stroke-width="5" fill="none"/><line x1="0" y1="-40" x2="0" y2="-70" stroke="#5a3a1a" stroke-width="4"/></g>';
     b+='<line x1="150" y1="420" x2="560" y2="180" stroke="#c9a66b" stroke-width="10" stroke-linecap="round"/><line x1="560" y1="180" x2="600" y2="420" stroke="#eee" stroke-width="1.5" opacity=".7"/>';
     b+='<g transform="translate(1180 230)"><rect x="-90" y="-110" width="180" height="220" fill="#f2ecd8"/><rect x="-90" y="-110" width="180" height="44" fill="#c0503a"/><text x="0" y="-80" text-anchor="middle" fill="#fff" style="font:800 20px sans-serif">KALENDER</text>';for(let r=0;r<5;r++)for(let c=0;c<7;c++)b+='<rect x="'+(-80+c*23)+'" y="'+(-56+r*30)+'" width="18" height="22" fill="#d8cfb4"/>';b+='</g>';
     b+='<rect y="640" width="1600" height="260" fill="#4a2e18"/><rect x="420" y="560" width="760" height="40" rx="4" fill="#7a5230"/><rect x="460" y="600" width="24" height="200" fill="#5a3a20"/><rect x="1116" y="600" width="24" height="200" fill="#5a3a20"/>';
-    b+='<g transform="translate(800 540) rotate(-4)"><rect x="-130" y="-20" width="260" height="34" rx="4" fill="#6a4a2a"/><rect x="-124" y="-26" width="248" height="30" rx="3" fill="#8a6a44"/><text x="0" y="-5" text-anchor="middle" fill="#f5ead2" style="font:italic 700 18px serif">Catatan Kolam — Darma</text></g><g transform="translate(560 520)"><rect x="-14" y="-40" width="28" height="44" rx="4" fill="#3a5a3a"/><rect x="-6" y="-56" width="12" height="18" fill="#c9a66b"/></g>';}
+    if(kind==='rumahaki')b+='<g transform="translate(800 540) rotate(-4)"><rect x="-130" y="-20" width="260" height="34" rx="4" fill="#6a4a2a"/><rect x="-124" y="-26" width="248" height="30" rx="3" fill="#8a6a44"/><text x="0" y="-5" text-anchor="middle" fill="#f5ead2" style="font:italic 700 18px serif">Catatan Kolam — Darma</text></g>';b+='<g transform="translate(560 520)"><rect x="-14" y="-40" width="28" height="44" rx="4" fill="#3a5a3a"/><rect x="-6" y="-56" width="12" height="18" fill="#c9a66b"/></g>';}
   else if(kind==='pagi'){d+=skyG(id+'s',[[0,'#f2a083'],[.45,'#fbd3a6'],[1,'#e6eef0']])+glowG(id+'u','#fff1cc')+'<linearGradient id="'+id+'f" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
     b+='<rect width="1600" height="900" fill="url(#'+id+'s)"/><circle cx="820" cy="560" r="320" fill="url(#'+id+'u)" opacity=".8"/><circle cx="820" cy="560" r="104" fill="#fff3d2"/><path d="'+ridgeP(520,70,8,[2,3,6])+'" fill="#b6a3b6"/><path d="'+ridgeP(590,34,1,[3,5,11])+'" fill="#8ba77a"/>';
     b+=terraces(630,5,['#8dbd68','#a6d07c','#97c56f'],4)+'<g class="drift"><rect x="-200" y="600" width="1100" height="60" fill="url(#'+id+'f)"/><rect x="600" y="680" width="1200" height="50" fill="url(#'+id+'f)"/></g>';
@@ -6152,12 +6168,14 @@ function renderTitle(){const p=curProf();let h='';
   else if(tMode==='pick'&&PROF.list.length){
     h='<h2>Masuk</h2><p class="tsub">Pilih akun pemain.</p><div class="plist">'+PROF.list.map(x=>{const sv=peek(x);return '<button type="button" class="prow" data-t="pick" data-id="'+x.id+'"><span class="av" aria-hidden="true">'+avOf(x)+'</span><span><b>'+esc(x.name)+'</b><small>'+(sv?'Hari ke-'+sv.day+' · '+fmtS(sv.money):'Belum mulai')+(x.pin?' · 🔒 PIN':'')+'</small></span></button>';}).join('')+'</div><button type="button" class="tlink" data-t="mk">+ Buat akun baru</button>';}
   else{tMode='new';
-    h='<h2>Buat akun pemain</h2><p class="tsub">Namamu dipakai sepanjang cerita.</p><label class="tl">Nama<input class="tin" id="tName" maxlength="16" autocomplete="nickname" placeholder="mis. Asep atau Euis"></label><div class="tl" id="tAvL">Pilih wajah</div><div class="avs" role="group" aria-labelledby="tAvL">'+AVS.map((a,i)=>'<button type="button" class="avb" data-t="av" data-i="'+i+'" aria-pressed="'+(i===tAv)+'" aria-label="Wajah '+(i+1)+'">'+avImg(i)+'</button>').join('')+'</div>'+'<div class="porsw" role="group" aria-label="Gaya gambar tokoh">Gaya tokoh: <button type="button" data-t="por" data-s="i" aria-pressed="'+(porStyle==='i')+'">Ilustrasi</button><button type="button" data-t="por" data-s="p" aria-pressed="'+(porStyle==='p')+'">Pixel</button></div>'+'<label class="tl">PIN (opsional, 4 angka)<input class="tin" id="tPinNew" inputmode="numeric" maxlength="4" type="password" autocomplete="off"></label><p class="terr" id="tErr"></p><button type="button" class="tbtn" data-t="create">Masuk</button>'+(PROF.list.length?'<button type="button" class="tlink" data-t="back">Kembali</button>':'');}
+    h='<h2>Buat akun pemain</h2><p class="tsub">Namamu dipakai sepanjang cerita.</p><label class="tl">Nama<input class="tin" id="tName" maxlength="16" autocomplete="nickname" placeholder="mis. Asep atau Euis"></label><div class="tl" id="tAvL">Pilih wajah</div><div class="avs" role="group" aria-labelledby="tAvL">'+AVS.map((a,i)=>'<button type="button" class="avb" data-t="av" data-i="'+i+'" aria-pressed="'+(i===tAv)+'" aria-label="Wajah '+(i+1)+'">'+avImg(i)+'</button>').join('')+'</div>'+'<div class="porsw" role="group" aria-label="Panggilan dari warga">Warga memanggilmu: '+['Jang','Neng'].map(x=>'<button type="button" data-t="pg" data-v="'+x+'" aria-pressed="'+(x===(tPg||pgDef(tAv)))+'">'+x+'</button>').join('')+'</div>'+'<div class="porsw" role="group" aria-label="Gaya gambar tokoh">Gaya tokoh: <button type="button" data-t="por" data-s="i" aria-pressed="'+(porStyle==='i')+'">Ilustrasi</button><button type="button" data-t="por" data-s="p" aria-pressed="'+(porStyle==='p')+'">Pixel</button></div>'+'<label class="tl">PIN (opsional, 4 angka)<input class="tin" id="tPinNew" inputmode="numeric" maxlength="4" type="password" autocomplete="off"></label><p class="terr" id="tErr"></p><button type="button" class="tbtn" data-t="create">Masuk</button>'+(PROF.list.length?'<button type="button" class="tlink" data-t="back">Kembali</button>':'');}
   h+='<p class="tnote">Akun dan simpanan hanya tersimpan di peramban ini, tanpa server. PIN sekadar pengunci ringan antarpemain di perangkat yang sama.</p><p class="tnote">Model pohon pisang: "Banana Tree" oleh eliteforcevn (Sketchfab), lisensi CC BY 4.0.</p>';
   const c=$('#tCard');c.innerHTML=h;const f=c.querySelector('input');if(f)setTimeout(()=>f.focus(),30);}
 function titleAct(a,b){
   if(a==='por'){setPor(b.dataset.s);return;}
-  if(a==='av'){tAv=+b.dataset.i;document.querySelectorAll('.avb').forEach(x=>x.setAttribute('aria-pressed',x===b));return;}
+  const pgMark=()=>document.querySelectorAll('#tCard [data-t=pg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===(tPg||pgDef(tAv))));
+  if(a==='pg'){tPg=b.dataset.v;pgMark();return;}
+  if(a==='av'){tAv=+b.dataset.i;document.querySelectorAll('.avb').forEach(x=>x.setAttribute('aria-pressed',x===b));pgMark();return;}
   if(a==='mk'){tMode='new';renderTitle();return;}
   if(a==='back'){tMode=tMode==='scn'?'':PROF.list.length?'pick':'new';renderTitle();return;}
   if(a==='scn'){tMode='scn';renderTitle();return;}
@@ -6168,9 +6186,9 @@ function titleAct(a,b){
   if(a==='create'){const n=$('#tName').value.replace(/[<>"&]/g,'').trim().slice(0,16),pin=$('#tPinNew').value.trim();
     if(!n){tErr('Isi namamu dulu.');return;}if(pin&&!/^\d{4}$/.test(pin)){tErr('PIN harus 4 angka, atau kosongkan.');return;}
     if(PROF.list.some(x=>x.name.toLowerCase()===n.toLowerCase())){tErr('Nama itu sudah dipakai di perangkat ini.');return;}
-    const x={id:Date.now().toString(36)+Math.floor(rnd()*1e4).toString(36),name:n,av:AVS[tAv],pin:pin?pinH(pin):''};
+    const x={id:Date.now().toString(36)+Math.floor(rnd()*1e4).toString(36),name:n,av:AVS[tAv],pg:tPg||pgDef(tAv),pin:pin?pinH(pin):''};
     if(!PROF.list.length){try{const old=localStorage.getItem(BASEKEY);if(old){localStorage.setItem(profKey(x),old);localStorage.removeItem(BASEKEY);}}catch(e){}}
-    PROF.list.push(x);useProf(x);tMode='';renderTitle();return;}
+    PROF.list.push(x);tPg='';useProf(x);tMode='';renderTitle();return;}
   if(a==='out'){PROF.cur=null;profSave();KEY=BASEKEY;CAST.kamu.name='Kamu';CAST.kamu.face='🙂';updWho();tMode='pick';renderTitle();return;}
   if(a==='cont'){playSaved();return;}
   if(a==='new'){startPrologue();return;}}
@@ -6189,69 +6207,94 @@ const PRO=[
   ['telepon','narr','Ponsel bergetar. Nomor tak dikenal.'],
   ['telepon','kades','"Halo… Assalamualaikum. Ini benar {nama}? Cucunya Aki Darma?"',{role:'di telepon'}],
   ['telepon','kamu','"Waalaikumsalam… iya, betul. Ini siapa, ya?"'],
-  ['telepon','kades','"Bapak Darsa, Kepala Desa Sukamaju. Mohon maaf mengganggu malam-malam begini, {Jang}."',{role:'di telepon'}],
-  ['telepon','kades','"Bapak harus menyampaikan kabar duka. Aki Darma sudah berpulang tadi sore, ba\'da Asar. Tenang sekali, di rumahnya sendiri."',{role:'di telepon'}],
+  ['telepon','kades','"Ini Pak Darsa, Kepala Desa Sukamaju. Maaf mengganggu malam-malam begini, {Jang}."',{role:'di telepon'}],
+  ['telepon','kades','"Bapak membawa kabar duka. Aki Darma sudah berpulang tadi sore, ba\'da Asar. Tenang sekali, di rumahnya sendiri."',{role:'di telepon'}],
   ['telepon','narr','Suara hujan tiba-tiba terdengar sangat keras.'],
-  ['telepon','kades','"Aki menitipkan wasiat. Rumah panggung dan kolam pemancingan di pinggir sawah itu… beliau ingin {Jang} yang meneruskan."',{role:'di telepon'}],
-  ['telepon','kades','"Katanya, \'{nama} pasti tahu harus diapakan.\'"',{role:'di telepon'}],
-  ['telepon','narr','Kolam itu. Sudah berapa tahun {nama} tidak pulang?',{ch:[
-    {l:'"Saya… nggak ngerti apa-apa soal kolam, Pak."',fx:w=>{w.sifat='rendah';},r:[['kades','"Aki juga dulu mulai dari nol. Warga di sini siap bantu, asal {Jang} mau belajar."',{role:'di telepon'}]]},
-    {l:'"Kerjaan saya di sini nggak bisa ditinggal begitu saja."',fx:w=>{w.sifat='ambisius';},r:[['kades','"Bapak paham. Orang kota memang sibuk. Tapi kolam itu juga bisa jadi usaha, kalau dipegang orang yang pintar berhitung."',{role:'di telepon'}]]},
-    {l:'"Kolam Aki… masih ada, Pak?"',fx:w=>{w.sifat='rindu';},r:[['kades','"Masih, {Jang}. Agak kusut, tapi masih ada. Aki merawatnya sampai beliau tidak kuat jalan."',{role:'di telepon'}]]}]}],
-  ['telepon','kades','"Tidak usah dijawab sekarang. Pikirkan dulu. Pemakaman besok pagi. Kalau {Jang} pulang, Bapak jemput di pertigaan."',{role:'di telepon'}],
+  ['telepon','kades','"Sebelum pergi, Aki menitipkan wasiat untuk {Jang}. Beliau minta dibacakan di rumahnya, bukan lewat telepon."',{role:'di telepon'}],
+  ['telepon','kades','"Kamu bisa pulang segera?"',{role:'di telepon',ch:[
+    {l:'"Wasiat… untuk saya, Pak?"',fx:w=>{w.sifat='rendah';},r:[['kades','"Iya. Namamu yang beliau sebut."',{role:'di telepon'}]]},
+    {l:'"Pekerjaan saya sedang menumpuk, Pak."',fx:w=>{w.sifat='ambisius';},r:[['kades','"Bapak paham. Bapak cuma menyampaikan pesan Aki."',{role:'di telepon'}]]},
+    {l:'"Aki… sempat menanyakan saya?"',fx:w=>{w.sifat='rindu';},r:[['kades','"Setiap ada bus berhenti di pertigaan, beliau selalu menengok."',{role:'di telepon'}]]}]}],
+  ['telepon','kades','"Pemakamannya besok pagi. Kalau {Jang} datang, Bapak jemput di pertigaan."',{role:'di telepon'}],
   ['kantor','narr','Telepon ditutup. Di layar laptop, kursor masih berkedip di slide nomor 14.'],
-  ['kamar','narr','Malam itu {nama} tidak bisa tidur.'],
-  ['kamar','narr','Yang terbayang justru sore-sore di pematang kolam: bau lumpur, suara katak, dan joran bambu kecil yang dipegangi tangan keriput.'],
-  ['kenangan','aki','"Ikan itu tidak bisa dipaksa, Cu. Rawat airnya, beri makan dengan sabar. Kolam yang diurus dengan hati akan membalas pada waktunya."'],
-  ['kamar','narr','Pukul 04.10, {nama} membuka laptop dan mengetik satu email singkat dengan subjek "Pengunduran diri".'],
-  ['kamar','narr','Jarinya sempat ragu di atas tombol kirim. Lalu ia menekannya.'],
-  ['bus','narr','Subuh berikutnya {nama} naik bus jurusan Cikalong dengan satu ransel dan satu kardus kecil.'],
-  ['bus','narr','Gedung-gedung perlahan berganti jalan tol, lalu sawah, lalu bukit hijau yang berkabut.'],
-  ['bus','ibu','"Pulang kampung, {Jang}? Kacangnya, mangga. Masih hangat."',{name:'Ibu di sebelah',role:'penumpang bus'}],
+  ['kamar','narr','Malam itu {nama} tidak bisa tidur. Setiap kali memejamkan mata, yang muncul wajah Aki.'],
+  ['kenangan','narr','Sore di tepi kolam. Seorang anak kecil berlari tanpa sandal, kakinya penuh lumpur. Aki tertawa sampai capingnya jatuh ke air.'],
+  ['kenangan','kamu','"Aki! Ikannya lepas lagi!"',{name:'{nama} kecil',role:'dalam kenangan'}],
+  ['kenangan','aki','"Tidak apa-apa, Cu. Besok kita coba lagi. Kolamnya tidak ke mana-mana."'],
+  ['kamar','narr','{nama} membuka mata. Pukul 04.10. Kolamnya memang tidak ke mana-mana. {nama} yang pergi.'],
+  ['kamar','narr','Satu pesan dikirim ke kantor: "Izin pulang kampung. Kakek saya meninggal." Lalu ransel diambil dari atas lemari.'],
+  ['bus','narr','Selepas Subuh, {nama} naik bus pertama jurusan Cikalong.'],
+  ['bus','narr','Gedung-gedung berganti jalan tol, lalu sawah, lalu bukit hijau yang berkabut.'],
+  ['bus','ibu','"Pulang kampung, {Jang}? Ini kacang rebus, silakan. Masih hangat."',{name:'Ibu di sebelah',role:'penumpang bus'}],
   ['bus','kamu','"Iya, Bu. Kakek saya… baru meninggal."'],
-  ['bus','ibu','"Innalillahi. Semoga husnul khatimah. Pulang itu memang berat di awal, tapi biasanya yang ditunggu di kampung itu bukan cuma rumah."',{name:'Ibu di sebelah',role:'penumpang bus'}],
-  ['bus','narr','{nama} menatap jendela. Di kepalanya, pertanyaan datang satu per satu. "Kalau kolamnya ramai nanti, yang paling bikin aku senang adalah…"',{ch:[
+  ['bus','ibu','"Innalillahi. Semoga husnul khatimah. Yang penting {Jang} pulang."',{name:'Ibu di sebelah',role:'penumpang bus'}],
+  ['bus','narr','Bus melewati jembatan. Di bawahnya mengalir Kali Cikalong, kecokelatan sehabis hujan.'],
+  ['desa','narr','Bus berhenti di pertigaan dengan gapura bambu yang sudah miring.'],
+  ['desa','kades','"Wilujeng sumping, {nama}. Terakhir Bapak lihat masih segini." (tangannya setinggi pinggang)'],
+  ['desa','kades','"Pemakamannya sudah selesai tadi pagi. Maaf, tidak bisa menunggu. Mari, Bapak antar ke makam Aki dulu."'],
+  ['makam','narr','Tanahnya masih basah. {nama} berjongkok lama sekali, dan tidak ada yang menyuruhnya cepat-cepat.'],
+  ['kolam','narr','Sorenya, motor tua Pak Darsa berhenti di depan sebuah kolam.'],
+  ['kolam','narr','Kolam itu nyaris tak dikenali. Eceng gondok menutup permukaannya, pematangnya jebol, dan saungnya hampir roboh.'],
+  ['kolam','kades','"Hampir empat puluh tahun Aki menyewa tanah ini dari desa. Dulu, orang dari tiga desa mancing di sini setiap sore."'],
+  ['kolam','siti','"Ini cucunya Aki, ya? Makan dulu, {Jang}. Saya Siti. Dulu saya jualan kopi di sebelah saung itu. Kolamnya sepi, warung saya ikut tutup."'],
+  ['kolam','ujang','"Saya Ujang. Waktu kecil saya disuruh Aki memberi makan ikan, dibayar gorengan. Sampai sekarang belum ada bayaran yang lebih enak."'],
+  ['kolam','kades','"Waktu sakit, Aki masih minta dipapah ke sini. Katanya mau memeriksa air. Padahal beliau cuma mau duduk."'],
+  ['wasiat','narr','Selepas tahlilan, di rumah panggung Aki, Pak Darsa mengeluarkan amplop cokelat. Tulisan di atasnya miring dan gemetar: "Untuk {nama}".'],
+  ['surat','aki','"Cu, kalau surat ini dibacakan, berarti Aki sudah tidak bisa menunggumu di pertigaan."',{box:'letter',name:'Surat Aki',role:'dibacakan Pak Darsa'}],
+  ['surat','aki','"Rumah ini untukmu. Tanah kolam milik desa, tapi Aki sudah bicara dengan Darsa. Kalau kamu mau, kamu boleh meneruskannya."',{box:'letter',name:'Surat Aki',role:'dibacakan Pak Darsa'}],
+  ['surat','aki','"Kalau tidak mau, jangan merasa bersalah. Aki tidak mewariskan beban. Aki cuma menitipkan tempat pulang."',{box:'letter',name:'Surat Aki',role:'dibacakan Pak Darsa'}],
+  ['surat','aki','"Ikan tidak bisa dipaksa, Cu. Orang juga begitu."',{box:'letter',name:'Surat Aki',role:'dibacakan Pak Darsa'}],
+  ['wasiat','narr','Tidak ada yang bicara. Di luar, terdengar satu kecipak dari arah kolam.'],
+  ['wasiat','kades','"Jadi bagaimana, {nama}?"',{ch:[
+    {l:'"Saya berhenti kerja, Pak. Saya mau meneruskan kolam Aki."',fx:w=>{w.wasiat='resign';},r:[
+      ['kades','"Kamu yakin? Bapak tidak mau kamu menyesal."'],
+      ['kamu','"Saya lebih takut menyesal kalau pergi lagi."'],
+      ['narr','Malam itu juga, {nama} mengetik email dengan subjek "Pengunduran diri". Jarinya sempat ragu. Lalu ia menekan tombol kirim.'],
+      ['narr','Belum lima menit, ponselnya berdering.'],
+      ['bos','"Kamu serius? Resign… demi kolam?"',{box:'voice',role:'di telepon'}],
+      ['kamu','"Iya, Pak. Demi kolam."']]},
+    {l:'"Saya belum bisa memutuskan, Pak."',fx:w=>{w.wasiat='pikir';},r:[
+      ['kades','"Tidak apa-apa. Menginaplah tiga hari. Setelah itu, apa pun jawabanmu, Bapak antar ke pertigaan."'],
+      ['narr','Hari pertama. {nama} membuka laptop di teras. Sinyalnya satu garis. Pesan dari kantor tetap masuk: tujuh revisi.',{bg:'desa'}],
+      ['asep','"Kakak cucunya Aki? Aku Asep. Kata Aki, kalau Kakak pulang, kolamnya buka lagi. Bukanya kapan?"',{bg:'kolam'}],
+      ['narr','Hari kedua itu {nama} tidak punya jawaban. Tapi sorenya ia mencabut satu rumpun eceng gondok. Lalu satu lagi, sampai gelap.',{bg:'kolam'}],
+      ['narr','Hari ketiga. Bus ke Jakarta datang tepat waktu. Pintunya terbuka. {nama} berdiri dengan ransel di punggung dan lumpur kering di kuku.',{bg:'desa'}],
+      ['bos','"Besok kamu masuk, kan? Klien minta warnanya lebih hidup."',{box:'voice',role:'di telepon',bg:'desa'}],
+      ['narr','{nama} menoleh ke arah sawah. Di kejauhan, air di celah eceng gondok itu memantulkan langit.',{bg:'desa',ch:[
+        {l:'"Maaf, Pak. Saya tidak kembali."',fx:()=>{}},
+        {l:'"Saya sudah menemukan warna yang lebih hidup, Pak."',fx:()=>{}}]}],
+      ['narr','Bus berangkat dengan satu kursi kosong. Pak Darsa menyalakan motornya, pura-pura tidak tersenyum.',{bg:'desa'}],
+      ['narr','Di rumah Aki, {nama} mengetik email dengan subjek "Pengunduran diri". Kali ini jarinya tidak ragu.']]}]}],
+  ['teras','narr','Malam itu {nama} duduk di teras rumah Aki, membayangkan kolam itu hidup lagi. "Kalau kolamnya ramai nanti, yang paling bikin aku senang adalah…"',{ch:[
     {l:'Pengunjung pulang sambil tersenyum.',fx:w=>{w.q.wisata++;}},{l:'Catatan kas yang terus naik.',fx:w=>{w.q.juragan++;}},{l:'Ikan yang sehat dan beranak-pinak.',fx:w=>{w.q.sungai++;}}]}],
-  ['bus','narr','"Aku paling betah kalau kerja…"',{ch:[
+  ['teras','narr','"Aku paling betah kalau kerja…"',{ch:[
     {l:'Ramai-ramai bareng banyak orang.',fx:w=>{w.q.wisata++;}},{l:'Rapi, terencana, pakai hitungan.',fx:w=>{w.q.juragan++;}},{l:'Tenang, di luar ruangan, dekat alam.',fx:w=>{w.q.sungai++;}}]}],
-  ['bus','narr','"Aki dulu paling sering bilang…"',{ch:[
+  ['teras','narr','"Aki dulu paling sering bilang…"',{ch:[
     {l:'"Kolam itu tempat orang kumpul."',fx:w=>{w.q.wisata++;}},{l:'"Ikan itu rezeki, jangan disia-siakan."',fx:w=>{w.q.juragan++;}},{l:'"Sungai kita dulu banyak ikan yang sekarang hilang."',fx:w=>{w.q.sungai++;}}]}],
-  ['bus','narr','Bus berguncang melewati jembatan. Di bawahnya mengalir sungai cokelat jernih, Kali Cikalong.'],
-  ['desa','narr','Siang menjelang sore. Bus berhenti di pertigaan dengan gapura bambu yang sudah miring ke kiri.'],
-  ['desa','kades','"Wilujeng sumping, {nama}! Masyaallah, sudah besar kamu. Terakhir Bapak lihat masih segini." (tangannya setinggi pinggang)'],
-  ['desa','kades','"Pemakaman tadi pagi sudah selesai. Maaf, tidak bisa menunggu. Nanti Bapak antar ke makam Aki, ya."'],
-  ['desa','kamu','"Terima kasih sudah mengurus semuanya, Pak."'],
-  ['desa','kades','"Sudah kewajiban. Aki Darma orang baik, satu desa kehilangan. Ayo naik, motornya masih kuat kok, walau suaranya seperti kambing batuk."'],
-  ['kolam','narr','Motor tua itu berbelok ke jalan tanah di antara sawah, lalu berhenti di depan sebuah kolam.'],
-  ['kolam','narr','Kolam itu nyaris tak dikenali. Permukaannya tertutup eceng gondok, pematangnya jebol di dua tempat, dan saung bambunya miring hampir roboh.'],
-  ['kolam','narr','Papan kayu bertuliskan "Kolam Pancing Aki Darma" tergeletak setengah terbenam di lumpur.'],
-  ['kolam','kades','"Tanah kolam ini milik desa. Aki menyewanya hampir empat puluh tahun. Dulu tiap sore ramai, orang dari tiga desa datang mancing ke sini."'],
-  ['kolam','kades','"Sejak Aki sakit, tidak ada yang mengurus. Warga sebenarnya sayang, tapi semua punya sawah dan kerjaan masing-masing."'],
-  ['kolam','siti','"Punten, Pak Kades. Ini pasti cucunya Aki, ya? Makan dulu, {Jang}, pasti belum makan dari kota."'],
-  ['kolam','siti','"Saya Siti, rumah saya yang pagar biru itu. Dulu saya jualan kopi di sebelah saung Aki. Sejak kolamnya sepi, warung saya ikut tutup."'],
-  ['kolam','ujang','"Ujang. Panggil Mang Ujang saja. Waktu kecil saya sering disuruh Aki memberi makan ikan, dibayar gorengan."'],
-  ['kolam','ujang','"Kalau perlu tenaga, tinggal panggil. Tapi jangan pagi-pagi sekali, ayam saya belum bangun."'],
-  ['kolam','kades','"Sewa ke desa ringan saja, seratus ribu per minggu, dibayar tiap Senin. Tapi Bapak tidak mau terburu-buru. Bagaimana kalau seminggu ini kita bereskan dulu kolamnya bersama-sama?"'],
-  ['kolam','kades','"Kalau dalam tujuh hari kolam ini sudah layak dibuka, kita adakan syukuran. Satu desa diundang."',{ch:[
+  ['kolam','narr','Paginya, Pak Darsa dan Mang Ujang sudah menunggu di tepi kolam.'],
+  ['kolam','kades','"Sewa ke desa seratus ribu per minggu, dibayar tiap Senin. Tapi minggu ini kita bereskan dulu kolamnya bersama-sama."'],
+  ['kolam','ujang','"Kalau perlu tenaga, panggil saja. Tapi jangan pagi-pagi sekali, ayam saya belum bangun."'],
+  ['kolam','kades','"Kalau dalam tujuh hari kolam ini layak dibuka, kita adakan syukuran. Satu desa diundang."',{ch:[
     {l:'"Siap, Pak. Tujuh hari."',fx:()=>{}},
     {l:'"Tujuh hari… cukup, Pak?"',fx:()=>{},r:[['kades','"Kalau dikerjakan sendiri, tidak. Kalau bareng-bareng, insyaallah cukup."']]}]}]
 ];
 const proName=()=>(curProf()||{}).name||CAST.kamu.name||'kamu';
-const proJang=()=>{const p=typeof curProf==='function'?curProf():null;const i=p?Math.max(0,AVS.indexOf(p.av)):0;return (CHIBI[AV_CHIBI[i]]||{}).fem?'Neng':'Jang';};
+const pgDef=i=>i===1||i===3?'Neng':'Jang';
+const proJang=()=>{const p=typeof curProf==='function'?curProf():null;return p?(p.pg||pgDef(Math.max(0,AVS.indexOf(p.av)))):'Jang';};
 const proTx=t=>String(t).replace(/\{nama\}/g,proName()).replace(/\{Jang\}/g,proJang());
 function proBg(kind){if(pro.bg===kind)return;pro.bg=kind;const st=$('#proStage'),L=document.createElement('div');L.className='pro-layer';L.innerHTML=bgSVG(kind);st.appendChild(L);
   requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('on')));const old=[...st.children].slice(0,-1);setTimeout(()=>old.forEach(o=>o.remove()),1200);}
-function startPrologue(){clearWorld();inTitle=true;picking=true;$('#title').hidden=true;$('#proStage').innerHTML='';$('#pro').hidden=false;pro={i:-1,bg:null,tw:null,full:'',list:PRO.slice(),w7:{sifat:'',q:{wisata:0,juragan:0,sungai:0}}};proNext();}
+function startPrologue(){clearWorld();inTitle=true;picking=true;$('#title').hidden=true;$('#proStage').innerHTML='';$('#pro').hidden=false;pro={i:-1,bg:null,tw:null,full:'',list:PRO.slice(),w7:{sifat:'',wasiat:'',q:{wisata:0,juragan:0,sungai:0}}};proNext();}
 function proType(el,txt,done){clearInterval(pro.tw);pro.full=txt;pro.twDone=done||null;let n=0;el.textContent='';pro.tw=setInterval(()=>{n+=2;el.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(pro.tw);pro.tw=null;const f=pro.twDone;pro.twDone=null;if(f)f();}},22);}
 function proChoices(e){const box=$('#proBox');pro.wait=true;box.classList.add('wait');const w=document.createElement('div');w.className='pro-ch';w.setAttribute('role','group');
   w.innerHTML=e[3].ch.map((o,i)=>'<button type="button" data-pc="'+i+'">'+esc(proTx(o.l))+'</button>').join('');box.appendChild(w);
   w.onclick=ev=>{ev.stopPropagation();const b=ev.target.closest('[data-pc]');if(!b)return;const o=e[3].ch[+b.dataset.pc];sfx('click');try{o.fx(pro.w7);}catch(x){}
-    if(o.r)pro.list.splice(pro.i+1,0,...o.r.map(r=>[e[0],r[0],r[1],r[2]]));pro.wait=false;proNext();};
+    if(o.r)pro.list.splice(pro.i+1,0,...o.r.map(r=>[(r[2]&&r[2].bg)||e[0],r[0],r[1],r[2]]));pro.wait=false;proNext();};
   setTimeout(()=>{const b=w.querySelector('button');if(b)try{b.focus({preventScroll:true});}catch(x){}},30);}
 function proNext(){if(!pro||pro.form||pro.wait)return;if(pro.tw){clearInterval(pro.tw);pro.tw=null;$('#proText').textContent=pro.full;const f=pro.twDone;pro.twDone=null;if(f)f();return;}
   pro.i++;if(pro.i>=pro.list.length){proForm();return;}const e=pro.list[pro.i],[bg,who,raw]=e,o=e[3]||{},c=CAST[who]||CAST.narr,box=$('#proBox');proBg(bg);if(pro.i)sfx('click');
   box.className='pro-box'+(who==='narr'?' narr':'')+(who==='surat'?' letter':'')+(o.box?' '+o.box:'');
-  const nm=o.name||(who==='kamu'?proName():c.name),rl=o.role!=null?o.role:c.role;
+  const nm=o.name?proTx(o.name):(who==='kamu'?proName():c.name),rl=o.role!=null?o.role:who==='kamu'?'':c.role;
   box.innerHTML='<div class="pro-face" style="background:'+c.color+'" aria-hidden="true">'+faceHTML(who)+'</div><div class="pro-name">'+esc(nm)+(rl?'<small>'+esc(rl)+'</small>':'')+'</div><p class="pro-text" id="proText"></p><span class="pro-next" aria-hidden="true">▼</span>';
   $('#proCh').textContent='Prolog · '+Math.min(99,Math.round((pro.i+1)/pro.list.length*100))+'%';proType($('#proText'),proTx(raw),o.ch?()=>proChoices(e):null);}
 function proForm(){clearInterval(pro.tw);pro.tw=null;pro.form=true;proBg('pagi');let df='normal';const box=$('#proBox');box.className='pro-box form';$('#proCh').textContent='Hari pertama';
@@ -6307,9 +6350,10 @@ const W7_ST=100;
 function w7V(id){const W=S.w7,K=W7K[id];if(!W||!K)return 0;return Math.max(0,Math.min(K.n,K.v?K.v(W):(W.c[id]||0)));}
 const w7Ok=id=>w7V(id)>=W7K[id].n;
 function w7Tasks(){const W=S.w7;if(!W)return [];const L=[];for(let d=1;d<=Math.min(7,S.day);d++){const D=W7D[d];D.main.forEach(id=>{if(d===S.day||!w7Ok(id))L.push({id,d,m:1});});D.extra.forEach(id=>{if(d===S.day)L.push({id,d,m:0});});}return L;}
-function w7Start(w){S.w7={sifat:w.sifat||'',q:w.q||{wisata:0,juragan:0,sungai:0},c:{},obj:[],st:W7_ST,stDay:1,spawned:{},said:{},open:0,fin:0,tr0:S.stats.trash||0,sc0:0,sv0:0,dayFin:{}};
+function w7Start(w){S.w7={sifat:w.sifat||'',wasiat:w.wasiat||'',q:w.q||{wisata:0,juragan:0,sungai:0},c:{},obj:[],st:W7_ST,stDay:1,spawned:{},said:{},open:0,fin:0,tr0:S.stats.trash||0,sc0:0,sv0:0,dayFin:{}};
   S.story.seen.intro=1;S.story.seen.dedi=1;for(let i=QUEUE.length-1;i>=0;i--){const q=QUEUE[i];if(q&&(q.id==='intro'||q.id==='dedi'))QUEUE.splice(i,1);}if(dlg&&dlg.sc&&(dlg.sc.id==='intro'||dlg.sc.id==='dedi')){dlg=null;$('#dlg').hidden=true;}S.water=30;S.fish.lele=60;S.price=10000;
   if(w.sifat==='ambisius'){S.money+=150000;}if(w.sifat==='rendah'){const D=DS();D.rel=clamp(D.rel+3,0,100);}
+  if(w.wasiat==='resign'){const D=DS();D.rel=clamp(D.rel+5,0,100);}if(w.wasiat==='pikir')wgAdd('asep',1);
   bukuEnsure();if(w.sifat==='rindu'){bukuOpen('kenangan',1);bukuOpen('pakan',1);}
   w7Spawn();G3.w7Sync&&G3.w7Sync();w7Morning();}
 function w7Spawn(){const W=S.w7;if(!W||W.fin)return;const add=(k,n)=>{if(W.spawned[k])return;W.spawned[k]=1;(G3.w7Spawn?G3.w7Spawn(k,n):[]).forEach(o=>W.obj.push(o));};
@@ -6325,9 +6369,9 @@ function w7Morning(){const W=S.w7;if(!W||W.fin)return;if(S.day>7){w7Finish();ret
   if(S.day===6&&!W.sc0Set){W.sc0Set=1;W.sc0=S.stats.selfCatch||0;}
   if(S.day===7&&!W.sv0Set){W.sv0Set=1;W.sv0=S.stats.served||0;}
   w7Spawn();const D=W7D[S.day];if(!D)return;
-  if(S.day===2&&!W.said.malam1){W.said.malam1=1;bukuOpen('air',1);bukuOpen('dewa',1);QUEUE.push({id:'w7malam1',chat:1,title:'Malam pertama di rumah Aki',lines:[
-    ['narr',w7Tx('Rumah panggung itu masih berbau kayu dan minyak angin. Di dinding tergantung caping, joran bambu, dan kalender tahun lalu.')],
-    ['narr',w7Tx('Di laci meja, {nama} menemukan sebuah buku tulis bersampul plastik cokelat. Di sampulnya tertulis tangan: "Catatan Kolam — Darma."')],
+  if(S.day===2&&!W.said.malam1){W.said.malam1=1;bukuOpen('air',1);bukuOpen('dewa',1);QUEUE.push({id:'w7malam1',chat:1,title:'Laci meja Aki',lines:[
+    ['narr',w7Tx('Malam itu {nama} membereskan meja Aki. Di dinding masih tergantung caping, joran bambu, dan kalender tahun lalu.')],
+    ['narr',w7Tx('Di lacinya, {nama} menemukan sebuah buku tulis bersampul plastik cokelat. Di sampulnya tertulis tangan: "Catatan Kolam — Darma."')],
     ['narr','Isinya catatan harga bibit sejak 1985, sketsa pintu air, resep pakan dedak, dan nama-nama pemancing langganan.'],
     ['aki','(tulisan tangan di halaman paling belakang, di bawah gambar ikan bersisik hijau keemasan) "Ikan dewa Kali Cikalong. Terakhir Aki lihat tahun 1998, di lubuk dekat batu besar. Mudah-mudahan cucuku sempat melihatnya."'],
     ['kamu','"Ikan dewa…?"'],
@@ -6375,7 +6419,7 @@ function w7Act(k){const W=S.w7;if(!W)return;
     QUEUE.unshift({id:'w7saung',chat:1,title:'Saung berdiri lagi',lines:[['siti','"Nah, begini kan enak dilihat. Nanti pemancing bisa ngopi sambil nunggu umpan dimakan."'],['siti','"Dulu Aki sering bilang, orang datang ke kolam bukan cuma buat ikan, tapi buat ngobrol."']]});w7Check();qPump(true);save();return;}
   if(k==='warung'){if(W.c.warung)return;if(!S.place.warung||!slotOk(S.place.warung,'warung'))S.place.warung=DEF_PLACE.warung;S.built.warung=true;delete S.ruin.warung;computeSpots();G3.syncBuilt();sfx('build');W.c.warung=1;W.sapa=(W.sapa||0)+1;addLog('Lapak Bu Siti diperbaiki bersama. Warung kopi siap buka saat kolam dibuka.','good');w7Check();save();if(pnlOpen)renderPane();return;}
   if(k==='mancing'){closePanel&&closePanel();doCast();return;}
-  if(k==='asep'){if(W.c.asep)return;QUEUE.unshift({ev:{id:'w7asep',who:'asep',title:'Asep membuntuti',text:'"Kak, besok aku boleh mancing juga nggak? Gratis?"',opts:[
+  if(k==='asep'){if(W.c.asep)return;QUEUE.unshift({ev:{id:'w7asep',who:'asep',title:'Asep membuntuti',text:W.wasiat==='pikir'?'"Tuh kan, kolamnya beneran buka lagi! Kak, besok aku boleh mancing? Gratis?"':'"Kak, besok aku boleh mancing juga nggak? Gratis?"',opts:[
       {l:'"Boleh, buat Asep gratis seumur hidup."',fx:()=>{W.c.asep=1;W.asep='gratis';W.sapa=(W.sapa||0)+1;const D=DS();D.rel=clamp(D.rel+1,0,100);w7Check();return 'Asep bersorak dan berlari pulang memberi tahu teman-temannya. Kolammu punya langganan cilik.';},tone:'good'},
       {l:'"Boleh, tapi bantu pungut sampah dulu."',fx:()=>{W.c.asep=1;W.asep='bantu';W.sapa=(W.sapa||0)+1;w7Check();return 'Asep mengangguk serius. Mulai besok ia memungut sampah tiap pagi sebelum mancing.';}}]}});qPump(true);return;}
   if(k==='harga'){if(W.c.harga)return;const fp=kRound(Math.max(10000,Math.min(20000,fairPrice()))/1000)*1000;S.price=fp;W.c.harga=1;addLog('Harga tiket pertama ditetapkan '+fmt(fp)+', sesuai saran Pak Darsa.','good');toast('Harga tiket '+fmtS(fp),'Bisa diubah kapan saja di Kelola › Harga.');w7Check();save();if(pnlOpen)renderPane();return;}

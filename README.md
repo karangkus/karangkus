@@ -35,16 +35,14 @@ Saat dibuka, permainan menampilkan layar judul bergambar. Pemain membuat **akun 
 
 ## Prolog "Pulang"
 Permainan baru dibuka dengan prolog bergaya novel visual tentang pekerja kantor di Jakarta yang pulang ke Sukamaju setelah Aki Darma wafat.
-- Sekitar 45 baris dengan ilustrasi SVG beranimasi: kantor lantai 12 saat hujan, ponsel yang bergetar (telepon Pak Darsa), kamar kos pukul 04.10, kenangan bersama Aki, bus antarkota, gapura desa, dan kolam yang tertutup eceng gondok.
-- Pesan suara bos punya kotak bergaya pesan suara. Saat Pak Darsa menelepon, labelnya "di telepon".
-- Sapaan warga mengikuti wajah yang dipilih: *Jang* untuk wajah laki-laki, *Neng* untuk wajah perempuan.
+- **Alur:** telepon Pak Darsa ("Aki menitipkan wasiat, bisa pulang segera?") → malam terbayang masa kecil bersama Aki → pagi pulang naik bus → makam dan peninggalan Aki → wasiat dibacakan di rumah panggung → keputusan resign → mulai mengurus kolam.
+- Ilustrasi SVG beranimasi: kantor, ponsel bergetar, kamar kos pukul 04.10, kenangan, bus, gapura desa, makam, kolam, rumah panggung, surat Aki, dan teras malam.
+- **Panggilan Jang/Neng** dipilih saat membuat akun dan bisa diganti di Pengaturan. Akun lama mengikuti wajahnya sampai diganti.
 - **Pilihan pemain:**
-  - Sifat awal di telepon:
-    - Rendah Hati: hubungan desa +3.
-    - Ambisius: modal +Rp 150.000.
-    - Rindu Kampung: dua halaman Buku Aki langsung terbuka.
-  - Tiga pertanyaan di bus. Jawabannya menentukan tanda 💛 Saran hati di hari ke-7, tanpa mengunci apa pun.
-- Di akhir prolog pemain memberi nama kolam dan memilih tingkat kesulitan. Prolog bisa dilewati.
+  - Jawaban di telepon: hubungan desa +3, modal +Rp 150.000, atau dua halaman Buku Aki langsung terbuka.
+  - Setelah wasiat: langsung resign (hubungan desa +5), atau pikir dulu tiga hari (sudah akrab dengan Asep, +1 hati). Keduanya berakhir dengan resign dan masuk ke Hari 1 yang sama.
+  - Tiga pertanyaan di teras. Jawabannya menentukan tanda 💛 Saran hati di hari ke-7, tanpa mengunci apa pun.
+- Di akhir prolog pemain memberi nama kolam dan memilih tingkat kesulitan. Prolog bisa dilewati, tanpa bonus pilihan.
 
 ## Tujuh Hari Pertama
 Minggu pertama adalah babak membereskan kolam warisan. **Kolam masih tutup**, sehingga belum ada pemancing, target pekan, permintaan harian, kejadian acak, maling, pesanan, atau penurunan reputasi.

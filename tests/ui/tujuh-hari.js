@@ -1,4 +1,4 @@
-// Prolog baru (pilihan sifat + 3 pertanyaan di bus), Tujuh Hari Pertama, penilaian bintang, Persimpangan jalur, Buku Catatan Aki, simpanan lama.
+// Prolog baru (telepon, wasiat, 3 pertanyaan di teras; cabang lengkapnya di prolog.js), Tujuh Hari Pertama, penilaian bintang, Persimpangan jalur, Buku Catatan Aki, simpanan lama.
 const {chromium}=require('playwright');const fs=require('fs');const D=process.argv[2];
 const MOB=process.env.MOB==="1";const VP=MOB?{width:390,height:844}:{width:1360,height:860};const TG=MOB?"m":"d";
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const errs=[];
@@ -7,13 +7,13 @@ async function mk(){const ctx=await b.newContext({viewport:VP,hasTouch:MOB,isMob
   await p.route('https://fonts.**',r=>r.abort());p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});return p;}
 const p=await mk();const ev=c=>p.evaluate(c=>__dbg.ev(c),c);const R={};
 await p.goto('file://'+D+'/t22.html');await p.waitForSelector('#title:not([hidden])');await p.waitForTimeout(700);
-await p.fill('#tName','Nadia');await p.click('.avb[data-i="5"]');await p.click('[data-t="create"]');await p.waitForTimeout(300);await p.click('[data-t="new"]');
+await p.fill('#tName','Nadia');await p.click('.avb[data-i="5"]');await p.click('[data-t="pg"][data-v="Neng"]');await p.click('[data-t="create"]');await p.waitForTimeout(300);await p.click('[data-t="new"]');
 const want={kantor:1,telepon:1,kamar:1,bus:1,kolam:1};const seenBg={};let picks=[],texts=[];
 if(process.env.SKIPPRO==='1'){for(let i=0;i<9;i++){const ch=await p.$$('.pro-ch button');if(ch.length){await ch[2].click();}else await p.click('#proBox');await p.waitForTimeout(150);}await p.click('#proSkip');}
 for(let i=0;i<260;i++){await p.waitForTimeout(40);
   const st=await p.evaluate(()=>{const f=!!document.getElementById('proPond');const bg=(typeof __dbg!=='undefined')?__dbg.ev('pro&&pro.bg'):'';const t=document.getElementById('proText');const ch=[...document.querySelectorAll('.pro-ch button')].length;return {f,bg,t:t?t.textContent:'',ch};});
   if(st.f)break;if(st.bg&&want[st.bg]&&!seenBg[st.bg]){seenBg[st.bg]=1;await p.waitForTimeout(1300);await p.screenshot({path:'th_'+TG+'_pro_'+st.bg+'.png'});}
-  if(st.ch){picks.push(st.t.slice(0,30));if(picks.length===1){await p.screenshot({path:'th_'+TG+'_pro_pilihan.png'});}const k=picks.length===5?0:2;await p.evaluate(k=>document.querySelectorAll('.pro-ch button')[k].click(),k);await p.waitForTimeout(60);continue;}
+  if(st.ch){picks.push(st.t.slice(0,30));if(picks.length===1){await p.screenshot({path:'th_'+TG+'_pro_pilihan.png'});}const k=picks.length===2||picks.length===6?0:2;await p.evaluate(k=>document.querySelectorAll('.pro-ch button')[k].click(),k);await p.waitForTimeout(60);continue;}
   texts.push(st.t);await p.evaluate(()=>document.getElementById('proBox').click());}
 R.picks=picks.length;R.bgs=Object.keys(seenBg).join(',');R.jang=texts.some(t=>/Neng/.test(t))&&!texts.some(t=>/\{Jang\}|\{nama\}/.test(t));
 await p.fill('#proPond','KOLAM NADIA');await p.click('[data-d="normal"]');await p.click('#proGo');await p.waitForTimeout(1200);
@@ -58,5 +58,5 @@ await p.evaluate(()=>{const d=document.querySelector('.buku details');if(d)d.ope
 // simpanan lama: hari ke-20 tanpa w7 → Buku Aki terisi, jalur sungai tampil di Usaha
 await ev('S.w7=null;S.buku=null;S.day=20;hourTick()');await clr(10);R.old={buku:+await ev('Object.keys(S.buku.p).length'),sungaiCard:await ev('pathHTML().includes("Penjaga Sungai")')};
 console.log(JSON.stringify(R));
-const ok=!R.introLama&&R.picks===5&&R.jang&&R.start.sifat==='rindu'&&R.start.q.sungai===3&&R.heart==='sungai'&&R.bukuKenangan&&R.box.includes('Hari ke-1')&&/eceng/i.test(R.heroLab)&&R.eceng3d>=1&&R.d1.c.eceng===12&&R.d1.vis===0&&R.malam1&&R.d2start.day===2&&R.d3.water>=90&&R.d3.konsumsi&&R.d4.bibit>=50&&R.d5.saung&&R.d5.warung&&R.antarN===3&&R.visBefore7===0&&R.open&&R.rate7>0&&/💛/.test(R.pathOpts.split(';')[2]||'')&&R.end.path==='sungai'&&R.end.fin&&R.end.stars===3&&R.end.hari7&&R.d8.day===8&&R.d8.wt&&R.old.buku>=6&&R.old.sungaiCard&&!errs.length;
+const ok=!R.introLama&&R.picks===6&&R.jang&&R.start.sifat==='rindu'&&R.start.q.sungai===3&&R.heart==='sungai'&&R.bukuKenangan&&R.box.includes('Hari ke-1')&&/eceng/i.test(R.heroLab)&&R.eceng3d>=1&&R.d1.c.eceng===12&&R.d1.vis===0&&R.malam1&&R.d2start.day===2&&R.d3.water>=90&&R.d3.konsumsi&&R.d4.bibit>=50&&R.d5.saung&&R.d5.warung&&R.antarN===3&&R.visBefore7===0&&R.open&&R.rate7>0&&/💛/.test(R.pathOpts.split(';')[2]||'')&&R.end.path==='sungai'&&R.end.fin&&R.end.stars===3&&R.end.hari7&&R.d8.day===8&&R.d8.wt&&R.old.buku>=6&&R.old.sungaiCard&&!errs.length;
 console.log(ok?'TUJUH HARI OK':'TUJUH HARI GAGAL');console.log('ERRS',JSON.stringify(errs));await b.close();})();
