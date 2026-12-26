@@ -63,6 +63,7 @@ Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria 
 | `ui/budidaya.js` | empat jenis unit budidaya, tebar/pakan/sortir/obat/panen, olahan, kontrak, kirim ke kota, UMKM, pinjaman, pameran, koperasi/PT/BUMDes, jalur kedua |
 | `ui/manajemen.js` | lima kepala bagian, semua usulan rapat Senin, mogok, manajer umum, tawaran kota, empat akhir cerita |
 | `ui/popup-kas-kosong.js` | setiap pop-up pilihan dibuka dengan kas Rp 0 dan harus bisa ditutup dengan klik sungguhan; utang ke Koh Ahan di pasar; notifikasi tidak menutupi tombol pop-up |
+| `ui/biaya-layanan.js` | Biaya layanan mulai Babak 4: gratis sebelum itu, tingkat per pemancing, batas 40%, potongan kepala bagian, kartu dan keterangan di Keuangan |
 | `ui/simpanan-contoh.js` | `contoh/simpanan-babak-6.json` terbaca dan semua fitur Babak 4–6 langsung bisa dicoba, lalu berjalan 8 hari |
 
 `build.sh` membuat varian `index.html` dengan kait debug (`window.__dbg`, `window.__G3`, dan `window.__BLD` untuk aset Blender dan latar gunung di `t23.html`) di `tests/.build/`; berkas asli tidak diubah.
