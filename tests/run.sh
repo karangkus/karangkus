@@ -84,6 +84,8 @@ CASES=(
   "jembatan-gantung||MOB=1|JEMBATAN GANTUNG OK"
   "notif-acara|||NOTIF ACARA OK"
   "notif-acara||MOB=1|NOTIF ACARA OK"
+  "acara-warga|||ACARA WARGA OK"
+  "acara-warga||MOB=1|ACARA WARGA OK"
   "kerja-bakti||BAKTI=jalan|KERJA BAKTI OK"
   "kerja-bakti||BAKTI=sampah MOB=1|KERJA BAKTI OK"
   "kerja-bakti||BAKTI=irigasi|KERJA BAKTI OK"
