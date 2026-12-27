@@ -55,7 +55,7 @@ const BOT=`(function(DAYS){const dl=document.getElementById('dlg'),bad=[],log=[]
       if(n===5)A('arah',()=>pathPick('wisata'));if(n===40)A('gantiArah',()=>{if(S.money<PATH_SWITCH+5e6)return false;pathPick('juragan');});
       if(S.money<0)A('pinjamTutup',()=>false);
       if(invOpen()){
-        for(let i=0;i<(S.rivals||[]).length;i++)if(!rivOwn(i)&&S.money>acqCost(i)*2.2){A('akuisisi',()=>acqBuy(i));break;}
+        for(let i=0;i<(S.rivals||[]).length;i++)if(!rivOwn(i)&&S.money>acqCost(i)*1.15){A('akuisisi',()=>acqBuy(i));break;}
         if(provReady()&&S.money>provCost()*4)A('turnamen',()=>provRun());
         if((S.dana||0)<DANA.length&&S.money>danaCost(S.dana||0)*3.5)A('dana',()=>danaGive());}
     }
