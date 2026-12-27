@@ -1,0 +1,15 @@
+// contoh/simpanan-hampir-kepala-desa.json: dimuat lewat tombol Impor, lalu dimainkan sampai pelantikan
+const {open,base}=require('./lib.js');const fs=require('fs');const F=__dirname+'/../../contoh/simpanan-hampir-kepala-desa.json';
+(async()=>{const st=JSON.parse(fs.readFileSync(F)).state;const {p,ev,shot,done}=await open(st,0);const R={},C={};
+const tunggu=async(c,ms)=>{for(const T=Date.now();Date.now()-T<(ms||9000);){if(await ev(c))return true;await p.waitForTimeout(150);}return false;};
+const baca=async()=>{for(let i=0;i<30;i++){if(!await p.evaluate(()=>!document.getElementById('dlg').hidden&&!document.getElementById('dlgNext').hidden))break;await ev('dlgT0=-1e9');await p.evaluate(()=>document.getElementById('dlgNext').click());await p.waitForTimeout(60);}};
+/* jalankan jam demi jam dan jawab gangguan lain sampai adegan yang dicari terbuka */
+const sampai=async(id,jam)=>{for(let i=0;i<jam;i++){for(let k=0;k<30;k++){const s=await ev("dlg?(dlg.sc?dlg.sc.id:dlg.ev.id)||'?':QUEUE.length?'antre':''");if(s===id)return true;if(!s)break;await ev("dlgT0=-1e9;if(!dlg)qPump(true);else (([...document.querySelectorAll('#dlgChoices:not([hidden]) button:not([disabled])')].pop())||$('#dlgNext')).click()");await p.waitForTimeout(30);}await ev("$('#win').hidden=true;hourTick()");}return false;};
+await p.waitForTimeout(1200);R.v=JSON.parse(await ev("JSON.stringify(PIM.map(q=>q.v()))"));C.tujuh=+await ev('pimN()')===7&&+await ev("PIM.filter(q=>q.v()>=q.t).length")===7;C.babak=+await ev('currentChapter().n')>=6;
+C.sepi=+await ev('QUEUE.length+(dlg?1:0)')===0;C.acara=await p.evaluate(()=>__G3.acaraN())>=8;
+await ev("openPanel('misi')");await p.waitForTimeout(900);await shot('kades_misi');await ev('closePanel()');
+await p.evaluate(()=>__G3.setFollow(true));await ev('acaraGo()');for(const T=Date.now();Date.now()-T<60000;){await p.waitForTimeout(400);if(await p.evaluate(()=>{const b=document.getElementById('heroAct');return !b.hidden&&/Makan bersama/.test(b.textContent);}))break;}
+R.sisi=await p.evaluate(()=>{const c=__G3.acaraPos()[0],q=__G3.acaraSisi(c),h=__G3.heroXZ();return [q[0]-c[0],q[1]-c[1],h[0]-c[0],h[1]-c[1]].map(v=>+v.toFixed(1));});for(const T=Date.now();Date.now()-T<25000&&await p.evaluate(()=>__G3.heroMoving());)await p.waitForTimeout(300);await p.waitForTimeout(500);await shot('kades_awal');await p.evaluate(()=>document.getElementById('heroAct').click());C.ikut=await tunggu("(S.stats.ikut||0)===8",15000);
+C.tawar=await sampai('pim_tawar',6);R.jam=await ev('S.day+"/"+S.hour');await baca();C.jawab=await tunggu("!!(dlg&&dlg.ev&&dlg.ev.id==='pim_jawab')");await ev('dlgT0=-1e9');await p.evaluate(()=>[...document.querySelectorAll('#dlgChoices button')].find(b=>/bersedia/.test(b.textContent)).click());await p.waitForTimeout(200);
+C.pilih=await sampai('pim_pilih',110);await baca();C.lantik=await sampai('pim_lantik',30);await baca();await tunggu("!$('#win').hidden");await shot('kades_win');C.jadi=+await ev('S.pim.st')===4&&!await ev('S.lost');R.day=await ev('S.day');
+await done(R,C,'KADES OK');})().catch(e=>{console.log('GAGAL',e.message);process.exit(1);});

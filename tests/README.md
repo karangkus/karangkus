@@ -69,6 +69,7 @@ Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria 
 | `ui/jembatan-gantung.js` | Tokoh berjalan pulang-pergi di atas jembatan gantung: kaki di gelagar, tidak tercebur, sampai di seberang |
 | `ui/notif-acara.js` | Dialog, kartu, toast, dan naik level tampil satu per satu dengan jeda; ketukan tak sengaja tidak menutup dialog; biaya pekan pertama; tiap musyawarah punya dua pilihan gratis |
 | `ui/acara-warga.js` | Keramaian warga 3D: sembilan adegan, kamera mendekat, tombol ikut bergabung, bubar pada jamnya, Papan Gotong Royong (`FOTO=1` menyimpan gambar) |
+| `ui/simpanan-kades.js` | `contoh/simpanan-hampir-kepala-desa.json` (7 dari 8 syarat): ikut makan bersama, tawaran, pemilihan, sampai pelantikan |
 | `ui/pimpin-desa.js` | Memimpin desa: 8 syarat 125%, tawaran Pak Darsa dan tiga jawabannya, pemilihan, pelantikan, layar penutup |
 | `ui/kerja-bakti.js` | Pilihan "ikut tenaga": tokoh mendatangi tiga titik dan mengerjakannya tanpa uang (`BAKTI=jalan\|irigasi\|sampah`) |
 
