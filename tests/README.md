@@ -65,5 +65,6 @@ Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria 
 | `ui/popup-kas-kosong.js` | setiap pop-up pilihan dibuka dengan kas Rp 0 dan harus bisa ditutup dengan klik sungguhan; utang ke Koh Ahan di pasar; notifikasi tidak menutupi tombol pop-up |
 | `ui/biaya-layanan.js` | Biaya layanan mulai Babak 4: gratis sebelum itu, tingkat per pemancing, batas 40%, potongan kepala bagian, kartu dan keterangan di Keuangan |
 | `ui/simpanan-contoh.js` | `contoh/simpanan-babak-6.json` terbaca dan semua fitur Babak 4–6 langsung bisa dicoba, lalu berjalan 8 hari |
+| `ui/sungai-sawah.js` | Petak sawah melengkung dan bervariasi, tidak menimpa sungai; sungai menahan tokoh; menyeberang lewat batu loncatan; saluran irigasi diarungi; ikan sungai berenang |
 
 `build.sh` membuat varian `index.html` dengan kait debug (`window.__dbg`, `window.__G3`, dan `window.__BLD` untuk aset Blender dan latar gunung di `t23.html`) di `tests/.build/`; berkas asli tidak diubah.

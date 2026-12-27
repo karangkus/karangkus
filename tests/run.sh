@@ -78,6 +78,8 @@ CASES=(
   "biaya-layanan|||LAYANAN OK"
   "biaya-layanan||MOB=1|LAYANAN OK"
   "aset-blender|||ASETBLENDER OK"
+  "sungai-sawah|||SUNGAI SAWAH OK"
+  "sungai-sawah||MOB=1|SUNGAI SAWAH OK"
 )
 [ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK" "../sim/panjang|||PANJANG OK")
 mkdir -p logs; fail=0; pids=(); names=()
