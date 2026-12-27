@@ -91,7 +91,7 @@ CASES=(
 [ $SIM = 1 ] && CASES+=("../sim/ekonomi|||BAL OK" "../sim/sampah|||SAMPAH OK" "../sim/panjang|||PANJANG OK")
 mkdir -p logs; fail=0; pids=(); names=()
 check(){ local log="$1" must="$2" rc="$3"; grep -q "ERRS \[\]" "$log" || return 1; [ -n "$must" ] && { grep -q "$must" "$log" || return 1; }; [ "$rc" -eq 0 ]; }
-runone(){ local n="$1" arg="$2" env="$3" must="$4" log="logs/$(basename "$1")${3:+-m}.log" note=""
+runone(){ local n="$1" arg="$2" env="$3" must="$4" log="logs/$(basename "$1")${3:+-$(echo "$3" | tr -c "A-Za-z0-9\n" "-")}.log" note=""
   env $env timeout 900 node "$T/ui/$n.js" "$B" $arg > "$log" 2>&1; local rc=$? ok=1
   check "$log" "$must" $rc || ok=0
   # uji yang mengetuk kanvas 3D kadang meleset saat banyak uji jalan bersamaan: ulangi sekali
