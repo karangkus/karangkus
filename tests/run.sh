@@ -82,6 +82,8 @@ CASES=(
   "kades-30-hari||GAYA=abai|KADES 30 OK"
   "kades-30-hari||CEK=ui|KADES 30 OK"
   "kades-30-hari||CEK=ui MOB=1|KADES 30 OK"
+  "dana-warga|||DANA OK"
+  "dana-warga||MOB=1|DANA OK"
   "simpanan-kades||MOB=1|KADES OK"
   "biaya-layanan|||LAYANAN OK"
   "biaya-layanan||MOB=1|LAYANAN OK"

@@ -71,6 +71,7 @@ Simulasi memakai kejadian acak, jadi angkanya berbeda tiap kali jalan; kriteria 
 | `ui/acara-warga.js` | Keramaian warga 3D: sembilan adegan, kamera mendekat, tombol ikut bergabung, bubar pada jamnya, Papan Gotong Royong (`FOTO=1` menyimpan gambar) |
 | `ui/simpanan-kades.js` | `contoh/simpanan-hampir-kepala-desa.json` (7 dari 8 syarat): ikut makan bersama, tawaran, pemilihan, sampai pelantikan |
 | `ui/kades-30-hari.js` | 30 hari menjabat dari `contoh/simpanan-kepala-desa.json`: empat gaya memimpin (`GAYA=rajin`, `dana`, `malas`, `abai`) sampai penutupnya; `CEK=ui` memeriksa tab Balai Desa, adegan, dan bangunan hasil program |
+| `ui/dana-warga.js` | Dana Warga dari `contoh/simpanan-setelah-menjabat.json`: rumus bagi hasil, setoran pekanan, tawaran kota, panel, bangun dan perluas program |
 | `ui/pimpin-desa.js` | Memimpin desa: 8 syarat 125%, tawaran Pak Darsa dan tiga jawabannya, pemilihan, pelantikan, layar penutup |
 | `ui/kerja-bakti.js` | Pilihan "ikut tenaga": tokoh mendatangi tiga titik dan mengerjakannya tanpa uang (`BAKTI=jalan\|irigasi\|sampah`) |
 
