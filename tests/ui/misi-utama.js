@@ -34,7 +34,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   await ev("openPanel('kelola');ksub='kolam';renderPane()");await p.waitForTimeout(200);
   R.sub=await p.evaluate(()=>[...document.querySelectorAll('[data-act=ksub]')].map(b=>b.dataset.arg).join(','));
   await ev("closePanel()");
-  await ev("S.day=4;tabSync()");await p.waitForTimeout(1200);R.d4Dock=await dockVis();R.d4Cards=await cards();
+  await ev("dlgLast=-1e9;S.day=4;tabSync()");/* lewati jeda antar pemberitahuan */await p.waitForTimeout(1200);R.d4Dock=await dockVis();R.d4Cards=await cards();
   R.newBadge=await p.evaluate(()=>!!document.querySelector('#hudDock .dk.nw[data-k=bangun]'));
   R.cardShown=await p.evaluate(()=>{const e=document.getElementById('mcard');return e&&!e.hidden?e.textContent:'';});
   await p.screenshot({path:'mu_card_'+TG+'.png'});
