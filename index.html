@@ -779,6 +779,7 @@ img.chibi.px{image-rendering:pixelated}
 @media(max-width:560px){.subtabs:has([data-arg^="usaha:"]){display:grid;grid-template-columns:1fr 1fr;overflow:visible}.subtabs:has([data-arg^="usaha:"]) button{width:100%;min-width:0}}
 .bdu .wrow{display:flex;gap:10px;align-items:flex-start}.bdu .wrow>div:last-child{flex:1;min-width:0}
 .bdu .wrow>img,.bdu .wrow>canvas,.bdu .wrow>svg{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 46px;background:var(--surface-2)}.alb .btn.ghostb{width:auto;border-style:solid;min-height:42px}
+#pane .freq li{white-space:normal}.pim{display:grid;gap:11px;margin-top:10px}.pimh{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.35}.pimh span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}.pimr.ok .pimh span{color:var(--good);font-weight:700}.pimr small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:4px}.pimb{position:relative;height:9px;border-radius:6px;background:var(--surface-2);overflow:hidden;margin-top:5px}.pimb i{display:block;height:100%;border-radius:6px;background:var(--accent)}.pimr.ok .pimb i{background:var(--good)}.pimb u{position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--ink,#222);opacity:.55}.pimr.ok .pimb u{display:none}
 .akr{list-style:none;margin:5px 0 0;padding:0;font-size:12.5px;color:var(--muted);line-height:1.5}.akr .y{color:var(--good)}.akr .n{color:var(--bad)}.rdn{opacity:.72}.akd{border-color:var(--good)}
 .card.akhir{text-align:center}.akic{font-size:58px;line-height:1.1;margin:8px 0 0}.ake{font-size:17px;font-weight:700}
 .buku .lock{color:#9a8a6a;font-size:13px}
@@ -2163,7 +2164,7 @@ function earn(x,cat){if(cat==='makan'&&S.mj)x=Math.round(x*(kbOk('dapur')?1.12:1
 const INC_CAT={tiket:'Tiket mancing',parkir:'Parkir',toko:'Toko & sewa joran',makan:'Warung, resto & kafe',hotel:'Hotel',cabang:'Cabang kolam',wisata:'Wahana & aula',ikan:'Penjualan ikan',hadiah:'Hadiah & ganti rugi',lain:'Lain-lain'};
 const EXP_CAT={ops:'Operasional & gaji',listrik:'Listrik',bibit:'Bibit & ikan',pakan:'Pakan & bahan',rawat:'Perawatan kolam',ramai:'Layanan pengunjung',bangun:'Bangun & upgrade',promosi:'Promosi & acara',desa:'Setoran desa & cicilan',pajak:'Pajak & retribusi',jackpot:'Jackpot galatama',kerugian:'Kerugian & preman',lain:'Lain-lain'};
 let curCat=null;
-const finAdd=(side,cat,x)=>{const f=S.fin[side];f[cat]=(f[cat]||0)+x;};
+const finAdd=(side,cat,x)=>{const f=S.fin[side];f[cat]=(f[cat]||0)+x;if(side==='exp')ekCatat(cat,x);};
 const sumObj=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
 function pay2(x,cat){pay(x,cat);}
 function pay(x,cat){S.money-=x;S.today.cost+=x;finAdd('exp',cat||'lain',x);}
@@ -2342,7 +2343,7 @@ function hourTick(){
   if(G3.acaraSync)G3.acaraSync();
   /* simpanan lama: harga tiket pertama sempat tersimpan Rp 0 karena salah pembulatan */
   if(S.w7&&!S.price&&!S.hargaFix){S.hargaFix=1;S.price=kRound(Math.max(10000,Math.min(20000,fairPrice())));addLog('Harga tiket yang tersimpan Rp 0 dikembalikan ke '+fmt(S.price)+'.','good');}
-  pfEnsure();tabSync();pmCheck();dmTick();belangHour();grHour();
+  pfEnsure();tabSync();pmCheck();dmTick();belangHour();grHour();pimHour();
   if(S.dis.plan&&S.dis.plan.day===S.day&&S.hour>=S.dis.plan.hour){const pl=S.dis.plan;S.dis.plan=null;S.dis.warn=null;
     if(pl.real!==false)triggerDisaster(validDisaster(pl.type));else{addLog('Tanda-tanda '+DIS[pl.type].n.toLowerCase()+' berlalu tanpa musibah. Alhamdulillah.','good');toast('Aman','Peringatan '+DIS[pl.type].n.toLowerCase()+' tidak terjadi.');}}
   if(!S.today.closed&&!S.racun&&S.day>=S.racunNext&&activePonds().length&&adults()>50&&rnd()<(RACUN_RATE[S.diff]||0.04)/12*(S.water<45?2:1)*(S.built.karyawan&&S.sop.patrol?0.7:1)*(satpamOn()?0.8:1))poison();
@@ -2802,16 +2803,16 @@ function baktiUsai(at){const B=S.bakti;if(!B)return;const k=B.n-B.obj.length;S.b
   if(!k){const D=DS();D.rel=clamp(D.rel-3,0,100);addLog('Kerja bakti berjalan tanpa kamu. Warga agak kecewa (hubungan desa −3).','bad');toast('Kerja bakti terlewat','Warga menunggu, tapi kamu tidak datang. Hubungan desa −3.');return;}
   mdPakai(B.t,B.l,1,B.fx,k/B.n,'tenaga',at);S.stats.gotong=(S.stats.gotong||0)+1;addLog('🔨 '+B.msg+(k<B.n?' Sebagian diselesaikan warga.':''),'star');card('🤝','Kerja bakti selesai',esc(B.msg)+' Warga menggelar makan bersama.','acara','win');}
 /* ---- keramaian warga di dunia 3D: S.acV berisi adegan hari ini (jenis, tempat, sampai jam berapa) ---- */
-const ACV_N={pesta:'Makan bersama warga',rapat:'Musyawarah warga',kelas:'Belajar bersama karang taruna',dapur:'Dapur umum ibu-ibu PKK',bakar:'Bakar ikan bersama',panggung:'Panggung hiburan desa',kuras:'Kerja bakti menguras kolam',bangun:'Warga ikut membangun',bendera:'Upacara dan lomba 17 Agustus'};
+const ACV_N={pesta:'Makan bersama warga',rapat:'Musyawarah warga',kelas:'Belajar bersama karang taruna',dapur:'Dapur umum ibu-ibu PKK',bakar:'Bakar ikan bersama',panggung:'Panggung hiburan desa',kuras:'Kerja bakti menguras kolam',bangun:'Warga ikut membangun',bendera:'Upacara dan lomba 17 Agustus',pilih:'Pemilihan kepala desa',lantik:'Pelantikan kepala desa'};
 function acaraVis(k,o){o=o||{};if(!S.acV)S.acV=[];const jam=S.hour>=16?1:0,a={k,d:S.day+jam,h0:jam?7:S.hour,h1:Math.min(18,(jam?7:S.hour)+(o.lama||5)),n:Math.min(12,o.n||8),t:o.t||'',at:o.at||null};
   S.acV=S.acV.filter(x=>x.d>=S.day&&x.k!==k).slice(-2);S.acV.push(a);if(G3.acaraSync)G3.acaraSync();return a;}
 /* ikut bergabung (tahan E): satu kali per acara, tanpa biaya */
-const ACV_IKUT={pesta:['🍚 Makan bersama','Sepiring nasi, seribu cerita. Warga menggeser tikar untukmu.'],rapat:['🙋 Ikut bermusyawarah','Usulmu dicatat di papan dan disetujui bersama.'],kelas:['📘 Ajari budidaya','Karang taruna mencatat ceritamu tentang lele dan air kolam.'],dapur:['🔪 Bantu mengupas bawang','Ibu-ibu PKK tertawa melihat matamu berair.'],bakar:['🐟 Bantu membakar ikan','Ikannya matang pas, asapnya sampai ke sawah.'],panggung:['👏 Tepuk tangan di depan panggung','Kang Dedi menyebut namamu dari atas panggung.'],kuras:['🪣 Bantu mengangkat lumpur','Lumpur berpindah dari tangan ke tangan, termasuk tanganmu.'],bangun:['🔨 Bantu memaku','Satu paku bengkok, sisanya lurus. Warga bertepuk tangan.'],bendera:['🇮🇩 Hormat bendera','Kamu berdiri di barisan yang sama dengan semua orang.']};
-function acaraIkut(a){if(a.ikut)return;a.ikut=1;const D=DS();D.rel=clamp(D.rel+1,0,100);S.stats.ikut=(S.stats.ikut||0)+1;gainXP(6);const h=G3.heroXZ&&G3.heroXZ();if(h&&G3.sorak){const c=G3.acaraPos().slice().sort((p,q)=>Math.hypot(p[0]-h[0],p[1]-h[1])-Math.hypot(q[0]-h[0],q[1]-h[1]))[0]||h;G3.sorak(c[0],c[1]);G3.floatAt(h[0],2.6,h[1],'🤝 Hubungan desa +1',true);}sfx('level');addLog(ACV_IKUT[a.k][1]+' Hubungan desa +1.','star');save();}
+const ACV_IKUT={pesta:['🍚 Makan bersama','Sepiring nasi, seribu cerita. Warga menggeser tikar untukmu.'],rapat:['🙋 Ikut bermusyawarah','Usulmu dicatat di papan dan disetujui bersama.'],kelas:['📘 Ajari budidaya','Karang taruna mencatat ceritamu tentang lele dan air kolam.'],dapur:['🔪 Bantu mengupas bawang','Ibu-ibu PKK tertawa melihat matamu berair.'],bakar:['🐟 Bantu membakar ikan','Ikannya matang pas, asapnya sampai ke sawah.'],panggung:['👏 Tepuk tangan di depan panggung','Kang Dedi menyebut namamu dari atas panggung.'],kuras:['🪣 Bantu mengangkat lumpur','Lumpur berpindah dari tangan ke tangan, termasuk tanganmu.'],bangun:['🔨 Bantu memaku','Satu paku bengkok, sisanya lurus. Warga bertepuk tangan.'],bendera:['🇮🇩 Hormat bendera','Kamu berdiri di barisan yang sama dengan semua orang.'],pilih:['🗳️ Masuk bilik suara',''],lantik:['🏛️ Naik ke panggung','']};
+function acaraIkut(a){if(a.ikut)return;if(a.k==='pilih'||a.k==='lantik'){a.ikut=1;pimMulai(a.k);return;}a.ikut=1;const D=DS();D.rel=clamp(D.rel+1,0,100);S.stats.ikut=(S.stats.ikut||0)+1;gainXP(6);const h=G3.heroXZ&&G3.heroXZ();if(h&&G3.sorak){const c=G3.acaraPos().slice().sort((p,q)=>Math.hypot(p[0]-h[0],p[1]-h[1])-Math.hypot(q[0]-h[0],q[1]-h[1]))[0]||h;G3.sorak(c[0],c[1]);G3.floatAt(h[0],2.6,h[1],'🤝 Hubungan desa +1',true);}sfx('level');addLog(ACV_IKUT[a.k][1]+' Hubungan desa +1.','star');save();}
 const acaraKini=()=>(S.acV||[]).filter(a=>a.d===S.day&&S.hour>=a.h0&&S.hour<a.h1);
 function acaraGo(){const L=G3.acaraPos?G3.acaraPos():[];if(!L.length){toast('Acaranya sudah selesai','Warga sudah pulang. Jejaknya ada di Papan Gotong Royong dekat gerbang.');return;}const p=L[0];closePanel();if(!camFollow){const b=$('#followBtn');if(b)b.click();}setTimeout(()=>G3.walkTo&&G3.walkTo(p[0],p[1]+4.2),camFollow?0:350);}
 /* jejak kontribusi: tertulis di Papan Gotong Royong dekat gerbang dan di tab Usaha */
-function jasa(t,h){if(!S.jasa)S.jasa=[];S.jasa.push({t,h,d:S.day});if(S.jasa.length>40)S.jasa.shift();if(G3.jasaSync)G3.jasaSync();}
+function jasa(t,h){if(!S.jasa)S.jasa=[];S.stats.jasaN=Math.max(S.stats.jasaN||0,S.jasa.length)+1;S.jasa.push({t,h,d:S.day});if(S.jasa.length>40)S.jasa.shift();if(G3.jasaSync)G3.jasaSync();}
 const MD_JASA={jalan:'Jalan desa',irigasi:'Irigasi sawah',sampah:'Sungai bersih',pemuda:'Karang taruna',umkm:'Dapur UMKM',festival:'Festival panen',wisata:'Desa wisata'};
 const jasaList=()=>S.jasa&&S.jasa.length?S.jasa:Object.keys((S.desa||{}).done||{}).map(k=>({t:MD_JASA[k]||k,h:'',d:0}));
 const MD_VIS={jalan:'rapat',irigasi:'rapat',sampah:'rapat',pemuda:'kelas',umkm:'dapur',festival:'panggung',wisata:'rapat'};
@@ -3889,7 +3890,7 @@ function renderPane(){
     h+='</div>';
     h+=calHTML();
   }else if(tab==='misi'){
-    h+=dmHTML()+belangHTML()+pmHTML();
+    h+=pimHTML()+dmHTML()+belangHTML()+pmHTML();
     {if(S.xp==null)xpInit();const L=S.plv,nd=xpNeed(L),pc=L>=LV_MAX?100:Math.round(S.xp/nd*100),nx=[];for(let j=L+1;j<=Math.min(LV_MAX,L+4);j++){const u=lvUnlocks(j);if(u.length)nx.push([j,u]);}
     h+='<div class="sec"><h3>Level pengelola <small>'+(L>=LV_MAX?'Maksimal':nf.format(S.xp)+' / '+nf.format(nd)+' XP')+'</small></h3><div class="lvrow"><div class="lvp-badge">'+L+'</div><div style="flex:1"><div class="goalbar"><em style="width:'+pc+'%;background:var(--accent)"></em></div><p class="hint" style="margin:6px 0 0">XP dari setiap pemancing (+1), pemasukan harian, proyek selesai, transaksi ikan, tantangan (+50), dan misi (+60). Naik level memberi bonus kas dan membuka upgrade tingkat lanjut, dekorasi, slot karyawan, dan keahlian.</p></div></div>';
     h+='<div class="lvlist">'+nx.map(([j,u])=>'<div><b>Lv '+j+'</b><span>'+esc(u.join(', '))+'</span></div>').join('')+'</div>';
@@ -4130,7 +4131,7 @@ function runAct(b){
   if(a==='pemv'){if(!pedit)return;const [dx,dz]=k.split(',').map(Number);pedit.x+=dx;pedit.z+=dz;peSync();return;}
   if(a==='peok'){peApply();return;}if(a==='pecancel'){peClose();return;}
   if(a==='pedit'){const i=+k;if(i>0&&S.pond[i]===1&&!projOf('pond',i))openPEdit(i,false);return;}
-  if(a==='ordacc'||a==='orddec'||a==='ordsend'||a==='ordself'||a==='ordcour'){ordAct(a,k);return;}if(a==='bikebuy'){bikeBuy();return;}if(a==='w7'){w7Act(k);return;}if(a==='bakti'){baktiGo();return;}if(a==='acara'){acaraGo();return;}if(a==='path'){pathPick(k);return;}if(a==='tourreg'){tourReg();return;}
+  if(a==='ordacc'||a==='orddec'||a==='ordsend'||a==='ordself'||a==='ordcour'){ordAct(a,k);return;}if(a==='bikebuy'){bikeBuy();return;}if(a==='w7'){w7Act(k);return;}if(a==='bakti'){baktiGo();return;}if(a==='acara'){acaraGo();return;}if(a==='pim'){pimTawar(true);return;}if(a==='path'){pathPick(k);return;}if(a==='tourreg'){tourReg();return;}
   if(a==='xsub'){const [t,q]=k.split(':');xsub[t]=q;renderPane();$('#pane').scrollTop=0;return;}if(a.startsWith('wg')){wgAct(a,k);return;}if(/^al(go|hunt|obs|bersih|bag|ris|tk|pijah|lepas)$/.test(a)){alAct(a,k);return;}if(/^(bd(buy|tebar|pk|sort|obat|panen|jual|olah|up|kt)|bu(umkm|pilih|pinjam|pameran|jalur))$/.test(a)){bdAct(a,k);return;}if(/^mj(ya|no|ang|tr|gm|lim|lps)$/.test(a)){mjAct(a,k);return;}
   if(a==='zed'){openZed(false);return;}
   if(a==='pspo'){pspOpen=pspOpen===+k?-1:+k;renderPane();return;}
@@ -5512,7 +5513,7 @@ const G3=(function(){
   const bobGeo=new THREE.SphereGeometry(0.08,8,6),rodGeoA=new THREE.CylinderGeometry(0.022,0.03,1.6,5),rodGeoB=new THREE.CylinderGeometry(0.01,0.022,1.0,5);rodGeoA.translate(0,0.8,0);rodGeoB.translate(0,0.5,0);
   let hero=null,heroK='',heroTag=null;const HERO_PTS=[[3,12.5],[-5,9.2],[-12,8.8],[6.5,9.4],[1,11.5]];let heroI=0,heroT=0,heroW=0;
   api.setHero=function(k){if(!CHB||k===heroK)return;heroK=k;const pos=hero?hero.position.clone():new V3(HERO_PTS[0][0],0,HERO_PTS[0][1]);if(hero){scene.remove(hero);}
-    hero=CHB.build(CHIBI[k]||CHIBI.kamu0,false);hero.scale.setScalar(1.15);hero.position.copy(pos);scene.add(hero);if(!heroTag){heroTag=new V3();addTag(heroTag,()=>hero&&camFollow&&CAST.kamu.name!=='Kamu'?'★ '+CAST.kamu.name:'');}};
+    hero=CHB.build(CHIBI[k]||CHIBI.kamu0,false);hero.scale.setScalar(1.15);hero.position.copy(pos);scene.add(hero);if(!heroTag){heroTag=new V3();addTag(heroTag,()=>hero&&camFollow&&CAST.kamu.name!=='Kamu'?(S.pim&&S.pim.st===4?'🏛️ Kades ':'★ ')+CAST.kamu.name:'');}};
   function heroAnim(moving){const L=hero.userData.legs,ar=hero.userData.arms;if(moving){const a=Math.sin(heroT*0.014)*0.55;L[0].rotation.x=a;L[1].rotation.x=-a;ar[0].rotation.x=-a*0.6;ar[1].rotation.x=a*0.6;hero.position.y=Math.abs(Math.sin(heroT*0.014))*0.05;}
     else{L[0].rotation.x=L[1].rotation.x=0;ar[0].rotation.x=ar[1].rotation.x=0;hero.position.y=0;hero.userData.head.rotation.y=Math.sin(heroT*0.0012)*0.4;}}
   function heroStep(dt){if(!hero)return;hero.visible=camFollow&&!FP;if(!camFollow)goMark.visible=false;heroT+=dt;heroTag.set(hero.position.x,2.45,hero.position.z);
@@ -5673,7 +5674,7 @@ const G3=(function(){
   function npcSync(){if(!CHB)return;
     if(!NPCS.kades){const g=CHB.build(CHIBI.kades,false);g.scale.setScalar(1.12);g.position.set(4.6,0,21.3);g.rotation.y=Math.PI;scene.add(g);NPCS.kades=g;npcTagP.kades=new V3(4.6,2.4,21.3);addTag(npcTagP.kades,()=>npcNear('kades',7)?'Pak Darsa':'');}
     if(!NPCS.siti){const g=CHB.build(CHIBI.siti,false);g.scale.setScalar(1.05);scene.add(g);NPCS.siti=g;npcTagP.siti=new V3();addTag(npcTagP.siti,()=>NPCS.siti.visible&&npcNear('siti',7)?'Bu Siti':'');}
-    const w=FACG.warung;NPCS.siti.visible=!!S.built.warung;if(w){w.updateMatrixWorld(true);const p=w.localToWorld(new V3(1.6,0,3.0));NPCS.siti.position.set(p.x,0,p.z);NPCS.siti.rotation.y=w.rotation.y;npcTagP.siti.set(p.x,2.3,p.z);}}
+    const w=FACG.warung;NPCS.siti.visible=!!S.built.warung&&!acPakai.siti;NPCS.kades.visible=!acPakai.kades;if(w){w.updateMatrixWorld(true);const p=w.localToWorld(new V3(1.6,0,3.0));NPCS.siti.position.set(p.x,0,p.z);NPCS.siti.rotation.y=w.rotation.y;npcTagP.siti.set(p.x,2.3,p.z);}}
   function npcNear(k,d){const g=NPCS[k];return !!(hero&&camFollow&&g&&g.visible&&Math.hypot(g.position.x-hero.position.x,g.position.z-hero.position.z)<d);}
   // warga desa: muncul di tempatnya sesuai jam
   const WGN={},wgTagP={},acPakai={};let wgT=0,heroQ=[];
@@ -5781,6 +5782,16 @@ const G3=(function(){
       acRing(n,c[0],c[1],2.3,'sorak',AC_TOKOH.slice(0,5));},
     panggung(c,n,g,t){box(5,0.5,2.4,ACM.kayu2,0,0.25,-2.2,g);for(const x of [-2.4,2.4])cyl(0.07,0.07,3,ACM.kayu,x,1.7,-3.2,g,6);mesh(new THREE.BoxGeometry(4.8,1.1,0.08),signMats(0xb0342a,signTex((t||'PESTA WARGA').toUpperCase(),'#b0342a','#fff4d6',1024,234,96)),0,2.55,-3.2,g);acBunting(g,-2.4,-1.1,2.4,-1.1,3);
       const a=acOrang(6,c[0]-0.6,c[1]-1.9,0,'sorak','dedi');a.position.y=0.5;ACW[ACW.length-1].y=0.5;const b=acOrang(9,c[0]+0.9,c[1]-1.9,0,'sorak');b.position.y=0.5;ACW[ACW.length-1].y=0.5;for(let i=0;i<n-2;i++)acOrang(i,c[0]+(i%5-2)*1,c[1]+0.5+Math.floor(i/5)*1.1,Math.PI,i%3?'sorak':'berdiri',i===1?'asep':i===3?'ibu':null);},
+    pilih(c,n,g){for(const x of [-2.9,2.9])cyl(0.06,0.06,3,ACM.kayu2,x,1.5,-2.6,g,6);mesh(new THREE.BoxGeometry(5.8,0.85,0.08),signMats(0x1f4f7f,signTex('PEMILIHAN KEPALA DESA','#1f4f7f','#fff4d6',1024,150,72)),0,2.6,-2.6,g);
+      for(const x of [1.2,2.5]){box(0.06,1.5,0.9,ACM.kayu2,x-0.55,0.75,-1.7,g);box(0.06,1.5,0.9,ACM.kayu2,x+0.55,0.75,-1.7,g);box(1.1,1.5,0.05,ACM.kayu2,x,0.75,-2.15,g);box(1.04,0.75,0.03,ACM.biru,x,1.1,-1.27,g);}acOrang(9,c[0]+1.2,c[1]-1.75,Math.PI,'berdiri');
+      box(2.1,0.1,0.75,ACM.kayu2,-1.6,0.72,-1.5,g);for(const a of [-0.9,0.9])box(0.08,0.72,0.6,ACM.kayu,-1.6+a,0.36,-1.5,g);acOrang(2,c[0]-2.1,c[1]-2.15,0,'berdiri','nining');acOrang(5,c[0]-1.1,c[1]-2.15,0,'berdiri','oman');
+      box(0.62,0.7,0.5,ACM.putih,0.05,0.85,-0.7,g);box(0.66,0.08,0.54,ACM.merah,0.05,1.22,-0.7,g);box(0.3,0.03,0.05,ACM.kantong,0.05,1.27,-0.7,g);box(0.8,0.5,0.6,ACM.kayu,0.05,0.25,-0.7,g);
+      const tk=['siti','dedi','ujang','ibu','rara'];for(let i=0;i<n-3;i++)acOrang(i,c[0]-2.3+(i%5)*0.95,c[1]+0.35+Math.floor(i/5)*1.05,Math.PI,i===6?'sorak':'antre',i===7?'asep':tk[i]);},
+    lantik(c,n,g){box(5.4,0.5,2.4,ACM.kayu2,0,0.25,-2.4,g);box(5.4,0.04,2.4,ACM.merah,0,0.52,-2.4,g);for(const x of [-2.6,2.6])cyl(0.07,0.07,3,ACM.kayu,x,1.7,-3.5,g,6);mesh(new THREE.BoxGeometry(5.2,1,0.08),signMats(0x7a1f1f,signTex('PELANTIKAN KEPALA DESA','#7a1f1f','#ffe9b0',1024,197,74)),0,2.65,-3.5,g);
+      for(const x of [-2.15,2.15]){cyl(0.03,0.03,1.9,ACM.kuning,x,1.45,-3.1,g,6);box(0.62,0.22,0.03,ACM.merah,x+0.32,2.25,-3.1,g);box(0.62,0.22,0.03,ACM.putih,x+0.32,2.03,-3.1,g);}
+      const atas=(i,x,ry,tk,ps)=>{const o=acOrang(i,c[0]+x,c[1]-2.4,ry,ps,tk);o.position.y=0.54;ACW[ACW.length-1].y=0.54;};atas(1,-0.75,0.35,'kades','berdiri');atas(4,0.75,-0.35,'camat','berdiri');
+      const kursi=(x,z)=>{box(0.42,0.05,0.4,ACM.biru,x,0.36,z,g);box(0.42,0.42,0.05,ACM.biru,x,0.58,z+0.2,g);for(const a of [-0.17,0.17])for(const b of [-0.15,0.15])box(0.04,0.36,0.04,ACM.besi,x+a,0.18,z+b,g);};
+      const tk=['siti','ujang','','ibu','dedi','rara','oman','nining','asep'];for(let i=0;i<Math.min(10,n);i++){const x=(i%5-2)*0.95,z=0.1+Math.floor(i/5)*1.15;kursi(x,z);if(i===2){const k=mesh(new THREE.ConeGeometry(0.34,0.17,20),ACM.tikar2,x,0.47,z,g);k.rotation.z=0.12;continue;}const o=acOrang(i,c[0]+x,c[1]+z,Math.PI,'duduk',tk[i]||null);o.position.y=0.12;ACW[ACW.length-1].y=0.12;}},
     bendera(c,n,g){cyl(0.05,0.07,3.9,ACM.putih,0,1.95,-1.6,g,8);const f=new THREE.Group();f.position.set(0.02,3.35,-1.6);g.add(f);box(1.5,0.45,0.03,ACM.merah,0.77,0.24,0,f);box(1.5,0.45,0.03,ACM.putih,0.77,-0.21,0,f);g.userData.kibar=f;cyl(0.5,0.6,0.25,ACM.batu2,0,0.12,-1.6,g,14);acBunting(g,-3.2,-1.6,-0.1,-1.6,2.5);acBunting(g,0.1,-1.6,3.2,-1.6,2.5);for(const x of [-3.2,3.2])cyl(0.05,0.05,2.6,ACM.kayu2,x,1.3,-1.6,g,6);
       for(let i=0;i<n;i++)acOrang(i,c[0]+(i%6-2.5)*0.95,c[1]+0.4+Math.floor(i/6)*1.1,Math.PI,i>8?'sorak':'hormat',AC_TOKOH[i]);}};
   api.acaraSync=function(){if(!CHB)return;const B=S.bakti,siang=S.hour>=6&&S.hour<18,L=acaraKini();
@@ -5793,31 +5804,32 @@ const G3=(function(){
       if(a.k==='kuras'){const p=PONDS[0];for(let i=0;i<a.n;i++){const t=0.45+i/Math.max(1,a.n-1)*2.25,q=ellPt(p,t,0.8+(i%2)*0.5);acOrang(i,q.x,q.z,Math.atan2(p.x-q.x,p.z-q.z),'kerja',AC_TOKOH[i],i%2?'ember':'cangkul');}acPos.push([p.x,p.z+p.rz+1]);return;}
       if(a.k==='bangun'){const b=typeof a.at==='string'?siteOf(a.at):[PONDS[0].x,PONDS[0].z+PONDS[0].rz+3];for(let i=0;i<a.n;i++){const t=i/a.n*6.283,q=walkable(b[0]+Math.cos(t)*3,b[1]+Math.sin(t)*3);acOrang(i,q[0],q[1],Math.atan2(b[0]-q[0],b[1]-q[1]),i%3===2?'sorak':'kerja',AC_TOKOH[i],i%3===2?null:'palu');}acPos.push(b);return;}
       c=Array.isArray(a.at)?acLapang(a.at[0],a.at[1],3):acLapang(GATE.x+9,GATE.z+9,3.4,GATE.z+7);const g=new THREE.Group();g.position.set(c[0],0,c[1]);acG.add(g);acAdegan[a.k](c,a.n,g,a.t);acPos.push(c);});
-    api.wgSync();};
+    npcSync();api.wgSync();};
   /* kamera mendekat sendiri di dekat acara atau titik kerja bakti, lalu mundur lagi saat pergi; zoom manual membatalkannya */
   let acK=null,acD0=0,acBatal='';const acV=new V3(),acNol=new THREE.Matrix4().makeScale(0,0,0);
   controls.domElement.addEventListener('wheel',()=>{if(acK){acBatal=acK.id;acK=null;acD0=0;}},{passive:true});
   controls.domElement.addEventListener('touchmove',e=>{if(e.touches.length>1&&acK){acBatal=acK.id;acK=null;acD0=0;}},{passive:true});
-  function acKam(dt){const x=hero.position.x,z=hero.position.z;let q=null,d0=1e9;const cek=(a,b,id,r)=>{const d=Math.hypot(a-x,b-z);if(d<r+(acK&&acK.id===id?3:0)&&d<d0){d0=d;q={x:(a*2+x)/3,z:(b*2+z)/3-0.6,id};}};
+  function acKam(dt){const x=hero.position.x,z=hero.position.z;let q=null,d0=1e9;const cek=(a,b,id,r)=>{const d=Math.hypot(a-x,b-z);if(d<r+(acK&&acK.id===id?3:0)&&d<d0){d0=d;q={x:(a*2+x)/3,z:(b*2+z)/3-(innerWidth<innerHeight?3.6:0.6),id};}};
     if(ACW.length){acPos.forEach((p,i)=>cek(p[0],p[1],'a'+i+acSig.length,7));if(S.bakti)S.bakti.obj.forEach(o=>cek(o.x,o.z,'b'+o.x,4));}if(api.jasaXZ)cek(api.jasaXZ[0],api.jasaXZ[1],'papan',3.5);
     if(!q)acBatal='';else if(q.id===acBatal)q=null;
     const L=acV.copy(camera.position).sub(controls.target).length();if(q&&!acD0)acD0=L;acK=q;
     /* pohon yang menghalangi pandangan ke acara disembunyikan selama kamera dekat */
-    for(const t of TREES){const p=t.g.position,h=!!q&&p.z>q.z-1.2&&p.z<q.z+9&&Math.abs(p.x-q.x)<4.5;if(h&&t.g.visible){t.g.visible=false;t.hid=1;}else if(!h&&t.hid){t.g.visible=true;t.hid=0;}}
-    for(const p of TKP){const h=!!q&&p.z>q.z-1.2&&p.z<q.z+9&&Math.abs(p.x-q.x)<4.5;if(h===!!p.hid)continue;p.hid=h?1:0;const m=h?acNol:p.m;p.w.setMatrixAt(p.i,m);p.l.setMatrixAt(p.i,m);p.w.instanceMatrix.needsUpdate=p.l.instanceMatrix.needsUpdate=true;}
+    for(const t of TREES){const p=t.g.position,h=!!q&&p.z>q.z-1.2&&p.z<q.z+(innerWidth<innerHeight?12:9)&&Math.abs(p.x-q.x)<4.5;if(h&&t.g.visible){t.g.visible=false;t.hid=1;}else if(!h&&t.hid){t.g.visible=true;t.hid=0;}}
+    for(const p of TKP){const h=!!q&&p.z>q.z-1.2&&p.z<q.z+(innerWidth<innerHeight?12:9)&&Math.abs(p.x-q.x)<4.5;if(h===!!p.hid)continue;p.hid=h?1:0;const m=h?acNol:p.m;p.w.setMatrixAt(p.i,m);p.l.setMatrixAt(p.i,m);p.w.instanceMatrix.needsUpdate=p.l.instanceMatrix.needsUpdate=true;}
     if(!acD0)return;
     const mau=q?Math.min(acD0,innerWidth<innerHeight?19:15):acD0,n=L+(mau-L)*Math.min(1,dt/500);camera.position.copy(controls.target).add(acV.multiplyScalar(n/L));if(!q&&Math.abs(n-acD0)<0.3)acD0=0;}
   api.kamJarak=()=>acV.copy(camera.position).sub(controls.target).length();
   api.acaraPos=()=>acPos;api.acaraN=()=>ACW.length;
   /* sorak singkat di titik yang baru selesai */
   api.sorak=function(x,z){for(let i=0;i<24;i++){const m=new THREE.Mesh(confGeo,confCols[i%confCols.length]);m.position.set(x+(rnd()-0.5)*2,1.5+rnd()*1.5,z+(rnd()-0.5)*2);scene.add(m);PART.push({m,v:new V3((rnd()-0.5)*0.01,0.01+rnd()*0.01,(rnd()-0.5)*0.01),r:new V3(rnd()*0.02,rnd()*0.02,rnd()*0.02),life:1,g:1});}};
-  const AC_UCAP={kerja:['Ayo, sedikit lagi!','Angkat bareng, satu… dua…','Hati-hati, licin!'],sorak:['Nuhun, {n}!','Hebat, {n}!','Alhamdulillah, beres!'],duduk:['Enak pisan!','Tambah lagi, {n}!','Begini enaknya guyub.'],masak:['Bumbunya pas!','{n}, cicipi dulu!'],hormat:['Merdeka!'],berdiri:['Setuju semua?']};
+  const AC_UCAP={kerja:['Ayo, sedikit lagi!','Angkat bareng, satu… dua…','Hati-hati, licin!'],sorak:['Nuhun, {n}!','Hebat, {n}!','Alhamdulillah, beres!'],duduk:['Enak pisan!','Tambah lagi, {n}!','Begini enaknya guyub.'],masak:['Bumbunya pas!','{n}, cicipi dulu!'],hormat:['Merdeka!'],berdiri:['Setuju semua?'],antre:['Jangan dorong, ya.','Sudah bawa undangan?','Coblosnya sekali saja, kan?']};
   function acStep(dt){if(!ACW.length)return;acT+=dt;for(const w of ACW){const u=w.g.userData,t=acT*0.001+w.ph,A=u.arms;
       if(w.pose==='kerja'){const s=Math.sin(t*5);A[1].rotation.x=-1.25+s*0.75;A[0].rotation.x=-1.05+s*0.6;w.g.position.y=w.y+Math.max(0,s)*0.03;u.head.rotation.x=0.18+s*0.06;}
       else if(w.pose==='sorak'){const s=Math.abs(Math.sin(t*3.4));A[0].rotation.x=A[1].rotation.x=-2.6-s*0.35;w.g.position.y=w.y+s*0.16;}
       else if(w.pose==='masak'){A[1].rotation.x=-1.1+Math.sin(t*4)*0.25;A[1].rotation.y=Math.cos(t*4)*0.3;A[0].rotation.x=-0.9;}
       else if(w.pose==='hormat'){A[1].rotation.x=-2.35;A[1].rotation.z=0.5;}
       else if(w.pose==='duduk'){w.g.position.y=w.y;A[1].rotation.x=-0.9-Math.max(0,Math.sin(t*1.3))*0.8;u.head.rotation.y=Math.sin(t*0.8)*0.4;}
+      else if(w.pose==='antre'){A[0].rotation.x=A[1].rotation.x=-0.12+Math.sin(t*1.1)*0.06;u.head.rotation.y=Math.sin(t*0.7)*0.5;}
       else{A[1].rotation.x=-0.8+Math.sin(t*2)*0.35;u.head.rotation.y=Math.sin(t)*0.35;}}
     acG.children.forEach(g=>{const f=g.userData.kibar;if(f)f.rotation.y=Math.sin(acT*0.002)*0.25;});
     acSay-=dt;if(acSay<=0){acSay=2600+rnd()*1600;const h=camFollow&&hero&&!dlg&&!pnlOpen?hero.position:null;if(h){const N=ACW.filter(w=>Math.hypot(w.x-h.x,w.z-h.z)<13);if(N.length){const w=N[Math.floor(rnd()*N.length)],U=AC_UCAP[w.pose]||AC_UCAP.berdiri;api.floatAt(w.x,2.3,w.z,U[Math.floor(rnd()*U.length)].replace('{n}',CAST.kamu.name),true);}}}}
@@ -7026,7 +7038,7 @@ function alObs(){const A=AL();if(A.obsD===S.day||w7On())return;A.obsD=S.day;A.ob
   const T=['Kawanan wader berputar di tepian.','Burung raja udang menyambar ikan kecil.','Air sedikit keruh, mungkin hujan di hulu.','Capung merah banyak, tanda airnya cukup sehat.','Batu besar di tikungan memantulkan cahaya kehijauan.'];
   addLog('Kamu mengamati Kali Cikalong. '+T[A.obs%T.length]+' Poin riset +1.','good');toast('👀 Catatan sungai',T[A.obs%T.length]+' Poin riset +1.');save();renderPane();}
 const bersihCost=()=>kRound(Math.max(60000,300000-30000*wgDekat())*DF().cost);
-function alBersih(){const A=AL();if((A.bersihD||-9)>S.day-7||!spend(bersihCost(),'desa'))return;A.bersihD=S.day;A.bersih++;alEko(6);const D=DS();D.rel=clamp(D.rel+2,0,100);WGC.forEach(k=>{if(hati(k)>=2)wgAdd(k,0.1);});gainXP(8);
+function alBersih(){const A=AL();if((A.bersihD||-9)>S.day-7||!spend(bersihCost(),'desa'))return;A.bersihD=S.day;A.bersih++;alEko(6);const D=DS();D.rel=clamp(D.rel+2,0,100);WGC.forEach(k=>{if(hati(k)>=2)wgAdd(k,0.1);});gainXP(8);jasa('Kali Cikalong dibersihkan','tenaga');
   addLog('Kerja bakti membersihkan Kali Cikalong bersama '+Math.max(3,wgDekat()*4)+' warga. Kesehatan sungai naik.','star');toast('Kerja bakti sungai','Kesehatan sungai +6, hubungan desa +2.');save();renderPane();}
 function alBag(a){const A=AL();if(!A.bag.length)return;if(a==='jual'){let v=0;A.bag.forEach(b=>v+=b.kg*ALAM[b.s].p);v=kRound(v*0.9);A.bag=[];earn(v,'ikan');sfx('coin');addLog('Isi keranjang ikan liar dijual '+fmt(v)+'.','good');}
   else{const b=A.bag.shift();(S.staff||[]).forEach(x=>x.morale=clamp(x.morale+4,0,100));if(S.built.warung)wgAdd('siti',0.1);addLog(ALAM[b.s].n+' dimasak dan dimakan bersama. Semangat karyawan +4.','good');toast('🍲 Makan bersama',ALAM[b.s].n+' bakar habis dalam sepuluh menit. Semangat karyawan +4.');}save();renderPane();}
@@ -7292,7 +7304,7 @@ function mjDay(){const m=S.mj;if(!m){if(mjBuka()&&!S.scn&&!S.mjInfo&&WGC.some(w=
   else{let c=0;if(kbOk('wisata'))c+=40000;if(kbOk('dapur'))c+=30000;if(kbOk('riset')){c+=20000;if(S.day%2===0)risAdd(1);}if(c)pay(kRound(c*DF().cost),'ops');
     Object.keys(m.k).forEach(k=>{const x=m.k[k];const was=x.m>=25;x.m=clamp(x.m+(x.m<70?0.6:-0.2)+(S.money<0?-4:0),0,100);if(was&&x.m<25){addLog(kbNama(k)+' mogok memimpin bagian '+KB[k].n+'. Semangatnya habis.','bad');card('😞',kbNama(k)+' kecewa','Bagian '+KB[k].n+' berhenti berjalan. Ajak bicara di tab Manajemen.','usaha:mana','');}});
     if((S.day-1)%7===0)rapatBuat();}
-  kotaTawar();akhirCek();}
+  ekDay();kotaTawar();akhirCek();}
 function kbTraktir(k){const m=MJ(),x=m.k[k];if(!x||x.tr===S.day||!spend(uC(150000),'ops'))return;x.tr=S.day;x.m=clamp(x.m+12,0,100);wgAdd(KB[k].w,0.05);addLog('Kamu mengajak '+kbNama(k)+' makan dan mengobrol. Semangatnya naik.','good');save();renderPane();}
 
 /* ================= TAWARAN KOTA & EMPAT AKHIR CERITA ================= */
@@ -7322,6 +7334,107 @@ const akhirN=k=>AKHIR[k].r.filter(x=>x[1]()).length;
 function akhirCek(){if(S.scn||w7On()||dlg||QUEUE.some(q=>q.akhir))return;S.ends=S.ends||{};const k=['pulang','sungai','juragan','wisata'].find(k=>!S.ends[k]&&akhirN(k)===AKHIR[k].r.length);if(!k)return;S.ends[k]=S.day;const A=AKHIR[k];if(k==='pulang')bukuOpen('pulang',true);addLog('Akhir cerita: '+A.n+'.','star');
   QUEUE.push({id:'akhir_'+k,akhir:k,chat:1,title:A.n,lines:A.l,fx:()=>{setTimeout(()=>akhirWin(k),50);}});save();}
 function akhirWin(k){const A=AKHIR[k],w=$('#win');sfx('level');w.innerHTML='<div class="card akhir"><span class="tag">'+(A.rahasia?'Akhir tersembunyi':'Akhir cerita')+' · hari ke-'+S.day+'</span><div class="akic">'+A.ic+'</div><h2>'+A.n+'</h2><p class="ake">'+esc(A.e)+'</p><p>'+nf.format(S.stats.visitors)+' pemancing datang, '+wgDekat()+' warga menjadi sahabatmu, reputasi '+S.rep.toFixed(1).replace('.',',')+' bintang.</p><p class="hint">'+Object.keys(S.ends||{}).length+' dari 4 akhir cerita ditemukan. Desa tetap berjalan, kamu boleh terus bermain.</p><div class="row"><button type="button" class="btn" id="akGo">Kembali ke desa</button></div></div>';w.hidden=false;$('#akGo').onclick=()=>{w.hidden=true;save();renderPane();};}
+/* ================= MEMIMPIN DESA (langkah 1–4): daftar pencapaian, tawaran, pemilihan, pelantikan ================= */
+/* Ekonomi desa: 100 = perputaran uang desa sebelum kolam dibuka lagi. Bagian belanjamu yang jatuh ke warga dan jajan
+   pemancing dirata-ratakan 14 hari, lalu dibandingkan dengan patokan itu. */
+const EK_LOK={ops:0.7,pakan:0.5,bibit:0.3,rawat:0.8,ramai:0.7,bangun:0.35,promosi:0.3,desa:1},EK_JAJAN=4000,EK_DASAR=12000000;
+const EK=()=>S.ek||(S.ek={h:[],t:0,v0:S.stats.visitors});
+function ekCatat(cat,x){if(!S||!S.stats||!EK_LOK[cat])return;EK().t+=Math.min(x,cat==='bangun'?3000000:Infinity)*EK_LOK[cat];}
+function ekDay(){const e=EK(),t=e.t+Math.max(0,S.stats.visitors-e.v0)*EK_JAJAN+((S.desa&&S.desa.umkm)||0);e.v0=S.stats.visitors;e.t=0;e.h.push(Math.round(t));if(e.h.length>14)e.h.shift();}
+const ekUang=()=>{const h=EK().h;return h.length?h.reduce((a,b)=>a+b,0)/Math.max(7,h.length):0;}; // rata-rata per hari; minggu pertama pencatatan dibagi 7
+const ekIdx=()=>Math.round(100+ekUang()/(EK_DASAR*DF().cost)*100);
+const PIMP=()=>S.pim||(S.pim={st:0,ok:{},nx:0,d:0}); // st: 0 mengejar syarat, 1 menolak, 2 menunggu pemilihan, 3 terpilih, 4 dilantik
+const pimKerja=()=>{const L=(S.staff||[]).filter(x=>x.src==='in'||x.core),k=Object.keys((S.mj&&S.mj.k)||{});return L.length+k.length-(k.includes('kolam')&&L.some(x=>/Ujang/.test(x.name))?1:0);};
+const pimGiat=()=>Math.max(S.stats.jasaN||0,jasaList().length)+(S.stats.ikut||0);
+const pimSepi=()=>WGC.slice().sort((a,b)=>hati(a)-hati(b))[0];
+const PIM=[
+  {k:'eko',ic:'📈',n:'Ekonomi desa',b:160,t:200,v:()=>ekIdx(),tx:v=>v,h:()=>'Saat kamu datang nilainya 100. Naik dari gaji warga, belanja di desa, dan jajan pemancing. Kini ±'+fmtS(kRound(ekUang()))+' per hari.'},
+  {k:'kerja',ic:'👷',n:'Warga desa yang bekerja di usahamu',b:8,t:10,v:pimKerja,tx:v=>v+' orang',h:()=>'Karyawan dari desa dan kepala bagian.'},
+  {k:'giat',ic:'🤝',n:'Kerja bakti, musyawarah, dan acara',b:16,t:20,v:pimGiat,tx:v=>v+' kali',h:()=>'Program desa, kerja bakti, dan acara yang kamu datangi lalu ikuti (tahan E).'},
+  {k:'desa',ic:'🏡',n:'Hubungan desa',b:80,t:100,v:()=>Math.floor(DS().rel+1e-6),tx:v=>v+'%',h:()=>'Rekrut warga desa, sapa Pak Darsa, dan bantu acara desa.'},
+  {k:'hati',ic:'💞',n:'Kedekatan semua warga utama',b:8,t:10,v:()=>Math.min(...WGC.map(hatiLv)),tx:v=>v+' hati',h:()=>'Dihitung dari yang paling jauh, sekarang '+CAST[pimSepi()].name+'. Ngobrol dan beri hadiah kesukaannya.'},
+  {k:'waris',ic:'🌉',n:'Proyek warisan desa',b:4,t:5,v:()=>Object.keys((S.leg&&S.leg.done)||{}).length,tx:v=>v+' proyek',h:()=>'Jembatan, balai pelatihan, puskesmas, cabang Cibeber, dan Tugu Aki Darma. Lihat Usaha › Desa.'},
+  {k:'kali',ic:'🏞️',n:'Kesehatan sungai',b:80,t:100,v:()=>Math.floor(AL().eko+1e-6),tx:v=>v+'%',h:()=>'Lepas ikan kembali ke kali, bersihkan sungai, dan lepasliarkan ikan dewa.'},
+  {k:'tamu',ic:'🎣',n:'Total pemancing',b:12000,t:15000,v:()=>S.stats.visitors,tx:v=>nf.format(v),h:()=>'Semua pemancing yang pernah datang ke kolammu.'}];
+const pimBuka=()=>!S.scn&&!w7On()&&(currentChapter().n>=6||PIMP().st>0);
+const pimN=()=>PIM.filter(q=>PIMP().ok[q.k]).length;
+const pimSiap=()=>pimN()===PIM.length;
+function pimHour(){if(S.lost||!pimBuka())return;const P=PIMP();
+  if(!P.info){P.info=S.day;card('🏛️','Desa mulai memperhatikanmu','Pak Darsa menyimpan sebuah daftar. Isinya bisa kamu lihat di Misi.','misi','new');}
+  const baru=PIM.filter(q=>!P.ok[q.k]&&q.v()>=q.t);baru.forEach(q=>P.ok[q.k]=S.day);
+  if(baru.length){const n=pimN();baru.forEach(q=>addLog('Syarat memimpin desa tercapai: '+q.n.toLowerCase()+' ('+n+'/'+PIM.length+').','star'));if(n<PIM.length)card('🏛️',baru.length>1?baru.length+' syarat memimpin desa tercapai':baru[0].n+' tercapai',n+' dari '+PIM.length+' syarat memimpin desa terpenuhi.','misi','win');}
+  if(P.st===0&&pimSiap()&&S.day>=(P.nx||0)&&S.hour>=15&&S.hour<18)pimTawar();
+  if((P.st===2||P.st===3)&&S.day>=P.d&&S.hour>=7){const k=P.st===2?'pilih':'lantik';
+    if(S.hour<16&&!(S.acV||[]).some(a=>a.k===k&&a.d===S.day)){acaraVis(k,{n:12,lama:11});
+      if(P.kabar!==k){P.kabar=k;card(k==='pilih'?'🗳️':'🏛️',k==='pilih'?'Hari pemilihan':'Hari pelantikan',k==='pilih'?'Warga sudah antre di lapangan dekat gerbang. Datang dan masuk bilik suara.':'Panggung sudah berdiri. Pak Camat menunggumu.','acara','new');}}
+    if(S.hour>=15)pimMulai(k);}}
+const pimAda=id=>!!(dlg&&dlg.sc&&dlg.sc.id===id)||QUEUE.some(q=>q.id===id||q.ev&&q.ev.id===id);
+/* tawaran Pak Darsa */
+function pimTawar(manual){const P=PIMP();if(P.st>1||!pimSiap()||pimAda('pim_tawar')||pimAda('pim_jawab')||(dlg&&dlg.ev&&dlg.ev.id==='pim_jawab'))return;
+  const lagi=P.st===1||P.nx,L=lagi?[['kades','Kursinya masih Bapak duduki, dan masih keras seperti dulu.'],['kades','Bapak tidak menagih jawaban. Bapak cuma mau bertanya sekali lagi.']]:[
+    ['narr','Pak Darsa datang tanpa map dan tanpa undangan rapat. Ia duduk di bangku Aki, memandang air cukup lama.'],
+    ['kades','Dulu Bapak menulis surat supaya kamu mau menengok kolam ini. Tujuh hari saja, begitu pikir Bapak.'],
+    ['kades','Sekarang Bapak lewat jalan desa, yang menyapa duluan anak-anak yang bekerja di tempatmu.'],
+    ['narr','Dari sakunya ia mengeluarkan kertas yang lipatannya sudah hampir sobek. Delapan baris tulisan tangan, semuanya sudah dicentang.'],
+    ['kades','Ini daftar yang Bapak tulis waktu pertama menjabat. Bapak sendiri tidak pernah sampai ke baris terakhir.'],
+    ...(S.wg&&S.wg.ev&&S.wg.ev.kades8?[['kades','Kamu masih ingat pesan Bapak untuk kepala desa berikutnya? Waktu itu Bapak belum berani menyebut nama.']]:[]),
+    ['kades','Masa jabatan Bapak selesai bulan ini. Warga sudah bertanya, siapa setelah Bapak.']];
+  QUEUE.push({id:'pim_tawar',chat:1,title:'Bangku Aki',lines:L,fx:()=>{QUEUE.unshift({ev:{id:'pim_jawab',who:'kades',title:'Bangku Aki',text:'"Yang memilih nanti tetap warga, bukan Bapak. Tapi Bapak ingin tahu dulu. Kamu bersedia maju?"',opts:[
+    {l:'"Saya bersedia, Pak. Kalau warga mau."',tone:'star',fx:()=>{const Q=PIMP();Q.st=2;Q.d=S.day+3;Q.kabar='';addLog('Kamu maju sebagai calon Kepala Desa Sukamaju. Pemilihan hari ke-'+Q.d+'.','star');save();return 'Pak Darsa melipat kertas itu dan menyerahkannya kepadamu. "Tiga hari lagi, di lapangan dekat gerbang. Tidak usah pakai baliho."';}},
+    {l:'"Beri saya waktu, Pak."',fx:()=>{const Q=PIMP();Q.st=0;Q.nx=S.day+7;save();return '"Ambil waktumu. Yang buru-buru mau jadi kepala desa biasanya malah Bapak khawatirkan." Ia akan bertanya lagi sekitar seminggu.';}},
+    {l:'"Saya lebih cocok mengurus kolam."',fx:()=>{const Q=PIMP();Q.st=1;save();return 'Pak Darsa tertawa kecil. "Aki-mu juga dulu menjawab begitu, persis di bangku ini." Tidak ada yang berubah. Kalau berubah pikiran, temui dia lewat tab Misi.';}}]}});setTimeout(()=>qPump(true),60);}});
+  if(manual){closePanel();setTimeout(()=>qPump(true),60);}save();}
+/* alasan warga: hanya yang benar-benar pernah dilakukan pemain */
+const PIM_ALASAN=[
+  ['siti',()=>has('warung'),'Dulu warung saya sehari laku tiga gelas kopi. Sekarang saya sampai lupa rasanya duduk.'],
+  ['oman',()=>(S.jasa||[]).some(j=>j.t==='Irigasi sawah')||DS().done.irigasi,'Saya tidak pandai memuji. Air sampai ke sawah saya, itu saja.'],
+  ['ujang',()=>pimKerja()>=10,'Anak-anak yang dulu pamit merantau, sekarang pamitnya cuma ke kolam.'],
+  ['nining',()=>LG().done.balai||DS().done.pemuda,'Murid saya menulis cita-cita: ingin seperti yang punya kolam. Ejaannya salah, tapi saya biarkan.'],
+  ['ibu',()=>LG().done.pustu,'Lutut Ibu sudah tidak perlu naik ojek ke kecamatan. Puskesmasnya dekat, dokternya sabar.'],
+  ['rara',()=>LG().done.jembatan,'Dulu foto seberang sungai harus pakai zoom. Sekarang tinggal menyeberang, jembatannya malah ikut terkenal.'],
+  ['dedi',()=>(S.stats.gotong||0)>=2,'Waktu kerja bakti dia paling belakang pulangnya. Bukan karena rajin foto, memang ember terakhir dia yang angkat.'],
+  ['dinas',()=>AL().dex&&Object.keys(AL().dex).length>=5,'Data sungai saya tiga tahun merah semua. Tahun ini saya harus beli spidol hijau.'],
+  ['siti',()=>(S.stats.ikut||0)>=5,'Yang saya suka, dia datang ke acara bukan cuma untuk potong pita. Dia ikut mengupas bawang.'],
+  ['rara',()=>S.rep>=4.5,'Tamu dari jauh selalu bertanya jalan ke Sukamaju. Dulu orang bertanya Sukamaju itu apa.'],
+  ['ujang',()=>true,'Saya sudah lama bekerja di kolam itu. Orangnya sama saja waktu ada tamu dan waktu tidak ada.'],
+  ['dedi',()=>true,'Kalau ikannya lepas, dia tertawa duluan. Orang begitu enak diajak susah.'],
+  ['ibu',()=>true,'Setiap lewat selalu berhenti. Tidak pernah cuma klakson.']];
+function pimAlasan(){const L=[],p={};PIM_ALASAN.forEach(([w,c,t])=>{if(L.length<5&&!p[w]&&c()){p[w]=1;L.push([w,t]);}});return L;}
+const PIM_DPT=412;
+function pimSuara(){const ya=Math.round((PIM_DPT-14)*clamp(0.84+Math.min(0.08,pimGiat()*0.002)+Math.min(0.05,(S.stats.gotong||0)*0.008),0,0.97));return {ya,kosong:PIM_DPT-14-2-ya,rusak:2};}
+function pimMulai(k){const P=PIMP(),id='pim_'+k;if(pimAda(id))return;
+  if(k==='pilih'){if(P.st!==2)return;const v=pimSuara();P.v=v;
+    QUEUE.unshift({id,chat:1,title:'Pemilihan Kepala Desa Sukamaju',lines:[
+      ['narr','Lapangan dekat gerbang penuh sejak pagi. Calonnya cuma satu, lawannya kotak kosong. Kata Pak Darsa, justru itu yang paling sulit dikalahkan.'],
+      ['narr','Kamu masuk bilik, mencoblos, lalu keluar dengan jari ungu. Di antrean, orang-orang membicarakanmu tanpa merendahkan suara.'],
+      ...pimAlasan(),
+      ['asep','Aku belum boleh milih. Tapi kalau boleh, aku coblos dua kali!'],
+      ['narr','Sore. Kertas suara dibuka satu per satu di papan tulis pinjaman dari SD.'],
+      ['kades','Kotak kosong, '+v.kosong+' suara. Tidak sah, '+v.rusak+'. Yang satu gambarnya dicoret, yang satu lagi malah digambari ikan lele.'],
+      ['kades','Dan untuk {nama}, '+v.ya+' suara.'],
+      ['narr','Sebentar tidak ada yang bersuara. Lalu Bu Siti memukul panci, dan seluruh lapangan ikut ramai.']],
+      fx:()=>{const Q=PIMP();Q.st=3;Q.d=S.day+1;Q.kabar='';jasa('Terpilih jadi kepala desa','warga');addLog('Kamu terpilih menjadi Kepala Desa Sukamaju dengan '+v.ya+' dari '+(PIM_DPT-14)+' suara. Pelantikan besok pagi.','star');sfx('level');const c=G3.acaraPos&&G3.acaraPos()[0];if(c&&G3.sorak)G3.sorak(c[0],c[1]);save();}});}
+  else{if(P.st!==3)return;
+    QUEUE.unshift({id,chat:1,title:'Pelantikan',lines:[
+      ['narr','Kursi plastik berjajar sampai ke jalan. Di baris depan, satu kursi sengaja dikosongkan. Di atasnya ada caping tua milik Aki.'],
+      ['camat','Atas nama kecamatan, saya melantik {nama} sebagai Kepala Desa Sukamaju. Pidato saya panjang, tapi saya lihat ibu-ibu sudah membawa piring. Jadi cukup sekian.'],
+      ['kades','Ini kunci balai desa. Yang kecil untuk lemari arsip, yang besar untuk pintu depan. Pintu depannya tidak pernah Bapak kunci.'],
+      ['kamu','"Saya belum tahu semua caranya, Pak."'],
+      ['kades','Bapak juga tidak, sampai hari terakhir. Bapak temani dulu selama serah terima.'],
+      ['siti','Kepala desanya makan dulu! Dari tadi pagi cuma minum teh.'],
+      ['narr','Kamu menoleh ke kursi kosong itu. Angin menggeser capingnya sedikit, seperti orang yang mengangguk.']],
+      fx:()=>{const Q=PIMP();Q.st=4;Q.jadi=S.day;S.rep=clamp(S.rep+0.1,0,5);gainXP(60);jasa('Dilantik jadi kepala desa','warga');addLog('Kamu dilantik menjadi Kepala Desa Sukamaju.','star');save();setTimeout(pimWin,60);}});}
+  setTimeout(()=>qPump(true),60);}
+function pimWin(){const w=$('#win'),P=PIMP(),v=P.v||pimSuara();sfx('level');
+  w.innerHTML='<div class="card akhir"><span class="tag">Kepala Desa · hari ke-'+S.day+'</span><div class="akic">🏛️</div><h2>'+esc((S.pname&&S.pname!=='Kamu'&&S.pname)||CAST.kamu.name)+', Kepala Desa Sukamaju</h2><p class="ake">Kamu datang membawa satu koper dan tujuh hari cuti. Sekarang desa ini menitipkan kuncinya kepadamu.</p><p>'+v.ya+' warga memilihmu. '+pimKerja()+' warga bekerja di usahamu, ekonomi desa tumbuh dari 100 menjadi '+ekIdx()+', dan '+nf.format(S.stats.visitors)+' pemancing pernah datang.</p><p class="hint">Pak Darsa mendampingi selama serah terima. Kolammu tetap berjalan, kamu boleh terus bermain.</p><div class="row"><button type="button" class="btn" id="pmGo">Kembali ke desa</button></div></div>';
+  w.hidden=false;$('#pmGo').onclick=()=>{w.hidden=true;save();renderPane();};}
+function pimHTML(){if(!pimBuka())return '';const P=PIMP(),n=pimN();
+  if(P.st===4)return '<div class="sec" id="pimSec"><h3>🏛️ Kepala Desa Sukamaju <small>sejak hari ke-'+P.jadi+'</small></h3><p>Delapan pencapaian terpenuhi, dan '+((P.v||{}).ya||'banyak')+' warga memilihmu. Pak Darsa mendampingi selama serah terima.</p></div>';
+  let h='<div class="sec" id="pimSec"><h3>🏛️ Memimpin desa <small>'+n+' / '+PIM.length+' syarat</small></h3>';
+  if(P.st===2||P.st===3)h+='<p><b>'+(P.st===2?'Pemilihan':'Pelantikan')+' hari ke-'+P.d+'</b> di lapangan dekat gerbang.</p>'+(S.day>=P.d&&acaraKini().some(a=>a.k==='pilih'||a.k==='lantik')?btn('acara','go','👀 Datangi'):'');
+  else if(pimSiap())h+='<p>Semua syarat terpenuhi. Pak Darsa ingin bicara denganmu.</p>'+btn('pim','temui','💬 Temui Pak Darsa');
+  else h+='<p class="hint">Pak Darsa sedang mencari penerus. Capai semuanya, 25% lebih tinggi dari target biasa (garis kecil di bilah). Yang sudah tercapai tidak hilang lagi.</p>';
+  return h+'<div class="pim">'+PIM.map(q=>{const v=q.v(),ok=!!P.ok[q.k]||v>=q.t;return '<div class="pimr'+(ok?' ok':'')+'"><div class="pimh"><b>'+q.ic+' '+q.n+'</b><span>'+(ok?'✓ ':'')+(ok?(v<q.t?'pernah '+q.tx(q.t):q.tx(v)):nf.format(v)+' / '+q.tx(q.t))+'</span></div><div class="pimb" role="img" aria-label="'+Math.round(clamp(v/q.t,0,1)*100)+' persen"><i style="width:'+Math.round(ok?100:clamp(v/q.t,0,1)*100)+'%"></i><u></u></div>'+(ok?'':'<small>'+(v>=q.b?'Target biasa ('+q.tx(q.b)+') sudah lewat. ':'')+q.h()+'</small>')+'</div>';}).join('')+'</div></div>';}
 XSUB.usaha.push(['mana','👥 Manajemen']);
 function akhirHTML(){S.ends=S.ends||{};let h='<div class="sec"><h3>🌅 Akhir cerita <small>'+Object.keys(S.ends).length+' / 4</small></h3><p class="hint">Setiap jalan punya akhirnya sendiri. Setelah tamat, desa tetap berjalan.</p>';
   Object.keys(AKHIR).forEach(k=>{const A=AKHIR[k],d=S.ends[k],hid=A.rahasia&&!d,n=akhirN(k);h+='<div class="bdu'+(d?' akd':'')+'"><div class="bdh"><b>'+(hid?'❔ Akhir tersembunyi':A.ic+' '+A.n)+'</b><small>'+(d?'Tercapai hari ke-'+d:hid?'':n+' / '+A.r.length)+'</small></div><p class="hint" style="margin:3px 0 0">'+(hid?'Kata Bu Haji Enok, yang paling penting tidak pernah ada di daftar misi.':esc(d?A.e:A.h))+'</p>'+(d||hid?'':'<ul class="akr">'+A.r.map(x=>'<li class="'+(x[1]()?'y':'')+'">'+(x[1]()?'✓ ':'○ ')+esc(x[0])+'</li>').join('')+'</ul>')+'</div>';});return h+'</div>';}
