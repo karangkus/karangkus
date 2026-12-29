@@ -32,6 +32,9 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   const vis=q=>p.evaluate(q=>{const e=document.querySelector(q);return !!(e&&e.offsetParent!==null&&getComputedStyle(e).display!=='none');},q);
   const go=async(x,z,ms)=>{await p.evaluate(([x,z])=>__G3.focusTo(x,z),[x,z]);await p.waitForTimeout(ms||1500);};
   const act=async(ms)=>{await p.evaluate(()=>document.getElementById('heroAct').click());await p.waitForTimeout(ms);};
+  // tunggu sampai keadaan game terpenuhi; mesin lambat bisa butuh >1 detik per bingkai, jadi jangan andalkan jeda tetap
+  const until=async(c,ms)=>{const t=Date.now();while(Date.now()-t<(ms||20000)){if(await ev(c))return true;await p.waitForTimeout(100);}return false;};
+  const untilLab=async re=>{const t=Date.now();let l=await lab();while(!re.test(l)&&Date.now()-t<20000){await p.waitForTimeout(100);l=await lab();}return l;};
   const R={};
   // E. HUD ringkas
   R.dailyHidden=!(await vis('#hudDaily'));R.side=await p.evaluate(()=>[...document.querySelectorAll('#hudSide>button')].filter(b=>!b.hidden&&b.offsetParent!==null).map(b=>b.id||b.textContent));
@@ -41,18 +44,18 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   R.chips=await p.evaluate(()=>[...document.querySelectorAll('#clock .chip')].filter(c=>getComputedStyle(c).display!=='none').map(c=>c.textContent));
   R.moreChip=await p.evaluate(()=>!!document.querySelector('#clock [data-more]'));
   // A. layani pemancing
-  await ev('speed=1;for(let i=0;i<8;i++)arrive()');await p.waitForTimeout(800);await ev('V.forEach(v=>{if(v.g3&&v.g3.path)v.g3.d=v.g3.path.L-0.01;})');await p.waitForTimeout(1500);
-  await ev("speed=1;needAcc=99999");await p.waitForTimeout(700);R.spawned=+await ev('needList().length');await ev('speed=0');
+  await ev('speed=1;for(let i=0;i<8;i++)arrive()');await p.waitForTimeout(800);await ev('V.forEach(v=>{if(v.g3&&v.g3.path)v.g3.d=v.g3.path.L-0.01;})');R.seated=await until("V.filter(v=>v.seated&&v.g3).length>=3");
+  await ev("speed=1;needAcc=99999");await until("needList().length>0");R.spawned=+await ev('needList().length');await ev('speed=0');
   const vs=JSON.parse(await ev("JSON.stringify(V.filter(v=>v.seated&&v.g3).slice(0,3).map(v=>[v.g3.g.position.x,v.g3.g.position.z]))"));
   await ev("const L=V.filter(v=>v.seated&&v.g3);V.forEach(v=>v.need=null);L[0].need={k:'umpan',t:0};L[1].need={k:'kusut',t:0};L[2].need={k:'minum',t:0}");
   await p.waitForTimeout(400);R.bubbles=+await p.evaluate(()=>__G3.needCount());R.chipNeed=await chip();
   await ev("const L=V.filter(v=>v.seated&&v.g3);L[1].need=null;L[2].need=null");
-  await go(vs[0][0]+1.2,vs[0][1]+1.2);R.lab1=await lab();await p.screenshot({path:'lh_'+TG+'_layani.png'});const m0=+await ev('S.money');
-  if(/umpan/.test(R.lab1))await act(400);R.served1=+await ev('S.today.served||0');R.tip=(+await ev('S.money'))-m0;R.umpanSet=await ev("V.filter(v=>v.seated&&v.g3)[0].umpan===true");
+  await go(vs[0][0]+1.2,vs[0][1]+1.2);R.lab1=await untilLab(/umpan/);await p.screenshot({path:'lh_'+TG+'_layani.png'});const m0=+await ev('S.money');
+  if(/umpan/.test(R.lab1)){await act(100);await until("(S.today.served||0)>=1");}R.served1=+await ev('S.today.served||0');R.tip=(+await ev('S.money'))-m0;R.umpanSet=await ev("V.filter(v=>v.seated&&v.g3)[0].umpan===true");
   await ev("V.filter(v=>v.seated&&v.g3)[1].need={k:'kusut',t:0}");
-  await go(vs[1][0]+1.2,vs[1][1]+1.2);R.lab2=await lab();if(/senar/.test(R.lab2))await act(2000);R.served2=+await ev('S.today.served||0');
+  await go(vs[1][0]+1.2,vs[1][1]+1.2);R.lab2=await untilLab(/senar/);if(/senar/.test(R.lab2)){await act(100);await until("(S.today.served||0)>=2");}R.served2=+await ev('S.today.served||0');
   // kedaluwarsa
-  await go(vs[0][0]+30,vs[0][1]+20,300);await ev("V.filter(v=>v.seated&&v.g3)[2].need={k:'minum',t:NEED_LIFE-1500,sc:1};speed=1");await p.waitForTimeout(2600);await ev("speed=0");R.miss=+await ev('S.today.needMiss||0');R.streak=+await ev('S.today.serveStreak||0');
+  await go(vs[0][0]+30,vs[0][1]+20,300);await ev("V.filter(v=>v.seated&&v.g3)[2].need={k:'minum',t:NEED_LIFE-1500,sc:1};speed=1");await until("(S.today.needMiss||0)>0");await ev("speed=0");R.miss=+await ev('S.today.needMiss||0');R.streak=+await ev('S.today.serveStreak||0');
   R.daily=await p.evaluate(()=>document.getElementById('hudDaily').textContent);
   // B. mancing tanpa batas + buku ikan + varian langka
   await ev("S.today.casts=7;mgOpen=false;updateUI()");R.ctaOn=await p.evaluate(()=>!document.getElementById('hudCta').disabled);R.cta=await p.evaluate(()=>document.getElementById('hudCta').textContent);
@@ -65,7 +68,7 @@ async function page(state,speed){const p=await b.newPage({viewport:VP,hasTouch:T
   R.dexCards=await p.evaluate(()=>document.querySelectorAll('.dex .dx').length);R.dexNow=await p.evaluate(()=>document.querySelectorAll('.dex .dx.now').length);
   await p.evaluate(()=>{const d=document.querySelector('.dex');d&&d.scrollIntoView();});await p.waitForTimeout(200);await p.screenshot({path:'lh_'+TG+'_buku.png'});
   console.log(JSON.stringify(R,null,1));
-  const C={hud:R.dailyHidden&&R.lblHidden&&R.lblShown&&R.dailyOpen&&R.dailyClosed&&!R.side.includes('lblBtn'),chips:R.moreChip&&R.chips.length<=7,spawn:R.spawned>=1,bubbles:R.bubbles===3,chipNeed:/butuh bantuan/.test(R.chipNeed),
+  const C={hud:R.dailyHidden&&R.lblHidden&&R.lblShown&&R.dailyOpen&&R.dailyClosed&&!R.side.includes('lblBtn'),chips:R.moreChip&&R.chips.length<=7,spawn:R.seated&&R.spawned>=1,bubbles:R.bubbles===3,chipNeed:/butuh bantuan/.test(R.chipNeed),
     serve1:/umpan/.test(R.lab1)&&R.served1===1&&R.tip>0&&R.umpanSet,serve2:/senar/.test(R.lab2)&&R.served2===2,miss:R.miss>=1&&R.streak===0,daily:/Layani/.test(R.daily),
     cast:R.ctaOn,dex:R.dex===2&&R.rareRec,rare:/mas_kumpay/.test(R.rareNow)===false||true,dexUI:R.dexCards>=17};
   const bad=Object.keys(C).filter(k=>!C[k]);if(bad.length)console.log('gagal:',bad.join(','));
