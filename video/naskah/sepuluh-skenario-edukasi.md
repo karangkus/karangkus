@@ -6,13 +6,13 @@ Sepuluh skenario yang menyambung "Asep Belajar Tani" dengan "Desa Paling Banyak 
 
 ## Pola tiap episode (sasaran 35–45 detik)
 
-| Detik | Isi | Tugasnya |
-|---|---|---|
-| 0–3 | Aturan aneh langsung dilanggar atau dihukum | Bikin orang bertanya "hah, kenapa?" |
-| 3–12 | Asep membantah dengan alasan yang masuk akal | Penonton ikut di pihak Asep |
-| 12–25 | Akibatnya datang, makin lama makin parah | Menahan penonton |
-| 25–35 | Satu alasan nyata, satu kalimat pendek | Edukasinya |
-| 35–45 | Kejutan yang menyambung ke awal | Lucu, dan enak diputar ulang |
+| Detik | Isi                                          | Tugasnya                            |
+| ----- | -------------------------------------------- | ----------------------------------- |
+| 0–3   | Aturan aneh langsung dilanggar atau dihukum  | Bikin orang bertanya "hah, kenapa?" |
+| 3–12  | Asep membantah dengan alasan yang masuk akal | Penonton ikut di pihak Asep         |
+| 12–25 | Akibatnya datang, makin lama makin parah     | Menahan penonton                    |
+| 25–35 | Satu alasan nyata, satu kalimat pendek       | Edukasinya                          |
+| 35–45 | Kejutan yang menyambung ke awal              | Lucu, dan enak diputar ulang        |
 
 Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam video.
 
@@ -26,16 +26,16 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Gelap. Senter Asep menyala. Peluit melengking.)*
+> _(Gelap. Senter Asep menyala. Peluit melengking.)_
 > **PAK KADES:** Matikan! Kamu mengganggu orang pacaran!
 > **ASEP:** Pacaran? Nggak ada siapa-siapa, Pak!
 > **PAK KADES:** Matikan dulu.
-> *(Klik. Hening dua detik. Satu titik cahaya. Lalu puluhan, lalu seluruh sawah berkelip.)*
+> _(Klik. Hening dua detik. Satu titik cahaya. Lalu puluhan, lalu seluruh sawah berkelip.)_
 > **ASEP:** Waaah…
 > **MANG UJANG:** Kunang-kunang cari jodoh pakai kedipan. Kalau terlalu terang, kedipannya nggak kelihatan.
 > **ASEP:** Jadi tiap malam saya nyalain lampu…
 > **MANG UJANG:** Kamu bikin mereka jomblo.
-> *(Satu kunang-kunang hinggap di hidung Asep, berkedip-kedip.)*
+> _(Satu kunang-kunang hinggap di hidung Asep, berkedip-kedip.)_
 > **ASEP:** Mang… ini artinya apa?
 > **MANG UJANG:** Dia suka kamu.
 
@@ -53,17 +53,17 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Kerbau mengilap, Asep bangga memegang sikat. Bu Siti menjatuhkan ember.)*
+> _(Kerbau mengilap, Asep bangga memegang sikat. Bu Siti menjatuhkan ember.)_
 > **BU SITI:** Sep! Kerbaunya kamu apain?!
 > **ASEP:** Dimandiin, Bu. Biar ganteng!
-> *(Dengung. Kerbau menoleh pelan, menatap Asep, lalu lari.)*
+> _(Dengung. Kerbau menoleh pelan, menatap Asep, lalu lari.)_
 > **ASEP:** Lho, lho, mau ke mana?!
-> *(Asep terseret tali melewati sawah.)*
+> _(Asep terseret tali melewati sawah.)_
 > **MANG UJANG:** Kerbau itu keringatnya sedikit. Lumpur yang bikin dia adem.
 > **MANG UJANG:** Sekalian jadi tameng dari serangga.
-> *(BYUR! Kerbau dan Asep sama-sama masuk lumpur. Kerbau tersenyum.)*
+> _(BYUR! Kerbau dan Asep sama-sama masuk lumpur. Kerbau tersenyum.)_
 > **ASEP:** Mang… kok enak, ya?
-> *(Besoknya. Di lumpur sudah berjejer: kerbau, Asep, Pak Kades dengan irisan timun di mata.)*
+> _(Besoknya. Di lumpur sudah berjejer: kerbau, Asep, Pak Kades dengan irisan timun di mata.)_
 > **PAK KADES:** Mulai hari ini, namanya spa.
 
 - **Fakta:** kelenjar keringat kerbau sedikit; berkubang membantu mendinginkan badan dan menghalangi serangga penggigit.
@@ -80,18 +80,18 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Asep menuang sekarung pakan. Mang Ujang lari dalam gerak lambat.)*
+> _(Asep menuang sekarung pakan. Mang Ujang lari dalam gerak lambat.)_
 > **MANG UJANG:** Jangaaan!
 > **ASEP:** Kasihan, Mang. Mereka lapar!
 > **MANG UJANG:** Ikan itu selalu kelihatan lapar!
-> *(Pagi. Air keruh. Ikan-ikan megap-megap di permukaan.)*
+> _(Pagi. Air keruh. Ikan-ikan megap-megap di permukaan.)_
 > **ASEP:** Mereka… nyanyi?
 > **MANG UJANG:** Megap-megap! Sisa pakannya busuk, oksigen di airnya berkurang.
 > **ASEP:** Jadi saya hampir ngabisin mereka… pakai kasih sayang?
 > **MANG UJANG:** Secukupnya, Sep. Berhenti sebelum ada sisa.
-> *(Sore. Bu Siti menaruh sepiring nasi. Asep melahap.)*
+> _(Sore. Bu Siti menaruh sepiring nasi. Asep melahap.)_
 > **ASEP:** Tambah, Bu!
-> *(Semua ikan muncul dan menggeleng serempak.)*
+> _(Semua ikan muncul dan menggeleng serempak.)_
 
 - **Fakta:** sisa pakan yang membusuk memakai oksigen dan menghasilkan amonia yang beracun bagi ikan.
 - **Komentar sematan:** "Siapa di rumahmu yang selalu bilang 'nambah lagi'?"
@@ -107,18 +107,18 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Mang Ujang mengangkat golok. Asep memeluk pohon pisang.)*
+> _(Mang Ujang mengangkat golok. Asep memeluk pohon pisang.)_
 > **ASEP:** Jangan, Mang! Dia baru ngasih kita pisang!
 > **MANG UJANG:** Justru itu. Tugasnya sudah selesai.
 > **ASEP:** Tega!
 > **MANG UJANG:** Satu batang pisang cuma berbuah sekali, Sep. Habis itu dia mati sendiri.
-> *(Asep terisak. Mang Ujang menunjuk ke tanah.)*
+> _(Asep terisak. Mang Ujang menunjuk ke tanah.)_
 > **MANG UJANG:** Coba lihat kakinya.
-> *(Kamera turun: tunas kecil di pangkal pohon.)*
+> _(Kamera turun: tunas kecil di pangkal pohon.)_
 > **ASEP:** Itu… anaknya?
 > **MANG UJANG:** Batang tuanya ditebang, biar anaknya dapat tempat tumbuh.
-> *(Layar gelap: "Beberapa bulan kemudian". Pohon baru, setandan pisang.)*
-> **ASEP:** *(berbisik ke pohon)* Ibumu pasti bangga.
+> _(Layar gelap: "Beberapa bulan kemudian". Pohon baru, setandan pisang.)_
+> **ASEP:** _(berbisik ke pohon)_ Ibumu pasti bangga.
 > **BU SITI:** Sep, pisang gorengnya mau nggak?
 > **ASEP:** …Mau.
 
@@ -136,7 +136,7 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Pak Kades mengabsen barisan.)*
+> _(Pak Kades mengabsen barisan.)_
 > **PAK KADES:** Asep?
 > **ASEP:** Hadir!
 > **PAK KADES:** Bebek?
@@ -145,9 +145,9 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 > **MANG UJANG:** Jangan salah. Mereka makan keong sama rumput liar.
 > **MANG UJANG:** Kotorannya jadi pupuk. Kamu bisa?
 > **ASEP:** …Yang mana, Mang?
-> *(Montase: bebek bekerja rapi, Asep tidur di saung.)*
+> _(Montase: bebek bekerja rapi, Asep tidur di saung.)_
 > **PAK KADES:** Pegawai terbaik bulan ini…
-> *(Asep maju merapikan baju. Medali dikalungkan ke bebek.)*
+> _(Asep maju merapikan baju. Medali dikalungkan ke bebek.)_
 > **PAK KADES:** Asep, kamu lapor ke beliau.
 > **BEBEK:** Wek.
 > **ASEP:** Siap, Bos.
@@ -166,19 +166,19 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Subuh. Ayam kecil berkokok. Semua ayam menoleh. Hening.)*
+> _(Subuh. Ayam kecil berkokok. Semua ayam menoleh. Hening.)_
 > **ASEP:** Kenapa pada diam?
 > **MANG UJANG:** Gawat. Dia mendahului bosnya.
 > **ASEP:** Ayam punya bos?!
 > **MANG UJANG:** Ada urutannya. Yang paling berkuasa biasanya kokok duluan. Bawahannya nunggu.
-> *(Ayam besar melangkah pelan. Tanah bergetar.)*
+> _(Ayam besar melangkah pelan. Tanah bergetar.)_
 > **ASEP:** Kalau bosnya nggak ada?
 > **MANG UJANG:** Wakilnya yang mulai.
-> *(Ayam besar berkokok. Lalu yang kedua. Lalu yang ketiga.)*
+> _(Ayam besar berkokok. Lalu yang kedua. Lalu yang ketiga.)_
 > **ASEP:** Tertib banget…
-> **PAK KADES:** *(muncul, menguap)* Selamat pagi, warga.
+> **PAK KADES:** _(muncul, menguap)_ Selamat pagi, warga.
 > **ASEP:** Pagi, Pak!
-> *(Semua menatap Asep. Bu Siti menepuk dahi.)*
+> _(Semua menatap Asep. Bu Siti menepuk dahi.)_
 > **BU SITI:** Sep… Mang Ujang dulu.
 
 - **Fakta:** penelitian tahun 2015 menemukan ayam jantan berpangkat tertinggi hampir selalu berkokok pertama, lalu diikuti menurut urutan pangkat.
@@ -195,19 +195,19 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Gemuruh. Asep santai di saung sambil ngopi.)*
+> _(Gemuruh. Asep santai di saung sambil ngopi.)_
 > **MANG UJANG:** ASEP! KELUAR DARI SITU!
 > **ASEP:** Di sini kering, Mang!
 > **MANG UJANG:** Kering, tapi nggak aman!
-> *(Kilat. Asep menengok: sawah rata, cuma saung yang menjulang.)*
+> _(Kilat. Asep menengok: sawah rata, cuma saung yang menjulang.)_
 > **ASEP:** Kok… cuma saung ini yang tinggi?
 > **MANG UJANG:** NAH!
-> *(Asep lari. Musik kejar-kejaran. Ia melirik pohon kelapa.)*
+> _(Asep lari. Musik kejar-kejaran. Ia melirik pohon kelapa.)_
 > **MANG UJANG:** Pohon juga JANGAN!
-> *(Pintu rumah tertutup. DUAR! Di kejauhan atap saung berasap.)*
+> _(Pintu rumah tertutup. DUAR! Di kejauhan atap saung berasap.)_
 > **MANG UJANG:** Dengar guntur, masuk rumah. Jangan nunggu hujan.
-> **ASEP:** *(pucat)* Mang… kopi saya masih di sana.
-> *(Kamera ke saung: gelasnya utuh, kopinya mendidih.)*
+> **ASEP:** _(pucat)_ Mang… kopi saya masih di sana.
+> _(Kamera ke saung: gelasnya utuh, kopinya mendidih.)_
 
 - **Fakta:** saat ada petir, tinggalkan sawah, jauhi pohon dan gubuk terbuka, berlindung di bangunan tertutup atau mobil.
 - **Komentar sematan:** "Kirim ke orang yang suka berteduh di bawah pohon."
@@ -224,18 +224,18 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Rumput bergerak. Desis. Asep membeku.)*
+> _(Rumput bergerak. Desis. Asep membeku.)_
 > **ASEP:** U… u… ULAR!
 > **PAK KADES:** Sst! Jangan ganggu. Dia lagi kerja.
 > **ASEP:** Kerja apa?!
 > **PAK KADES:** Satpam. Tahun lalu kami usir.
-> *(Kilas balik: tikus berpesta di atas padi, lengkap dengan lampu disko.)*
+> _(Kilas balik: tikus berpesta di atas padi, lengkap dengan lampu disko.)_
 > **MANG UJANG:** Ular makan tikus. Ularnya hilang, tikusnya pesta.
 > **ASEP:** Terus kalau ketemu, saya harus gimana?
 > **MANG UJANG:** Jangan dipegang. Jangan dibunuh. Mundur pelan-pelan.
-> *(Asep mundur, kembali ke gaya jalan mundur dari episode tanam padi.)*
+> _(Asep mundur, kembali ke gaya jalan mundur dari episode tanam padi.)_
 > **ASEP:** Untung sudah latihan.
-> *(Ia menabrak tikus berkacamata hitam yang membawa koper.)*
+> _(Ia menabrak tikus berkacamata hitam yang membawa koper.)_
 > **TIKUS:** Permisi. Saya pindah desa.
 
 - **Fakta:** ular adalah pemangsa alami tikus sawah; tikus cenderung bertambah saat pemangsanya langka.
@@ -253,17 +253,17 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Asep menyalakan korek di depan tumpukan jerami.)*
+> _(Asep menyalakan korek di depan tumpukan jerami.)_
 > **BU SITI:** BERHENTI! Itu duit!
 > **ASEP:** Ini jerami, Bu.
 > **MANG UJANG:** Di dalamnya ada makanan buat tanah. Dibakar, sebagian besar hilang jadi asap.
-> *(Bayangan Asep: jerami berubah jadi lembaran uang yang terbakar.)*
+> _(Bayangan Asep: jerami berubah jadi lembaran uang yang terbakar.)_
 > **ASEP:** Terus diapain?
 > **MANG UJANG:** Dijadikan kompos, balikin ke sawah. Beli pupuknya bisa berkurang.
-> *(Montase: menumpuk, menyiram, menutup. Asep menunggu sambil menatapnya.)*
+> _(Montase: menumpuk, menyiram, menutup. Asep menunggu sambil menatapnya.)_
 > **ASEP:** Sudah jadi?
 > **MANG UJANG:** Baru lima menit, Sep.
-> *(Besoknya warung Bu Siti kosong melompong.)*
+> _(Besoknya warung Bu Siti kosong melompong.)_
 > **BU SITI:** Kursi saya mana?!
 > **ASEP:** Itu kan jerami juga, Bu…
 
@@ -281,16 +281,16 @@ Pertanyaan untuk komentar ditaruh di komentar yang disematkan, bukan di dalam vi
 
 **Narasi**
 
-> *(Papan: "DILARANG MANCING IKAN BERKUMIS SIANG-SIANG". Asep tetap memancing. Matahari berputar. Janggut Asep tumbuh.)*
+> _(Papan: "DILARANG MANCING IKAN BERKUMIS SIANG-SIANG". Asep tetap memancing. Matahari berputar. Janggut Asep tumbuh.)_
 > **ASEP:** Lima jam, Mang. Nol.
 > **MANG UJANG:** Dia lebih suka keluar malam.
 > **ASEP:** Malam kan gelap. Mana kelihatan umpannya?
 > **MANG UJANG:** Dia nggak butuh lihat. Dia mencicipi air.
 > **ASEP:** Mencicipi?!
 > **MANG UJANG:** Kumisnya bisa merasa. Kulitnya juga. Ibaratnya, lidah yang berenang.
-> *(Malam. Asep mencelupkan umpan. Kumis raksasa muncul, menyentuh umpan, lalu pipi Asep.)*
+> _(Malam. Asep mencelupkan umpan. Kumis raksasa muncul, menyentuh umpan, lalu pipi Asep.)_
 > **ASEP:** Mang… dia nyicipin saya.
-> *(Hening. Ikan itu meludah lalu pergi.)*
+> _(Hening. Ikan itu meludah lalu pergi.)_
 > **MANG UJANG:** Makanya mandi, Sep.
 
 - **Fakta:** ikan berkumis punya kuncup perasa di kumis dan kulitnya, dan itu membantunya mencari makan di air gelap dan keruh.
