@@ -9,6 +9,8 @@ export type Pose = {
   kepala?: [number, number, number];
   /** arah hadap badan */
   hadap?: number;
+  /** besar mata; 1 = biasa, 1.3 = melotot */
+  mata?: number;
 };
 type Kunci = [detik: number, pose: Pose];
 
@@ -17,6 +19,7 @@ const DIAM: Required<Pose> = {
   kanan: [0, 0.22],
   kepala: [0, 0, 0],
   hadap: 0,
+  mata: 1,
 };
 const LAMA = 0.28;
 const pegas = (k: number) => {
@@ -47,7 +50,7 @@ export const buatTokoh = (kit: Kit, spek: object, benih: number) => {
   const mata = kepala.children.filter(
     (o) => dekat(o, 0, 0.285) || dekat(o, 0.03, 0.315),
   );
-  const skalaMata = mata.map((o) => o.scale.y);
+  const skalaMata = mata.map((o) => o.scale.clone());
   const alis = kepala.children.filter((o) => dekat(o, 0.1, 0.3));
   const senyum = kepala.children.find((o) => dekat(o, -0.12, 0.31))!;
 
@@ -151,7 +154,10 @@ export const buatTokoh = (kit: Kit, spek: object, benih: number) => {
     // Kedip tiap ±2,7 detik; mulut mengikuti kerasnya suara.
     const kd = (d + benih * 0.83) % 2.7;
     const buka = kd < 0.14 ? Math.max(0.1, Math.abs(kd - 0.07) / 0.07) : 1;
-    mata.forEach((o, i) => (o.scale.y = skalaMata[i] * buka));
+    mata.forEach((o, i) => {
+      o.scale.copy(skalaMata[i]).multiplyScalar(isi.mata);
+      o.scale.y *= buka;
+    });
     alis.forEach((o) => (o.position.y = 0.1 + bicara * 0.02));
     const ngomong = bicara > 0.12;
     mulut.visible = ngomong;
@@ -166,6 +172,6 @@ export const buatTokoh = (kit: Kit, spek: object, benih: number) => {
     mulut.scale.set(1.05 - bicara * 0.2, 0.3 + bicara * 0.95, 1);
   };
 
-  return { g, pose, nyeker };
+  return { g, kepala, lenganKi, lenganKa, pose, nyeker };
 };
 export type Tokoh = ReturnType<typeof buatTokoh>;

@@ -13,14 +13,14 @@ Rumus: aturan aneh → Asep melanggar → alasan sebenarnya yang tak terduga.
 |---|---|---|---|
 | 1 | Papan larangan besar di tepi kolam, Asep membawa joran | Asep | Dilarang bilang lele? Kenapa, Mang? |
 | 2 | Mang Ujang panik, menutup mulut Asep | Ujang | Sssst! Nanti dia dengar! |
-| 3 | Asep celingukan ke air | Asep | Terus nyebutnya apa? |
+| 3 | Asep celingukan ke air | Asep | Terus, namanya apa? |
 | 4 | Mang Ujang berbisik ke kamera | Ujang | Ikan berkumis. |
 | 5 | Joran melengkung, air bergolak | Asep | Mang! Dapat! Ikan berkumis! Gede banget! |
 | 6 | Bu Siti berlari dari warung | Siti | Mana? Mana ikan berkumisnya? |
-| 7 | Joran ditarik, lele raksasa melompat, semua melongo | Asep | LELEEE! |
+| 7 | Joran ditarik, lele raksasa melompat, semua melongo | Asep | Itu lele! Leleee! |
 | 8 | Musik berhenti, semua membeku. Kartu: SATU DESA HENING | – | – |
-| 9 | Pak Kades muncul perlahan dari balik saung | Kades | Siapa yang manggil saya? |
-| 10 | Wajah Asep, kumis Pak Kades, kumis lele, wajah Asep lagi | Asep | Lho, Pak Kades? |
+| 9 | Lele membeku di udara; Pak Kades meluncur datang naik rakit bambu | Kades | Siapa yang manggil saya? |
+| 10 | Wajah Asep, kumis Pak Kades, kumis lele, wajah Asep lagi | Asep | Lho, kok Pak Kades? |
 | 11 | Mang Ujang berbisik | Ujang | Itu julukan beliau waktu SD, Sep. |
 | 12 | Pak Kades dan lele berdampingan, kumisnya sama persis | Kades | Mirip dari mananya, coba? |
 

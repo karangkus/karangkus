@@ -1,0 +1,133 @@
+{
+  "adegan": [
+    {
+      "id": "e1a1",
+      "tokoh": "asep",
+      "teks": "Dilarang bilang lele? Kenapa, Mang?",
+      "jeda": 0.35,
+      "laju": 0.9,
+      "ucapan": "Dilarang bilang lélé? Kenapa, Mang?"
+    },
+    {
+      "id": "e1u1",
+      "tokoh": "ujang",
+      "teks": "Sst! Nanti dia dengar!",
+      "jeda": 0.15,
+      "laju": 0.95
+    },
+    {
+      "id": "e1a2",
+      "tokoh": "asep",
+      "teks": "Terus, namanya apa?",
+      "jeda": 0.2,
+      "laju": 0.92
+    },
+    {
+      "id": "e1u2",
+      "tokoh": "ujang",
+      "teks": "Ikan berkumis.",
+      "jeda": 0.35,
+      "laju": 0.82
+    },
+    {
+      "id": "e1a3",
+      "tokoh": "asep",
+      "teks": "Mang! Dapat! Ikan berkumis! Gede banget!",
+      "jeda": 0.75,
+      "laju": 1.0,
+      "ucapan": "Mang! Dapat! Ikan berkumis! Gedé banget!"
+    },
+    {
+      "id": "e1s1",
+      "tokoh": "siti",
+      "teks": "Mana? Mana ikan berkumisnya?",
+      "jeda": 0.1,
+      "laju": 0.98
+    },
+    {
+      "id": "e1a4",
+      "tokoh": "asep",
+      "teks": "Itu lele! Leleee!",
+      "jeda": 0.75,
+      "laju": 0.82,
+      "ucapan": "Itu, lélé! Lélé!"
+    },
+    {
+      "id": "e1hening",
+      "kartu": "",
+      "durasi": 1.9,
+      "jeda": 0.3
+    },
+    {
+      "id": "e1k1",
+      "tokoh": "kades",
+      "teks": "Siapa yang manggil saya?",
+      "jeda": 0.55,
+      "laju": 0.84
+    },
+    {
+      "id": "e1zum",
+      "kartu": "",
+      "durasi": 1.65,
+      "jeda": 0.1
+    },
+    {
+      "id": "e1a5",
+      "tokoh": "asep",
+      "teks": "Lho, kok Pak Kades?",
+      "jeda": 0.1,
+      "laju": 0.9,
+      "ucapan": "Lho, kok Pak Kadés?"
+    },
+    {
+      "id": "e1u3",
+      "tokoh": "ujang",
+      "teks": "Itu julukan beliau waktu SD, Sep.",
+      "jeda": 0.25,
+      "laju": 0.88
+    },
+    {
+      "id": "e1k2",
+      "tokoh": "kades",
+      "teks": "Mirip dari mananya, coba?",
+      "jeda": 0.75,
+      "laju": 0.84
+    }
+  ],
+  "akhir": 2.6,
+  "tempo": 1.0,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      }
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1.0
+      }
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      }
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      }
+    }
+  }
+}

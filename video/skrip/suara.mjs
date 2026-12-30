@@ -1,12 +1,14 @@
-// Menyiapkan semua suara. Untuk tiap baris dialog di src/naskah.json:
+// Pakai: node skrip/suara.mjs [episode]   (mis. ep1 = src/naskah-ep1.json; kosong = Ngutang Kopi)
+// Menyiapkan semua suara. Untuk tiap baris dialog di naskah:
 //   ada rekaman/<id>.(wav|mp3|m4a|ogg) -> dipakai; kalau tidak, dibuatkan suara sementara (espeak-ng).
 // Efek dan musik disintesis di sini, jadi bebas lisensi. Hasil: public/suara/*.wav + src/suara.json
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 const akar = path.resolve(import.meta.dirname, "..");
+const ep = process.argv[2] ? "-" + process.argv[2] : "";
 const N = JSON.parse(
-  fs.readFileSync(path.join(akar, "src/naskah.json"), "utf8"),
+  fs.readFileSync(path.join(akar, `src/naskah${ep}.json`), "utf8"),
 );
 const out = path.join(akar, "public/suara");
 fs.mkdirSync(out, { recursive: true });
@@ -182,7 +184,7 @@ for (const b of N.adegan) {
     hasil[b.id].frasa.join(" "),
   );
 }
-fs.writeFileSync(path.join(akar, "src/suara.json"), JSON.stringify(hasil));
+fs.writeFileSync(path.join(akar, `src/suara${ep}.json`), JSON.stringify(hasil));
 
 // ---- efek ----
 let s = 7;
@@ -246,6 +248,49 @@ tulis(
   ),
 );
 
+// Ceburan: desis yang meredup dengan gelembung rendah
+let lb = 0;
+tulis(
+  "byur",
+  buat(1.3, (t) => {
+    lb += (acak() - lb) * (0.55 * Math.exp(-t * 3) + 0.05);
+    const blub =
+      Math.sin(2 * Math.PI * (150 * t + 30 * Math.sin(t * 21))) *
+      Math.exp(-t * 5);
+    return (
+      (lb * 1.3 * Math.exp(-t * 3.2) + blub * 0.35) * Math.min(1, t * 60) * 0.8
+    );
+  }),
+);
+// Gulungan joran: klik cepat
+tulis(
+  "gulung",
+  buat(1.4, (t) => acak() * Math.exp(-(t % 0.045) * 190) * 0.4),
+);
+// Dentuman dramatis untuk zum wajah
+tulis(
+  "dung",
+  buat(
+    0.9,
+    (t) =>
+      Math.sin(2 * Math.PI * (62 * t + 5 * (1 - Math.exp(-t * 22)))) *
+      Math.exp(-t * 5) *
+      0.95,
+  ),
+);
+// Musik tersendat berhenti (piringan hitam ditarik)
+tulis(
+  "srek",
+  buat(0.42, (t) => {
+    const k = t / 0.42;
+    return (
+      (Math.sin(2 * Math.PI * (900 * t - 950 * t * t)) * 0.35 + acak() * 0.3) *
+      Math.sin(Math.PI * k) *
+      Math.abs(S(9, t))
+    );
+  }),
+);
+
 // ---- musik: petikan ala kacapi, tangga nada degung (da mi na ti la) ----
 const total =
   N.adegan.reduce(
@@ -281,7 +326,7 @@ for (let i = 0; i * ket < total; i++) {
 }
 const pk = m.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
 tulis(
-  "musik",
+  "musik" + ep,
   m.map((v, i) => (v / pk) * 0.8 * Math.min(1, (m.length - i) / SR)),
 );
 console.log("total", total.toFixed(1), "dtk");

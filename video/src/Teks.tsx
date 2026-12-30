@@ -148,7 +148,10 @@ const judul = {
 } as const;
 
 /** Judul episode yang memantul masuk di atas langit pada pembukaan. */
-export const Judul: React.FC<{ durasi: number }> = ({ durasi }) => {
+export const Judul: React.FC<{ durasi: number; teks: string }> = ({
+  durasi,
+  teks,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -168,7 +171,7 @@ export const Judul: React.FC<{ durasi: number }> = ({ durasi }) => {
           ),
         }}
       >
-        NGUTANG KOPI
+        {teks}
       </div>
     </AbsoluteFill>
   );
@@ -215,6 +218,55 @@ export const Pancingan: React.FC = () => {
         }}
       >
         ???
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Pita hitam di atas-bawah dan satu keterangan, untuk momen hening. */
+export const Keterangan: React.FC<{ teks: string; durasi: number }> = ({
+  teks,
+  durasi,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const d = frame / fps;
+  const tinggi = interpolate(
+    d,
+    [0, 0.2, durasi - 0.15, durasi],
+    [0, 170, 170, 0],
+    jepit,
+  );
+  return (
+    <AbsoluteFill>
+      <div
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: tinggi,
+          background: "#120c08",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          width: "100%",
+          height: tinggi,
+          background: "#120c08",
+        }}
+      />
+      <div
+        style={{
+          ...judul,
+          position: "absolute",
+          top: 235,
+          width: "100%",
+          fontSize: 104,
+          opacity: interpolate(d, [0.35, 0.5], [0, 1], jepit),
+        }}
+      >
+        {teks}
       </div>
     </AbsoluteFill>
   );

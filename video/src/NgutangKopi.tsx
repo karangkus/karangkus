@@ -1,16 +1,9 @@
-import { loadFont } from "@remotion/fonts";
 import { Audio } from "@remotion/media";
-import { useEffect, useState } from "react";
-import {
-  AbsoluteFill,
-  Sequence,
-  staticFile,
-  useDelayRender,
-  useVideoConfig,
-} from "remotion";
+import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import { Desa } from "./desa/Desa";
-import { muatTekstur } from "./desa/kit";
-import { HURUF, Judul, Kartu, Pancingan, Subtitel } from "./Teks";
+import { buatPanggung } from "./desa/panggung";
+import { useAsetDesa } from "./desa/useAsetDesa";
+import { Judul, Kartu, Pancingan, Subtitel } from "./Teks";
 import { FPS, Frasa, POTONGAN, Selesai, T } from "./waktu";
 
 const EFEK: [nama: string, detik: number, volume: number][] = [
@@ -27,30 +20,11 @@ const EFEK: [nama: string, detik: number, volume: number][] = [
 
 export const NgutangKopi: React.FC = () => {
   const { fps } = useVideoConfig();
-  const { delayRender, continueRender, cancelRender } = useDelayRender();
-  const [siap, setSiap] = useState(false);
-  const [tunggu] = useState(() => delayRender("Memuat huruf dan tekstur"));
-
-  // Papan nama digambar ke tekstur, jadi huruf harus siap sebelum desa dibangun.
-  useEffect(() => {
-    Promise.all([
-      loadFont({
-        family: HURUF,
-        url: staticFile("font/baloo-2-latin-800-normal.woff2"),
-        weight: "800",
-      }),
-      muatTekstur(),
-    ])
-      .then(() => {
-        setSiap(true);
-        continueRender(tunggu);
-      })
-      .catch(cancelRender);
-  }, [tunggu, continueRender, cancelRender]);
+  const siap = useAsetDesa();
 
   return (
     <AbsoluteFill style={{ background: "#a5d8f7", fontWeight: 800 }}>
-      {siap ? <Desa /> : null}
+      {siap ? <Desa bangun={buatPanggung} /> : null}
       <AbsoluteFill
         style={{
           background:
@@ -58,7 +32,7 @@ export const NgutangKopi: React.FC = () => {
         }}
       />
       <Sequence name="Judul" durationInFrames={Math.round(2.6 * fps)}>
-        <Judul durasi={2.6} />
+        <Judul durasi={2.6} teks="NGUTANG KOPI" />
       </Sequence>
       {POTONGAN.map((p) => {
         const waktu = {
