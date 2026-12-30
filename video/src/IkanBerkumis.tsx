@@ -9,7 +9,7 @@ const { T, Selesai, Frasa } = EP8;
 
 const EFEK: Efek[] = [
   ["wus", 0.05, 0.5],
-  ["ting", 1.35, 0.4],
+  ["ting", 0.5, 0.4],
   ["pop", W.datang, 0.4],
   ["dung", W.kaget + 0.05, 0.6],
   ["byur", W.ikan + 0.05, 0.6],

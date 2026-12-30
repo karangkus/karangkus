@@ -320,7 +320,7 @@ export const buatIkanBerkumis = () => {
     if (d < W.datang) {
       taruh(asep.g, -0.62, 0, Z);
       taruh(papan, 0.62, 0, 2.5);
-      const k = halus(d / 1.4);
+      const k = halus(d / 0.55);
       janggut.visible = true;
       janggut.scale.set(0.6 + 0.4 * k, Math.max(0.05, k), 0.6 + 0.4 * k);
     } else if (d < W.bisik) {
@@ -417,8 +417,8 @@ export const buatIkanBerkumis = () => {
     lentera.visible = hangat.visible = gelap;
     tataLatar(d, gelap);
     // Lima jam menunggu: bayangan menyapu cepat selama judul.
-    if (d < 1.4) {
-      const s = 1 - halus(d / 1.4);
+    if (d < 0.55) {
+      const s = 1 - halus(d / 0.55);
       scene.traverse((o) => {
         if (o instanceof THREE.DirectionalLight) o.position.x = 6 - s * 16;
       });
