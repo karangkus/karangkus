@@ -36,7 +36,8 @@
     "lint": "eslint src && tsc",
     "render": "remotion render NgutangKopi out/ngutang-kopi.mp4",
     "suara": "node skrip/suara.mjs",
-    "aset": "node skrip/ambil-aset.mjs"
+    "aset": "node skrip/ambil-aset.mjs",
+    "suara-ai": "node skrip/suara-ai.mjs"
   },
   "allowScripts": {
     "esbuild": false

@@ -13,16 +13,19 @@ const jepit = {
   extrapolateRight: "clamp",
 } as const;
 
-// Kata dibagi per kelompok pendek; waktu tiap kata sebanding dengan panjangnya.
-const kelompokkan = (teks: string, durasi: number) => {
-  const kata = teks.split(" ");
-  const bobot = kata.map((k) => k.length + 1 + (/[,.!?]$/.test(k) ? 3 : 0));
-  const total = bobot.reduce((a, b) => a + b, 0);
-  let t = 0;
-  const semua = kata.map((k, i) => {
-    const mulai = t;
-    t += (bobot[i] / total) * durasi;
-    return { k, mulai, selesai: t };
+// Kata dibagi per kelompok pendek. Awal tiap frasa mengikuti jeda di suara;
+// di dalam frasa, waktu tiap kata sebanding dengan panjangnya.
+const kelompokkan = ({ teks = "", durasi, frasa }: Potongan) => {
+  const semua = teks.split(/(?<=[,.!?]) /).flatMap((f, i) => {
+    const kata = f.split(" ");
+    const total = kata.reduce((a, k) => a + k.length + 1, 0);
+    const lama = (frasa[i + 1] ?? durasi) - frasa[i];
+    let t = frasa[i];
+    return kata.map((k) => {
+      const mulai = t;
+      t += ((k.length + 1) / total) * lama;
+      return { k, mulai, selesai: t };
+    });
   });
   const hasil: (typeof semua)[] = [[]];
   for (const w of semua) {
@@ -39,7 +42,7 @@ export const Subtitel: React.FC<{ potongan: Potongan }> = ({ potongan }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const d = frame / fps;
-  const grup = kelompokkan(potongan.teks ?? "", potongan.durasi);
+  const grup = kelompokkan(potongan);
   const g = grup.findLast((x) => d >= x[0].mulai) ?? grup[0];
   return (
     <AbsoluteFill

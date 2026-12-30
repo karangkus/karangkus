@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { buatKit } from "./kit";
 import { buatTokoh, type Pose } from "./tokoh";
-import { mulutPada, Selesai, T, TOTAL_DETIK } from "../waktu";
+import { Frasa, mulutPada, Selesai, T, TOTAL_DETIK } from "../waktu";
 
 const jepit = (v: number) => Math.min(1, Math.max(0, v));
 const halus = (v: number) => {
@@ -297,7 +297,7 @@ export const buatPanggung = () => {
   const gerakAsep: [number, Pose][] = [
     [0, { kanan: [0.3, 2.5], hadap: 0.35, kepala: [0, 0.1, -0.08] }],
     [
-      T("a1") + 1.7,
+      Frasa("a1", 2),
       {
         kiri: [0.9, 0.1],
         kanan: [0.9, 0.1],
@@ -307,9 +307,9 @@ export const buatPanggung = () => {
     ],
     [T("s1") + 0.2, { hadap: 0.6, kepala: [0.15, 0, 0] }],
     [T("a2"), { kanan: [1.3, 0.3], hadap: 0.3 }],
-    [T("a2") + 1.1, { kanan: [1.1, 0.5], kiri: [1.1, 0.5], hadap: 0.1 }],
+    [Frasa("a2", 2), { kanan: [1.1, 0.5], kiri: [1.1, 0.5], hadap: 0.1 }],
     [
-      T("a2") + 2.6,
+      Frasa("a2", 3),
       {
         kanan: [0.2, 1.75],
         kiri: [0.2, 1.75],
@@ -332,7 +332,7 @@ export const buatPanggung = () => {
       },
     ],
     [
-      T("a3") + 1.05,
+      Frasa("a3", 1),
       {
         kanan: [0.5, 2.6],
         kiri: [0, 0.8],
@@ -351,7 +351,7 @@ export const buatPanggung = () => {
       },
     ],
     [
-      T("a4") + 1.4,
+      (T("a4") + Selesai("a4")) / 2,
       {
         kanan: [0.4, 1.5],
         kiri: [0, 0.3],
@@ -374,7 +374,7 @@ export const buatPanggung = () => {
       },
     ],
     [
-      T("s1") + 1.1,
+      Frasa("s1", 1),
       {
         kiri: [1.5, 0.1],
         kanan: [0.1, 0.9],
@@ -390,7 +390,7 @@ export const buatPanggung = () => {
     [babak2, { hadap: -0.15 }],
     [T("s2"), { kiri: [0.7, 1.25], hadap: -0.2, kepala: [0, -0.15, 0] }],
     [
-      T("s2") + 1.4,
+      Frasa("s2", 1),
       {
         kiri: [0.7, 1.05],
         kanan: [0.8, 0.5],
@@ -408,7 +408,7 @@ export const buatPanggung = () => {
       },
     ],
     [
-      reveal + 1.5,
+      Frasa("s3", 2),
       {
         kiri: [0.3, 1.8],
         kanan: [0.3, 1.8],
@@ -461,7 +461,7 @@ export const buatPanggung = () => {
       ],
     },
     {
-      mulai: T("a2") + 2.5,
+      mulai: Frasa("a2", 3) - 0.1,
       dari: [
         [-0.3, 1.2, 8.2],
         [-0.45, 1.65, 3],
@@ -556,7 +556,7 @@ export const buatPanggung = () => {
     siti.g.visible = !b3 || akhir;
     ujang.g.visible = b3;
     // Loncat kecil saat menyebut "segede motor".
-    const l = jepit((d - T("a2") - 2.6) / 0.4);
+    const l = jepit((d - Frasa("a2", 3)) / 0.4);
     asep.g.position.y = Math.sin(Math.PI * l) * 0.14;
     asep.nyeker(b3);
 
@@ -569,7 +569,7 @@ export const buatPanggung = () => {
     );
     ujang.pose(d, gerakUjang, mulutPada("ujang", d));
 
-    const kh = muncul(d, T("a2") + 2.6) * (d < T("hening") ? 1 : 0);
+    const kh = muncul(d, Frasa("a2", 3)) * (d < T("hening") ? 1 : 0);
     khayal.visible = kh > 0;
     khayal.scale.setScalar(Math.max(0.001, kh));
     lele.rotation.z = Math.sin(d * 9) * 0.08;

@@ -10,15 +10,19 @@ npm run dev      # pratinjau di peramban
 npm run render   # hasil: out/ngutang-kopi.mp4
 ```
 
-## Mengganti suara dengan rekaman sendiri
+## Suara
 
-Suara dialog sekarang hanya suara sementara dari espeak-ng. Rekam tiap baris, simpan di `rekaman/` dengan nama sesuai id-nya (`a1`, `s1`, `a2`, `s2`, `a3`, `u1`, `a4`, `s3`; boleh wav, mp3, m4a, atau ogg), lalu:
+Dialog dibuat dengan Gemini TTS dan disimpan di `rekaman/`. Suara dan watak tiap tokoh serta gaya tiap baris diatur di `src/naskah.json`. Untuk membuat ulang baris tertentu (kunci cukup di variabel lingkungan `GEMINI_API_KEY`, jangan ditulis di berkas):
+
+```bash
+npm run suara-ai -- a1 s3
+```
 
 ```bash
 npm run suara
 ```
 
-Durasi adegan, subtitle, dan gerak mulut menyesuaikan sendiri. Baris yang belum direkam tetap memakai suara sementara, dan untuk itu `espeak-ng` harus terpasang.
+`npm run suara` memadatkan jeda, menyamakan volume, dan menghitung gerak mulut serta waktu subtitle. Mau memakai rekaman sendiri? Ganti berkas `rekaman/<id>` (wav, mp3, m4a, atau ogg), lalu jalankan perintah kedua saja. Baris tanpa berkas memakai suara sementara `espeak-ng`.
 
 ## Berkas penting
 

@@ -36,7 +36,7 @@ const tulis = (nama, x) => {
   fs.writeFileSync(path.join(out, nama + ".wav"), b);
 };
 // ffmpeg bawaan Remotion: tidak perlu memasang apa pun
-const baca = (file) => {
+const baca = (file, tempo = 1) => {
   const tmp = path.join(out, "_tmp.wav");
   execFileSync(
     "npx",
@@ -48,6 +48,8 @@ const baca = (file) => {
       "error",
       "-i",
       file,
+      "-filter:a",
+      `atempo=${tempo}`,
       "-ac",
       "1",
       "-ar",
@@ -66,7 +68,66 @@ const baca = (file) => {
     (_, i) => b.readInt16LE(d + i * 2) / 32768,
   );
 };
-// buang hening di awal/akhir lalu samakan kerasnya
+// Jeda di tengah kalimat yang lebih panjang dari JEDA_MAKS dipotong bagian tengahnya.
+const JEDA_MAKS = 0.26;
+const padatkan = (x) => {
+  const w = SR / 100,
+    puncak = x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  const buang = [];
+  for (let i = 0, a = -1; i <= x.length; i += w) {
+    let m = 0;
+    for (let j = i; j < Math.min(x.length, i + w); j++)
+      m = Math.max(m, Math.abs(x[j]));
+    const sunyi = i < x.length && m < puncak * 0.05;
+    if (sunyi && a < 0) a = i;
+    if (!sunyi && a >= 0) {
+      const sisa = (JEDA_MAKS * SR) / 2;
+      if (i - a > sisa * 2) buang.push([a + sisa, i - sisa]);
+      a = -1;
+    }
+  }
+  return x.filter((_, i) => !buang.some(([a, z]) => i >= a && i < z));
+};
+// Waktu mulai tiap frasa (dipisah tanda baca), dicocokkan dengan jeda yang benar-benar ada di suara.
+const cariFrasa = (teks, env, durasi) => {
+  const frasa = teks.split(/(?<=[,.!?]) /);
+  const bobot = frasa.map((f) => f.length + 2),
+    total = bobot.reduce((a, b) => a + b, 0);
+  let k = 0;
+  const duga = bobot.slice(0, -1).map((b) => ((k += b) / total) * durasi);
+  const diam = [];
+  for (let i = 1, a = -1; i < env.length; i++) {
+    if (env[i] < 0.1 && a < 0) a = i;
+    if (env[i] >= 0.1 && a >= 0) {
+      if (i - a >= 2) diam.push({ t: i / FPS, l: (i - a) / FPS });
+      a = -1;
+    }
+  }
+  // Pilih jeda berurutan yang paling dekat dengan dugaan dan paling panjang.
+  let best = { c: Infinity, p: [] };
+  const coba = (n, dari, c, p) => {
+    if (n === duga.length) {
+      // Frasa yang mustahil diucapkan secepat itu dianggap salah tempat.
+      const t = [0, ...p.map((v, i) => v ?? duga[i]), durasi];
+      frasa.forEach((f, i) => {
+        if (t[i + 1] - t[i] < f.length * 0.05) c += 3;
+      });
+      if (c < best.c) best = { c, p };
+      return;
+    }
+    coba(n + 1, dari, c + 0.6, [...p, null]);
+    for (let j = dari; j < diam.length; j++)
+      coba(n + 1, j + 1, c + Math.abs(diam[j].t - duga[n]) - diam[j].l * 2, [
+        ...p,
+        diam[j].t,
+      ]);
+  };
+  coba(0, 0, 0, []);
+  const t = [0, ...best.p.map((v, i) => v ?? duga[i])];
+  for (let i = 1; i < t.length; i++) t[i] = Math.max(t[i], t[i - 1] + 0.12);
+  return t.map((v) => +v.toFixed(2));
+};
+// buang hening di awal/akhir
 const rapikan = (x) => {
   const p = x.reduce((m, v) => Math.max(m, Math.abs(v)), 0) || 1,
     th = p * 0.03;
@@ -74,7 +135,7 @@ const rapikan = (x) => {
     z = x.length - 1;
   while (a < z && Math.abs(x[a]) < th) a++;
   while (z > a && Math.abs(x[z]) < th) z--;
-  return x.slice(Math.max(0, a - 400), z + 1200).map((v) => (v / p) * 0.85);
+  return x.slice(Math.max(0, a - 400), z + 1200);
 };
 
 const hasil = {};
@@ -93,7 +154,9 @@ for (const b of N.adegan) {
       b.teks,
     ]);
   }
-  const x = rapikan(baca(sumber));
+  let x = padatkan(rapikan(baca(sumber, rek ? N.tempo : 1)));
+  const rms = Math.sqrt(x.reduce((a, v) => a + v * v, 0) / x.length);
+  x = x.map((v) => Math.tanh((v / rms) * 0.15)); // samakan kerasnya
   if (!rek) fs.rmSync(sumber);
   tulis(b.id, x);
   const per = SR / FPS,
@@ -109,14 +172,14 @@ for (const b of N.adegan) {
     return Math.sqrt(s / per);
   });
   const mx = Math.max(...env);
-  hasil[b.id] = {
-    durasi: +(x.length / SR).toFixed(3),
-    mulut: env.map((v) => +Math.min(1, (v / mx) * 1.25).toFixed(2)),
-  };
+  const mulut = env.map((v) => +Math.min(1, (v / mx) * 1.25).toFixed(2));
+  const durasi = +(x.length / SR).toFixed(3);
+  hasil[b.id] = { durasi, frasa: cariFrasa(b.teks, mulut, durasi), mulut };
   console.log(
     b.id,
     rek ? "rekaman" : "suara sementara",
-    hasil[b.id].durasi + " dtk",
+    durasi + " dtk, frasa",
+    hasil[b.id].frasa.join(" "),
   );
 }
 fs.writeFileSync(path.join(akar, "src/suara.json"), JSON.stringify(hasil));

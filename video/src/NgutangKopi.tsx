@@ -11,14 +11,14 @@ import {
 import { Desa } from "./desa/Desa";
 import { muatTekstur } from "./desa/kit";
 import { HURUF, Kartu, Subtitel } from "./Teks";
-import { POTONGAN, Selesai, T } from "./waktu";
+import { Frasa, POTONGAN, Selesai, T } from "./waktu";
 
 const EFEK: [nama: string, detik: number, volume: number][] = [
-  ["pop", T("a2") + 2.6, 0.8],
+  ["pop", Frasa("a2", 3), 0.8],
   ["jangkrik", T("hening"), 0.7],
   ["wus", T("k1"), 0.8],
   ["pop", T("k1") + 0.85, 0.8],
-  ["ting", T("a3") + 1.05, 0.5],
+  ["ting", Frasa("a3", 1), 0.5],
   ["wus", T("k2"), 0.8],
   ["wus", Selesai("a4") + 0.2, 0.7],
   ["ting", Selesai("a4") + 0.5, 0.6],

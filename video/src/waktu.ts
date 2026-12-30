@@ -20,10 +20,15 @@ export type Potongan = {
   /** detik */
   mulai: number;
   durasi: number;
+  /** detik mulai tiap frasa, dihitung dari awal potongan */
+  frasa: number[];
   mulut: number[];
 };
 
-const s = suara as Record<string, { durasi: number; mulut: number[] }>;
+const s = suara as Record<
+  string,
+  { durasi: number; frasa: number[]; mulut: number[] }
+>;
 const nama = naskah.suara as Record<string, { nama: string }>;
 
 let t = 0;
@@ -39,6 +44,7 @@ export const POTONGAN: Potongan[] = (naskah.adegan as Mentah[]).map((a) => {
     kartu: a.kartu,
     mulai,
     durasi,
+    frasa: s[a.id]?.frasa ?? [],
     mulut: s[a.id]?.mulut ?? [],
   };
 });
@@ -52,6 +58,9 @@ export const T = (id: string) => {
 };
 export const Selesai = (id: string) =>
   T(id) + (POTONGAN.find((x) => x.id === id)?.durasi ?? 0);
+
+/** Waktu mulai (detik) frasa ke-`i` dalam sebuah dialog. */
+export const Frasa = (id: string, i: number) => T(id) + (s[id]?.frasa[i] ?? 0);
 
 /** Bukaan mulut 0..1 seorang tokoh pada detik `d`. */
 export const mulutPada = (tokoh: string, d: number) => {
