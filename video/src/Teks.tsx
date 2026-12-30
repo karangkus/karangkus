@@ -170,7 +170,7 @@ export const Judul: React.FC<{
           scale: interpolate(
             frame / fps,
             [0, 0.35, durasi - 0.2, durasi],
-            [0, 1, 1, 0],
+            [0.72, 1, 1, 0],
             { ...jepit, easing: Easing.out(Easing.back(1.7)) },
           ),
         }}
