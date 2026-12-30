@@ -6,28 +6,32 @@
       "teks": "Dilarang bilang lele? Kenapa, Mang?",
       "jeda": 0.35,
       "laju": 0.9,
-      "ucapan": "Dilarang bilang lélé? Kenapa, Mang?"
+      "ucapan": "Dilarang bilang lélé? Kenapa, Mang?",
+      "gaya": "heran dan penasaran"
     },
     {
       "id": "e1u1",
       "tokoh": "ujang",
       "teks": "Sst! Nanti dia dengar!",
       "jeda": 0.15,
-      "laju": 0.95
+      "laju": 0.95,
+      "gaya": "panik sambil berbisik keras"
     },
     {
       "id": "e1a2",
       "tokoh": "asep",
       "teks": "Terus, namanya apa?",
       "jeda": 0.2,
-      "laju": 0.92
+      "laju": 0.92,
+      "gaya": "penasaran, ikut berbisik"
     },
     {
       "id": "e1u2",
       "tokoh": "ujang",
       "teks": "Ikan berkumis.",
       "jeda": 0.35,
-      "laju": 0.82
+      "laju": 0.82,
+      "gaya": "berbisik penuh rahasia, pelan dan jelas"
     },
     {
       "id": "e1a3",
@@ -35,14 +39,16 @@
       "teks": "Mang! Dapat! Ikan berkumis! Gede banget!",
       "jeda": 0.75,
       "laju": 1.0,
-      "ucapan": "Mang! Dapat! Ikan berkumis! Gedé banget!"
+      "ucapan": "Mang! Dapat! Ikan berkumis! Gedé banget!",
+      "gaya": "sangat heboh dan terengah-engah, makin keras sampai akhir"
     },
     {
       "id": "e1s1",
       "tokoh": "siti",
       "teks": "Mana? Mana ikan berkumisnya?",
       "jeda": 0.1,
-      "laju": 0.98
+      "laju": 0.98,
+      "gaya": "heboh dan penasaran, baru datang berlari"
     },
     {
       "id": "e1a4",
@@ -50,7 +56,8 @@
       "teks": "Itu lele! Leleee!",
       "jeda": 0.75,
       "laju": 0.82,
-      "ucapan": "Itu, lélé! Lélé!"
+      "ucapan": "Itu, lélé! Lélé!",
+      "gaya": "berteriak kaget dan takjub, kata terakhir dipanjangkan"
     },
     {
       "id": "e1hening",
@@ -63,7 +70,8 @@
       "tokoh": "kades",
       "teks": "Siapa yang manggil saya?",
       "jeda": 0.55,
-      "laju": 0.84
+      "laju": 0.84,
+      "gaya": "tenang, pelan, dan curiga"
     },
     {
       "id": "e1zum",
@@ -77,21 +85,24 @@
       "teks": "Lho, kok Pak Kades?",
       "jeda": 0.1,
       "laju": 0.9,
-      "ucapan": "Lho, kok Pak Kadés?"
+      "ucapan": "Lho, kok Pak Kadés?",
+      "gaya": "kaget dan bingung"
     },
     {
       "id": "e1u3",
       "tokoh": "ujang",
       "teks": "Itu julukan beliau waktu SD, Sep.",
       "jeda": 0.25,
-      "laju": 0.88
+      "laju": 0.88,
+      "gaya": "berbisik menahan tawa"
     },
     {
       "id": "e1k2",
       "tokoh": "kades",
       "teks": "Mirip dari mananya, coba?",
       "jeda": 0.75,
-      "laju": 0.84
+      "laju": 0.84,
+      "gaya": "tersinggung tapi tetap berwibawa"
     }
   ],
   "akhir": 2.6,
@@ -103,7 +114,9 @@
       "lokal": {
         "sid": 5,
         "nada": 1.16
-      }
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
     },
     "ujang": {
       "nama": "MANG UJANG",
@@ -111,7 +124,9 @@
       "lokal": {
         "sid": 7,
         "nada": 1.0
-      }
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
     },
     "siti": {
       "nama": "BU SITI",
@@ -119,7 +134,9 @@
       "lokal": {
         "sid": 0,
         "nada": 1.04
-      }
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
     },
     "kades": {
       "nama": "PAK KADES",
@@ -127,7 +144,9 @@
       "lokal": {
         "sid": 9,
         "nada": 0.93
-      }
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
     }
   }
 }

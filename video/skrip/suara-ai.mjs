@@ -1,14 +1,16 @@
 // Membuat suara dialog dengan Gemini TTS -> rekaman/<id>.wav, lalu jalankan `npm run suara`.
 // Kunci dibaca dari variabel GEMINI_API_KEY; jangan pernah menulisnya di berkas.
-// Pakai: node skrip/suara-ai.mjs [id ...]   (tanpa id = semua baris yang belum ada)
+// Bisa juga lewat Network secret environment (header x-goog-api-key); variabelnya lalu tidak perlu.
+// Pakai: node skrip/suara-ai.mjs [ep1] [id ...]   (tanpa id = semua baris yang belum ada)
 import fs from "node:fs";
 import path from "node:path";
 const akar = path.resolve(import.meta.dirname, "..");
+const pilih = process.argv.slice(2);
+const ep = /^ep\d+$/.test(pilih[0] ?? "") ? "-" + pilih.shift() : "";
 const N = JSON.parse(
-  fs.readFileSync(path.join(akar, "src/naskah.json"), "utf8"),
+  fs.readFileSync(path.join(akar, `src/naskah${ep}.json`), "utf8"),
 );
 const MODEL = process.env.GEMINI_TTS_MODEL ?? "gemini-3.1-flash-tts-preview";
-const pilih = process.argv.slice(2);
 const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const minta = async (b) => {
