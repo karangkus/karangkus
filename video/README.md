@@ -39,6 +39,7 @@ Efek suara dan musik disintesis oleh `skrip/suara.mjs`. Huruf Baloo 2 berlisensi
 ## Episode seri "Aturan Aneh"
 
 - **Dilarang Bilang "Lele"** (`DilarangLele`): naskah `src/naskah-ep1.json`, panggung `src/desa/kolam.ts`, komposisi `src/DilarangLele.tsx`.
-- Suara dibuat tanpa kunci API dengan Supertonic 3 (model lokal, lisensi OpenRAIL-M): `python skrip/suara-lokal.py src/naskah-ep1.json <folder model> [folder Whisper]`, lalu `npm run suara -- ep1`.
+- Suara sekarang dari Gemini: `npm run suara-ai -- ep1 [id ...]` (kuota gratis 10 permintaan per hari per model; model lain lewat `GEMINI_TTS_MODEL`), lalu `npm run suara -- ep1`.
+- Cadangan tanpa kunci API: Supertonic 3 (model lokal, lisensi OpenRAIL-M): `python skrip/suara-lokal.py src/naskah-ep1.json <folder model> [folder Whisper]`, lalu `npm run suara -- ep1`.
 - Kata yang salah dibaca bisa diberi ejaan khusus di `ucapan` (mis. `lélé`); subtitel tetap memakai `teks`.
 - Render: `npx remotion render DilarangLele out/dilarang-lele.mp4`.

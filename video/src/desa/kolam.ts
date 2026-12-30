@@ -836,7 +836,7 @@ export const buatKolam = () => {
     lele.rotation.set(0, 0, 0);
     if (lompat && !dekatKades) {
       // Naik, melayang beku di puncak, lalu jatuh begitu Pak Kades selesai bicara.
-      const naik = 1 - Math.pow(1 - jepit((d - W.lompat) / 0.85), 2.4);
+      const naik = 1 - Math.pow(1 - jepit((d - W.lompat) / 1.6), 2.4);
       const turun = Math.pow(jepit((d - W.jatuh) / 0.5), 2);
       const y = -1.8 + naik * 5.8 - turun * 6.4;
       muncul3(lele, -0.9 + naik * 0.9 + turun * 0.6, y, -1.9);
