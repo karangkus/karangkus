@@ -1,11 +1,13 @@
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import { useLayoutEffect, useState } from "react";
-import type { Group, PerspectiveCamera } from "three";
+import type { Fog, Group, PerspectiveCamera } from "three";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 
 type Bangun = () => {
   scene: Group;
+  /** kabut jauh; tanpa ini udara benar-benar jernih */
+  kabut?: Fog;
   tata: (detik: number, kamera: PerspectiveCamera) => void;
 };
 
@@ -17,7 +19,14 @@ const Isi: React.FC<{ bangun: Bangun }> = ({ bangun }) => {
   useLayoutEffect(() => {
     panggung.tata(frame / fps, kamera);
   }, [frame, fps, kamera, panggung]);
-  return <primitive object={panggung.scene} />;
+  return (
+    <>
+      {panggung.kabut ? (
+        <primitive attach="fog" object={panggung.kabut} />
+      ) : null}
+      <primitive object={panggung.scene} />
+    </>
+  );
 };
 
 export const Desa: React.FC<{ bangun: Bangun }> = ({ bangun }) => {

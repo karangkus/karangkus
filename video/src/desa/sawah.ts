@@ -6,9 +6,10 @@ import {
   jepit,
   kanvas,
   muncul,
-  SUASANA,
+  type Suasana,
 } from "./alat";
 import { buatKit } from "./kit";
+import { buatPantulan, CAHAYA_ALAMI, poles } from "./alami";
 import { buatTokoh, type Pose, type Tokoh } from "./tokoh";
 import { TANI1 } from "../waktu";
 
@@ -53,11 +54,7 @@ export const WAKTU_SAWAH = {
 const W = WAKTU_SAWAH;
 
 /** Campuran dua suasana hari, k = 0..1. */
-const campur = (
-  a: (typeof SUASANA)[number],
-  b: (typeof SUASANA)[number],
-  k: number,
-) => {
+const campur = (a: Suasana, b: Suasana, k: number) => {
   const w = (p: number, q: number) =>
     new THREE.Color(p).lerp(new THREE.Color(q), k).getHex();
   const n = (p: number, q: number) => p + (q - p) * k;
@@ -149,9 +146,9 @@ export const buatSawah = () => {
     return t;
   };
   const airTex = riak("#6f8f72", [
-    "rgba(196,226,222,.30)",
-    "rgba(92,84,50,.24)",
-    "rgba(134,176,164,.34)",
+    "rgba(196,226,222,.07)",
+    "rgba(92,84,50,.10)",
+    "rgba(134,176,164,.10)",
   ]);
   const lumpurTex = riak("#86592f", [
     "rgba(60,36,16,.26)",
@@ -163,6 +160,9 @@ export const buatSawah = () => {
     transparent: true,
   });
   const air = petak(airM, 0, 44, 19, 4.4);
+  const pantulan = buatPantulan(44, 19);
+  pantulan.mesh.position.set(0, 0.004, 4.4);
+  scene.add(pantulan.mesh);
   // Petak-petak seberang
   const airJauh = new THREE.MeshLambertMaterial({ color: 0x86b7b0 });
   petak(airJauh, -0.06, 60, 12, -11.6);
@@ -626,6 +626,7 @@ export const buatSawah = () => {
   const semua = [asep, ujang, kades, siti];
   semua.forEach((t) => {
     t.g.scale.setScalar(1.1);
+    poles(t.g);
     scene.add(t.g);
   });
   // Berlumur lumpur: semua bagian jadi cokelat kecuali mata.
@@ -678,6 +679,10 @@ export const buatSawah = () => {
   );
 
   const tataCahaya = buatCahaya(scene);
+  const kabut = new THREE.Fog(0xffffff, 16, 150);
+  scene.traverse((o) => {
+    if (o instanceof THREE.DirectionalLight) o.shadow.radius = 5;
+  });
 
   // ---- naskah gerak ----
   const tanamPose: Pose = {
@@ -1153,6 +1158,7 @@ export const buatSawah = () => {
     const surut = d < W.panen ? 0 : halus((d - Frasa("t1u6", 0)) / 1.4);
     airM.opacity = 1 - surut;
     air.visible = surut < 1;
+    pantulan.tata(d, antara(W.bajak, W.bibit) ? 0.25 : 1 - surut);
     airM.map = antara(W.bajak, W.bibit) ? lumpurTex : airTex;
     airJauh.color.setHex(dewasa > 0.95 ? 0xb08a50 : 0x86b7b0);
     airTex.offset.set(Math.sin(d * 0.3) * 0.02, d * 0.004);
@@ -1178,12 +1184,13 @@ export const buatSawah = () => {
     });
 
     const senja = halus((dewasa - 0.45) / 0.55);
-    const w = campur(SUASANA[1], SUASANA[2], senja);
+    const w = campur(CAHAYA_ALAMI[0], CAHAYA_ALAMI[1], senja);
     // Selang waktu: siang-malam berkelebat cepat
     if (antara(W.tumbuh, W.kering))
       w.kuat *= 0.72 + 0.28 * Math.cos(d * 16) * (1 - senja) + 0.28 * senja;
     tataLangit(d, w, senja > 0.6);
     tataCahaya(w);
+    kabut.color.setHex(w.bawah);
 
     // Kamera digeser supaya saung di belakang tetap di tengah layar.
     const i = sudut.findLastIndex((x) => d >= x.mulai);
@@ -1208,5 +1215,5 @@ export const buatSawah = () => {
     );
     kamera.lookAt(c("x"), c("y"), z);
   };
-  return { scene, tata };
+  return { scene, tata, kabut };
 };

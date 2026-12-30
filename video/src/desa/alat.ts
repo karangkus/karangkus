@@ -57,6 +57,8 @@ export const SUASANA = [
   },
 ];
 
+export type Suasana = (typeof SUASANA)[number];
+
 export const kanvas = (
   w: number,
   h: number,
@@ -148,11 +150,7 @@ export const buatLangit = (scene: THREE.Group) => {
     return a;
   });
 
-  const tataLangit = (
-    d: number,
-    w: (typeof SUASANA)[number],
-    senja: boolean,
-  ) => {
+  const tataLangit = (d: number, w: Suasana, senja: boolean) => {
     uLangit.atas.value.setHex(w.atas);
     uLangit.bawah.value.setHex(w.bawah);
     matahari.visible = senja;
@@ -183,7 +181,7 @@ export const buatCahaya = (scene: THREE.Group) => {
   surya.shadow.normalBias = 0.03;
   scene.add(isi, surya, surya.target);
 
-  return (w: (typeof SUASANA)[number]) => {
+  return (w: Suasana) => {
     isi.color.setHex(w.langit);
     isi.groundColor.setHex(w.tanah);
     isi.intensity = w.isi * Math.PI;
