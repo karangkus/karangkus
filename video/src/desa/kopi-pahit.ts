@@ -18,19 +18,24 @@ import { EP20 } from "../waktu";
 const { T, Frasa, mulutPada, TOTAL_DETIK } = EP20;
 
 export const WAKTU_PAHIT = {
+  tanyaMandi: T("e20s6") - 0.1,
   minum: T("e20pahit") - 0.1,
   pahit: T("e20pahit") + 0.6,
+  tuduh1: T("e20s7") - 0.1,
   tanya: T("e20s2") - 0.15,
   yakin: T("e20k1") - 0.1,
   teguk: T("e20sembur") - 0.1,
   sembur: T("e20sembur") + 0.55,
+  tuduh2: T("e20s8") - 0.1,
   ngaku: T("e20a2") - 0.1,
   sandal: Frasa("e20a2", 2),
   dapur: T("e20p1") + 0.45,
-  habis: Frasa("e20s3", 1),
-  manis: T("e20u1") - 0.1,
-  hening: T("e20hening") - 0.05,
-  nah: T("e20s4") - 0.05,
+  habis: T("e20s9") + 0.25,
+  giliran: T("e20p2") + 0.45,
+  yakinSiti: T("e20s10") - 0.1,
+  teguk3: T("e20kena") - 0.1,
+  kena: T("e20kena") + 0.65,
+  nah: T("e20u3") - 0.1,
 };
 const W = WAKTU_PAHIT;
 
@@ -245,7 +250,6 @@ export const buatKopiPahit = () => {
     return m;
   };
   const komikPahit = komik("#6f9a3c", ["#86b24a", "#5b8430"]);
-  const komikNah = komik("#ff8a2a", ["#ffc23a", "#f26a1e"]);
 
   // ---- tokoh ----
   const siapkan = (spek: object, benih: number) => {
@@ -424,6 +428,7 @@ export const buatKopiPahit = () => {
     [
       [W.pahit + 0.02, 0, 3.42, 0.45, 1.13],
       [W.sembur, 0, 3.42, 1, 1.13],
+      [W.kena, 0, 3.42, 0.8, 1.13],
     ],
     0.42,
   );
@@ -431,9 +436,11 @@ export const buatKopiPahit = () => {
   // ---- naskah gerak ----
   const pegangKa: Pose = { kanan: [1.15, 0.1] };
   const teguk: Pose = { kanan: [2.15, -0.5], hadap: 0, kepala: [-0.16, 0, 0] };
+  const PINGGANG: Pose = { kiri: [0.1, 0.9], kanan: [0.1, 0.9] };
+  const KETAWA: Pose = { kiri: [1.2, -0.2], kanan: [1.2, -0.2], mata: 0.3 };
   const gerakAsep: [number, Pose][] = [
     [0, { hadap: 0.45, kepala: [0, 0.1, 0.08] }],
-    [Frasa("e20s1", 1), { hadap: 0.4, kepala: [0, 0.1, 0], mata: 1.3 }],
+    [W.tanyaMandi, { hadap: 0.4, kepala: [0, 0.1, 0], mata: 1.3 }],
     [
       T("e20a1") - 0.1,
       {
@@ -452,6 +459,15 @@ export const buatKopiPahit = () => {
         hadap: 0,
         kepala: [0.1, 0, 0],
         mata: 0.6,
+      },
+    ],
+    [
+      W.tuduh1,
+      {
+        kanan: [0.9, 0.5],
+        kiri: [0.3, 0.8],
+        hadap: 0.2,
+        kepala: [0.15, 0.1, 0.1],
       },
     ],
     [
@@ -474,14 +490,15 @@ export const buatKopiPahit = () => {
         mata: 1.2,
       },
     ],
+    [W.nah, { ...KETAWA, hadap: 0.35, kepala: [-0.1, 0, 0.1] }],
   ];
   const gerakSiti: [number, Pose][] = [
     [
       0,
-      { ...pegangKa, kanan: [1.45, 0.15], hadap: -0.2, kepala: [0, 0.1, 0.05] },
+      { ...pegangKa, kanan: [1.45, 0.15], hadap: -0.1, kepala: [0, 0, 0.05] },
     ],
     [
-      Frasa("e20s1", 1),
+      W.tanyaMandi,
       {
         kanan: [1.3, 0.2],
         kiri: [0.1, 0.9],
@@ -491,45 +508,71 @@ export const buatKopiPahit = () => {
       },
     ],
     [
-      W.tanya,
+      W.tuduh1,
       {
-        kiri: [0.1, 0.9],
+        kiri: [1.55, 0.2],
         kanan: [0.1, 0.9],
-        hadap: 0.5,
-        kepala: [0.05, 0.1, 0.1],
-        mata: 0.85,
+        hadap: -0.5,
+        kepala: [0.05, -0.05, 0],
       },
     ],
-    [W.yakin, { kiri: [0.1, 0.9], kanan: [0.1, 0.9], hadap: 0.5, mata: 0.75 }],
-    [W.dapur, { kiri: [2, -0.35], hadap: 0.35, kepala: [0.1, 0.1, 0.1] }],
     [
-      W.habis - 0.15,
-      { kiri: [1.35, 0], kanan: [1.35, 0], hadap: 0.2, kepala: [0.12, 0, 0] },
+      W.tanya,
+      { ...PINGGANG, hadap: 0.5, kepala: [0.05, 0.1, 0.1], mata: 0.85 },
     ],
+    [W.yakin, { ...PINGGANG, hadap: 0.5, mata: 0.75 }],
     [
-      W.manis,
-      { kiri: [0.6, 0.2], kanan: [0.6, 0.2], hadap: 0.45, kepala: [0, 0.1, 0] },
-    ],
-    [
-      Frasa("e20u1", 1),
-      { kiri: [0.3, 0.3], hadap: 0.5, kepala: [0, 0.15, 0], mata: 1.35 },
-    ],
-    [
-      W.hening,
+      W.tuduh2,
       {
         kiri: [0.1, 0.9],
-        kanan: [0.1, 0.9],
+        kanan: [1.55, 0.2],
         hadap: 0.5,
-        kepala: [0.05, 0.1, 0],
+        kepala: [0.05, 0.05, 0],
+      },
+    ],
+    [
+      W.dapur,
+      { hadap: 0, kiri: [1.35, 0], kanan: [0.3, 1.75], kepala: [0.1, 0, 0] },
+    ],
+    [
+      Frasa("e20s9", 1),
+      {
+        hadap: 0,
+        kiri: [2, -0.35],
+        kanan: [0.3, 1.75],
+        kepala: [0, 0, 0.12],
+        mata: 0.9,
+      },
+    ],
+    [W.giliran, { ...PINGGANG, hadap: -0.4, kepala: [0, -0.1, 0] }],
+    [
+      W.yakinSiti,
+      {
+        kiri: [0.3, 1.2],
+        kanan: [1.15, 0.1],
+        hadap: -0.2,
+        kepala: [-0.15, 0, 0.06],
+        mata: 0.9,
+      },
+    ],
+    [W.teguk3, teguk],
+    [
+      W.kena,
+      {
+        kanan: [0.9, 1],
+        kiri: [0.3, 1.8],
+        hadap: 0,
+        kepala: [0.12, 0, 0],
+        mata: 0.6,
       },
     ],
     [
       W.nah,
       {
-        kiri: [0.1, 0.9],
-        kanan: [1.55, 0.25],
-        hadap: 0.5,
-        kepala: [0.08, 0.05, 0],
+        kanan: [1, 0.4],
+        kiri: [1.9, -0.35],
+        hadap: -0.1,
+        kepala: [0.25, 0.25, 0.1],
         mata: 1.2,
       },
     ],
@@ -558,27 +601,32 @@ export const buatKopiPahit = () => {
         mata: 1.5,
       },
     ],
+    [
+      W.tuduh2,
+      {
+        kanan: [0.9, 0.5],
+        kiri: [0.3, 0.8],
+        hadap: -0.2,
+        kepala: [0.15, -0.1, -0.1],
+      },
+    ],
+    [W.nah, { ...KETAWA, hadap: -0.35, kepala: [-0.1, 0, -0.1] }],
   ];
   const gerakUjang: [number, Pose][] = [
-    [0, { ...pegangKa, hadap: -0.35 }],
+    [0, { hadap: 0.4 }],
     [
-      W.habis + 0.2,
-      { ...pegangKa, hadap: -0.35, kepala: [0.3, 0, 0], mata: 1.3 },
+      W.giliran,
+      { kanan: [1.1, 0.4], hadap: 0.4, kepala: [0, 0.1, 0.1], mata: 1.1 },
     ],
-    [W.manis, { ...pegangKa, hadap: -0.2, kepala: [0, -0.1, 0.05], mata: 1.2 }],
+    [W.yakinSiti, { hadap: 0.45, kepala: [0.05, 0.1, 0], mata: 0.9 }],
     [
-      Frasa("e20u1", 1),
-      { ...pegangKa, kiri: [0.6, 1], hadap: -0.25, kepala: [0.05, -0.1, 0.12] },
-    ],
-    [W.hening, { ...pegangKa, hadap: -0.1, kepala: [0, -0.35, 0], mata: 1.35 }],
-    [
-      W.nah + 0.1,
+      W.nah,
       {
-        ...pegangKa,
-        kiri: [0.3, 1.6],
-        hadap: -0.1,
-        kepala: [-0.12, -0.2, -0.1],
-        mata: 1.6,
+        kanan: [1.6, 0.2],
+        kiri: [0.1, 0.9],
+        hadap: 0.45,
+        kepala: [-0.05, 0.05, 0],
+        mata: 1.2,
       },
     ],
   ];
@@ -586,15 +634,22 @@ export const buatKopiPahit = () => {
   const { lensa, tataKamera } = buatKamera(
     [
       { mulai: 0, dari: b(0, 1.7, 8), ke: b(0, 1.45, 6), lama: 1.1 },
-      { mulai: Frasa("e20s1", 1), dari: b(0, 1.42, 5.9), ke: b(0, 1.4, 5.5) },
+      { mulai: W.tanyaMandi, dari: b(0, 1.42, 5.8), ke: b(0, 1.4, 5.4) },
       { mulai: W.minum, dari: b(0, 1.4, 4.6), ke: b(0, 1.38, 3.9) },
+      { mulai: W.tuduh1, dari: b(0, 1.42, 5.8), ke: b(0, 1.4, 5.5) },
       { mulai: W.tanya, dari: b(0, 1.45, 6), ke: b(0, 1.42, 5.6) },
       { mulai: W.teguk, dari: b(0, 1.4, 4.6), ke: b(0, 1.38, 3.9) },
+      { mulai: W.tuduh2, dari: b(0, 1.42, 5.8), ke: b(0, 1.4, 5.5) },
       { mulai: W.ngaku, dari: b(0, 1.45, 4.8), ke: b(0, 1.35, 4.2) },
-      { mulai: W.dapur, dari: b(0, 1.55, 6.8), ke: b(0, 1.45, 5.8), lama: 1.2 },
-      { mulai: W.manis, dari: b(0, 1.42, 5.8), ke: b(0, 1.4, 5.4) },
-      { mulai: W.hening, dari: b(0, 1.4, 5.4), ke: b(0.03, 1.4, 5.1) },
-      { mulai: W.nah, dari: b(0, 1.4, 5), ke: b(0, 1.4, 5.5), lama: 0.3 },
+      { mulai: W.dapur, dari: b(0, 1.5, 5.6), ke: b(0, 1.35, 4), lama: 2.6 },
+      {
+        mulai: W.giliran,
+        dari: b(0, 1.5, 6.6),
+        ke: b(0, 1.42, 5.7),
+        lama: 1.6,
+      },
+      { mulai: W.teguk3, dari: b(0, 1.4, 4.6), ke: b(0, 1.38, 3.9) },
+      { mulai: W.nah, dari: b(0, 1.42, 6.2), ke: b(0, 1.5, 8.4), lama: 0.9 },
     ],
     Z_PAPAN,
     TOTAL_DETIK,
@@ -616,7 +671,7 @@ export const buatKopiPahit = () => {
   /** Menata seluruh panggung untuk detik `d`. Hanya bergantung pada `d`. */
   const tata = (d: number, kamera: THREE.PerspectiveCamera) => {
     const antara = (a: number, z: number) => d >= a && d < z;
-    const diDapur = d >= W.dapur;
+    const diDapur = antara(W.dapur, W.giliran);
     [
       ...semua.map((t) => t.g),
       ...cangkir.map((c) => c.g),
@@ -628,22 +683,32 @@ export const buatKopiPahit = () => {
       if (o !== papanBaru) o.visible = !diDapur;
     });
 
-    if (d < W.minum) {
+    const asepSiti = d < W.minum || antara(W.tuduh1, W.tanya);
+    const sitiKades = antara(W.tanya, W.teguk) || antara(W.tuduh2, W.ngaku);
+    if (asepSiti) {
       taruh(asep.g, -0.6, 0, Z);
       taruh(siti.g, 0.6, 0, Z);
-    } else if (d < W.tanya) taruh(asep.g, 0, 0, Z);
-    else if (d < W.teguk) {
+    } else if (sitiKades) {
       taruh(siti.g, -0.6, 0, Z);
       taruh(kades.g, 0.6, 0, Z);
-    } else if (d < W.ngaku) taruh(kades.g, 0, 0, Z);
-    else if (!diDapur) taruh(asep.g, 0, loncat(d, W.ngaku, 0.12), Z);
+    } else if (d < W.tuduh1) taruh(asep.g, 0, 0, Z);
+    else if (d < W.tuduh2) taruh(kades.g, 0, 0, Z);
+    else if (d < W.dapur) taruh(asep.g, 0, loncat(d, W.ngaku, 0.12), Z);
+    else if (diDapur || antara(W.teguk3, W.nah)) taruh(siti.g, 0, 0, Z);
     else {
-      taruh(siti.g, -0.55, 0, Z);
-      taruh(ujang.g, 0.58, loncat(d, W.nah + 0.05, 0.16, 0.35), Z);
+      const x = d >= W.nah ? 0.42 : 0.6;
+      taruh(ujang.g, -x, loncat(d, W.nah, 0.16, 0.35), Z);
+      taruh(siti.g, x, 0, Z);
+      if (d >= W.nah) {
+        // Yang tadi kena ikut menertawakan dari belakang.
+        const tawa = (n: number) => Math.abs(Math.sin(d * 9 + n)) * 0.05;
+        taruh(asep.g, -1.2, tawa(0), 3.25);
+        taruh(kades.g, 1.2, tawa(1), 3.25);
+      }
     }
 
     asep.pose(d, gerakAsep, mulutPada("asep", d));
-    siti.pose(d, gerakSiti, mulutPada("siti", d), d >= W.hening);
+    siti.pose(d, gerakSiti, mulutPada("siti", d));
     kades.pose(d, gerakKades, mulutPada("kades", d));
     ujang.pose(d, gerakUjang, mulutPada("ujang", d));
 
@@ -664,17 +729,16 @@ export const buatKopiPahit = () => {
     };
     pahit(asep, W.pahit, W.tanya);
     pahit(kades, W.sembur, W.ngaku);
-    pahit(ujang, Infinity, Infinity);
-    pahit(siti, Infinity, Infinity);
+    pahit(siti, W.kena, W.nah + 0.5);
+    ujang.lidah.visible = false;
 
     // ---- benda di tangan ----
     const tuang = (a: number, z: number) =>
       halus((d - a - 0.12) / 0.2) * (1 - jepit((d - z) / 0.12));
     if (d < W.minum) pegang(0, siti, true, d);
     else if (d < W.tanya) pegang(0, asep, true, d, tuang(W.minum, W.pahit));
-    else if (d < W.teguk) pegang(0, kades, true, d);
     else if (d < W.ngaku) pegang(0, kades, true, d, tuang(W.teguk, W.sembur));
-    if (diDapur) pegang(0, ujang, true, d);
+    else if (d >= W.giliran) pegang(0, siti, true, d, tuang(W.teguk3, W.kena));
     if (antara(W.sandal, W.dapur)) {
       const k = muncul(d, W.sandal, 0.3);
       taruh(sandal, 0, 1.92 + 0.03 * Math.sin(d * 9), Z + 0.15);
@@ -683,48 +747,44 @@ export const buatKopiPahit = () => {
     }
     const kosong = d - W.habis + 0.15;
     butir.forEach((m) => (m.visible = false));
-    if (antara(W.habis - 0.15, W.manis + 0.3)) {
+    if (antara(W.habis - 0.15, W.giliran)) {
       // Stoples dibalik dan diguncang: hanya tiga butir yang jatuh.
-      const balik = halus(kosong / 0.35);
-      taruh(gula, -0.36, 0.92 + Math.sin(d * 26) * 0.02 * balik, Z + 0.5);
+      const balik = halus((kosong - 1.1) / 0.35);
+      taruh(gula, 0.55, 1.23 + Math.sin(d * 26) * 0.02 * balik, Z + 0.5);
       gula.rotation.z = -Math.PI * 0.82 * balik;
       label.rotation.z = 0;
       butir.forEach((m) => {
-        const u = kosong - 0.5 - m.userData.i * 0.22;
+        const u = kosong - 1.5 - m.userData.i * 0.22;
         m.visible = u > 0 && u < 0.45;
-        m.position.set(
-          -0.3 + m.userData.i * 0.02,
-          0.86 - u * u * 4.2,
-          Z + 0.52,
-        );
+        m.position.set(0.6 + m.userData.i * 0.02, 1.12 - u * u * 4.2, Z + 0.52);
       });
     }
 
     lalat.forEach((m, i) => {
-      m.visible = asep.g.visible && d < W.tanya && !antara(W.pahit, W.tanya);
+      m.visible = asep.g.visible && !antara(W.pahit, W.tuduh1);
       const s = d * (2.6 + i * 0.5) + i * 1.9;
       m.position.set(
         asep.g.position.x + Math.cos(s) * 0.5,
         1.66 + Math.sin(d * 3.1 + i * 2) * 0.2,
-        Z + 0.12 + Math.sin(s) * 0.45,
+        asep.g.position.z + 0.12 + Math.sin(s) * 0.45,
       );
     });
     keringat.forEach((m) => {
       const { i } = m.userData;
       const f = (d * 1.1 + i * 0.17) % 1;
-      m.visible = d >= Frasa("e20u1", 1) + 0.3;
+      m.visible = d >= W.nah + 0.4;
       m.position.set(
-        ujang.g.position.x + (i % 2 ? 1 : -1) * (0.42 + f * 0.12),
+        siti.g.position.x + (i % 2 ? 1 : -1) * (0.42 + f * 0.12),
         1.62 + f * 0.25 - f * f * 0.8,
         Z + 0.25,
       );
     });
 
-    komikPahit.visible = antara(W.pahit, W.tanya) || antara(W.sembur, W.ngaku);
-    komikNah.visible = d >= W.nah;
+    komikPahit.visible =
+      antara(W.pahit, W.tuduh1) ||
+      antara(W.sembur, W.tuduh2) ||
+      antara(W.kena, W.nah);
     komikPahit.rotation.z = d * 0.3;
-    komikNah.rotation.z = d * 0.25;
-    if (komikNah.visible) dapur.visible = false;
 
     cipratan(d);
     const w = diDapur ? CAHAYA_DAPUR : CAHAYA_ALAMI[0];
@@ -736,7 +796,7 @@ export const buatKopiPahit = () => {
       kamera,
       antara(W.pahit, W.pahit + 0.3) ||
         antara(W.sembur, W.sembur + 0.4) ||
-        antara(W.nah, W.nah + 0.3)
+        antara(W.kena, W.kena + 0.4)
         ? 0.03
         : 0,
     );

@@ -1,12 +1,21 @@
 {
   "adegan": [
     {
-      "id": "e20s1",
+      "id": "e20s5",
       "tokoh": "siti",
-      "teks": "Kopi ini tahu siapa yang bohong. Sudah mandi, Sep?",
-      "jeda": 0.8,
-      "gaya": "misterius lalu curiga",
-      "tanda": "mysteriously"
+      "teks": "Kopi ini ajaib. Kalau kamu bohong, rasanya pahit!",
+      "jeda": 0.7,
+      "gaya": "misterius dan meyakinkan",
+      "tanda": "mysteriously",
+      "laju": 1.12
+    },
+    {
+      "id": "e20s6",
+      "tokoh": "siti",
+      "teks": "Sudah mandi, Sep?",
+      "jeda": 0.3,
+      "gaya": "curiga",
+      "tanda": "suspiciously"
     },
     {
       "id": "e20a1",
@@ -18,14 +27,22 @@
     },
     {
       "id": "e20pahit",
-      "durasi": 1.5,
+      "durasi": 1.4,
       "jeda": 0.3
+    },
+    {
+      "id": "e20s7",
+      "tokoh": "siti",
+      "teks": "Bohong!",
+      "jeda": 0.1,
+      "gaya": "menuduh dengan puas",
+      "laju": 0.85
     },
     {
       "id": "e20s2",
       "tokoh": "siti",
       "teks": "Pak, jalan desa kapan jadi?",
-      "jeda": 0.4,
+      "jeda": 0.45,
       "gaya": "manis menyelidik",
       "tanda": "suspiciously"
     },
@@ -33,7 +50,7 @@
       "id": "e20k1",
       "tokoh": "kades",
       "teks": "Minggu depan.",
-      "jeda": 0.35,
+      "jeda": 0.3,
       "gaya": "berwibawa dan percaya diri",
       "tanda": "confidently"
     },
@@ -43,10 +60,17 @@
       "jeda": 0.3
     },
     {
+      "id": "e20s8",
+      "tokoh": "siti",
+      "teks": "Bohong juga!",
+      "jeda": 0.1,
+      "gaya": "menuduh dengan puas"
+    },
+    {
       "id": "e20a2",
       "tokoh": "asep",
       "teks": "Oke, saya ngaku! Sandal Mang Ujang ada di saya!",
-      "jeda": 0.3,
+      "jeda": 0.35,
       "gaya": "panik dan terburu-buru mengaku",
       "tanda": "panicked"
     },
@@ -54,39 +78,50 @@
       "id": "e20p1",
       "kartu": "DI DAPUR",
       "durasi": 0.95,
-      "jeda": 0.4
+      "jeda": 0.3
     },
     {
-      "id": "e20s3",
+      "id": "e20s9",
       "tokoh": "siti",
-      "teks": "Kopinya pahit semua. Gulanya habis.",
-      "jeda": 0.4,
-      "gaya": "berbisik sambil menahan tawa",
-      "tanda": "whispers"
+      "teks": "Padahal gulanya habis. Semua pasti pahit!",
+      "jeda": 0.45,
+      "gaya": "berbisik sambil menahan tawa"
     },
     {
-      "id": "e20u1",
+      "id": "e20p2",
+      "kartu": "GILIRAN BU SITI",
+      "durasi": 0.95,
+      "jeda": 0.45
+    },
+    {
+      "id": "e20u2",
       "tokoh": "ujang",
-      "teks": "Oh… tapi punya saya manis kok, Bu.",
-      "jeda": 0.3,
-      "gaya": "sopan dan gugup",
-      "tanda": "nervously"
+      "teks": "Kalau Ibu gimana? Kopinya beneran ajaib?",
+      "jeda": 0.4,
+      "gaya": "polos dan penasaran",
+      "tanda": "curiously"
     },
     {
-      "id": "e20hening",
-      "durasi": 1.2,
-      "jeda": 0.2
-    },
-    {
-      "id": "e20s4",
+      "id": "e20s10",
       "tokoh": "siti",
-      "teks": "Nah!",
-      "jeda": 0.0,
-      "gaya": "galak karena menangkap kebohongan",
-      "tanda": "angrily"
+      "teks": "Beneran, dong!",
+      "jeda": 0.3,
+      "gaya": "yakin sekali"
+    },
+    {
+      "id": "e20kena",
+      "durasi": 1.6,
+      "jeda": 0.35
+    },
+    {
+      "id": "e20u3",
+      "tokoh": "ujang",
+      "teks": "Nah! Bu Siti bohong!",
+      "jeda": 0.1,
+      "gaya": "puas karena menangkap basah"
     }
   ],
-  "akhir": 1.8,
+  "akhir": 2.0,
   "tempo": 1.14,
   "suara": {
     "asep": {

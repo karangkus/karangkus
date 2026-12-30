@@ -717,34 +717,40 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 
 - **Tulisan di layar:** YANG BOHONG, KEPAHITAN
 - **Angle:** Alat pendeteksi bohong seharga lima ribu. Ada dua kejutan beruntun di akhir.
-- **Alasan sebenarnya:** Gulanya habis. Semua kopinya pahit, dan Mang Ujang ketahuan berbohong supaya sopan.
+- **Alasan sebenarnya:** Gulanya habis, jadi semua kopinya pahit. Bu Siti akhirnya kena jebakannya sendiri.
 - **Komentar sematan:** "Pertanyaan apa yang bakal kamu ajukan ke temanmu?"
 
-> **BU SITI:** Kopi ini bisa tahu siapa yang bohong. Sudah mandi, Sep?
+> **BU SITI:** Kopi ini ajaib. Kalau kamu bohong, rasanya pahit! Sudah mandi, Sep?
 >
-> **ASEP:** Sudah, Bu.
+> **ASEP:** Sudah, Bu!
 >
-> _(Asep minum. Mukanya mengerut. Seluruh warung bersorak.)_
+> _(Asep minum. PAHIT!)_
 >
-> **ASEP:** Kebetulan! Coba Pak Kades!
->
-> **BU SITI:** Pak, jalan desa kapan jadi?
+> **BU SITI:** Bohong! Pak, jalan desa kapan jadi?
 >
 > **PAK KADES:** Minggu depan.
 >
 > _(Pak Kades minum. Menyembur.)_
 >
+> **BU SITI:** Bohong juga!
+>
 > **ASEP:** Oke, saya ngaku! Sandal Mang Ujang ada di saya!
 >
-> _(Bu Siti berbisik ke Mang Ujang di dapur.)_
+> _(Kartu: DI DAPUR. Bu Siti berbisik ke penonton sambil memegang stoples gula kosong.)_
 >
-> **BU SITI:** Kopinya pahit semua. Gulanya habis.
+> **BU SITI:** Padahal gulanya habis. Semua pasti pahit!
 >
-> **MANG UJANG:** Oh… tapi punya saya manis kok, Bu.
+> _(Kartu: GILIRAN BU SITI.)_
 >
-> _(Hening. Bu Siti menatapnya.)_
+> **MANG UJANG:** Kalau Ibu gimana? Kopinya beneran ajaib?
 >
-> **BU SITI:** Nah.
+> **BU SITI:** Beneran, dong!
+>
+> _(Bu Siti terpaksa minum. PAHIIIT!)_
+>
+> **MANG UJANG:** Nah! Bu Siti bohong!
+>
+> _(Asep dan Pak Kades tertawa.)_
 
 ## 21. Duduk Lebih dari Sejam, Wajib Cuci Piring
 
