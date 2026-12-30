@@ -1,8 +1,14 @@
 import naskahKopi from "./naskah.json";
 import naskahEp1 from "./naskah-ep1.json";
+import naskahEp20 from "./naskah-ep20.json";
+import naskahEp8 from "./naskah-ep8.json";
+import naskahEp9 from "./naskah-ep9.json";
 import naskahTani1 from "./naskah-tani1.json";
 import suaraKopi from "./suara.json";
 import suaraEp1 from "./suara-ep1.json";
+import suaraEp20 from "./suara-ep20.json";
+import suaraEp8 from "./suara-ep8.json";
+import suaraEp9 from "./suara-ep9.json";
 import suaraTani1 from "./suara-tani1.json";
 
 export const FPS = 30;
@@ -11,6 +17,8 @@ type Mentah = {
   id: string;
   jeda: number;
   tokoh?: string;
+  /** pengganti nama di label subtitel, misalnya saat pembicaranya masih rahasia */
+  nama?: string;
   teks?: string;
   kartu?: string;
   durasi?: number;
@@ -51,7 +59,7 @@ const buatWaktu = (naskah: Naskah, s: Suara) => {
     return {
       id: a.id,
       tokoh: a.tokoh,
-      nama: a.tokoh ? nama[a.tokoh].nama : undefined,
+      nama: a.nama ?? (a.tokoh ? nama[a.tokoh].nama : undefined),
       teks: a.teks,
       kartu: a.kartu,
       mulai,
@@ -92,4 +100,7 @@ export const { POTONGAN, TOTAL_DETIK, T, Selesai, Frasa, mulutPada } =
   buatWaktu(naskahKopi, suaraKopi);
 export const EP1 = buatWaktu(naskahEp1, suaraEp1);
 export const TANI1 = buatWaktu(naskahTani1, suaraTani1);
+export const EP8 = buatWaktu(naskahEp8, suaraEp8);
+export const EP9 = buatWaktu(naskahEp9, suaraEp9);
+export const EP20 = buatWaktu(naskahEp20, suaraEp20);
 export type Waktu = typeof EP1;

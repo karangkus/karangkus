@@ -17,8 +17,11 @@ const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const minta = async (b) => {
   const s = N.suara[b.tokoh];
-  // Arahan harus satu kalimat pendek berakhiran titik dua; model lain (3.8) malah ikut membacakannya.
-  const teks = `Ucapkan sebagai ${s.watak}, ${b.gaya.replaceAll('"', "'")}: ${b.teks}`;
+  // Arahan harus satu kalimat pendek berakhiran titik dua. Model 3.8 ikut membacakan arahan itu,
+  // jadi untuknya emosi hanya ditulis sebagai tanda kurung siku berbahasa Inggris (`tanda` di naskah).
+  const teks = MODEL.includes("3.8")
+    ? `${b.tanda ? `[${b.tanda}] ` : ""}${b.teks}`
+    : `Ucapkan sebagai ${s.watak}, ${b.gaya.replaceAll('"', "'")}: ${b.teks}`;
   for (let coba = 1; ; coba++) {
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,

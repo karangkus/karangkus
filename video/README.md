@@ -49,3 +49,10 @@ Efek suara dan musik disintesis oleh `skrip/suara.mjs`. Huruf Baloo 2 berlisensi
 - `TanamPadi`: "Kenapa Petani Menanam Padi Jalan Mundur?". Dialog di `src/naskah-tani1.json`, panggung sawah di `src/desa/sawah.ts`, susunan dan efek di `src/TanamPadi.tsx`.
 - `src/Episode.tsx` adalah kerangka bersama (judul, subtitel, dialog, efek, musik) untuk episode baru.
 - Suara: `node skrip/suara-ai.mjs tani1`, lalu `node skrip/suara.mjs tani1`.
+
+## Musim 1
+
+- `BonekaSawah` (ep 9), `IkanBerkumis` (ep 8), `KopiPahit` (ep 20): dialog di `src/naskah-ep<no>.json`, panggung di `src/desa/`.
+- Pemandangan dipakai bersama: `latar-kolam.ts`, `latar-sawah.ts`, `latar-warung.ts`. Kamera, cipratan, dan papan ada di `alat-adegan.ts`.
+- Suara: `GEMINI_TTS_MODEL` boleh diganti saat kuota satu model habis (`gemini-2.5-flash-preview-tts`, `gemini-3.8-flash-tts`, `gemini-3.8-flash-lite-tts`). Untuk model 3.8, emosi ditulis satu kata di `tanda`; lebih dari satu kata bisa ikut terbaca.
+- Render siap unggah: `sh skrip/render.sh KopiPahit kopi-pahit` (hasil di `out/`).
