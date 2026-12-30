@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { Desa } from "./desa/Desa";
 import { muatTekstur } from "./desa/kit";
-import { HURUF, Kartu, Subtitel } from "./Teks";
+import { HURUF, Judul, Kartu, Subtitel } from "./Teks";
 import { Frasa, POTONGAN, Selesai, T } from "./waktu";
 
 const EFEK: [nama: string, detik: number, volume: number][] = [
@@ -51,6 +51,15 @@ export const NgutangKopi: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#a5d8f7", fontWeight: 800 }}>
       {siap ? <Desa /> : null}
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(30,10,30,.34) 100%)",
+        }}
+      />
+      <Sequence name="Judul" durationInFrames={Math.round(2.6 * fps)}>
+        <Judul durasi={2.6} />
+      </Sequence>
       {POTONGAN.map((p) => {
         const waktu = {
           from: Math.round(p.mulai * fps),

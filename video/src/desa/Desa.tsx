@@ -27,10 +27,6 @@ export const Desa: React.FC = () => {
       flat
       shadows
       camera={{ fov: 42, near: 0.1, far: 200, position: [0, 1.4, 8] }}
-      style={{
-        background:
-          "linear-gradient(#5fb2ee 0%, #a5d8f7 32%, #e6f5fb 52%, #e6f5fb 100%)",
-      }}
     >
       <Isi />
     </ThreeCanvas>

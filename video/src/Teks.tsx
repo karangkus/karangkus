@@ -97,33 +97,79 @@ export const Subtitel: React.FC<{ potongan: Potongan }> = ({ potongan }) => {
   );
 };
 
-/** Kartu penanda waktu yang menyapu layar dari kiri ke kanan. */
+/** Kartu penanda waktu: sinar berputar yang menyapu layar. */
 export const Kartu: React.FC<{ teks: string; durasi: number }> = ({
   teks,
   durasi,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const d = frame / fps;
   return (
     <AbsoluteFill
       style={{
-        background: "#ffd52e",
+        background: "#ffc21f",
+        overflow: "hidden",
         alignItems: "center",
         justifyContent: "center",
-        fontFamily: `"${HURUF}"`,
-        color: "#1c120c",
-        fontSize: 124,
-        lineHeight: 1,
-        textAlign: "center",
         translate: interpolate(
-          frame / fps,
+          d,
           [0, 0.25, durasi - 0.25, durasi],
           ["-100% 0%", "0% 0%", "0% 0%", "100% 0%"],
           { ...jepit, easing: Easing.inOut(Easing.cubic) },
         ),
       }}
     >
-      <div style={{ width: 860 }}>{teks}</div>
+      <div
+        style={{
+          position: "absolute",
+          width: 2600,
+          height: 2600,
+          background:
+            "repeating-conic-gradient(#ffd84d 0deg 12deg, #ffb00f 12deg 24deg)",
+          rotate: `${d * 24}deg`,
+        }}
+      />
+      <div style={{ ...judul, width: 960, fontSize: 158, rotate: "-4deg" }}>
+        {teks}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const judul = {
+  fontFamily: `"${HURUF}"`,
+  color: "#fff",
+  lineHeight: 0.95,
+  textAlign: "center",
+  WebkitTextStroke: "30px #2a1408",
+  paintOrder: "stroke fill",
+  filter: "drop-shadow(0 14px 0 #2a1408)",
+} as const;
+
+/** Judul episode yang memantul masuk di atas langit pada pembukaan. */
+export const Judul: React.FC<{ durasi: number }> = ({ durasi }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ top: 150, height: 300, alignItems: "center" }}>
+      <div
+        style={{
+          ...judul,
+          fontSize: 126,
+          color: "#ffd52e",
+          whiteSpace: "nowrap",
+          rotate: "-3deg",
+          scale: interpolate(
+            frame / fps,
+            [0, 0.35, durasi - 0.2, durasi],
+            [0, 1, 1, 0],
+            { ...jepit, easing: Easing.out(Easing.back(1.7)) },
+          ),
+        }}
+      >
+        NGUTANG KOPI
+      </div>
     </AbsoluteFill>
   );
 };
