@@ -12,12 +12,13 @@
       "tokoh": "ujang",
       "teks": "Padinya kamu injak! Nanam padi itu, jalannya mundur.",
       "jeda": 1.0,
-      "gaya": "gemas lalu sabar menjelaskan"
+      "gaya": "gemas lalu sabar menjelaskan",
+      "laju": 1.33
     },
     {
       "id": "t1k1",
       "kartu": "ULANG DARI AWAL",
-      "durasi": 1.1,
+      "durasi": 0.95,
       "jeda": 0.35
     },
     {
@@ -25,7 +26,8 @@
       "tokoh": "ujang",
       "teks": "Pertama, tanahnya dibajak sampai jadi lumpur.",
       "jeda": 0.3,
-      "gaya": "tenang seperti guru yang menjelaskan"
+      "gaya": "tenang seperti guru yang menjelaskan",
+      "laju": 1.5
     },
     {
       "id": "t1plok",
@@ -38,21 +40,24 @@
       "tokoh": "ujang",
       "teks": "Bibitnya umur tiga minggu. Cukup dua atau tiga batang.",
       "jeda": 0.2,
-      "gaya": "jelas dan sabar seperti guru"
+      "gaya": "jelas dan sabar seperti guru",
+      "laju": 1.4
     },
     {
       "id": "t1a1",
       "tokoh": "asep",
       "teks": "Segenggam aja, Mang! Biar cepat banyak!",
       "jeda": 0.3,
-      "gaya": "sok tahu dan sangat bersemangat"
+      "gaya": "sok tahu dan sangat bersemangat",
+      "laju": 1.05
     },
     {
       "id": "t1u5",
       "tokoh": "ujang",
       "teks": "Nanti rebutan makanan! Kasih jarak, sejengkal lebih.",
       "jeda": 0.9,
-      "gaya": "kaget lalu menasihati"
+      "gaya": "kaget lalu menasihati",
+      "laju": 1.3
     },
     {
       "id": "t1a2",
@@ -70,7 +75,7 @@
     {
       "id": "t1k2",
       "kartu": "TIGA BULAN KEMUDIAN",
-      "durasi": 1.1,
+      "durasi": 0.95,
       "jeda": 0.0
     },
     {
@@ -84,14 +89,16 @@
       "tokoh": "ujang",
       "teks": "Sebelum panen, airnya dikeringkan. Biar gampang dipanen.",
       "jeda": 0.2,
-      "gaya": "bangga dan hangat"
+      "gaya": "bangga dan hangat",
+      "laju": 1.3
     },
     {
       "id": "t1s1",
       "tokoh": "siti",
       "teks": "Sep, kok jalannya masih mundur?",
       "jeda": 1.0,
-      "gaya": "heran dan geli"
+      "gaya": "heran dan geli",
+      "laju": 1.15
     },
     {
       "id": "t1a3",

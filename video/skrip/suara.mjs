@@ -156,7 +156,7 @@ for (const b of N.adegan) {
       b.teks,
     ]);
   }
-  let x = padatkan(rapikan(baca(sumber, rek ? N.tempo : 1)));
+  let x = padatkan(rapikan(baca(sumber, rek ? N.tempo * (b.laju ?? 1) : 1)));
   const rms = Math.sqrt(x.reduce((a, v) => a + v * v, 0) / x.length);
   x = x.map((v) => Math.tanh((v / rms) * 0.15)); // samakan kerasnya
   if (!rek) fs.rmSync(sumber);
