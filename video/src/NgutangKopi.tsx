@@ -10,8 +10,8 @@ import {
 } from "remotion";
 import { Desa } from "./desa/Desa";
 import { muatTekstur } from "./desa/kit";
-import { HURUF, Judul, Kartu, Subtitel } from "./Teks";
-import { Frasa, POTONGAN, Selesai, T } from "./waktu";
+import { HURUF, Judul, Kartu, Pancingan, Subtitel } from "./Teks";
+import { FPS, Frasa, POTONGAN, Selesai, T } from "./waktu";
 
 const EFEK: [nama: string, detik: number, volume: number][] = [
   ["pop", Frasa("a2", 3), 0.8],
@@ -94,6 +94,31 @@ export const NgutangKopi: React.FC = () => {
         </Sequence>
       ))}
       <Audio name="Musik" src={staticFile("suara/musik.wav")} volume={0.16} />
+    </AbsoluteFill>
+  );
+};
+
+/** Varian B untuk uji A/B: cuplikan aturan warung yang dipotong sebelum jawabannya, lalu cerita utuh. */
+const AWAL_CUPLIKAN = T("s2") - 0.15;
+const LAMA_CUPLIKAN = Frasa("s2", 2) - 0.06 - AWAL_CUPLIKAN;
+export const FRAME_CUPLIKAN = Math.round(LAMA_CUPLIKAN * FPS);
+
+export const NgutangKopiB: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill>
+      <Sequence name="Cuplikan pembuka" durationInFrames={FRAME_CUPLIKAN}>
+        <Sequence
+          name="Potongan cerita"
+          from={-Math.round(AWAL_CUPLIKAN * fps)}
+        >
+          <NgutangKopi />
+        </Sequence>
+        <Pancingan />
+      </Sequence>
+      <Sequence name="Cerita utuh" from={FRAME_CUPLIKAN}>
+        <NgutangKopi />
+      </Sequence>
     </AbsoluteFill>
   );
 };

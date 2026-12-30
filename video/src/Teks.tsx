@@ -173,3 +173,49 @@ export const Judul: React.FC<{ durasi: number }> = ({ durasi }) => {
     </AbsoluteFill>
   );
 };
+
+/** Teks pancingan varian B, sekaligus menutupi jawaban di papan aturan. */
+export const Pancingan: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill>
+      <div
+        style={{
+          ...judul,
+          position: "absolute",
+          top: 170,
+          left: 60,
+          width: 960,
+          fontSize: 112,
+          scale: interpolate(frame / fps, [0, 0.2], [0.85, 1], {
+            ...jepit,
+            easing: Easing.out(Easing.back(2)),
+          }),
+        }}
+      >
+        ATURAN WARUNG
+        <br />
+        <span style={{ color: "#ffd52e" }}>PALING ANEH!</span>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 172,
+          top: 1108,
+          width: 400,
+          height: 98,
+          background: "#1c120c",
+          color: "#ffd52e",
+          fontFamily: `"${HURUF}"`,
+          fontSize: 92,
+          lineHeight: "108px",
+          textAlign: "center",
+          rotate: "-2deg",
+        }}
+      >
+        ???
+      </div>
+    </AbsoluteFill>
+  );
+};
