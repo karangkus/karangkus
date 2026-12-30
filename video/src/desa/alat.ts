@@ -74,7 +74,7 @@ export const kanvas = (
 };
 
 /** Kubah langit, matahari senja, dan awan yang bergerak. */
-export const buatLangit = (scene: THREE.Group) => {
+export const buatLangit = (scene: THREE.Group, lembut = false) => {
   const putih = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
   // ---- langit ----
@@ -124,25 +124,51 @@ export const buatLangit = (scene: THREE.Group) => {
     ),
     pendar(0xff9a4a, 34),
   );
+  matahari.children[1].position.z = -6;
   matahari.position.set(-7, 13, -60);
   scene.add(matahari);
+  // Awan lembut: tumpukan gumpalan tembus pandang, sisi bawahnya lebih teduh.
+  const gumpal = [0xffffff, 0xd3dfea].map(
+    (color) =>
+      new THREE.SpriteMaterial({
+        map: cahayaTex,
+        color,
+        transparent: true,
+        depthWrite: false,
+        opacity: 0.85,
+        fog: false,
+      }),
+  );
+  const awanLembut = (a: THREE.Group, i: number) => {
+    for (let n = 0; n < 34; n++) {
+      const u = ((n * 0.618 + i * 0.37) % 1) * 2 - 1;
+      const v = (n * 0.7548 + i * 0.21) % 1;
+      const puncak = (1 - u * u) * (0.9 + 0.35 * Math.sin(u * 5 + i));
+      const m = new THREE.Sprite(gumpal[v < 0.28 ? 1 : 0]);
+      m.position.set(u * 2.1, v * puncak - 0.35, (v - 0.5) * 0.4);
+      m.scale.setScalar(1.1 + 0.9 * (1 - Math.abs(u)));
+      a.add(m);
+    }
+  };
   const awan = [
     [-6, 13.5, -34, 1.5],
     [6.5, 16, -36, 1.9],
     [10, 11, -32, 1.1],
     [-12, 17, -38, 1.7],
-  ].map(([x, y, z, s]) => {
+  ].map(([x, y, z, s], i) => {
     const a = new THREE.Group();
-    [
-      [0, 0, 1],
-      [1.1, -0.15, 0.75],
-      [-1.1, -0.2, 0.7],
-      [0.4, 0.4, 0.7],
-    ].forEach(([dx, dy, r]) => {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), putih);
-      m.position.set(dx, dy, 0);
-      a.add(m);
-    });
+    if (lembut) awanLembut(a, i);
+    else
+      [
+        [0, 0, 1],
+        [1.1, -0.15, 0.75],
+        [-1.1, -0.2, 0.7],
+        [0.4, 0.4, 0.7],
+      ].forEach(([dx, dy, r]) => {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), putih);
+        m.position.set(dx, dy, 0);
+        a.add(m);
+      });
     a.position.set(x, y, z);
     a.scale.setScalar(s);
     a.userData.x = x;
@@ -155,6 +181,8 @@ export const buatLangit = (scene: THREE.Group) => {
     uLangit.bawah.value.setHex(w.bawah);
     matahari.visible = senja;
     putih.color.setHex(senja ? 0xffd9c0 : 0xffffff);
+    gumpal[0].color.setHex(senja ? 0xffd2b4 : 0xffffff);
+    gumpal[1].color.setHex(senja ? 0xc58fa0 : 0xd3dfea);
     awan.forEach(
       (a, i) => (a.position.x = a.userData.x + d * (0.05 + i * 0.015)),
     );

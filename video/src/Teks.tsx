@@ -5,6 +5,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { JARAK, UKURAN, WARNA, WARNA_TOKOH, ZONA } from "./gaya";
 import type { Potongan } from "./waktu";
 
 export const HURUF = "Baloo 2";
@@ -47,7 +48,7 @@ export const Subtitel: React.FC<{ potongan: Potongan }> = ({ potongan }) => {
   return (
     <AbsoluteFill
       style={{
-        top: 1290,
+        top: ZONA.subtitel,
         height: 260,
         alignItems: "center",
         fontFamily: `"${HURUF}"`,
@@ -55,13 +56,13 @@ export const Subtitel: React.FC<{ potongan: Potongan }> = ({ potongan }) => {
     >
       <div
         style={{
-          background: "#ffd52e",
-          color: "#1c120c",
-          border: "5px solid #1c120c",
-          borderRadius: 14,
-          fontSize: 38,
+          background: WARNA_TOKOH[potongan.nama ?? ""] ?? WARNA.sorot,
+          color: WARNA.tinta,
+          border: `5px solid ${WARNA.tinta}`,
+          borderRadius: JARAK.s,
+          fontSize: UKURAN.keterangan,
           lineHeight: 1,
-          padding: "10px 20px 4px",
+          padding: `${JARAK.xs + 4}px ${JARAK.m}px ${JARAK.xs - 2}px`,
         }}
       >
         {potongan.nama}
@@ -69,12 +70,12 @@ export const Subtitel: React.FC<{ potongan: Potongan }> = ({ potongan }) => {
       <div
         style={{
           display: "flex",
-          gap: 22,
-          marginTop: 8,
-          fontSize: 88,
+          gap: JARAK.m,
+          marginTop: JARAK.xs,
+          fontSize: UKURAN.subtitel,
           lineHeight: 1.15,
           whiteSpace: "nowrap",
-          WebkitTextStroke: "18px #1c120c",
+          WebkitTextStroke: `18px ${WARNA.tinta}`,
           paintOrder: "stroke fill",
           scale: interpolate(d - g[0].mulai, [0, 0.14], [0.82, 1], {
             ...jepit,
@@ -86,7 +87,7 @@ export const Subtitel: React.FC<{ potongan: Potongan }> = ({ potongan }) => {
           <span
             key={w.mulai}
             style={{
-              color: d >= w.mulai && d < w.selesai ? "#ffd52e" : "#fff",
+              color: d >= w.mulai && d < w.selesai ? WARNA.sorot : WARNA.teks,
             }}
           >
             {w.k.replace(/[.,]$/, "").toUpperCase()}
@@ -156,12 +157,14 @@ export const Judul: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <AbsoluteFill style={{ top: 150, height: 300, alignItems: "center" }}>
+    <AbsoluteFill
+      style={{ top: ZONA.atas - JARAK.l, height: 300, alignItems: "center" }}
+    >
       <div
         style={{
           ...judul,
           fontSize: ukuran,
-          color: "#ffd52e",
+          color: WARNA.sorot,
           whiteSpace: "nowrap",
           rotate: "-3deg",
           scale: interpolate(
@@ -277,22 +280,21 @@ export const Keterangan: React.FC<{ teks: string; durasi: number }> = ({
 export const Label: React.FC<{
   atas: string;
   besar: string;
-  y: number;
-}> = ({ atas, besar, y }) => {
+}> = ({ atas, besar }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <AbsoluteFill style={{ top: y, height: 300, alignItems: "center" }}>
+    <AbsoluteFill style={{ top: ZONA.atas, height: 300, alignItems: "center" }}>
       <div
         style={{
-          background: "#fff6df",
-          border: "10px solid #1c120c",
-          borderRadius: 34,
-          padding: "22px 52px 10px",
+          background: WARNA.kertas,
+          border: `8px solid ${WARNA.tinta}`,
+          borderRadius: JARAK.l,
+          padding: `${JARAK.m}px ${JARAK.xl}px ${JARAK.s}px`,
           textAlign: "center",
           fontFamily: `"${HURUF}"`,
-          color: "#1c120c",
-          fontSize: 50,
+          color: WARNA.tinta,
+          fontSize: UKURAN.keterangan,
           lineHeight: 1,
           scale: interpolate(frame / fps, [0, 0.25], [0, 1], {
             ...jepit,
@@ -301,7 +303,14 @@ export const Label: React.FC<{
         }}
       >
         {atas}
-        <div style={{ fontSize: 118, color: "#2f8f2f", lineHeight: 1.05 }}>
+        <div
+          style={{
+            fontSize: UKURAN.fakta,
+            color: WARNA.benar,
+            lineHeight: 1,
+            marginTop: JARAK.xs,
+          }}
+        >
           {besar}
         </div>
       </div>

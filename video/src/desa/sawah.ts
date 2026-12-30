@@ -9,7 +9,15 @@ import {
   type Suasana,
 } from "./alat";
 import { buatKit } from "./kit";
-import { buatPantulan, CAHAYA_ALAMI, poles } from "./alami";
+import {
+  buatAngin,
+  buatBukit,
+  buatGunung,
+  buatPantulan,
+  CAHAYA_ALAMI,
+  poles,
+  teksturTanah,
+} from "./alami";
 import { buatTokoh, type Pose, type Tokoh } from "./tokoh";
 import { perhalus } from "./tokoh-alami";
 import { TANI1 } from "../waktu";
@@ -75,7 +83,7 @@ const campur = (a: Suasana, b: Suasana, k: number) => {
 export const buatSawah = () => {
   const kit = buatKit();
   const { scene, M, mesh, blendMesh, blendGeo } = kit;
-  const { putih, tataLangit } = buatLangit(scene);
+  const { putih, tataLangit } = buatLangit(scene, true);
   const bantu = new THREE.Object3D();
   const warna = new THREE.Color();
 
@@ -90,26 +98,8 @@ export const buatSawah = () => {
     -0.3,
     -40,
   );
-  const tanahTex = kanvas(1024, 1024, (c) => {
-    c.fillStyle = "#b98e58";
-    c.fillRect(0, 0, 1024, 1024);
-    c.strokeStyle = "rgba(94,62,30,.55)";
-    c.lineWidth = 5;
-    for (let i = 0; i < 150; i++) {
-      let x = (i * 197.3) % 1024;
-      let y = (i * 331.7) % 1024;
-      c.beginPath();
-      c.moveTo(x, y);
-      for (let k = 0; k < 4; k++) {
-        x += (((i * 13 + k * 29) % 17) - 8) * 7;
-        y += (((i * 7 + k * 41) % 17) - 8) * 7;
-        c.lineTo(x, y);
-      }
-      c.stroke();
-    }
-  });
-  tanahTex.wrapS = tanahTex.wrapT = THREE.RepeatWrapping;
-  tanahTex.repeat.set(5, 5);
+  const tanahTex = teksturTanah();
+  tanahTex.repeat.set(15, 6.5);
   const petak = (
     m: THREE.Material,
     y: number,
@@ -283,29 +273,25 @@ export const buatSawah = () => {
   saung.position.set(0, -0.06, Z_SAUNG);
   saung.scale.setScalar(1.12);
   scene.add(saung);
-  const gunung = (x: number, z: number, r: number, h: number, c: number) => {
-    const g = new THREE.ConeGeometry(r, h, 48, 12);
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const a = Math.atan2(p.getZ(i), p.getX(i));
-      const y = p.getY(i) / h + 0.5;
-      const k = (0.72 + 0.28 * y) * (1 + 0.06 * Math.sin(a * 9) * (1 - y));
-      p.setX(i, p.getX(i) * k);
-      p.setZ(i, p.getZ(i) * k);
-    }
-    g.computeVertexNormals();
-    mesh(g, M(c), x, h / 2 - 1, z);
-  };
-  gunung(-9, -88, 34, 31, 0x6f94b4);
-  gunung(17, -96, 30, 23, 0x86a8bf);
-  [
-    [-24, -46, 14, 0x6fa862],
-    [4, -54, 17, 0x86b878],
-    [25, -48, 15, 0x6a9e5e],
-  ].forEach(([x, z, r, c]) =>
-    mesh(new THREE.SphereGeometry(r, 28, 18), M(c), x, -r * 0.55, z),
+  const merapi = buatGunung(38, 33, 1.4);
+  merapi.position.set(-11, -2, -100);
+  const adik = buatGunung(30, 22, 4.1);
+  adik.position.set(20, -2, -108);
+  scene.add(
+    merapi,
+    adik,
+    buatBukit(-70, 11, 2.2, 0x7fa886, 420),
+    buatBukit(-48, 6.2, 5.3, 0x6f9f5c, 460),
+    buatBukit(-32, 2.7, 8.1, 0x639a48, 420),
   );
+  const angin = buatAngin();
+  const daunGoyang = new Set<THREE.Material>();
   const tanam = (g: THREE.Group, x: number, z: number) => {
+    const daun = (g.children[1] as THREE.Mesh).material as THREE.Material;
+    if (!daunGoyang.has(daun)) {
+      daunGoyang.add(daun);
+      angin.goyang(daun, 0.03, 2);
+    }
     g.position.set(x, -0.1, z);
     scene.add(g);
   };
@@ -328,7 +314,7 @@ export const buatSawah = () => {
     );
     mesh(
       new THREE.CylinderGeometry(0.2, 0.3, 0.72, 14),
-      M(0x5b4a9a),
+      M(0x7d7263),
       0,
       1.25,
       0,
@@ -337,7 +323,7 @@ export const buatSawah = () => {
     [-0.45, 0.45].forEach((x) =>
       mesh(
         new THREE.CylinderGeometry(0.1, 0.12, 0.5, 12).rotateZ(Math.PI / 2),
-        M(0x6b5ab0),
+        M(0x8a7e6c),
         x,
         1.5,
         0,
@@ -670,7 +656,8 @@ export const buatSawah = () => {
   );
 
   const tataCahaya = buatCahaya(scene);
-  const kabut = new THREE.Fog(0xffffff, 16, 150);
+  const lensa = { jarak: 6 };
+  const kabut = new THREE.Fog(0xffffff, 18, 210);
   scene.traverse((o) => {
     if (o instanceof THREE.DirectionalLight) o.shadow.radius = 5;
   });
@@ -781,7 +768,7 @@ export const buatSawah = () => {
     [
       W.bibit,
       {
-        kanan: [1.08, 0.5],
+        kanan: [1.3, 0.55],
         kiri: [0.1, 0.5],
         hadap: 0.05,
         kepala: [0.05, 0.2, 0],
@@ -790,7 +777,7 @@ export const buatSawah = () => {
     [
       Frasa("t1u4", 1),
       {
-        kanan: [1.08, 0.5],
+        kanan: [1.3, 0.55],
         kiri: [1.0, 0.8],
         hadap: 0,
         kepala: [0, 0, -0.1],
@@ -867,7 +854,7 @@ export const buatSawah = () => {
     },
     { mulai: W.bajak, dari: b(0, 1.25, 10.2, 2), ke: b(0, 1.25, 9.4, 2) },
     { mulai: W.plok, dari: b(0, 1.2, 5.6), ke: b(0, 1.25, 4.4), lama: 1 },
-    { mulai: W.bibit, dari: b(0, 1.32, 4.4), ke: b(0.03, 1.3, 3.8) },
+    { mulai: W.bibit, dari: b(0, 1.2, 5.3), ke: b(0, 1.2, 4.9) },
     { mulai: W.genggam, dari: b(0, 1.5, 6), ke: b(0, 1.45, 5.7) },
     {
       mulai: W.rebutan,
@@ -995,7 +982,7 @@ export const buatSawah = () => {
       taruh(kerbau, 0.35, LUMPUR - 0.05, 0.2);
       kakiKerbau.forEach((m) => (m.rotation.z = 0));
     } else if (d < W.genggam) {
-      taruh(ujang.g, 0, LUMPUR, Z);
+      taruh(ujang.g, -0.16, LUMPUR, Z);
     } else if (d < W.rebutan) {
       taruh(asep.g, 0, LUMPUR, Z);
       const k = halus((d - W.tancap + 0.12) / 0.14);
@@ -1132,12 +1119,12 @@ export const buatSawah = () => {
       ujang.lenganKa.localToWorld(tangan.set(0, -0.36, 0.09));
       for (let i = 0; i < 3; i++)
         padi.push({
-          x: tangan.x + (i - 1) * 0.035,
-          y: tangan.y - 0.06,
+          x: tangan.x + (i - 1) * 0.06,
+          y: tangan.y - 0.12,
           z: tangan.z + 0.06,
-          skala: 0.72,
+          skala: 1.02,
           warna: BIBIT,
-          miring: -(i - 1) * 0.3,
+          miring: -(i - 1) * 0.26,
           putar: i * 2,
         });
     }
@@ -1181,6 +1168,7 @@ export const buatSawah = () => {
       w.kuat *= 0.72 + 0.28 * Math.cos(d * 16) * (1 - senja) + 0.28 * senja;
     tataLangit(d, w, senja > 0.6);
     tataCahaya(w);
+    angin.waktu.value = d;
     kabut.color.setHex(w.bawah);
 
     // Kamera digeser supaya saung di belakang tetap di tengah layar.
@@ -1199,6 +1187,7 @@ export const buatSawah = () => {
       antara(W.tabrak, W.tabrak + 0.3)
         ? 0.035
         : 0;
+    lensa.jarak = jarak;
     kamera.position.set(
       (c("x") * (jarak + dalam)) / dalam + Math.sin(d * 77) * getar,
       c("tinggi") + Math.sin(d * 91) * getar,
@@ -1206,5 +1195,5 @@ export const buatSawah = () => {
     );
     kamera.lookAt(c("x"), c("y"), z);
   };
-  return { scene, tata, kabut };
+  return { scene, tata, kabut, lensa };
 };

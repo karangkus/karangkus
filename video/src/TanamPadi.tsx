@@ -1,6 +1,7 @@
 import { Sequence, useVideoConfig } from "remotion";
 import { buatSawah, WAKTU_SAWAH as W } from "./desa/sawah";
 import { Episode, type Efek } from "./Episode";
+import { JARAK, UKURAN, WARNA } from "./gaya";
 import { Label } from "./Teks";
 import { TANI1 } from "./waktu";
 
@@ -47,12 +48,14 @@ export const TanamPadi: React.FC = () => {
       waktu={TANI1}
       judul={
         <>
-          TANAM PADI
+          <span style={{ color: WARNA.teks, fontSize: UKURAN.fakta - JARAK.m }}>
+            TANAM PADI
+          </span>
           <br />
-          JANGAN MAJU!
+          <span style={{ color: WARNA.salah }}>JANGAN MAJU!</span>
         </>
       }
-      ukuranJudul={128}
+      ukuranJudul={UKURAN.judul}
       efek={EFEK}
       musik="musik-tani1"
       hening={[W.bruk, W.bruk + 1.6]}
@@ -61,16 +64,16 @@ export const TanamPadi: React.FC = () => {
         name="Label umur"
         {...antara(T("t1u4") + 0.3, Frasa("t1u4", 1))}
       >
-        <Label atas="UMUR BIBIT" besar="± 3 MINGGU" y={210} />
+        <Label atas="UMUR BIBIT" besar="± 3 MINGGU" />
       </Sequence>
       <Sequence
         name="Label batang"
         {...antara(Frasa("t1u4", 1), Selesai("t1u4") + 0.1)}
       >
-        <Label atas="TIAP LUBANG" besar="2–3 BATANG" y={210} />
+        <Label atas="TIAP LUBANG" besar="2–3 BATANG" />
       </Sequence>
       <Sequence name="Label jarak" {...antara(W.jarak + 0.05, W.mundur)}>
-        <Label atas="JARAK TANAM" besar="± 25 CM" y={250} />
+        <Label atas="JARAK TANAM" besar="± 25 CM" />
       </Sequence>
     </Episode>
   );
