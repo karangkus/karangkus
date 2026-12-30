@@ -244,31 +244,31 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** Yang duduk di kursi itu otomatis jadi Kepala Desa berikutnya.
 - **Komentar sematan:** "Berani duduk? Aturan pertamamu apa?"
 
-> _(Satu kursi pancing kosong, kabut tipis. Asep mau duduk.)_
->
-> **WARGA:** JANGAAAN!
+> **MANG UJANG:** JANGAN! Kursi itu terlarang!
 >
 > **ASEP:** Kenapa? Ada hantunya?
 >
-> **MANG UJANG:** Lebih seram.
->
-> **ASEP:** Pernah ada yang duduk di situ?
->
-> **MANG UJANG:** Satu orang. Sejak itu hidupnya nggak pernah tenang.
+> **MANG UJANG:** Lebih seram. Yang pernah duduk di situ, hidupnya nggak tenang lagi.
 >
 > **ASEP:** Orangnya… masih hidup?
 >
-> _(Semua menoleh pelan ke Pak Kades.)_
+> _(Pak Kades muncul di belakang mereka, tersenyum.)_
 >
-> **MANG UJANG:** Yang duduk di situ, otomatis jadi Kades.
+> **MANG UJANG:** Masih. Tuh. Yang duduk di situ, otomatis jadi Kades.
 >
-> _(Pak Kades mengelap kursi itu, tersenyum lebar.)_
+> **PAK KADES:** Sep… capek, ya? Duduk sini. Empuk, lho.
 >
-> **PAK KADES:** Sep. Capek, ya? Duduk sini. Empuk, lho.
->
-> _(Asep lari. Pak Kades mengejar sambil membawa kursinya.)_
+> **ASEP:** Nggak, Pak! Saya berdiri saja!
 >
 > **PAK KADES:** SEBENTAR SAJA, SEP!
+>
+> _(Kartu: DUA JAM KEMUDIAN.)_
+>
+> **ASEP:** Aduh, capek. Duduk dulu, ah.
+>
+> _(Pak Kades menyodorkan kursi. Asep terduduk.)_
+>
+> **PAK KADES:** Selamat, Pak Kades!
 
 ## 7. Dilarang Bikin Ikan Kenyang! 🌱
 
@@ -277,29 +277,33 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** FAKTA NYATA. Sisa pakan yang membusuk memakai oksigen dan menghasilkan amonia yang beracun bagi ikan.
 - **Komentar sematan:** "Siapa di rumahmu yang selalu bilang 'nambah lagi'?"
 
-> _(Asep menuang sekarung pakan. Mang Ujang lari dalam gerak lambat.)_
->
-> **MANG UJANG:** Jangaaan!
+> **MANG UJANG:** Jangan, Sep! Ikan di sini dilarang kekenyangan!
 >
 > **ASEP:** Kasihan, Mang. Mereka lapar!
 >
 > **MANG UJANG:** Ikan itu selalu kelihatan lapar!
 >
-> _(Pagi. Air keruh. Ikan-ikan megap-megap di permukaan.)_
+> _(Asep menuang sekarung pakan.)_
 >
-> **ASEP:** Mereka… nyanyi?
+> _(Kartu: BESOK PAGINYA.)_
 >
-> **MANG UJANG:** Megap-megap! Sisa pakannya busuk, oksigen di airnya berkurang.
+> **ASEP:** Mang, lihat! Ikannya pada nyanyi!
 >
-> **ASEP:** Jadi saya hampir ngabisin mereka… pakai kasih sayang?
+> **MANG UJANG:** Itu megap-megap! Sisa pakannya busuk, oksigennya berkurang.
 >
-> **MANG UJANG:** Secukupnya, Sep. Berhenti sebelum ada sisa.
+> **ASEP:** Jadi, saya hampir bikin mereka celaka?
 >
-> _(Sore. Bu Siti menaruh sepiring nasi. Asep melahap.)_
+> **MANG UJANG:** Kasih secukupnya. Berhenti sebelum ada sisa.
 >
-> **ASEP:** Tambah, Bu!
+> _(Kartu: WAKTU MAKAN SIANG.)_
+>
+> **BU SITI:** Nambah lagi, Sep?
+>
+> **ASEP:** Nambah, Bu!
 >
 > _(Semua ikan muncul dan menggeleng serempak.)_
+>
+> **MANG UJANG:** Secukupnya, Sep.
 
 ## 8. Ikan Ini Lidahnya di Seluruh Badan 🌱
 
@@ -460,29 +464,29 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** FAKTA NYATA. Cahaya buatan di malam hari mengganggu kedipan kawin kunang-kunang.
 - **Komentar sematan:** "Di tempatmu masih ada kunang-kunang?"
 
-> _(Gelap. Senter Asep menyala. Peluit melengking.)_
+> **PAK KADES:** Matikan senternya! Lewat jam tujuh, dilarang ada lampu!
 >
-> **PAK KADES:** Matikan! Kamu mengganggu orang pacaran!
+> **ASEP:** Pelit amat, Pak. Takut listriknya habis?
 >
-> **ASEP:** Pacaran? Nggak ada siapa-siapa, Pak!
+> **PAK KADES:** Bukan. Kamu mengganggu yang lagi pacaran!
+>
+> **ASEP:** Siapa? Nggak ada orang!
 >
 > **PAK KADES:** Matikan dulu.
 >
-> _(Klik. Hening dua detik. Satu titik cahaya. Lalu puluhan, lalu seluruh sawah berkelip.)_
+> _(Klik. Gelap. Satu titik cahaya, lalu puluhan, lalu seluruh sawah berkelip.)_
 >
 > **ASEP:** Waaah…
 >
-> **MANG UJANG:** Kunang-kunang cari jodoh pakai kedipan. Kalau terlalu terang, kedipannya nggak kelihatan.
+> **MANG UJANG:** Kunang-kunang cari jodoh pakai kedipan. Kalau terang, kedipannya nggak kelihatan.
 >
-> **ASEP:** Jadi tiap malam saya nyalain lampu…
+> **ASEP:** Jadi selama ini, saya bikin mereka jomblo?
 >
-> **MANG UJANG:** Kamu bikin mereka jomblo.
+> _(Satu kunang-kunang hinggap di hidung Asep.)_
 >
-> _(Satu kunang-kunang hinggap di hidung Asep, berkedip-kedip.)_
+> **ASEP:** Mang… yang ini kok kedip-kedip ke saya?
 >
-> **ASEP:** Mang… ini artinya apa?
->
-> **MANG UJANG:** Dia suka kamu.
+> **MANG UJANG:** Dia suka kamu, Sep. Akhirnya, ada juga yang mau.
 
 ## 13. Kerbau Ini Dilarang Mandi! 🌱
 
@@ -491,29 +495,27 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** FAKTA NYATA. Kelenjar keringat kerbau sedikit; berkubang membantu mendinginkan badan dan menghalangi serangga penggigit.
 - **Komentar sematan:** "Berani masuk spa kerbau? Tarifnya berapa?"
 
-> _(Kerbau mengilap, Asep bangga memegang sikat. Bu Siti menjatuhkan ember.)_
+> **BU SITI:** Sep! Kerbaunya kamu mandiin? Itu kan dilarang!
 >
-> **BU SITI:** Sep! Kerbaunya kamu apain?!
+> **ASEP:** Biar ganteng, Bu!
 >
-> **ASEP:** Dimandiin, Bu. Biar ganteng!
+> _(Kerbau menoleh pelan, menatap Asep, lalu lari menyeretnya.)_
 >
-> _(Dengung. Kerbau menoleh pelan, menatap Asep, lalu lari.)_
+> **ASEP:** Lho, lho! Mau ke mana?!
 >
-> **ASEP:** Lho, lho, mau ke mana?!
->
-> _(Asep terseret tali melewati sawah.)_
->
-> **MANG UJANG:** Kerbau itu keringatnya sedikit. Lumpur yang bikin dia adem.
+> **MANG UJANG:** Cari lumpur! Keringat kerbau itu sedikit. Lumpur yang bikin dia adem.
 >
 > **MANG UJANG:** Sekalian jadi tameng dari serangga.
 >
-> _(BYUR! Kerbau dan Asep sama-sama masuk lumpur. Kerbau tersenyum.)_
+> _(BYUR! Kerbau dan Asep masuk lumpur.)_
 >
 > **ASEP:** Mang… kok enak, ya?
 >
-> _(Besoknya. Di lumpur sudah berjejer: kerbau, Asep, Pak Kades dengan irisan timun di mata.)_
+> _(Kartu: BESOKNYA.)_
 >
 > **PAK KADES:** Mulai hari ini, namanya spa.
+>
+> **BU SITI:** Bayar! Satu orang lima ribu!
 
 ## 14. Lima Puluh Pegawai Baru Ini Bebek Semua 🌱
 
@@ -925,33 +927,31 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** Aki bekas juara balap yang langsung menantang siapa pun begitu mendengar mesin.
 - **Komentar sematan:** "Kakekmu dulu jagonya apa?"
 
-> _(Asep berkeringat menuntun motor, berbisik.)_
+> **ASEP:** Kenapa motornya harus dituntun, Mang?
 >
-> **ASEP:** Aki lagi tidur, ya?
+> **MANG UJANG:** Sst! Itu rumah Aki. Jangan sampai beliau dengar suara mesin.
 >
-> **MANG UJANG:** Sst. Jangan sampai beliau dengar mesin.
+> **ASEP:** Kenapa? Aki lagi sakit?
 >
-> **ASEP:** Orangnya sakit?
+> **MANG UJANG:** Bukan. Yang bahaya itu kita!
 >
-> **MANG UJANG:** Bukan beliau yang bahaya. Kita.
+> _(Motor tersenggol. BRUMM!)_
 >
-> _(Kaki Asep tersenggol. BRUMM!)_
->
-> _(Mata Aki terbuka. Pintu garasi naik pelan. Asap. Lampu menyala.)_
+> _(Pintu garasi naik pelan. Asap, lampu, Aki berhelm.)_
 >
 > **ASEP:** Mang… Aki dulu kerjanya apa?
 >
 > **MANG UJANG:** Juara balap. Tujuh kali.
 >
-> _(Aki keluar dengan helm dan sarung berkibar.)_
->
-> **AKI:** Sampai jembatan. Yang kalah nyuci motor.
+> **AKI:** Sampai jembatan! Yang kalah, cuci motor!
 >
 > _(WUSSS! Tinggal debu dan peci Pak Kades yang berputar.)_
 >
-> **PAK KADES:** Makanya dituntun…
+> **PAK KADES:** Makanya dituntun.
 >
-> _(Potong: Asep mencuci motor Aki.)_
+> _(Kartu: YANG KALAH.)_
+>
+> **AKI:** Yang bersih, ya!
 
 ## 26. Yang Marah Wajib Joget
 
@@ -960,33 +960,27 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** Susah marah sambil berjoget. Sekarang satu desa memakainya untuk memaki listrik padam.
 - **Komentar sematan:** "Hal apa yang bikin kamu harus joget hari ini?"
 
-> **BU SITI:** Utangmu itu…
+> **BU SITI:** Asep! Utangmu sudah tiga bulan!
 >
-> _(Peluit. Musik dangdut menyala.)_
+> **PAK KADES:** Stop! Aturan desa: yang marah wajib joget!
 >
-> **PAK KADES:** Marah? Joget dulu, Bu.
+> _(Musik dangdut menyala. Bu Siti berjoget dengan muka galak.)_
 >
-> _(Bu Siti berjoget dengan muka galak.)_
->
-> **BU SITI:** Sudah tiga… bulan… belum… dibayar!
->
-> _(Asep ikut berjoget. Bu Siti mulai menahan tawa.)_
+> **BU SITI:** Sudah tiga bulan! Belum dibayar!
 >
 > **ASEP:** Kok marahnya hilang, Bu?
 >
 > **BU SITI:** Nggak tahu! Pinggang saya duluan yang maafin!
 >
-> **PAK KADES:** Dulu ada dua warga musuhan tiga tahun. Disuruh joget, baikan tiga menit.
+> _(Kartu: MALAM HARINYA.)_
 >
-> _(Malam. Asep keluar rumah. Seluruh desa berjoget dalam gelap, tanpa musik.)_
+> **ASEP:** Lho, satu desa joget? Ada pesta, Pak?
 >
-> **ASEP:** Pak, ada pesta?
+> **PAK KADES:** Bukan. Kami lagi marah.
 >
-> **PAK KADES:** Bukan, Sep.
+> **ASEP:** Marah kenapa?
 >
-> _(Pak Kades berjoget makin kencang.)_
->
-> **PAK KADES:** Listrik mati dari pagi.
+> **PAK KADES:** Listrik mati dari pagi!
 
 ## 27. Ronda Malam Wajib Bawa Bantal
 

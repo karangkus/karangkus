@@ -56,3 +56,9 @@ Efek suara dan musik disintesis oleh `skrip/suara.mjs`. Huruf Baloo 2 berlisensi
 - Pemandangan dipakai bersama: `latar-kolam.ts`, `latar-sawah.ts`, `latar-warung.ts`. Kamera, cipratan, dan papan ada di `alat-adegan.ts`.
 - Suara: `GEMINI_TTS_MODEL` boleh diganti saat kuota satu model habis (`gemini-2.5-flash-preview-tts`, `gemini-3.8-flash-tts`, `gemini-3.8-flash-lite-tts`). Untuk model 3.8, emosi ditulis satu kata di `tanda`; lebih dari satu kata bisa ikut terbaca.
 - Render siap unggah: `sh skrip/render.sh KopiPahit kopi-pahit` (hasil di `out/`).
+
+### Alat tambahan
+
+- `node skrip/efek.mjs` membuat efek yang tidak bergantung pada naskah (peluit, mesin motor, garasi, dangdut).
+- `GABUNG=1 node skrip/suara-ai.mjs <episode>` merekam semua baris satu tokoh dalam satu permintaan lalu memotongnya di jeda, supaya hemat kuota harian.
+- `python3 skrip/garis-waktu.py <episode>` menampilkan frame mulai dan selesai tiap potongan.

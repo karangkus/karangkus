@@ -1,0 +1,126 @@
+{
+  "adegan": [
+    {
+      "id": "e13s1",
+      "tokoh": "siti",
+      "teks": "Sep! Kerbaunya kamu mandiin? Itu kan dilarang!",
+      "jeda": 0.8,
+      "gaya": "kaget dan panik"
+    },
+    {
+      "id": "e13a1",
+      "tokoh": "asep",
+      "teks": "Biar ganteng, Bu!",
+      "jeda": 0.25,
+      "gaya": "bangga sekali",
+      "tanda": "proudly"
+    },
+    {
+      "id": "e13lirik",
+      "durasi": 1.5,
+      "jeda": 0.2
+    },
+    {
+      "id": "e13a2",
+      "tokoh": "asep",
+      "teks": "Lho, lho! Mau ke mana?!",
+      "jeda": 0.1,
+      "gaya": "kaget sambil terseret",
+      "tanda": "panicked"
+    },
+    {
+      "id": "e13u1",
+      "tokoh": "ujang",
+      "teks": "Cari lumpur! Keringat kerbau itu sedikit. Lumpur yang bikin dia adem.",
+      "jeda": 0.5,
+      "gaya": "santai menjelaskan",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e13u2",
+      "tokoh": "ujang",
+      "teks": "Sekalian jadi tameng dari serangga.",
+      "jeda": 0.2,
+      "gaya": "santai menjelaskan",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e13byur",
+      "durasi": 1.5,
+      "jeda": 0.25
+    },
+    {
+      "id": "e13a3",
+      "tokoh": "asep",
+      "teks": "Mang… kok enak, ya?",
+      "jeda": 0.2,
+      "gaya": "keenakan dan heran",
+      "tanda": "relaxed"
+    },
+    {
+      "id": "e13p1",
+      "kartu": "BESOKNYA",
+      "durasi": 0.95,
+      "jeda": 0.4
+    },
+    {
+      "id": "e13k1",
+      "tokoh": "kades",
+      "teks": "Mulai hari ini, namanya spa.",
+      "jeda": 0.7,
+      "gaya": "santai dan berwibawa",
+      "tanda": "relaxed"
+    },
+    {
+      "id": "e13s2",
+      "tokoh": "siti",
+      "teks": "Bayar! Satu orang lima ribu!",
+      "jeda": 0.35,
+      "gaya": "galak dan cepat"
+    }
+  ],
+  "akhir": 2.0,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1.0
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "adegan": [
+    {
+      "id": "e6u1",
+      "tokoh": "ujang",
+      "teks": "JANGAN! Kursi itu terlarang!",
+      "jeda": 0.7,
+      "gaya": "berteriak panik",
+      "tanda": "shouting"
+    },
+    {
+      "id": "e6a1",
+      "tokoh": "asep",
+      "teks": "Kenapa? Ada hantunya?",
+      "jeda": 0.35,
+      "gaya": "kaget lalu penasaran",
+      "tanda": "nervously"
+    },
+    {
+      "id": "e6u2",
+      "tokoh": "ujang",
+      "teks": "Lebih seram. Yang pernah duduk di situ, hidupnya nggak tenang lagi.",
+      "jeda": 0.35,
+      "gaya": "berbisik menakut-nakuti",
+      "tanda": "mysteriously"
+    },
+    {
+      "id": "e6a2",
+      "tokoh": "asep",
+      "teks": "Orangnya… masih hidup?",
+      "jeda": 0.35,
+      "gaya": "takut",
+      "tanda": "nervously"
+    },
+    {
+      "id": "e6lihat",
+      "durasi": 1.3,
+      "jeda": 0.25
+    },
+    {
+      "id": "e6u3",
+      "tokoh": "ujang",
+      "teks": "Masih. Tuh. Yang duduk di situ, otomatis jadi Kades.",
+      "jeda": 0.1,
+      "gaya": "datar",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e6k1",
+      "tokoh": "kades",
+      "teks": "Sep… capek, ya? Duduk sini. Empuk, lho.",
+      "jeda": 0.45,
+      "gaya": "membujuk dengan manis",
+      "tanda": "sweetly"
+    },
+    {
+      "id": "e6a3",
+      "tokoh": "asep",
+      "teks": "Nggak, Pak! Saya berdiri saja!",
+      "jeda": 0.25,
+      "gaya": "panik menolak",
+      "tanda": "panicked"
+    },
+    {
+      "id": "e6k2",
+      "tokoh": "kades",
+      "teks": "SEBENTAR SAJA, SEP!",
+      "jeda": 0.35,
+      "gaya": "berteriak sambil berlari",
+      "tanda": "shouting"
+    },
+    {
+      "id": "e6p1",
+      "kartu": "DUA JAM KEMUDIAN",
+      "durasi": 0.95,
+      "jeda": 0.7
+    },
+    {
+      "id": "e6a4",
+      "tokoh": "asep",
+      "teks": "Aduh, capek. Duduk dulu, ah.",
+      "jeda": 0.6,
+      "gaya": "kehabisan napas",
+      "tanda": "exhausted"
+    },
+    {
+      "id": "e6duduk",
+      "durasi": 0.9,
+      "jeda": 0.05
+    },
+    {
+      "id": "e6k3",
+      "tokoh": "kades",
+      "teks": "Selamat, Pak Kades!",
+      "jeda": 0.15,
+      "gaya": "gembira dan lega",
+      "tanda": "cheerfully"
+    }
+  ],
+  "akhir": 2.2,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1.0
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    }
+  }
+}

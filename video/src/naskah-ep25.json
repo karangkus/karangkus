@@ -1,0 +1,151 @@
+{
+  "adegan": [
+    {
+      "id": "e25a1",
+      "tokoh": "asep",
+      "teks": "Kenapa motornya harus dituntun, Mang?",
+      "jeda": 0.8,
+      "gaya": "capek dan mengeluh",
+      "tanda": "tired"
+    },
+    {
+      "id": "e25u1",
+      "tokoh": "ujang",
+      "teks": "Sst! Itu rumah Aki. Jangan sampai beliau dengar suara mesin.",
+      "jeda": 0.25,
+      "gaya": "berbisik panik",
+      "tanda": "whispers"
+    },
+    {
+      "id": "e25a2",
+      "tokoh": "asep",
+      "teks": "Kenapa? Aki lagi sakit?",
+      "jeda": 0.3,
+      "gaya": "berbisik penasaran",
+      "tanda": "whispers"
+    },
+    {
+      "id": "e25u2",
+      "tokoh": "ujang",
+      "teks": "Bukan. Yang bahaya itu kita!",
+      "jeda": 0.25,
+      "gaya": "berbisik serius",
+      "tanda": "whispers"
+    },
+    {
+      "id": "e25brum",
+      "durasi": 1.3,
+      "jeda": 0.3
+    },
+    {
+      "id": "e25pintu",
+      "durasi": 2.3,
+      "jeda": 0.1
+    },
+    {
+      "id": "e25a3",
+      "tokoh": "asep",
+      "teks": "Mang… Aki dulu kerjanya apa?",
+      "jeda": 0.1,
+      "gaya": "ketakutan",
+      "tanda": "nervously"
+    },
+    {
+      "id": "e25u3",
+      "tokoh": "ujang",
+      "teks": "Juara balap. Tujuh kali.",
+      "jeda": 0.35,
+      "gaya": "pasrah",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e25g1",
+      "tokoh": "aki",
+      "teks": "Sampai jembatan! Yang kalah, cuci motor!",
+      "jeda": 0.5,
+      "gaya": "menantang penuh semangat",
+      "tanda": "excitedly"
+    },
+    {
+      "id": "e25wus",
+      "durasi": 1.7,
+      "jeda": 0.15
+    },
+    {
+      "id": "e25k1",
+      "tokoh": "kades",
+      "teks": "Makanya dituntun.",
+      "jeda": 0.15,
+      "gaya": "datar",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e25p1",
+      "kartu": "YANG KALAH",
+      "durasi": 0.95,
+      "jeda": 0.5
+    },
+    {
+      "id": "e25g2",
+      "tokoh": "aki",
+      "teks": "Yang bersih, ya!",
+      "jeda": 0.9,
+      "gaya": "santai dan puas",
+      "tanda": "cheerfully"
+    }
+  ],
+  "akhir": 2.2,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1.0
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    },
+    "aki": {
+      "nama": "AKI",
+      "espeak": ["-v", "id+m5", "-p", "25", "-s", "135"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.86
+      },
+      "gemini": "Rasalgethi",
+      "watak": "kakek umur 75 tahun yang suaranya serak tapi penuh semangat"
+    }
+  }
+}

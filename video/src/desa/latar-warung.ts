@@ -361,7 +361,9 @@ export const buatLatarWarung = (
           : 0.35
         : 0.9 + 0.1 * Math.sin(d * 3 + b.i * 1.7);
       b.pendar.material.opacity = terang * kedip;
-      b.inti.color.setHex(kelap && kedip < 0.5 ? 0xd98a3a : 0xffedb8);
+      b.inti.color.setHex(
+        terang <= 0 ? 0x5c5044 : kelap && kedip < 0.5 ? 0xd98a3a : 0xffedb8,
+      );
     });
     asap.forEach((a) => {
       const f = (d * 0.55 + a.userData.f) % 1;

@@ -1,0 +1,148 @@
+{
+  "adegan": [
+    {
+      "id": "e7u1",
+      "tokoh": "ujang",
+      "teks": "Jangan, Sep! Ikan di sini dilarang kekenyangan!",
+      "jeda": 0.8,
+      "gaya": "berteriak panik",
+      "tanda": "shouting"
+    },
+    {
+      "id": "e7a1",
+      "tokoh": "asep",
+      "teks": "Kasihan, Mang. Mereka lapar!",
+      "jeda": 0.3,
+      "gaya": "iba",
+      "tanda": "sadly"
+    },
+    {
+      "id": "e7u2",
+      "tokoh": "ujang",
+      "teks": "Ikan itu selalu kelihatan lapar!",
+      "jeda": 0.25,
+      "gaya": "gemas"
+    },
+    {
+      "id": "e7tuang",
+      "durasi": 1.4,
+      "jeda": 0.2
+    },
+    {
+      "id": "e7p1",
+      "kartu": "BESOK PAGINYA",
+      "durasi": 0.95,
+      "jeda": 0.3
+    },
+    {
+      "id": "e7a2",
+      "tokoh": "asep",
+      "teks": "Mang, lihat! Ikannya pada nyanyi!",
+      "jeda": 0.6,
+      "gaya": "gembira",
+      "tanda": "excitedly"
+    },
+    {
+      "id": "e7u3",
+      "tokoh": "ujang",
+      "teks": "Itu megap-megap! Sisa pakannya busuk, oksigennya berkurang.",
+      "jeda": 0.3,
+      "gaya": "panik menjelaskan"
+    },
+    {
+      "id": "e7a3",
+      "tokoh": "asep",
+      "teks": "Jadi, saya hampir bikin mereka celaka?",
+      "jeda": 0.35,
+      "gaya": "merasa bersalah",
+      "tanda": "sadly"
+    },
+    {
+      "id": "e7u4",
+      "tokoh": "ujang",
+      "teks": "Kasih secukupnya. Berhenti sebelum ada sisa.",
+      "jeda": 0.35,
+      "gaya": "bijak dan tenang",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e7p2",
+      "kartu": "WAKTU MAKAN SIANG",
+      "durasi": 0.95,
+      "jeda": 0.4
+    },
+    {
+      "id": "e7s1",
+      "tokoh": "siti",
+      "teks": "Nambah lagi, Sep?",
+      "jeda": 0.6,
+      "gaya": "manis menawarkan",
+      "tanda": "sweetly"
+    },
+    {
+      "id": "e7a4",
+      "tokoh": "asep",
+      "teks": "Nambah, Bu!",
+      "jeda": 0.2,
+      "gaya": "semangat sekali",
+      "tanda": "excitedly"
+    },
+    {
+      "id": "e7geleng",
+      "durasi": 1.5,
+      "jeda": 0.25
+    },
+    {
+      "id": "e7u5",
+      "tokoh": "ujang",
+      "teks": "Secukupnya, Sep.",
+      "jeda": 0.1,
+      "gaya": "datar menyindir",
+      "tanda": "calmly"
+    }
+  ],
+  "akhir": 2.0,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1.0
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "adegan": [
+    {
+      "id": "e12k1",
+      "tokoh": "kades",
+      "teks": "Matikan senternya! Lewat jam tujuh, dilarang ada lampu!",
+      "jeda": 0.8,
+      "gaya": "tegas"
+    },
+    {
+      "id": "e12a1",
+      "tokoh": "asep",
+      "teks": "Pelit amat, Pak. Takut listriknya habis?",
+      "jeda": 0.3,
+      "gaya": "menyindir",
+      "tanda": "teasing"
+    },
+    {
+      "id": "e12k2",
+      "tokoh": "kades",
+      "teks": "Bukan. Kamu mengganggu yang lagi pacaran!",
+      "jeda": 0.3,
+      "gaya": "tegas dan serius",
+      "tanda": "seriously"
+    },
+    {
+      "id": "e12a2",
+      "tokoh": "asep",
+      "teks": "Siapa? Nggak ada orang!",
+      "jeda": 0.25,
+      "gaya": "bingung",
+      "tanda": "confused"
+    },
+    {
+      "id": "e12k3",
+      "tokoh": "kades",
+      "teks": "Matikan dulu.",
+      "jeda": 0.35,
+      "gaya": "tenang",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e12gelap",
+      "durasi": 3.4,
+      "jeda": 0.15
+    },
+    {
+      "id": "e12a3",
+      "tokoh": "asep",
+      "teks": "Waaah…",
+      "jeda": 0.0,
+      "gaya": "terpesona",
+      "tanda": "amazed"
+    },
+    {
+      "id": "e12u1",
+      "tokoh": "ujang",
+      "teks": "Kunang-kunang cari jodoh pakai kedipan. Kalau terang, kedipannya nggak kelihatan.",
+      "jeda": 0.5,
+      "gaya": "lembut menjelaskan",
+      "tanda": "softly"
+    },
+    {
+      "id": "e12a4",
+      "tokoh": "asep",
+      "teks": "Jadi selama ini, saya bikin mereka jomblo?",
+      "jeda": 0.4,
+      "gaya": "merasa bersalah",
+      "tanda": "sadly"
+    },
+    {
+      "id": "e12hinggap",
+      "durasi": 1.0,
+      "jeda": 0.2
+    },
+    {
+      "id": "e12a5",
+      "tokoh": "asep",
+      "teks": "Mang… yang ini kok kedip-kedip ke saya?",
+      "jeda": 0.1,
+      "gaya": "bingung sambil juling",
+      "tanda": "confused"
+    },
+    {
+      "id": "e12u2",
+      "tokoh": "ujang",
+      "teks": "Dia suka kamu, Sep. Akhirnya, ada juga yang mau.",
+      "jeda": 0.45,
+      "gaya": "datar dan jahil",
+      "tanda": "calmly"
+    }
+  ],
+  "akhir": 2.4,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1.0
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    }
+  }
+}

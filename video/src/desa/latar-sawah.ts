@@ -312,3 +312,59 @@ export const buatLatarSawah = (kit: Kit) => {
     angin,
   };
 };
+
+/** Pematang lebar berjalan tanah di depan sawah, tempat tokoh berdiri. */
+export const buatPematangLebar = (kit: Kit) => {
+  const { scene, M, mesh } = kit;
+  // ---- pematang lebar di depan tempat tokoh berdiri ----
+  const rumput = kit.grassTex.clone();
+  rumput.needsUpdate = true;
+  rumput.repeat.set(12, 4);
+  mesh(
+    new THREE.PlaneGeometry(44, 14).rotateX(-Math.PI / 2),
+    new THREE.MeshLambertMaterial({ color: 0xa3cc62, map: rumput }),
+    0,
+    0,
+    8.6,
+  );
+  const jalan = kanvas(512, 512, (c) => {
+    c.fillStyle = "#c69a63";
+    c.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 700; i++) {
+      c.fillStyle = i % 3 ? "rgba(140,96,52,.25)" : "rgba(238,208,160,.35)";
+      c.beginPath();
+      c.ellipse(
+        (i * 197.3) % 512,
+        (i * 89.7 + (i % 13) * 31) % 512,
+        2 + (i % 5) * 1.6,
+        1 + (i % 4),
+        i,
+        0,
+        7,
+      );
+      c.fill();
+    }
+  });
+  jalan.wrapS = jalan.wrapT = THREE.RepeatWrapping;
+  jalan.repeat.set(12, 1);
+  mesh(
+    new THREE.PlaneGeometry(44, 2.6).rotateX(-Math.PI / 2),
+    new THREE.MeshLambertMaterial({ map: jalan }),
+    0,
+    0.006,
+    3.55,
+  );
+  mesh(new THREE.BoxGeometry(44, 0.3, 0.5), M(0x8a6238), 0, -0.155, 1.66);
+  // Rumpun rumput di tepi jalan
+  for (let i = 0; i < 46; i++) {
+    const g = kit.blendMesh("rumput", null);
+    g.position.set(
+      -9 + ((i * 0.618) % 1) * 18,
+      0,
+      i % 3 ? 1.95 + ((i * 7) % 4) * 0.06 : 5.05 + ((i * 5) % 6) * 0.3,
+    );
+    g.rotation.y = i * 2.4;
+    g.scale.setScalar(0.8 + (i % 4) * 0.18);
+    scene.add(g);
+  }
+};

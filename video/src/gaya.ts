@@ -36,4 +36,5 @@ export const WARNA_TOKOH: Record<string, string> = {
   "MANG UJANG": "#8fd05a",
   "BU SITI": "#ff9dbd",
   "PAK KADES": "#e0ad74",
+  AKI: "#cfd6de",
 };
