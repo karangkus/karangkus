@@ -12,6 +12,15 @@ export type Pose = {
   /** besar mata; 1 = biasa, 1.3 = melotot */
   mata?: number;
 };
+/** Keadaan pose yang sudah dihitung, untuk gerak susulan (siku, lutut, kelopak). */
+export type InfoPose = {
+  kiri: number[];
+  kanan: number[];
+  mata: number;
+  /** 1 = mata terbuka, 0 = menutup */
+  buka: number;
+  bicara: number;
+};
 type Kunci = [detik: number, pose: Pose];
 
 const DIAM: Required<Pose> = {
@@ -170,8 +179,27 @@ export const buatTokoh = (kit: Kit, spek: object, benih: number) => {
         (o.rotation.z = Math.sign(o.position.x) * (cemberut ? 0.35 : -0.08)),
     );
     mulut.scale.set(1.05 - bicara * 0.2, 0.3 + bicara * 0.95, 1);
+    t.susulan?.(d, {
+      kiri: hasil.kiri,
+      kanan: hasil.kanan,
+      mata: isi.mata,
+      buka,
+      bicara,
+    });
   };
 
-  return { g, kepala, lenganKi, lenganKa, kaki, mata, pose, nyeker };
+  const t = {
+    g,
+    kepala,
+    lenganKi,
+    lenganKa,
+    kaki,
+    mata,
+    alis,
+    pose,
+    nyeker,
+    susulan: undefined as ((d: number, i: InfoPose) => void) | undefined,
+  };
+  return t;
 };
 export type Tokoh = ReturnType<typeof buatTokoh>;

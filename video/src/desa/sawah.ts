@@ -11,6 +11,7 @@ import {
 import { buatKit } from "./kit";
 import { buatPantulan, CAHAYA_ALAMI, poles } from "./alami";
 import { buatTokoh, type Pose, type Tokoh } from "./tokoh";
+import { perhalus } from "./tokoh-alami";
 import { TANI1 } from "../waktu";
 
 const { T, Selesai, Frasa, mulutPada, TOTAL_DETIK } = TANI1;
@@ -626,9 +627,13 @@ export const buatSawah = () => {
   const semua = [asep, ujang, kades, siti];
   semua.forEach((t) => {
     t.g.scale.setScalar(1.1);
-    poles(t.g);
     scene.add(t.g);
   });
+  perhalus(kit, asep, kit.CHIBI.asep, true);
+  perhalus(kit, ujang, kit.CHIBI.ujang, true);
+  perhalus(kit, kades, kit.CHIBI.kades, false);
+  perhalus(kit, siti, kit.CHIBI.siti, false);
+  semua.forEach((t) => poles(t.g));
   // Berlumur lumpur: semua bagian jadi cokelat kecuali mata.
   const lumpurM = M(0x7d5c36);
   const buatKotor = (t: Tokoh) => {
@@ -637,31 +642,17 @@ export const buatSawah = () => {
       if (
         o instanceof THREE.Mesh &&
         !o.userData.garis &&
+        !o.userData.bersih &&
         !t.mata.includes(o) &&
         !t.mata.includes(o.parent as THREE.Object3D)
       )
         asli.push([o, o.material]);
     });
-    // Mata game berwarna gelap; saat berlumpur diberi bola putih supaya kedipnya terlihat.
-    const bola = t.mata
-      .filter((o) => o.position.z < 0.3)
-      .map((o) => {
-        const m = new THREE.Mesh(
-          new THREE.SphereGeometry(0.088, 24, 16),
-          putih,
-        );
-        m.position.copy(o.position);
-        m.position.z -= 0.03;
-        m.scale.set(1, 1.15, 0.45);
-        t.kepala.add(m);
-        return m;
-      });
     let kini: boolean | null = null;
     return (ya: boolean) => {
       if (ya === kini) return;
       kini = ya;
       asli.forEach(([o, m]) => (o.material = ya ? lumpurM : m));
-      bola.forEach((b) => (b.visible = ya));
     };
   };
   const kotorAsep = buatKotor(asep);
@@ -790,7 +781,7 @@ export const buatSawah = () => {
     [
       W.bibit,
       {
-        kanan: [1.45, 0.1],
+        kanan: [1.08, 0.5],
         kiri: [0.1, 0.5],
         hadap: 0.05,
         kepala: [0.05, 0.2, 0],
@@ -799,7 +790,7 @@ export const buatSawah = () => {
     [
       Frasa("t1u4", 1),
       {
-        kanan: [1.45, 0.1],
+        kanan: [1.08, 0.5],
         kiri: [1.0, 0.8],
         hadap: 0,
         kepala: [0, 0, -0.1],
@@ -1138,7 +1129,7 @@ export const buatSawah = () => {
     if (antara(W.bibit, W.genggam)) {
       // Tiga batang bibit di tangan Mang Ujang
       ujang.g.updateMatrixWorld(true);
-      ujang.lenganKa.localToWorld(tangan.set(0, -0.32, 0.03));
+      ujang.lenganKa.localToWorld(tangan.set(0, -0.36, 0.09));
       for (let i = 0; i < 3; i++)
         padi.push({
           x: tangan.x + (i - 1) * 0.035,
