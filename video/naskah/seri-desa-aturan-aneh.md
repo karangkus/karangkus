@@ -70,3 +70,32 @@ Rumus: aturan aneh → Asep melanggar → alasan sebenarnya yang tak terduga.
 | 12 | Asep menyodorkan palu | Asep | Sekarang juga ya, Pak. |
 | 13 | Kartu: JAM DUA MALAM. Pak Kades memalu, warga menonton sambil ngopi | Siti | Semangat, Pak! Jalan desa kapan? |
 | 14 | Pak Kades menoleh ke kamera, menutup mulutnya sendiri | Kades | Be… |
+
+# Seri: Asep Belajar Tani
+
+Rumus: Asep salah → Mang Ujang membetulkan → satu fakta tani yang benar → lelucon penutup.
+
+## Episode 1: Kenapa Petani Menanam Padi Jalan Mundur?
+
+- Judul: Kenapa Petani Menanam Padi Jalan Mundur? Asep Coba Maju…
+- Teks pembuka: JANGAN TANAM PADI SAMBIL MAJU!
+- Tokoh: Mang Ujang, Asep, Pak Kades, Bu Siti
+- Latar: sawah berair dengan pematang, saung, dan bukit; pagi, siang, lalu senja keemasan
+- Perkiraan durasi: 45–50 detik, 10 baris dialog (pas dengan kuota gratis Gemini per hari)
+
+| # | Gambar | Tokoh | Dialog |
+|---|---|---|---|
+| 1 | Asep menanam sambil maju dengan bangga; di belakangnya bibit gepeng terinjak | Ujang | Stop! Lihat belakangmu, Sep! |
+| 2 | Asep menoleh, bibit rebah satu per satu seperti domino | Ujang | Padinya kamu injak! Nanam padi itu jalannya mundur. |
+| 3 | Kartu: ULANG DARI AWAL | – | – |
+| 4 | Lahan dibajak jadi lumpur; Asep terpeleset, tinggal matanya yang putih | Ujang | Pertama, tanahnya dibajak sampai jadi lumpur. |
+| 5 | Dekat: tangan memegang bibit hijau, label "UMUR ±3 MINGGU" dan "2–3 BATANG" | Ujang | Bibitnya umur tiga minggu. Cukup dua atau tiga batang. |
+| 6 | Asep menancapkan segenggam besar sekaligus | Asep | Segenggam aja, Mang! Biar cepat banyak! |
+| 7 | Bibit yang berdesakan saling sikut; label jarak "±25 CM" di barisan yang rapi | Ujang | Nanti rebutan makanan! Kasih jarak, sejengkal lebih. |
+| 8 | Asep menanam mundur, makin cepat, barisannya lurus | Asep | Gampang! Tinggal mundur terus! |
+| 9 | Dilihat dari atas: Pak Kades berdiri di belakangnya. BRUK! Keduanya tercebur ke lumpur | – | – |
+| 10 | Kartu: TIGA BULAN KEMUDIAN. Selang waktu: hijau, bunting, lalu menguning | – | – |
+| 11 | Sawah emas saat senja, pintu air ditutup | Ujang | Sebelum panen, airnya dikeringkan. Biar matangnya serempak. |
+| 12 | Di warung, Asep datang berjalan mundur | Siti | Sep, kok jalannya masih mundur? |
+| 13 | Asep menoleh, di belakangnya Pak Kades lewat | Asep | Biar nggak nginjak nasi, Bu! |
+| 14 | BRUK! Menabrak Pak Kades lagi, peci melayang | – | – |
