@@ -262,6 +262,30 @@ tulis(
     );
   }),
 );
+// Lumpur: letupan becek pendek
+let lm = 0;
+tulis(
+  "plok",
+  buat(0.5, (t) => {
+    lm += (acak() - lm) * (0.3 * Math.exp(-t * 14) + 0.03);
+    return (
+      (Math.sin(2 * Math.PI * (210 * t - 160 * t * t)) * Math.exp(-t * 13) +
+        lm * 1.6 * Math.exp(-t * 9)) *
+      0.75
+    );
+  }),
+);
+// Lenguhan kerbau
+tulis(
+  "lenguh",
+  buat(1.3, (t) => {
+    const f = 118 - 26 * t + 3 * S(5, t);
+    let x = 0;
+    for (let h = 1; h < 9; h++)
+      x += Math.sin(2 * Math.PI * f * h * t) / (h * (h > 3 ? 2 : 1));
+    return x * Math.sin((Math.PI * t) / 1.3) * 0.42;
+  }),
+);
 // Gulungan joran: klik cepat
 tulis(
   "gulung",

@@ -24,6 +24,12 @@ const MODEL = [
   "pondok_warung",
   "saung_kolam",
   "lele",
+  "saung",
+  "padi_daun",
+  "padi_bunting",
+  "padi_panen",
+  "pematang",
+  "rumput",
 ];
 const POHON = ["rindang", "mangga", "kelapa"];
 const i0 = cari("  function blendGeo(");
@@ -94,7 +100,7 @@ ${potong("  function blendMesh(", "  function tree(").split("\n").slice(0, 3).jo
 ${potong("  function signTex(", "  mesh(new THREE.BoxGeometry(5.0")}
 ${potong("  function woodSign(", "  // facilities")}
 ${potong("  const glassMat=", "  function makeBus(")}
-  return { scene, M, MT, mesh, boxUV, grassTex, RINDANG, MANGGA, KELAPA, blendMesh, woodSign, signTex, signMats, signPosts, makeCar, makeMoto, CHB, CHIBI };
+  return { scene, M, MT, mesh, boxUV, grassTex, RINDANG, MANGGA, KELAPA, blendMesh, blendGeo, woodSign, signTex, signMats, signPosts, makeCar, makeMoto, CHB, CHIBI };
 };
 `;
 fs.writeFileSync(path.join(akar, "src/desa/kit.js"), kit);

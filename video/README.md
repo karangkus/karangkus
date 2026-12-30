@@ -43,3 +43,9 @@ Efek suara dan musik disintesis oleh `skrip/suara.mjs`. Huruf Baloo 2 berlisensi
 - Cadangan tanpa kunci API: Supertonic 3 (model lokal, lisensi OpenRAIL-M): `python skrip/suara-lokal.py src/naskah-ep1.json <folder model> [folder Whisper]`, lalu `npm run suara -- ep1`.
 - Kata yang salah dibaca bisa diberi ejaan khusus di `ucapan` (mis. `lélé`); subtitel tetap memakai `teks`.
 - Render: `npx remotion render DilarangLele out/dilarang-lele.mp4`.
+
+## Seri "Asep Belajar Tani"
+
+- `TanamPadi`: "Kenapa Petani Menanam Padi Jalan Mundur?". Dialog di `src/naskah-tani1.json`, panggung sawah di `src/desa/sawah.ts`, susunan dan efek di `src/TanamPadi.tsx`.
+- `src/Episode.tsx` adalah kerangka bersama (judul, subtitel, dialog, efek, musik) untuk episode baru.
+- Suara: `node skrip/suara-ai.mjs tani1`, lalu `node skrip/suara.mjs tani1`.

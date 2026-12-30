@@ -1,7 +1,8 @@
 import { Composition } from "remotion";
 import { DilarangLele } from "./DilarangLele";
 import { FRAME_CUPLIKAN, NgutangKopi, NgutangKopiB } from "./NgutangKopi";
-import { EP1, FPS, TOTAL_DETIK } from "./waktu";
+import { TanamPadi } from "./TanamPadi";
+import { EP1, FPS, TANI1, TOTAL_DETIK } from "./waktu";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -26,6 +27,14 @@ export const RemotionRoot: React.FC = () => {
         id="DilarangLele"
         component={DilarangLele}
         durationInFrames={Math.round(EP1.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="TanamPadi"
+        component={TanamPadi}
+        durationInFrames={Math.round(TANI1.TOTAL_DETIK * FPS)}
         fps={FPS}
         width={1080}
         height={1920}

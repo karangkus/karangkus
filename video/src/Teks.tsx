@@ -148,10 +148,11 @@ const judul = {
 } as const;
 
 /** Judul episode yang memantul masuk di atas langit pada pembukaan. */
-export const Judul: React.FC<{ durasi: number; teks: string }> = ({
-  durasi,
-  teks,
-}) => {
+export const Judul: React.FC<{
+  durasi: number;
+  teks: React.ReactNode;
+  ukuran?: number;
+}> = ({ durasi, teks, ukuran = 126 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -159,7 +160,7 @@ export const Judul: React.FC<{ durasi: number; teks: string }> = ({
       <div
         style={{
           ...judul,
-          fontSize: 126,
+          fontSize: ukuran,
           color: "#ffd52e",
           whiteSpace: "nowrap",
           rotate: "-3deg",
@@ -267,6 +268,42 @@ export const Keterangan: React.FC<{ teks: string; durasi: number }> = ({
         }}
       >
         {teks}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Label fakta: kotak krem bertepi gelap yang memantul masuk. */
+export const Label: React.FC<{
+  atas: string;
+  besar: string;
+  y: number;
+}> = ({ atas, besar, y }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ top: y, height: 300, alignItems: "center" }}>
+      <div
+        style={{
+          background: "#fff6df",
+          border: "10px solid #1c120c",
+          borderRadius: 34,
+          padding: "22px 52px 10px",
+          textAlign: "center",
+          fontFamily: `"${HURUF}"`,
+          color: "#1c120c",
+          fontSize: 50,
+          lineHeight: 1,
+          scale: interpolate(frame / fps, [0, 0.25], [0, 1], {
+            ...jepit,
+            easing: Easing.out(Easing.back(1.8)),
+          }),
+        }}
+      >
+        {atas}
+        <div style={{ fontSize: 118, color: "#2f8f2f", lineHeight: 1.05 }}>
+          {besar}
+        </div>
       </div>
     </AbsoluteFill>
   );

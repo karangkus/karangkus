@@ -1,0 +1,148 @@
+{
+  "adegan": [
+    {
+      "id": "t1u1",
+      "tokoh": "ujang",
+      "teks": "Stop! Lihat belakangmu, Sep!",
+      "jeda": 0.9,
+      "gaya": "panik dan berteriak menghentikan"
+    },
+    {
+      "id": "t1u2",
+      "tokoh": "ujang",
+      "teks": "Padinya kamu injak! Nanam padi itu, jalannya mundur.",
+      "jeda": 1.0,
+      "gaya": "gemas lalu sabar menjelaskan"
+    },
+    {
+      "id": "t1k1",
+      "kartu": "ULANG DARI AWAL",
+      "durasi": 1.1,
+      "jeda": 0.35
+    },
+    {
+      "id": "t1u3",
+      "tokoh": "ujang",
+      "teks": "Pertama, tanahnya dibajak sampai jadi lumpur.",
+      "jeda": 0.3,
+      "gaya": "tenang seperti guru yang menjelaskan"
+    },
+    {
+      "id": "t1plok",
+      "kartu": "",
+      "durasi": 1.3,
+      "jeda": 0.15
+    },
+    {
+      "id": "t1u4",
+      "tokoh": "ujang",
+      "teks": "Bibitnya umur tiga minggu. Cukup dua atau tiga batang.",
+      "jeda": 0.2,
+      "gaya": "jelas dan sabar seperti guru"
+    },
+    {
+      "id": "t1a1",
+      "tokoh": "asep",
+      "teks": "Segenggam aja, Mang! Biar cepat banyak!",
+      "jeda": 0.3,
+      "gaya": "sok tahu dan sangat bersemangat"
+    },
+    {
+      "id": "t1u5",
+      "tokoh": "ujang",
+      "teks": "Nanti rebutan makanan! Kasih jarak, sejengkal lebih.",
+      "jeda": 0.9,
+      "gaya": "kaget lalu menasihati"
+    },
+    {
+      "id": "t1a2",
+      "tokoh": "asep",
+      "teks": "Gampang! Tinggal mundur terus!",
+      "jeda": 0.7,
+      "gaya": "sombong dan riang, makin cepat"
+    },
+    {
+      "id": "t1bruk",
+      "kartu": "",
+      "durasi": 1.9,
+      "jeda": 0.1
+    },
+    {
+      "id": "t1k2",
+      "kartu": "TIGA BULAN KEMUDIAN",
+      "durasi": 1.1,
+      "jeda": 0.0
+    },
+    {
+      "id": "t1tumbuh",
+      "kartu": "",
+      "durasi": 2.0,
+      "jeda": 0.0
+    },
+    {
+      "id": "t1u6",
+      "tokoh": "ujang",
+      "teks": "Sebelum panen, airnya dikeringkan. Biar gampang dipanen.",
+      "jeda": 0.2,
+      "gaya": "bangga dan hangat"
+    },
+    {
+      "id": "t1s1",
+      "tokoh": "siti",
+      "teks": "Sep, kok jalannya masih mundur?",
+      "jeda": 1.0,
+      "gaya": "heran dan geli"
+    },
+    {
+      "id": "t1a3",
+      "tokoh": "asep",
+      "teks": "Biar nggak nginjak nasi, Bu!",
+      "jeda": 0.25,
+      "gaya": "polos dan bangga"
+    }
+  ],
+  "akhir": 2.4,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1.0
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    }
+  }
+}

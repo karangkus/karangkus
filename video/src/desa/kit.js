@@ -228,5 +228,5 @@ export const buatKit = () => {
     q(new THREE.BoxGeometry(0.3,0.32,0.95),M(col),0,0.58,0,g,1);q(new THREE.BoxGeometry(0.28,0.1,0.55),M(0x1a1a1a),0,0.8,-0.15,g);q(new THREE.BoxGeometry(0.26,0.22,0.3),M(col),0,0.78,0.35,g);
     const hb=q(new THREE.CylinderGeometry(0.025,0.025,0.6,5),chromeM,0,1.0,0.5,g);hb.rotation.z=Math.PI/2;q(new THREE.CylinderGeometry(0.03,0.03,0.5,5),chromeM,0,0.75,0.55,g).rotation.x=0.35;
     q(new THREE.SphereGeometry(0.07,8,6),headM,0,0.92,0.6,g);q(new THREE.BoxGeometry(0.08,0.06,0.03),tailLM,0,0.72,-0.6,g);return g;}
-  return { scene, M, MT, mesh, boxUV, grassTex, RINDANG, MANGGA, KELAPA, blendMesh, woodSign, signTex, signMats, signPosts, makeCar, makeMoto, CHB, CHIBI };
+  return { scene, M, MT, mesh, boxUV, grassTex, RINDANG, MANGGA, KELAPA, blendMesh, blendGeo, woodSign, signTex, signMats, signPosts, makeCar, makeMoto, CHB, CHIBI };
 };

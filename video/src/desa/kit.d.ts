@@ -16,6 +16,7 @@ export type Kit = {
   RINDANG: Pohon;
   MANGGA: Pohon;
   KELAPA: Pohon;
+  blendGeo: (nama: string) => THREE.BufferGeometry;
   blendMesh: (nama: string, warna: number | null) => THREE.Mesh;
   woodSign: (
     induk: THREE.Object3D,

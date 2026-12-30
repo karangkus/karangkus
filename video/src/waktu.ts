@@ -1,7 +1,9 @@
 import naskahKopi from "./naskah.json";
 import naskahEp1 from "./naskah-ep1.json";
+import naskahTani1 from "./naskah-tani1.json";
 import suaraKopi from "./suara.json";
 import suaraEp1 from "./suara-ep1.json";
+import suaraTani1 from "./suara-tani1.json";
 
 export const FPS = 30;
 
@@ -89,3 +91,5 @@ const buatWaktu = (naskah: Naskah, s: Suara) => {
 export const { POTONGAN, TOTAL_DETIK, T, Selesai, Frasa, mulutPada } =
   buatWaktu(naskahKopi, suaraKopi);
 export const EP1 = buatWaktu(naskahEp1, suaraEp1);
+export const TANI1 = buatWaktu(naskahTani1, suaraTani1);
+export type Waktu = typeof EP1;

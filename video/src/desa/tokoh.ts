@@ -172,6 +172,6 @@ export const buatTokoh = (kit: Kit, spek: object, benih: number) => {
     mulut.scale.set(1.05 - bicara * 0.2, 0.3 + bicara * 0.95, 1);
   };
 
-  return { g, kepala, lenganKi, lenganKa, pose, nyeker };
+  return { g, kepala, lenganKi, lenganKa, kaki, mata, pose, nyeker };
 };
 export type Tokoh = ReturnType<typeof buatTokoh>;
