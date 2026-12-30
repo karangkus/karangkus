@@ -95,7 +95,7 @@ Rumus: Asep salah → Mang Ujang membetulkan → satu fakta tani yang benar → 
 | 8 | Asep menanam mundur, makin cepat, barisannya lurus | Asep | Gampang! Tinggal mundur terus! |
 | 9 | Dilihat dari atas: Pak Kades berdiri di belakangnya. BRUK! Keduanya tercebur ke lumpur | – | – |
 | 10 | Kartu: TIGA BULAN KEMUDIAN. Selang waktu: hijau, bunting, lalu menguning | – | – |
-| 11 | Sawah emas saat senja, pintu air ditutup | Ujang | Sebelum panen, airnya dikeringkan. Biar matangnya serempak. |
+| 11 | Sawah emas saat senja, pintu air ditutup | Ujang | Sebelum panen, airnya dikeringkan. Biar gampang dipanen. |
 | 12 | Di warung, Asep datang berjalan mundur | Siti | Sep, kok jalannya masih mundur? |
 | 13 | Asep menoleh, di belakangnya Pak Kades lewat | Asep | Biar nggak nginjak nasi, Bu! |
 | 14 | BRUK! Menabrak Pak Kades lagi, peci melayang | – | – |
