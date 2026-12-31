@@ -559,6 +559,13 @@ export const buatMandiKerbau = () => {
       kamera,
       antara(W.byur, W.byur + 0.5) || antara(W.lari, W.lari + 0.4) ? 0.03 : 0,
     );
+    // Kamera menyertai kerbau yang berlari supaya kepala kerbau dan kaki Asep utuh
+    if (d >= W.lari && d < W.jelas) {
+      const x = kerbau.position.x - 0.45;
+      const y = kamera.position.y;
+      kamera.position.set(x * 1.6, y, 2.7 + 11);
+      kamera.lookAt(x, 1.5, 2.7);
+    }
     if (d >= Selesai("e13s2") + 0.4)
       kepala.rotation.z += Math.sin(d * 12) * 0.05;
   };
