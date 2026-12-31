@@ -4,7 +4,7 @@ Delapan episode pendek, sambungan dari "Tanam Padi, Jangan Maju!".
 
 **Janji ke penonton:** hal yang tiap hari kelihatan di sawah, tapi jarang ada yang tahu alasannya.
 
-**Status:** draf untuk ditinjau. Belum ada papan cerita, suara, atau video.
+**Status:** draf kedua, bagian edukasinya diperkuat. Belum ada papan cerita, suara, atau video.
 
 # Jawaban singkat tiga pertanyaan utama
 
@@ -32,6 +32,14 @@ Delapan episode pendek, sambungan dari "Tanam Padi, Jangan Maju!".
 | Syarat                  | Parit yang lebih dalam untuk berlindung, saringan di pintu air, hindari racun hama                       | Parit, pematang kuat, jaring supaya tidak kabur                                     |
 | Risiko                  | Ikan kecil yang masuk terlalu awal bisa mengganggu bibit                                                 | Belut melubangi pematang, sawah bisa bocor                                          |
 
+# Aturan edukasi tiap episode
+
+1. **Satu episode, satu ilmu.** Penonton harus bisa menjawab pertanyaan di daftar episode setelah menonton.
+2. **Ada sebab dan akibat.** Penonton melihat apa yang terjadi, lalu mendengar alasannya.
+3. **Kartu "CATATAN MANG UJANG".** Satu kalimat inti tampil sekitar 3 detik setelah penjelasan, sebelum lelucon penutup. Kartunya selalu sama bentuknya, jadi ciri khas seri ini.
+4. **Lelucon penutup mengulang ilmunya,** supaya yang diingat penonton bukan cuma lucunya.
+5. **Caption menambah satu fakta** yang tidak sempat masuk video.
+
 # Daftar episode
 
 | Kode | Judul                                     | Pertanyaan yang dijawab            |
@@ -50,6 +58,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W1. Dilarang Kasihan Sama Padi!
 
 - **Tulisan di layar:** AIR SAWAH DIBUANG = BENCANA
+- **Ilmu yang dibawa pulang:** Air di sawah bekerja sebagai penahan rumput liar.
+- **Kartu catatan:** AIR SAWAH = PENAHAN RUMPUT LIAR
+- **Fakta tambahan di caption:** Padi bukan tanaman air. Ia tahan direndam karena punya saluran udara dari daun sampai akar.
 - **Angle:** niat baik berujung kacau. Asep "menyelamatkan" padi yang dikira tenggelam.
 - **Alasan sebenarnya:** genangan menahan rumput liar. Padi tahan karena punya saluran udara sampai ke akar.
 - **Komentar sematan:** "Kamu kira padi itu tanaman air juga?"
@@ -67,7 +78,7 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > **ASEP:** Terus airnya buat apa?
 >
-> **MANG UJANG:** Buat nahan rumput liar. Kebanyakan nggak kuat direndam.
+> **MANG UJANG:** Buat nahan rumput liar. Kebanyakan nggak kuat direndam. Kalau dibiarkan, padinya kalah rebutan makanan.
 >
 > **ASEP:** Rumput? Mana? Nggak ada.
 >
@@ -79,6 +90,10 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > _(Rumput dicabuti, pintu air ditutup, sawah tergenang lagi.)_
 >
+> **MANG UJANG:** Airnya balik, rumput baru susah tumbuh.
+>
+> _(CATATAN MANG UJANG: AIR SAWAH = PENAHAN RUMPUT LIAR.)_
+>
 > **MANG UJANG:** Masih kasihan sama padi?
 >
 > **ASEP:** Sekarang kasihan sama pinggang saya, Mang.
@@ -86,6 +101,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W2. Pegawai Ini Digaji Sambil Berenang
 
 - **Tulisan di layar:** SAWAH ATAU KOLAM?
+- **Ilmu yang dibawa pulang:** Hama bisa dikurangi dengan bantuan hewan, tidak selalu dengan racun.
+- **Kartu catatan:** IKAN MAKAN HAMA, KOTORANNYA JADI PUPUK
+- **Fakta tambahan di caption:** Cara ini namanya mina padi. Dalam penelitian di Tiongkok, petaninya memakai pestisida 68% lebih sedikit.
 - **Angle:** Asep melapor ada ikan "nyasar", ternyata itu pegawai resmi.
 - **Alasan sebenarnya:** ikan yang berenang menyenggol batang padi, sebagian wereng jatuh ke air dan dimakan. Ikan juga memakan rumput kecil, kotorannya menyuburkan. Parit yang lebih dalam jadi tempat berlindung.
 - **Catatan fakta:** jangan bilang hama habis. Dalam penelitiannya, wereng berkurang sekitar seperempat.
@@ -103,13 +121,15 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > **MANG UJANG:** Tuh. Batangnya kesenggol, hamanya jatuh, langsung dimakan.
 >
-> **MANG UJANG:** Kotorannya jadi pupuk.
+> **MANG UJANG:** Kotorannya jadi pupuk. Beli racun sama pupuknya bisa berkurang.
 >
 > **ASEP:** Kalau airnya surut?
 >
 > **MANG UJANG:** Ada parit yang lebih dalam. Itu kantornya.
 >
 > _(Ikan-ikan berbaris masuk parit.)_
+>
+> _(CATATAN MANG UJANG: IKAN MAKAN HAMA, KOTORANNYA JADI PUPUK.)_
 >
 > _(Kartu: TIGA BULAN KEMUDIAN. Karung padi di kiri, ember ikan di kanan.)_
 >
@@ -122,6 +142,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W3. Bu Belut Sekarang Jadi Pak Belut
 
 - **Tulisan di layar:** LAHIR BETINA, GEDE JADI JANTAN?!
+- **Ilmu yang dibawa pulang:** Satu sawah bisa menghasilkan padi dan belut, tetapi pematang, parit, dan jaringnya harus siap dulu.
+- **Kartu catatan:** BELUT BISA HIDUP BARENG PADI, ASAL SAWAHNYA DISIAPKAN
+- **Fakta tambahan di caption:** Yang membuat dan menjaga sarang umumnya justru belut jantan.
 - **Angle:** fakta paling mengejutkan di seri ini. Pak Kades pusing mengurus data warga.
 - **Alasan sebenarnya:** belut sawah umumnya mulai hidup sebagai betina, lalu sebagian berubah menjadi jantan saat lebih besar. Belut bisa dipelihara di sawah, tetapi suka melubangi pematang.
 - **Komentar sematan:** "Siapa yang baru tahu soal belut ini?"
@@ -147,7 +170,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > _(Montase: pematang ditambal dan dipadatkan, parit digali, jaring dipasang.)_
 >
-> **MANG UJANG:** Kasih parit buat rumahnya, pasang jaring. Aman.
+> **MANG UJANG:** Pematang dipadatkan, kasih parit, pasang jaring. Satu sawah, dua panen.
+>
+> _(CATATAN MANG UJANG: BELUT BISA HIDUP BARENG PADI, ASAL SAWAHNYA DISIAPKAN.)_
 >
 > **PAK KADES:** Jadi saya tulis apa ini?
 >
@@ -156,6 +181,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W4. Lomba Tanam Padi, yang Duluan Malah Kalah
 
 - **Tulisan di layar:** MAJU vs MUNDUR
+- **Ilmu yang dibawa pulang:** Cara menanam menentukan rapi dan selamatnya bibit. Cepat belum tentu benar.
+- **Kartu catatan:** MUNDUR = BIBIT AMAN, BARIS LURUS
+- **Fakta tambahan di caption:** Orang Jawa menyebutnya tandur, sering diartikan nanam sambil mundur.
 - **Angle:** pertandingan. Penonton menebak siapa yang menang.
 - **Alasan sebenarnya:** dengan mundur, bibit di depan mata tidak terinjak dan barisan mudah dicek lurusnya. Menanam maju bisa, asal lahannya sudah digarisi dan langkahnya hati-hati.
 - **Beda dari Tanam Padi:** di sana Asep belajar langkah menanam. Di sini fokusnya adu cara, dan inti barunya barisan lurus.
@@ -176,11 +204,13 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > _(Barisan Asep berkelok seperti ular, setengahnya terinjak. Barisan Mang Ujang lurus.)_
 >
-> **MANG UJANG:** Kalau mundur, yang sudah ditanam ada di depan mata. Nggak keinjak, barisnya kelihatan lurus.
+> **MANG UJANG:** Kalau mundur, yang sudah ditanam ada di depan mata. Nggak keinjak, barisnya lurus. Nanti gampang disiangi.
 >
 > **ASEP:** Berarti maju itu dilarang?
 >
 > **MANG UJANG:** Bisa aja. Asal tanahnya sudah digaris, kakinya hati-hati.
+>
+> _(CATATAN MANG UJANG: MUNDUR = BIBIT AMAN, BARIS LURUS.)_
 >
 > **PAK KADES:** Juaranya Mang Ujang! Silakan maju ke depan!
 >
@@ -189,6 +219,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W5. Sawah Ini Punya Sedotan
 
 - **Tulisan di layar:** JANGAN DICABUT!
+- **Ilmu yang dibawa pulang:** Sawah bisa hemat air tanpa mengorbankan panen, asal airnya diukur.
+- **Kartu catatan:** AIR DIUKUR, BUKAN DIKIRA-KIRA
+- **Fakta tambahan di caption:** Sawah yang sesekali dikeringkan juga melepas lebih sedikit metana, salah satu gas yang memanaskan bumi.
 - **Angle:** benda misterius. Asep menemukan pipa berlubang di tengah sawah.
 - **Alasan sebenarnya:** pipa dipakai mengintip air di bawah tanah. Air boleh turun sampai 15 cm di bawah permukaan, lalu diairi lagi. Caranya menghemat air tanpa menurunkan hasil kalau dilakukan dengan benar, dan mengurangi gas metana.
 - **Catatan fakta:** sebut pengecualian saat padi berbunga.
@@ -212,6 +245,8 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > **MANG UJANG:** Tapi pas padinya berbunga, jangan sampai kering.
 >
+> _(CATATAN MANG UJANG: AIR DIUKUR, BUKAN DIKIRA-KIRA.)_
+>
 > _(Kartu: SIANG HARINYA. Bu Siti menaruh segelas es teh. Asep mengintip lewat sedotan.)_
 >
 > **BU SITI:** Ngapain, Sep?
@@ -221,8 +256,11 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W6. Bunga Ini Dilarang Dipetik, Dia Warung!
 
 - **Tulisan di layar:** PETIK BUNGA = TUTUP WARUNG
+- **Ilmu yang dibawa pulang:** Tidak semua serangga itu hama. Ada yang membantu petani.
+- **Kartu catatan:** NGGAK SEMUA SERANGGA ITU HAMA
+- **Fakta tambahan di caption:** Penelitian empat tahun di tiga negara: sawah berbunga lebih jarang disemprot, panennya naik 5%.
 - **Angle:** manis. Asep memetik bunga pematang untuk Bu Siti, ternyata menutup "warung" serangga baik.
-- **Alasan sebenarnya:** bunga di pematang memberi nektar untuk musuh alami hama. Penelitian empat tahun di Thailand, Tiongkok, dan Vietnam: hama dan penyemprotan berkurang, hasil panen naik 5%.
+- **Alasan sebenarnya:** bunga di pematang memberi nektar untuk musuh alami hama. Tawon kecil parasitoid menaruh telurnya di telur hama. Penelitian empat tahun di Thailand, Tiongkok, dan Vietnam: hama dan penyemprotan berkurang, hasil panen naik 5%.
 - **Komentar sematan:** "Bunga apa yang ada di sawah dekat rumahmu?"
 - **Aset baru:** tawon kecil dan papan warung mini. Bunga pematang diperiksa dulu di aset yang ada.
 
@@ -234,7 +272,7 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > _(Dekat: tawon kecil duduk di bunga seperti di warung, minum nektar.)_
 >
-> **MANG UJANG:** Itu tawon kecil. Makannya di bunga, kerjanya ngurangin hama padi.
+> **MANG UJANG:** Itu tawon kecil. Minumnya di bunga, telurnya dititip di telur hama. Hamanya nggak jadi menetas.
 >
 > **ASEP:** Kalau warungnya tutup?
 >
@@ -242,7 +280,11 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > **ASEP:** Waduh. Buka lagi! Buka lagi!
 >
-> _(Kartu: SEBULAN KEMUDIAN. Pematang penuh bunga, tawon kembali.)_
+> _(Kartu: SEBULAN KEMUDIAN. Pematang penuh bunga, tawon kembali, wereng tinggal sedikit.)_
+>
+> **MANG UJANG:** Jadi, jangan semua serangga disemprot. Ada yang kerja buat kita.
+>
+> _(CATATAN MANG UJANG: NGGAK SEMUA SERANGGA ITU HAMA.)_
 >
 > **PAK KADES:** Bagus. Bunganya buat siapa tadi?
 >
@@ -253,6 +295,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W7. Tanahnya Disisakan, Kok Panennya Nambah?
 
 - **Tulisan di layar:** BARIS KOSONG, HASIL NAIK
+- **Ilmu yang dibawa pulang:** Tanaman butuh ruang dan cahaya, jadi jarak tanam ikut menentukan hasil.
+- **Kartu catatan:** LORONG KOSONG = LEBIH BANYAK PADI KENA CAHAYA
+- **Fakta tambahan di caption:** Namanya jajar legowo. Lorongnya juga memudahkan petani memupuk dan memeriksa tanaman.
 - **Angle:** teka-teki hitungan yang kelihatannya mustahil.
 - **Alasan sebenarnya:** jajar legowo. Lorong kosong membuat lebih banyak rumpun jadi tanaman pinggir yang kebagian cahaya. Bibit dari lorong tidak dibuang, tetapi dirapatkan di dalam barisan, jadi pola 2:1 berisi sekitar sepertiga lebih banyak rumpun.
 - **Catatan fakta:** hasil tiap sawah berbeda. Jangan menjanjikan angka kenaikan.
@@ -267,13 +312,15 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > _(Bayangan: bus sesak. Padi berwajah berdesakan di tengah, yang di dekat jendela tersenyum.)_
 >
-> **MANG UJANG:** Padi yang di pinggir kebagian cahaya lebih banyak. Makanya dibikin lorong, biar banyak yang jadi pinggir.
+> **MANG UJANG:** Padi butuh cahaya buat bikin makanan. Yang di pinggir kebagian lebih banyak. Makanya dibikin lorong, biar banyak yang jadi pinggir.
 >
 > **ASEP:** Bibit yang di lorong tadi dibuang?
 >
 > **MANG UJANG:** Dipindah, dirapatkan di barisnya. Jadi jumlahnya malah nambah.
 >
 > **ASEP:** Semua kebagian jendela!
+>
+> _(CATATAN MANG UJANG: LORONG KOSONG = LEBIH BANYAK PADI KENA CAHAYA.)_
 >
 > _(Kartu: MALAM HARINYA. Warga berdempetan nonton TV di warung. Asep duduk sendirian, kiri kanannya kosong.)_
 >
@@ -284,6 +331,9 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 ## W8. Telur Ini Jadi Guru Penguji
 
 - **Tulisan di layar:** NGAMBANG = NGGAK LULUS
+- **Ilmu yang dibawa pulang:** Panen yang bagus dimulai dari memilih benih yang berisi.
+- **Kartu catatan:** TENGGELAM = BERISI, NGAMBANG = KOSONG
+- **Fakta tambahan di caption:** Air garam lebih berat dari air biasa, jadi benih yang kurang berisi pun ikut mengapung.
 - **Angle:** suasana ujian sekolah untuk benih padi.
 - **Alasan sebenarnya:** garam ditambahkan sampai telur mengapung. Benih yang tenggelam di air itu berisi, yang mengapung kosong atau rusak. Setelah itu benih dibilas air bersih.
 - **Catatan fakta:** jangan menyebut takaran garam, karena sumbernya berbeda-beda. Patokannya telur.
@@ -302,11 +352,13 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > **ASEP:** Yang ngambang berarti juara renang?
 >
-> **MANG UJANG:** Itu kosong. Yang tenggelam yang ada isinya, itu yang ditanam.
+> **MANG UJANG:** Itu kosong, makanya enteng. Yang tenggelam ada isinya, bekal buat tumbuh.
 >
 > _(Benih yang tenggelam dibilas air bersih.)_
 >
 > **MANG UJANG:** Habis itu dibilas. Jangan ditanam asin-asin.
+>
+> _(CATATAN MANG UJANG: TENGGELAM = BERISI, NGAMBANG = KOSONG.)_
 >
 > _(Kartu: SORE HARINYA. Asep mengapung santai di kolam.)_
 >
@@ -336,5 +388,8 @@ Halaman-halaman ini dibaca dari kutipan hasil pencarian, belum dibuka satu per s
 - **Belut di sawah:** [Scientific Reports 2020](https://www.nature.com/articles/s41598-020-71884-0), [pelatihan di Banyumas](https://jppipa.unram.ac.id/index.php/jpmpi/article/view/16205), [lubang di pematang](https://klikhijau.com/public/perihal-lenrong-belut-sawah-manfaat-dan-inovasi-penangkapannya?page=4)
 - **Belut berganti kelamin:** [Animal Diversity Web](https://animaldiversity.org/accounts/Monopterus_albus), [Fishes of Australia](https://fishesofaustralia.net.au/home/species/3202). FishBase menulis arah sebaliknya di satu bagian, tetapi sumber lain sepakat betina ke jantan.
 - **Bunga pematang:** [Gurr dkk., Nature Plants 2016](https://www.nature.com/articles/nplants201614), [Charles Sturt University](https://news.csu.edu.au/latest-news/international/flower-power-prunes-pests)
+- **Tawon kecil dan telur wereng:** [Jurnal Perlindungan Tanaman Indonesia, UGM](https://journal.ugm.ac.id/jpti/article/download/67448/34900), [ulasan pengendalian hama alami](https://pmc.ncbi.nlm.nih.gov/articles/PMC6629669)
+- **Belut jantan menjaga sarang:** [FishBase](https://fishbase.se/Reproduction/4663). Sumber berbeda pendapat soal penjagaan sesudah telur menetas, jadi jangan disebut.
+- **Lorong memudahkan perawatan:** [Repositori Kementerian Pertanian](https://repository.pertanian.go.id/bitstreams/af80e70a-727a-4a13-b6d0-041d1b4d3a95/download)
 - **Jajar legowo:** [Kabupaten Lima Puluh Kota](https://www.limapuluhkotakab.go.id/berita/247/tanam-padi-jajar-legowo-lebih-menguntungkan), [Polbangtan Yogyakarta-Magelang](https://jiip.polbangtanyoma.ac.id/index.php/jiip/article/download/132/125)
 - **Seleksi benih:** [Kompas Agri](https://agri.kompas.com/read/2022/09/08/090000684/panduan-seleksi-benih-padi-pakai-garam-dan-telur?page=all), [Cybex](http://cybex.id/mobile/artikel/103499/Seleksi-Benih-Padi-Menggunakan-Larutan-Garam-Uji-Apung/)
