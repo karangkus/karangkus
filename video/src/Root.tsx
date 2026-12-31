@@ -17,6 +17,7 @@ import { HargaMuka } from "./HargaMuka";
 import { RondaBantal } from "./RondaBantal";
 import { PohonPisang } from "./PohonPisang";
 import { SensusSungai } from "./SensusSungai";
+import { SketsaKompilasi } from "./SketsaKompilasi";
 import { TanamPadi } from "./TanamPadi";
 import {
   EP1,
@@ -203,6 +204,14 @@ export const RemotionRoot: React.FC = () => {
         fps={FPS}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="SketsaKompilasi"
+        component={SketsaKompilasi}
+        durationInFrames={10}
+        fps={1}
+        width={1920}
+        height={1080}
       />
     </>
   );
