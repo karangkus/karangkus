@@ -4,7 +4,7 @@
 
 **Janji ke penonton:** yang tua kangen, yang muda baru tahu.
 
-**Status:** hasil riset dan konsep. Dialog lengkap belum ditulis.
+**Status:** DITAHAN. Data penonton menunjukkan tema adat lemah, lihat `riset-penonton-tema-desa.md`. Hasil riset dan konsep disimpan. Dialog lengkap belum ditulis.
 
 # Apakah idenya layak?
 
