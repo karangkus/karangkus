@@ -16,7 +16,7 @@ import { JeramiDuit } from "./JeramiDuit";
 import { HargaMuka } from "./HargaMuka";
 import { RondaBantal } from "./RondaBantal";
 import { PohonPisang } from "./PohonPisang";
-import { SketsaSungai } from "./SketsaSungai";
+import { SensusSungai } from "./SensusSungai";
 import { TanamPadi } from "./TanamPadi";
 import {
   EP1,
@@ -36,6 +36,7 @@ import {
   EP8,
   EP9,
   FPS,
+  S9,
   TANI1,
   TOTAL_DETIK,
 } from "./waktu";
@@ -196,10 +197,10 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition
-        id="SketsaSungai"
-        component={SketsaSungai}
-        durationInFrames={12}
-        fps={1}
+        id="SensusSungai"
+        component={SensusSungai}
+        durationInFrames={Math.round(S9.TOTAL_DETIK * FPS)}
+        fps={FPS}
         width={1080}
         height={1920}
       />
