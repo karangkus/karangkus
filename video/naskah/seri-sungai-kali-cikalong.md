@@ -4,7 +4,7 @@ Delapan episode pendek dan satu video panjang yang menggabungkan kenangan main d
 
 **Janji ke penonton:** kenangannya bikin kangen, aturannya bikin heran, alasannya ternyata benar.
 
-**Status:** naskah dan papan cerita S1–S8 menunggu tinjauan (gambarnya di `papan-cerita-sungai/`). Latar dan perlengkapannya sudah ada. Belum ada suara atau video.
+**Status:** naskah dan papan cerita S1–S8 sudah disetujui (gambarnya di `papan-cerita-sungai/`). Latar dan perlengkapannya sudah ada. Belum ada suara atau video.
 
 ## Pola tiap episode (perkiraan 25–40 detik)
 
