@@ -172,7 +172,7 @@
     {
       "id": "r9u5",
       "tokoh": "ujang",
-      "teks": "Kamu buang dapurnya, Sep. Daun sama lumut itu makanan mereka.",
+      "teks": "Kamu buang dapurnya, Sep.",
       "jeda": 0.25,
       "gaya": "kalem menasihati",
       "tanda": "gently"
@@ -180,9 +180,17 @@
     {
       "id": "r9u6",
       "tokoh": "ujang",
-      "teks": "Udang pergi, ikan pergi. Ikan pergi, burung pergi.",
+      "teks": "Daun dimakan udang. Udang dimakan ikan. Ikan dimakan burung.",
       "jeda": 0.3,
-      "gaya": "kalem dan prihatin",
+      "gaya": "kalem menjelaskan",
+      "tanda": "calmly"
+    },
+    {
+      "id": "r9u8",
+      "tokoh": "ujang",
+      "teks": "Daun hilang, udang pergi. Ikan pergi. Burung pergi.",
+      "jeda": 0.35,
+      "gaya": "pelan dan prihatin",
       "tanda": "sadly"
     },
     {

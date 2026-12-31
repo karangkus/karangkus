@@ -300,7 +300,7 @@ export const buatSensusSungai = () => {
       }),
     }),
     0,
-    7.05,
+    6.5,
     -1.5,
     udara,
   );
@@ -308,18 +308,18 @@ export const buatSensusSungai = () => {
   const ranting = mesh(
     new THREE.CapsuleGeometry(0.045, 1.9, 8, 14).rotateZ(Math.PI / 2),
     M(0x7a4f2a),
-    0.75,
-    2.92,
+    1.15,
+    2.44,
     0.3,
     udara,
   );
   ranting.rotation.z = 0.06;
-  [0.45, 1, 1.4].forEach((x, i) => {
+  [1.05, 1.35, 1.65].forEach((x, i) => {
     const h = mesh(
       new THREE.SphereGeometry(0.12, 16, 10),
       M([0x6fb84a, 0x4f9a3a, 0x7fc455][i]),
       x,
-      3.02 + (i % 2) * 0.04,
+      2.53 + (i % 2) * 0.04,
       0.32,
       udara,
     );
@@ -618,14 +618,14 @@ export const buatSensusSungai = () => {
       { mulai: W.dapur, dari: b(0, 1.35, 6.2), ke: b(0, 1.33, 5.8) },
       {
         mulai: W.rantai,
-        dari: b(0, 1.7, 7, 0, 1.75),
-        ke: b(0, 1.68, 6.7, 0, 1.75),
+        dari: b(0, 0.87, 7.95, 0, 1.3),
+        ke: b(0, 0.87, 7.75, 0, 1.3),
       },
       { mulai: W.nyambung, dari: b(0, 1.35, 6), ke: b(0, 1.33, 5.7) },
       {
         mulai: W.daun,
-        dari: b(0, 1.66, 7, 0, 1.75),
-        ke: b(0, 1.68, 6.7, 0, 1.75),
+        dari: b(0, 0.87, 7.95, 0, 1.3),
+        ke: b(0, 0.87, 7.75, 0, 1.3),
       },
       { mulai: W.pulang, dari: b(0, 1.35, 6.5), ke: b(0, 1.3, 6.2) },
       {
@@ -1028,48 +1028,71 @@ export const buatSensusSungai = () => {
       orang(ujang, 0.54);
       tampil(batuKinclong[0], -0.1, 0, 3.8, 0.75, 0.4);
     } else if (antara(W.rantai, W.nyambung) || antara(W.daun, W.pulang)) {
-      // ---- bagan: hilang dari bawah, lalu kembali dari bawah ----
+      // ---- bagan: tiap warga muncul dan pergi tepat saat namanya disebut ----
       udara.visible = true;
-      const surut = d < W.nyambung;
-      const t0 = Selesai("r9u6");
-      const mulai = T("r9u6");
-      const bagi = (i: number) =>
-        surut
-          ? 1 - halus((d - (mulai + ((t0 - mulai) * i) / 4.2)) / 0.3)
-          : muncul(d, W.daun + 0.1 + i * 0.3, 0.3);
-      const k = [bagi(0), bagi(1), bagi(2), bagi(3)];
+      const kembali = d >= W.daun;
+      const lama = Selesai("r9u7") - T("r9u7");
+      const datang = (i: number) =>
+        kembali
+          ? T("r9u7") + (lama * i) / 4
+          : i === 0
+            ? W.rantai
+            : Frasa("r9u6", i - 1) + 0.55;
+      const n = [0, 1, 2, 3].map((i) => muncul(d, datang(i), 0.3));
+      const p = [0, 1, 2, 3].map((i) =>
+        kembali ? 0 : halus((d - Frasa("r9u8", i) - 0.05) / 0.6),
+      );
+      const ada = (i: number, besar: number) =>
+        p[i] < 0.99 ? besar * n[i] : 0;
       daun.slice(0, 3).forEach((g, i) => {
-        tampil(g, -0.22 + i * 0.22, 0.32, 0.4 + (i % 2) * 0.05, 1.9 * k[0]);
-        g.rotation.set(-0.15, 0, -0.6 + i * 0.6);
+        // Daun tersapu ke kiri
+        tampil(
+          g,
+          -0.92 + i * 0.2 - p[0] * 1.8,
+          0.33 + Math.sin(p[0] * Math.PI) * 0.25,
+          0.4 + (i % 2) * 0.05,
+          ada(0, 1.9),
+        );
+        g.rotation.set(-0.15, 0, -0.6 + i * 0.6 + p[0] * 4);
       });
+      const jalan =
+        p[1] > 0 && p[1] < 1 ? Math.abs(Math.sin(d * 14)) * 0.06 : 0;
       tampil(
         udang[0].g,
-        (1 - k[1]) * -1.4 * (surut ? 1 : 0),
-        0.98,
+        0.68 + p[1] * 1.6,
+        jalan,
         0.3,
-        0.72 * (surut ? jepit(k[1] * 3) : k[1]),
-        0.5,
+        ada(1, 0.86),
+        p[1] > 0 ? 0.9 : -0.35,
       );
       tampil(
         ikan[1].g,
-        (surut ? (1 - k[2]) * 1.9 : 0) + 0.05,
-        1.98 + Math.sin(d * 3) * 0.03,
+        -0.62 - p[2] * 2,
+        1.5 + Math.sin(d * 3) * 0.03,
         0.3,
-        0.66 * (surut ? jepit(k[2] * 3) : k[2]),
-        -0.35,
+        ada(2, 0.7),
+        p[2] > 0 ? Math.PI + 0.35 : -0.35,
       );
       tampil(
         burung.g,
-        0.05 + (surut ? (1 - k[3]) * 1.5 : 0),
-        2.98 + (surut ? (1 - k[3]) * 1.3 : 0),
+        0.62 + p[3] * 1.5,
+        2.5 + p[3] * 1.2,
         0.32,
-        0.86 * (surut ? jepit(k[3] * 3) : k[3]),
-        -0.3,
+        ada(3, 0.8),
+        p[3] > 0 ? -0.3 : Math.PI + 0.3,
       );
-      burung.terbang(surut && k[3] < 0.98);
-      panah.forEach((s, i) =>
-        tampil(s, 0, [0.8, 1.68, 2.62][i], 0.8, 0.25 * k[i + 1] * k[i]),
-      );
+      burung.terbang(p[3] > 0.02);
+      // Panah dari yang dimakan ke yang memakan
+      panah.forEach((s, i) => {
+        tampil(
+          s,
+          [-0.02, 0.1, -0.02][i],
+          [0.38, 0.98, 2.08][i],
+          0.8,
+          0.3 * ada(i, 1) * ada(i + 1, 1) * (1 - p[i]),
+        );
+        s.material.rotation = [-Math.PI / 2, 0.95, -0.95][i];
+      });
     } else if (antara(W.pulang, W.kembali)) {
       // ---- batu dikembalikan, daun jatuh lagi ----
       const u = halus((d - W.pulang) / 0.6);

@@ -5,7 +5,7 @@ import { UKURAN, WARNA } from "./gaya";
 import { Label } from "./Teks";
 import { S9 } from "./waktu";
 
-const { T } = S9;
+const { T, Frasa } = S9;
 const EFEK: Efek[] = [
   ["ting", 0.1, 0.5],
   ["plok", W.angkat + 0.25, 0.5],
@@ -25,7 +25,14 @@ const EFEK: Efek[] = [
   ["srek", W.rapi + 0.65, 0.6],
   ["siram", W.gosok, 0.4],
   ["ting", W.gosok + 0.75, 0.7],
-  ["wus", W.rantai + 0.3, 0.4],
+  ["pop", W.rantai, 0.4],
+  ["pop", Frasa("r9u6", 0) + 0.55, 0.5],
+  ["pop", Frasa("r9u6", 1) + 0.55, 0.5],
+  ["pop", Frasa("r9u6", 2) + 0.55, 0.5],
+  ["wus", Frasa("r9u8", 0) + 0.05, 0.4],
+  ["wus", Frasa("r9u8", 1) + 0.05, 0.4],
+  ["wus", Frasa("r9u8", 2) + 0.05, 0.4],
+  ["wus", Frasa("r9u8", 3) + 0.05, 0.4],
   ["pop", W.daun + 0.1, 0.5],
   ["pop", W.daun + 0.4, 0.5],
   ["pop", W.daun + 0.7, 0.5],

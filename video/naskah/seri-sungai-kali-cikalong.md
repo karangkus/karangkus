@@ -376,9 +376,11 @@ Delapan episode pendek dan satu video panjang yang menggabungkan kenangan main d
 >
 > **ASEP:** Pak… kok sekarang kosong beneran?
 >
-> **MANG UJANG:** Kamu buang dapurnya, Sep. Daun sama lumut itu makanan mereka.
+> **MANG UJANG:** Kamu buang dapurnya, Sep.
 >
-> **MANG UJANG:** Udang pergi, ikan pergi. Ikan pergi, burung pergi.
+> **MANG UJANG:** Daun dimakan udang. Udang dimakan ikan. Ikan dimakan burung.
+>
+> **MANG UJANG:** Daun hilang, udang pergi. Ikan pergi. Burung pergi.
 >
 > **ASEP:** Jadi semuanya nyambung?
 >
