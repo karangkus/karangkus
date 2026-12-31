@@ -1,6 +1,6 @@
 # Seri Sungai: Kali Cikalong
 
-Delapan episode yang menggabungkan kenangan main di sungai, aturan aneh desa, dan pengetahuan nyata.
+Delapan episode pendek dan satu video panjang yang menggabungkan kenangan main di sungai, aturan aneh desa, dan pengetahuan nyata.
 
 **Janji ke penonton:** kenangannya bikin kangen, aturannya bikin heran, alasannya ternyata benar.
 
@@ -314,6 +314,92 @@ Delapan episode yang menggabungkan kenangan main di sungai, aturan aneh desa, da
 >
 > _(Asep menatap bibit setinggi mata kaki. Burung di kepalanya mulai bikin sarang.)_
 
+# Video panjang percobaan
+
+## S9. Sensus Warga Sungai
+
+- **Tulisan di layar:** SUNGAI INI ADA WARGANYA!
+- **Durasi:** sekitar 80 detik (25 baris dialog).
+- **Isi:** siapa saja yang hidup di sungai, siapa memakan apa, dan apa yang terjadi kalau satu bagian dihilangkan.
+- **Alasan sebenarnya:** Daun yang jatuh dan lumut di batu adalah makanan bagi hewan kecil di sungai. Hewan kecil dimakan ikan, dan ikan dimakan burung. Kalau dasarnya hilang, yang di atasnya ikut berkurang.
+- **Catatan adegan:** Air sebatas betis dan tenang, Mang Ujang selalu di dekat Asep. Batu dikembalikan pelan-pelan ke tempatnya. Yang dibuang Asep hanya daun dan lumut, bukan sampah.
+- **Bukan fakta:** angka 203 warga, koper udang, dan sarang di kepala Asep hanya lelucon. Raja udang sebenarnya bersarang di lubang tebing sungai.
+- **Caption:** Kelihatannya kosong, ternyata satu desa sendiri. 🦐
+- **Tagar:** #DesaSukamaju #EkosistemSungai #Shorts
+- **Komentar sematan:** "Hewan apa yang pernah kamu temukan di balik batu sungai?"
+
+> **PAK KADES:** Sensus penduduk! Warga sungai belum didata!
+>
+> **ASEP:** Warga sungai? Kosong, Pak. Cuma air sama batu.
+>
+> **MANG UJANG:** Coba angkat batunya.
+>
+> _(Batu diangkat. Puluhan mata berkedip ke arah kamera.)_
+>
+> **ASEP:** Lho! Ramai!
+>
+> **MANG UJANG:** Pelan-pelan. Itu atap rumah mereka.
+>
+> **PAK KADES:** Warga pertama. Pekerjaannya apa?
+>
+> _(Udang kecil menyapu batu. Label: UDANG, TUKANG BERSIH-BERSIH.)_
+>
+> **MANG UJANG:** Udang. Tukang bersih-bersih. Makan lumut sama daun busuk.
+>
+> **ASEP:** Yang galak ini?
+>
+> _(Anak capung menyergap mangsa. Label: ANAK CAPUNG, PEMBURU.)_
+>
+> **MANG UJANG:** Anak capung. Pemburu. Masih kecil, sudah kerja.
+>
+> **PAK KADES:** Dengar itu, Sep.
+>
+> **ASEP:** Udang, lima ekor…
+>
+> _(HAP! Seekor ikan lewat. Udang tinggal empat.)_
+>
+> **ASEP:** Pak! Warga dimakan warga!
+>
+> _(BYUR! Burung raja udang menyambar ikan itu.)_
+>
+> **ASEP:** Ikannya juga hilang! Itu siapa lagi?!
+>
+> **PAK KADES:** Raja udang. Warga pulang-pergi.
+>
+> **ASEP:** Kacau! Saya rapikan saja. Daun dibuang, lumut digosok!
+>
+> _(Asep menyapu daun dan menyikat batu sampai kinclong.)_
+>
+> _(Kartu: BEBERAPA MINGGU KEMUDIAN.)_
+>
+> _(Sungai bersih dan sunyi. Satu udang lewat membawa koper.)_
+>
+> **ASEP:** Pak… kok sekarang kosong beneran?
+>
+> **MANG UJANG:** Kamu buang dapurnya, Sep. Daun sama lumut itu makanan mereka.
+>
+> **MANG UJANG:** Udang pergi, ikan pergi. Ikan pergi, burung pergi.
+>
+> **ASEP:** Jadi semuanya nyambung?
+>
+> **MANG UJANG:** Dari daun sampai burung.
+>
+> _(Asep mengembalikan batu. Daun jatuh dari pohon. Warga sungai pulang satu per satu.)_
+>
+> **PAK KADES:** Jadi, berapa jumlah warganya?
+>
+> **ASEP:** Dua ratus tiga, Pak!
+>
+> _(HAP!)_
+>
+> **ASEP:** Dua ratus dua.
+>
+> **PAK KADES:** Yang di kepalamu sudah dihitung?
+>
+> _(Raja udang duduk di sarang, di atas kepala Asep.)_
+>
+> **ASEP:** Dia cuma ngontrak, Pak.
+
 # Cara merawat sungai (untuk caption, komentar, atau video rangkuman)
 
 1. Bawa pulang sampah. Jangan dibuang ke air atau ditinggal di tepinya.
@@ -342,6 +428,10 @@ Poin 3 dan 4 bisa menjadi episode berikutnya kalau seri ini disukai.
 - Batu memantul: https://www.nature.com/articles/427029a
 - Batu sungai membulat: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3922984/
 - Rongga udara batang pisang: https://vectree.io/c/monocot-pseudostem-mechanics (sumber lemah, perlu dicari yang lebih kuat sebelum S4 dibuat)
+- Daun jatuh sebagai dasar rantai makanan sungai (S9): https://research.fs.usda.gov/treesearch/31624 dan https://lternet.edu/biblio/multiple-trophic-levels-of-a-forest-stream-linked-to-terrestrial-litter-inputs
+- Makanan udang sungai (S9): https://data.fs.usda.gov/research/pubs/iitf/ja_iitf_2003_march001.pdf dan https://orbi.uliege.be/bitstream/2268/78266/1/Lefran%c3%a7ois%20et%20al%20FME%202010.PDF
+- Anak capung pemburu (S9): https://mdc.mo.gov/discover-nature/field-guide/dragonfly-larvae
+- Makanan raja udang (S9): https://en.wikipedia.org/wiki/Common_kingfisher
 - Pohon tepi sungai: https://www.fs.usda.gov/nac/topics/water-quality.php dan https://dnr.maryland.gov/forests/pages/publications/buffers.aspx
 
 Halaman-halaman itu dibaca dari ringkasan hasil pencarian, belum dibuka satu per satu. Alasan di S7 tentang sampah serta lima cara merawat sungai adalah pengetahuan umum dan belum dicarikan sumbernya. Keduanya dicek lagi sebelum episodenya diproduksi.
