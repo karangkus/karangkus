@@ -315,7 +315,7 @@ export const buatLatarSungai = (kit: Kit) => {
     angin.waktu.value = d;
     pantulan.tata(d, 0.5);
   };
-  return { tata, batu, terjun, airM };
+  return { tata, batu, terjun, airM, air, pantulan: pantulan.mesh };
 };
 
 /** Dunia di bawah air, dipakai untuk gambar dekat hewan-hewan kecil. */

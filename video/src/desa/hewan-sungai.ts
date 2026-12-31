@@ -3,7 +3,7 @@ import { kanvas } from "./alat";
 import type { Kit } from "./kit";
 
 /** Mata bulat dengan kelopak marah bila `galak`. Muka ke +z. */
-const buatMata = (
+export const buatMata = (
   kit: Kit,
   induk: THREE.Object3D,
   x: number,
