@@ -33,9 +33,17 @@
       "tanda": "whispers"
     },
     {
+      "id": "e25a4",
+      "tokoh": "asep",
+      "teks": "Ah, dinyalain sebentar nggak apa-apa.",
+      "jeda": 0.3,
+      "gaya": "santai dan meremehkan",
+      "tanda": "casually"
+    },
+    {
       "id": "e25brum",
       "durasi": 1.3,
-      "jeda": 0.3
+      "jeda": 0.15
     },
     {
       "id": "e25pintu",
@@ -67,15 +75,44 @@
       "tanda": "excitedly"
     },
     {
+      "id": "e25a5",
+      "tokoh": "asep",
+      "teks": "Lho, Ki! Saya cuma mau lewat!",
+      "jeda": 0.25,
+      "gaya": "panik",
+      "tanda": "panicked"
+    },
+    {
+      "id": "e25g3",
+      "tokoh": "aki",
+      "teks": "Mesinmu sudah bunyi. Berarti kamu ikut!",
+      "jeda": 0.2,
+      "gaya": "menantang dan senang",
+      "tanda": "excitedly"
+    },
+    {
       "id": "e25wus",
-      "durasi": 1.7,
-      "jeda": 0.15
+      "durasi": 2.1,
+      "jeda": 0.2
+    },
+    {
+      "id": "e25tiba",
+      "durasi": 3.2,
+      "jeda": 0.05
+    },
+    {
+      "id": "e25g4",
+      "tokoh": "aki",
+      "teks": "Kok lama, Sep?",
+      "jeda": 0.1,
+      "gaya": "santai mengejek",
+      "tanda": "teasing"
     },
     {
       "id": "e25k1",
       "tokoh": "kades",
       "teks": "Makanya dituntun.",
-      "jeda": 0.15,
+      "jeda": 0.35,
       "gaya": "datar",
       "tanda": "calmly"
     },
@@ -112,7 +149,7 @@
       "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
       "lokal": {
         "sid": 7,
-        "nada": 1.0
+        "nada": 1
       },
       "gemini": "Algenib",
       "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"

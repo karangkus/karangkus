@@ -47,6 +47,9 @@ export const buatLatarKampung = (kit: Kit) => {
     0.012,
     4.6,
   );
+  /** Rumah Aki beserta pagarnya; disembunyikan saat adegan pindah ke jembatan. */
+  const depan = new THREE.Group();
+  scene.add(depan);
   // Jalan masuk garasi
   mesh(
     new THREE.PlaneGeometry(2.5, 5.4).rotateX(-Math.PI / 2),
@@ -54,6 +57,7 @@ export const buatLatarKampung = (kit: Kit) => {
     0,
     0.014,
     -1.2,
+    depan,
   );
   // Pagar rendah dan bunga
   const putihKayu = M(0xf6efe0);
@@ -65,19 +69,35 @@ export const buatLatarKampung = (kit: Kit) => {
         s * (1.62 + i * 0.24),
         0.28,
         1,
+        depan,
       );
     [0.2, 0.42].forEach((y) =>
-      mesh(new THREE.BoxGeometry(2.2, 0.06, 0.04), putihKayu, s * 2.6, y, 0.96),
+      mesh(
+        new THREE.BoxGeometry(2.2, 0.06, 0.04),
+        putihKayu,
+        s * 2.6,
+        y,
+        0.96,
+        depan,
+      ),
     );
     for (let i = 0; i < 8; i++) {
       const x = s * (1.6 + i * 0.27);
-      mesh(new THREE.IcosahedronGeometry(0.2, 1), M(0x4f9a34), x, 0.14, 0.62);
+      mesh(
+        new THREE.IcosahedronGeometry(0.2, 1),
+        M(0x4f9a34),
+        x,
+        0.14,
+        0.62,
+        depan,
+      );
       mesh(
         new THREE.IcosahedronGeometry(0.1, 0),
         M([0xf3a6c4, 0xffd34d, 0xe8503a, 0xffffff][i % 4]),
         x,
         0.36,
         0.68,
+        depan,
       );
     }
   });
@@ -88,7 +108,7 @@ export const buatLatarKampung = (kit: Kit) => {
   const tembok = M(0xf0dfbd);
   const g = new THREE.Group();
   g.position.z = Z_GARASI;
-  scene.add(g);
+  depan.add(g);
   [-1, 1].forEach((s) => {
     mesh(
       new THREE.BoxGeometry(0.46, 2.6, 0.24),
@@ -203,6 +223,96 @@ export const buatLatarKampung = (kit: Kit) => {
       m.visible = m.position.y < T + 0.06;
     });
 
+  // ---- jembatan: garis akhir balapan ----
+  const jembatan = new THREE.Group();
+  scene.add(jembatan);
+  mesh(
+    new THREE.PlaneGeometry(4.6, 40).rotateX(-Math.PI / 2),
+    M(0x4fb3cf),
+    0,
+    0.02,
+    -18.9,
+    jembatan,
+  );
+  const riak = Array.from({ length: 22 }, (_, i) => {
+    const m = mesh(
+      new THREE.PlaneGeometry(0.5 + (i % 4) * 0.16, 0.05).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({
+        color: 0xe4f8ff,
+        transparent: true,
+        opacity: 0.75,
+      }),
+      -1.9 + ((i * 0.618) % 1) * 3.8,
+      0.035,
+      0,
+      jembatan,
+    );
+    m.castShadow = false;
+    return m;
+  });
+  [-1, 1].forEach((s) => {
+    for (let i = 0; i < 22; i++) {
+      const b = mesh(
+        new THREE.IcosahedronGeometry(0.24 + ((i * 5) % 4) * 0.07, 1),
+        M([0xb9b2a4, 0xa39c8e, 0xcac3b4][i % 3]),
+        s * (2.35 + ((i * 0.37) % 1) * 0.25),
+        0.06,
+        0.7 - i * 0.55,
+        jembatan,
+      );
+      b.scale.y = 0.7;
+    }
+  });
+  const kayu = MT(0xb5713c, "plank");
+  for (let i = 0; i < 9; i++)
+    mesh(
+      new THREE.CylinderGeometry(0.055, 0.065, 0.86, 12),
+      kayu,
+      -2.6 + i * 0.65,
+      0.43,
+      1.25,
+      jembatan,
+    );
+  [0.42, 0.8].forEach((y) =>
+    mesh(new THREE.BoxGeometry(5.5, 0.09, 0.08), kayu, 0, y, 1.25, jembatan),
+  );
+  [-0.98, 0.98].forEach((x) =>
+    mesh(
+      new THREE.CylinderGeometry(0.07, 0.085, 2.5, 14),
+      kayu,
+      x,
+      1.25,
+      1.2,
+      jembatan,
+    ),
+  );
+  kit.woodSign(jembatan, "JEMBATAN", 0, 2.42, 1.26, 2.1, 0.5);
+  const catur = mesh(
+    new THREE.PlaneGeometry(0.5, 6.2).rotateX(-Math.PI / 2),
+    new THREE.MeshLambertMaterial({
+      map: kanvas(128, 1536, (c) => {
+        for (let x = 0; x < 4; x++)
+          for (let y = 0; y < 48; y++) {
+            c.fillStyle = (x + y) % 2 ? "#23201e" : "#fff6df";
+            c.fillRect(x * 32, y * 32, 32, 32);
+          }
+      }),
+    }),
+    0,
+    0.018,
+    4.6,
+    jembatan,
+  );
+  catur.castShadow = false;
+  /** Menukar tempat: rumah Aki atau jembatan. */
+  const diJembatan = (ya: boolean, d: number) => {
+    depan.visible = !ya;
+    jembatan.visible = ya;
+    riak.forEach((m, i) => {
+      m.position.z = 0.6 - ((i * 0.7548 + 1 - ((d * 0.06) % 1)) % 1) * 14;
+    });
+  };
+
   // ---- latar ----
   const merapi = buatGunung(38, 33, 1.4);
   merapi.position.set(-11, -2, -100);
@@ -243,5 +353,5 @@ export const buatLatarKampung = (kit: Kit) => {
   tanam(kit.MANGGA.obj(1.1, 1), 4.4, -6.8);
   tanam(kit.KELAPA.obj(1.15, 0), -3.1, -7.5);
   tanam(kit.KELAPA.obj(1.05, 1), 3.6, -7);
-  return { angin, bukaPintu };
+  return { angin, bukaPintu, diJembatan };
 };

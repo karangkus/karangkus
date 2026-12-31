@@ -935,7 +935,9 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 >
 > **MANG UJANG:** Bukan. Yang bahaya itu kita!
 >
-> _(Motor tersenggol. BRUMM!)_
+> **ASEP:** Ah, dinyalain sebentar nggak apa-apa.
+>
+> _(Kunci diputar. BRUMM!)_
 >
 > _(Pintu garasi naik pelan. Asap, lampu, Aki berhelm.)_
 >
@@ -945,11 +947,19 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 >
 > **AKI:** Sampai jembatan! Yang kalah, cuci motor!
 >
-> _(WUSSS! Tinggal debu dan peci Pak Kades yang berputar.)_
+> **ASEP:** Lho, Ki! Saya cuma mau lewat!
+>
+> **AKI:** Mesinmu sudah bunyi. Berarti kamu ikut!
+>
+> _(WUSSS! Aki melesat. Asep menyusul terseok.)_
+>
+> _(Jembatan. Aki sampai duluan, peci Pak Kades terbang. Lama kemudian Asep baru datang.)_
+>
+> **AKI:** Kok lama, Sep?
 >
 > **PAK KADES:** Makanya dituntun.
 >
-> _(Kartu: YANG KALAH.)_
+> _(Kartu: YANG KALAH. Asep mencuci motor Aki.)_
 >
 > **AKI:** Yang bersih, ya!
 
