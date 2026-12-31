@@ -1,6 +1,6 @@
 # Kompilasi 1: Asep Jadi Kades Sehari
 
-Video panjang mendatar (16:9), sekitar 8,5 menit: 12 episode lama + adegan penghubung baru.
+Video panjang mendatar (16:9), sekitar 9 menit: 12 episode lama + adegan penghubung baru.
 
 - **Judul YouTube:** Asep Jadi Kades, Semua Aturan Aneh Mau Dihapus!
 - **Cadangan:** 12 Aturan Teraneh di Desa Sukamaju
