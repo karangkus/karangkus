@@ -152,18 +152,18 @@ export const buatKunangKunang = () => {
   const si = new THREE.Group();
   mesh(
     new THREE.SphereGeometry(0.035, 18, 14),
-    M(0x3a2a20),
+    M(0xc8552f),
     0,
     0,
     0,
     si,
   ).scale.set(0.8, 0.8, 1.3);
   const perut = mesh(
-    new THREE.SphereGeometry(0.032, 18, 14),
-    new THREE.MeshBasicMaterial({ color: 0xeaff6a }),
+    new THREE.SphereGeometry(0.046, 18, 14),
+    new THREE.MeshBasicMaterial({ color: 0xf4ff8a }),
     0,
-    -0.012,
-    0.032,
+    -0.006,
+    0.055,
     si,
   );
   const sayap = [-1, 1].map((s) => {
@@ -175,11 +175,11 @@ export const buatKunangKunang = () => {
         opacity: 0.55,
       }),
       s * 0.035,
-      0.03,
+      0.05,
       -0.01,
       si,
     );
-    m.scale.set(1, 0.2, 0.55);
+    m.scale.set(0.8, 1.1, 0.4);
     m.castShadow = false;
     return m;
   });
