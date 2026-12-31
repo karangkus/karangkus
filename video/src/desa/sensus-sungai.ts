@@ -921,7 +921,7 @@ export const buatSensusSungai = () => {
       if (t >= 0) {
         const jatuh = jepit(t / 0.45);
         const naik = halus((t - 0.55) / 0.75);
-        const x = 0.72 - jatuh * 0.27 + naik * 0.1;
+        const x = t < 0.5 ? 1.02 - jatuh * 0.37 : 0.45 + naik * 0.1;
         const y = t < 0.45 ? 3.6 - jatuh * jatuh * 3.9 : -0.3 + naik * 1.55;
         tampil(burung.g, x, y, 3, 1.05, t < 0.5 ? Math.PI - 0.3 : 0.25);
         burung.g.rotation.z = t < 0.5 ? -1.1 : 0.42;
