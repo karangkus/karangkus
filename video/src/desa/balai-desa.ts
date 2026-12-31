@@ -136,6 +136,27 @@ export const buatBalaiDesa = (kit: Kit) => {
   );
   balok(0, 3.42, 14, 0.2, tua, Z_DINDING + 0.1, 0.2);
 
+  // ---- dinding samping dan langit-langit ----
+  const pinggir = (o: THREE.Mesh) => {
+    // Tidak menghalangi cahaya matahari panggung
+    o.castShadow = false;
+    return o;
+  };
+  [-1, 1].forEach((s) => {
+    pinggir(mesh(new THREE.BoxGeometry(0.12, 5, 9), papan, s * 5.55, 2.5, 3.8));
+    pinggir(
+      mesh(new THREE.BoxGeometry(0.16, 0.24, 9), tua, s * 5.5, 0.12, 3.8),
+    );
+    pinggir(mesh(new THREE.BoxGeometry(0.2, 0.2, 9), tua, s * 5.46, 3.42, 3.8));
+    [1.2, 3.4, 5.6].forEach((z) =>
+      pinggir(mesh(new THREE.BoxGeometry(0.16, 5, 0.2), tua, s * 5.48, 2.5, z)),
+    );
+  });
+  pinggir(mesh(new THREE.BoxGeometry(11.2, 0.08, 9), papan, 0, 4.62, 3.8));
+  [0.6, 2.4, 4.2, 6].forEach((z) =>
+    pinggir(mesh(new THREE.BoxGeometry(11.2, 0.22, 0.2), tua, 0, 4.48, z)),
+  );
+
   // ---- papan nama, peta desa, jam ----
   const gambar = (
     l: number,
@@ -196,6 +217,98 @@ export const buatBalaiDesa = (kit: Kit) => {
     c.fillText("PETA DESA", 400, 62);
   });
 
+  // ---- jam dinding dan visi misi di atas jendela ----
+  const jam = new THREE.Group();
+  jam.position.set(-JENDELA, 3, Z_DINDING + 0.14);
+  scene.add(jam);
+  mesh(
+    new THREE.CylinderGeometry(0.29, 0.29, 0.08, 40).rotateX(Math.PI / 2),
+    tua,
+    0,
+    0,
+    0,
+    jam,
+  );
+  const muka = mesh(
+    new THREE.CircleGeometry(0.245, 40),
+    new THREE.MeshLambertMaterial({
+      map: kanvas(512, 512, (c) => {
+        c.fillStyle = "#fffaf0";
+        c.fillRect(0, 0, 512, 512);
+        huruf(c, 74);
+        c.fillStyle = "#3a1c10";
+        for (let i = 1; i <= 12; i++)
+          c.fillText(
+            String(i),
+            256 + Math.sin((i * Math.PI) / 6) * 196,
+            262 - Math.cos((i * Math.PI) / 6) * 196,
+          );
+        c.lineCap = "round";
+        c.strokeStyle = "#3a1c10";
+        [
+          [2.62, 105, 20],
+          [0, 150, 13],
+        ].forEach(([a, r, l]) => {
+          c.lineWidth = l;
+          c.beginPath();
+          c.moveTo(256, 256);
+          c.lineTo(256 + Math.sin(a) * r, 256 - Math.cos(a) * r);
+          c.stroke();
+        });
+      }),
+    }),
+    0,
+    0,
+    0.045,
+    jam,
+  );
+  muka.castShadow = false;
+  gambar(1.7, 0.62, JENDELA, 3, (c) => {
+    c.fillStyle = "#fff6df";
+    c.fillRect(0, 0, 1024, 373);
+    huruf(c, 108);
+    c.fillStyle = "#2f6b3a";
+    c.fillText("VISI: RUKUN", 512, 122);
+    c.fillStyle = "#c9342a";
+    c.fillText("MISI: RUKUN JUGA", 512, 262);
+  });
+
+  // ---- lampu gantung ----
+  const bola = new THREE.MeshLambertMaterial({
+    color: 0xfff1c4,
+    emissive: 0x6a5220,
+  });
+  const lampu = [-1.72, 1.72].map((x) => {
+    mesh(
+      new THREE.CylinderGeometry(0.012, 0.012, 1.4, 6),
+      M(0x2a2a30),
+      x,
+      4,
+      1.3,
+    );
+    mesh(new THREE.ConeGeometry(0.26, 0.18, 24), M(0x2f7a45), x, 3.28, 1.3);
+    mesh(new THREE.SphereGeometry(0.1, 18, 12), bola, x, 3.17, 1.3).castShadow =
+      false;
+    const l = new THREE.PointLight(0xffd9a0, 0, 9, 1.2);
+    l.position.set(x, 3, 1.6);
+    scene.add(l);
+    return l;
+  });
+
+  // ---- bangku warga di kedua sisi ----
+  [-1, 1].forEach((s) => {
+    const b = new THREE.Group();
+    b.position.set(s * 3.35, 0, 1.9);
+    b.rotation.y = -s * 0.75;
+    scene.add(b);
+    mesh(new THREE.BoxGeometry(1.5, 0.07, 0.42), tua, 0, 0.46, 0, b);
+    mesh(new THREE.BoxGeometry(1.5, 0.2, 0.05), tua, 0, 0.86, -0.2, b);
+    [-0.62, 0.62].forEach((x) => {
+      mesh(new THREE.BoxGeometry(0.07, 0.46, 0.38), tua, x, 0.23, 0, b);
+      mesh(new THREE.BoxGeometry(0.07, 0.5, 0.05), tua, x, 0.7, -0.2, b);
+    });
+  });
+
   // ---- rak buku dan tanaman di pinggir ----
   [-1, 1].forEach((s) => {
     const x = s * 4.35;
@@ -241,6 +354,12 @@ export const buatBalaiDesa = (kit: Kit) => {
     pot.position.set(s * 3.25, 0, 0.3);
     scene.add(pot);
   });
+
+  /** Lampu gantung menyala atau padam. */
+  return (nyala: boolean) => {
+    bola.emissive.setHex(nyala ? 0xffc860 : 0x2a2010);
+    lampu.forEach((l) => (l.intensity = nyala ? 1.9 : 0));
+  };
 };
 
 /** Meja kades dengan taplak hijau; permukaannya di y = 0,8. */

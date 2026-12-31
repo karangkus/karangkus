@@ -1,3 +1,4 @@
+import { AsetBalai } from "./AsetBalai";
 import { Composition } from "remotion";
 import { BonekaSawah } from "./BonekaSawah";
 import { DilarangLele } from "./DilarangLele";
@@ -209,6 +210,14 @@ export const RemotionRoot: React.FC = () => {
         id="SketsaKompilasi"
         component={SketsaKompilasi}
         durationInFrames={10}
+        fps={1}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="AsetBalai"
+        component={AsetBalai}
+        durationInFrames={7}
         fps={1}
         width={1920}
         height={1080}
