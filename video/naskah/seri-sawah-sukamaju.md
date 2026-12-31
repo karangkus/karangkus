@@ -4,7 +4,7 @@ Delapan episode pendek, sambungan dari "Tanam Padi, Jangan Maju!".
 
 **Janji ke penonton:** hal yang tiap hari kelihatan di sawah, tapi jarang ada yang tahu alasannya.
 
-**Status:** draf ketiga, episode belut diganti tanam serempak. Sudah masuk checklist untuk ditinjau. Belum ada papan cerita, suara, atau video.
+**Status:** draf ketiga, episode belut diganti tanam serempak. Sudah masuk checklist untuk ditinjau. Belum ada papan cerita, suara, atau video. Urutan produksi terbaru dan episode yang ditahan ada di `tinjauan-jadwal-dan-konsep.md`.
 
 # Jawaban singkat tiga pertanyaan utama
 

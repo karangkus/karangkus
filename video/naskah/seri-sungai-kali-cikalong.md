@@ -4,7 +4,7 @@ Delapan episode pendek dan satu video panjang yang menggabungkan kenangan main d
 
 **Janji ke penonton:** kenangannya bikin kangen, aturannya bikin heran, alasannya ternyata benar.
 
-**Status:** naskah dan papan cerita S1–S8 sudah disetujui (gambarnya di `papan-cerita-sungai/`). Latar dan perlengkapannya sudah ada. Belum ada suara atau video.
+**Status:** naskah dan papan cerita S1–S8 sudah disetujui (gambarnya di `papan-cerita-sungai/`). Latar dan perlengkapannya sudah ada. Belum ada suara atau video. Urutan produksi terbaru ada di `tinjauan-jadwal-dan-konsep.md`.
 
 ## Pola tiap episode (perkiraan 25–40 detik)
 
@@ -416,7 +416,7 @@ Poin 3 dan 4 bisa menjadi episode berikutnya kalau seri ini disukai.
 
 - **Tokoh:** Asep, Mang Ujang, Bu Siti, Pak Kades, dan Aki. Semuanya sudah ada.
 - **Yang perlu dibuat:** satu latar sungai yang dipakai ulang di semua episode, ditambah sandal, capung, rakit pisang, batu berwajah, kardus paket, dan pohon tumbang.
-- **Urutan yang disarankan:** S1, S7, S3, S2, S5, S8, S4, S6. Yang merawat sungai diselipkan di tengah supaya tidak terasa seperti ceramah.
+- **Urutan awal (sudah diganti, lihat status di atas):** S1, S7, S3, S2, S5, S8, S4, S6. Yang merawat sungai diselipkan di tengah supaya tidak terasa seperti ceramah.
 - **Aturan lama tetap berlaku:** tokoh tidak menyebut "lele" atau "besok".
 - **Keselamatan:** anak-anak bisa meniru. Asep hanya bermain di tempat dangkal dan selalu ditemani orang dewasa.
 - **Bukan fakta:** paket sampah, batu Aki yang kembali, dan capung yang menilai bau badan hanya lelucon.
