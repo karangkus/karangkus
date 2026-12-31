@@ -4,7 +4,7 @@ Delapan episode pendek, sambungan dari "Tanam Padi, Jangan Maju!".
 
 **Janji ke penonton:** hal yang tiap hari kelihatan di sawah, tapi jarang ada yang tahu alasannya.
 
-**Status:** draf kedua, bagian edukasinya diperkuat. Belum ada papan cerita, suara, atau video.
+**Status:** draf ketiga, episode belut diganti tanam serempak. Belum ada papan cerita, suara, atau video.
 
 # Jawaban singkat tiga pertanyaan utama
 
@@ -46,7 +46,7 @@ Delapan episode pendek, sambungan dari "Tanam Padi, Jangan Maju!".
 | ---- | ----------------------------------------- | ---------------------------------- |
 | W1   | Dilarang Kasihan Sama Padi!               | Kenapa sawah digenangi?            |
 | W2   | Pegawai Ini Digaji Sambil Berenang        | Bisakah sawah diisi ikan?          |
-| W3   | Bu Belut Sekarang Jadi Pak Belut          | Bisakah sawah diisi belut?         |
+| W3   | Telat Tanam, Tikusnya Pindah ke Kamu      | Kenapa petani menanam serempak?    |
 | W4   | Lomba Tanam Padi, yang Duluan Malah Kalah | Kenapa menanam mundur?             |
 | W5   | Sawah Ini Punya Sedotan                   | Haruskah sawah tergenang terus?    |
 | W6   | Bunga Ini Dilarang Dipetik, Dia Warung!   | Kenapa ada bunga di pinggir sawah? |
@@ -139,44 +139,49 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 >
 > **PAK KADES:** Itu tugas kamu. Ulek.
 
-## W3. Bu Belut Sekarang Jadi Pak Belut
+## W3. Telat Tanam, Tikusnya Pindah ke Kamu
 
-- **Tulisan di layar:** LAHIR BETINA, GEDE JADI JANTAN?!
-- **Ilmu yang dibawa pulang:** Satu sawah bisa menghasilkan padi dan belut, tetapi pematang, parit, dan jaringnya harus siap dulu.
-- **Kartu catatan:** BELUT BISA HIDUP BARENG PADI, ASAL SAWAHNYA DISIAPKAN
-- **Fakta tambahan di caption:** Yang membuat dan menjaga sarang umumnya justru belut jantan.
-- **Angle:** fakta paling mengejutkan di seri ini. Pak Kades pusing mengurus data warga.
-- **Alasan sebenarnya:** belut sawah umumnya mulai hidup sebagai betina, lalu sebagian berubah menjadi jantan saat lebih besar. Belut bisa dipelihara di sawah, tetapi suka melubangi pematang.
-- **Komentar sematan:** "Siapa yang baru tahu soal belut ini?"
-- **Aset baru:** belut, lubang pematang yang bocor, jaring tepi sawah. Parit memakai aset W2.
+- **Tulisan di layar:** SATU DESA WAJIB TANAM BARENG!
+- **Ilmu yang dibawa pulang:** Menanam padi di waktu yang berdekatan membuat hama lebih susah mencari makan terus-menerus.
+- **Kartu catatan:** TANAM BARENG = HAMA SUSAH CARI MAKAN
+- **Fakta tambahan di caption:** Kalau ada padi yang telat panen, masa berkembang biak tikus sawah ikut lebih panjang.
+- **Angle:** Asep merasa bebas menunda. Akibatnya semua tikus sedesa jadi tamunya.
+- **Alasan sebenarnya:** tikus sawah berkembang biak saat padi mulai berbulir. Kalau waktu tanamnya berbeda jauh, makanannya selalu tersedia dan tikusnya terus bertambah. Tanam serempak memutus persediaan itu.
+- **Catatan fakta:** selisih yang dianjurkan berbeda-beda, sekitar dua sampai tiga minggu. Di video cukup sebut "jangan beda jauh". Jangan bilang hamanya habis.
+- **Komentar sematan:** "Kamu tim langsung kerja atau tim nanti dulu?"
+- **Aset baru:** tikus sawah berkoper dan beberapa petak sawah dengan umur padi berbeda.
 
-> _(Meja pendataan di pinggir sawah. Seekor belut di dalam ember.)_
+> **PAK KADES:** Minggu ini satu desa wajib tanam bareng!
 >
-> **PAK KADES:** Tahun lalu tertulis Bu Belut. Kok sekarang Pak Belut?
+> **ASEP:** Saya bulan depan aja, Pak. Santai.
 >
-> **ASEP:** Salah tulis kali, Pak.
+> _(Warga menanam bersama. Asep tidur di pinggir petaknya yang kosong.)_
 >
-> **MANG UJANG:** Nggak salah. Belut sawah itu mulanya betina. Sudah besar, banyak yang jadi jantan.
+> _(Kartu: MUSIM PANEN. Semua petak sudah dipanen. Tinggal padi Asep yang masih berdiri.)_
 >
-> **ASEP:** Hah?! Terus tinggalnya di sawah kita?
+> **ASEP:** Tuh, punya saya masih bagus sendiri!
 >
-> **MANG UJANG:** Bisa dipelihara bareng padi. Asal jangan dibiarkan begitu saja.
+> _(Rumput bergerak. Tikus-tikus berkoper antre masuk ke petak Asep.)_
 >
-> **ASEP:** Memangnya kenapa?
+> **ASEP:** Mang! Kenapa semuanya ke sini?!
 >
-> _(Bunyi "blup". Air mengucur dari pematang, sawah surut pelan.)_
+> **MANG UJANG:** Yang lain sudah panen. Makanannya tinggal di tempat kamu.
 >
-> **MANG UJANG:** Itu. Dia suka bikin lubang di pematang.
+> **MANG UJANG:** Kalau tanamnya beda jauh, tikus makan terus, beranak terus.
 >
-> _(Montase: pematang ditambal dan dipadatkan, parit digali, jaring dipasang.)_
+> **ASEP:** Kalau bareng?
 >
-> **MANG UJANG:** Pematang dipadatkan, kasih parit, pasang jaring. Satu sawah, dua panen.
+> _(Bayangan: semua petak dipanen bersamaan. Tikus membuka tudung saji, isinya kosong.)_
 >
-> _(CATATAN MANG UJANG: BELUT BISA HIDUP BARENG PADI, ASAL SAWAHNYA DISIAPKAN.)_
+> **MANG UJANG:** Panennya bareng, makanannya putus. Tikusnya susah nambah.
 >
-> **PAK KADES:** Jadi saya tulis apa ini?
+> _(CATATAN MANG UJANG: TANAM BARENG = HAMA SUSAH CARI MAKAN.)_
 >
-> **ASEP:** Pakai pensil aja, Pak. Biar gampang dihapus.
+> _(Kartu: MUSIM TANAM BERIKUTNYA. Hari masih gelap. Asep sudah berdiri di sawah membawa bibit.)_
+>
+> **ASEP:** Ayo tanam! Mana yang lain?
+>
+> **PAK KADES:** Sep, ini jam tiga pagi. Bareng, bukan duluan!
 
 ## W4. Lomba Tanam Padi, yang Duluan Malah Kalah
 
@@ -367,7 +372,7 @@ Kode W dipakai supaya tidak tertukar dengan S (Seri Sungai). Urutan di atas adal
 # Ide cadangan
 
 - **Burung hantu sawah:** pemakan tikus, tetapi mirip No. 16 (ular pegawai). Pilih salah satu.
-- **Tanam serempak:** supaya hama tidak pindah dari satu sawah ke sawah lain. Bagus, tetapi butuh adegan satu hamparan luas.
+- **Belut di sawah:** dilepas dari daftar atas permintaan pemilik kanal. Bahan risetnya tetap disimpan di atas.
 - **Sawah dikeringkan sebelum panen:** sudah disebut di video Tanam Padi.
 
 # Yang perlu dijaga
@@ -389,7 +394,7 @@ Halaman-halaman ini dibaca dari kutipan hasil pencarian, belum dibuka satu per s
 - **Belut berganti kelamin:** [Animal Diversity Web](https://animaldiversity.org/accounts/Monopterus_albus), [Fishes of Australia](https://fishesofaustralia.net.au/home/species/3202). FishBase menulis arah sebaliknya di satu bagian, tetapi sumber lain sepakat betina ke jantan.
 - **Bunga pematang:** [Gurr dkk., Nature Plants 2016](https://www.nature.com/articles/nplants201614), [Charles Sturt University](https://news.csu.edu.au/latest-news/international/flower-power-prunes-pests)
 - **Tawon kecil dan telur wereng:** [Jurnal Perlindungan Tanaman Indonesia, UGM](https://journal.ugm.ac.id/jpti/article/download/67448/34900), [ulasan pengendalian hama alami](https://pmc.ncbi.nlm.nih.gov/articles/PMC6629669)
-- **Belut jantan menjaga sarang:** [FishBase](https://fishbase.se/Reproduction/4663). Sumber berbeda pendapat soal penjagaan sesudah telur menetas, jadi jangan disebut.
+- **Tanam serempak:** [Cybex](http://cybex.id/mobile/artikel/103446/Tikus-hama-Utama-Padi-dan-Teknik-Pengendaliannya/), [Dinas Pertanian Kulon Progo](https://pertanian.kulonprogokab.go.id/publikasi/detail/hama-utama-padi), [Litbang Kaltim](http://kaltim.litbang.pertanian.go.id/ind/index.php?option=com_content&view=article&id=699&Itemid=59)
 - **Lorong memudahkan perawatan:** [Repositori Kementerian Pertanian](https://repository.pertanian.go.id/bitstreams/af80e70a-727a-4a13-b6d0-041d1b4d3a95/download)
 - **Jajar legowo:** [Kabupaten Lima Puluh Kota](https://www.limapuluhkotakab.go.id/berita/247/tanam-padi-jajar-legowo-lebih-menguntungkan), [Polbangtan Yogyakarta-Magelang](https://jiip.polbangtanyoma.ac.id/index.php/jiip/article/download/132/125)
 - **Seleksi benih:** [Kompas Agri](https://agri.kompas.com/read/2022/09/08/090000684/panduan-seleksi-benih-padi-pakai-garam-dan-telur?page=all), [Cybex](http://cybex.id/mobile/artikel/103499/Seleksi-Benih-Padi-Menggunakan-Larutan-Garam-Uji-Apung/)
