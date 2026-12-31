@@ -37,4 +37,5 @@ export const WARNA_TOKOH: Record<string, string> = {
   "BU SITI": "#ff9dbd",
   "PAK KADES": "#e0ad74",
   AKI: "#cfd6de",
+  MALING: "#b9a6e8",
 };

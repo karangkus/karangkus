@@ -353,5 +353,5 @@ export const buatLatarKampung = (kit: Kit) => {
   tanam(kit.MANGGA.obj(1.1, 1), 4.4, -6.8);
   tanam(kit.KELAPA.obj(1.15, 0), -3.1, -7.5);
   tanam(kit.KELAPA.obj(1.05, 1), 3.6, -7);
-  return { angin, bukaPintu, diJembatan };
+  return { angin, bukaPintu, diJembatan, depan, jembatan };
 };

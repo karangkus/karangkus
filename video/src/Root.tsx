@@ -10,9 +10,21 @@ import { KunangKunang } from "./KunangKunang";
 import { MotorAki } from "./MotorAki";
 import { IkanKenyang } from "./IkanKenyang";
 import { MarahJoget } from "./MarahJoget";
+import { KolamCurhat } from "./KolamCurhat";
+import { BebekPegawai } from "./BebekPegawai";
+import { JeramiDuit } from "./JeramiDuit";
+import { HargaMuka } from "./HargaMuka";
+import { RondaBantal } from "./RondaBantal";
+import { PohonPisang } from "./PohonPisang";
 import { TanamPadi } from "./TanamPadi";
 import {
   EP1,
+  EP29,
+  EP27,
+  EP22,
+  EP17,
+  EP14,
+  EP4,
   EP12,
   EP13,
   EP20,
@@ -130,6 +142,54 @@ export const RemotionRoot: React.FC = () => {
         id="MarahJoget"
         component={MarahJoget}
         durationInFrames={Math.round(EP26.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="KolamCurhat"
+        component={KolamCurhat}
+        durationInFrames={Math.round(EP4.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BebekPegawai"
+        component={BebekPegawai}
+        durationInFrames={Math.round(EP14.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="JeramiDuit"
+        component={JeramiDuit}
+        durationInFrames={Math.round(EP17.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HargaMuka"
+        component={HargaMuka}
+        durationInFrames={Math.round(EP22.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RondaBantal"
+        component={RondaBantal}
+        durationInFrames={Math.round(EP27.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PohonPisang"
+        component={PohonPisang}
+        durationInFrames={Math.round(EP29.TOTAL_DETIK * FPS)}
         fps={FPS}
         width={1080}
         height={1920}

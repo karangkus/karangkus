@@ -1,0 +1,154 @@
+{
+  "adegan": [
+    {
+      "id": "e22a1",
+      "tokoh": "asep",
+      "teks": "Bakwan satu, Bu.",
+      "jeda": 0.4,
+      "gaya": "lesu dan cemberut",
+      "tanda": "grumpily"
+    },
+    {
+      "id": "e22s1",
+      "tokoh": "siti",
+      "teks": "Mukamu cemberut. Lima ribu.",
+      "jeda": 0.2,
+      "gaya": "tegas dan cepat",
+      "tanda": "firmly"
+    },
+    {
+      "id": "e22a2",
+      "tokoh": "asep",
+      "teks": "Kok mahal?",
+      "jeda": 0.2,
+      "gaya": "kaget",
+      "tanda": "surprised"
+    },
+    {
+      "id": "e22s2",
+      "tokoh": "siti",
+      "teks": "Aturan warung. Makin cemberut, makin mahal.",
+      "jeda": 0.2,
+      "gaya": "tegas",
+      "tanda": "firmly"
+    },
+    {
+      "id": "e22senyum",
+      "durasi": 1.1,
+      "jeda": 0.15
+    },
+    {
+      "id": "e22s3",
+      "tokoh": "siti",
+      "teks": "Nah, dua ribu.",
+      "jeda": 0.05,
+      "gaya": "senang",
+      "tanda": "cheerfully"
+    },
+    {
+      "id": "e22seram",
+      "durasi": 1.2,
+      "jeda": 0.1
+    },
+    {
+      "id": "e22s4",
+      "tokoh": "siti",
+      "teks": "Naik lagi. Saya takut.",
+      "jeda": 0.05,
+      "gaya": "ngeri",
+      "tanda": "nervously"
+    },
+    {
+      "id": "e22kades",
+      "durasi": 1.2,
+      "jeda": 0.2
+    },
+    {
+      "id": "e22s5",
+      "tokoh": "siti",
+      "teks": "Itu senyum kampanye. Sepuluh ribu.",
+      "jeda": 0.05,
+      "gaya": "datar",
+      "tanda": "deadpan"
+    },
+    {
+      "id": "e22a3",
+      "tokoh": "asep",
+      "teks": "Kenapa harus senyum sih, Bu?",
+      "jeda": 0.3,
+      "gaya": "penasaran",
+      "tanda": "curiously"
+    },
+    {
+      "id": "e22s6",
+      "tokoh": "siti",
+      "teks": "Dulu yang makan di sini masam semua. Orang lewat kira gorengan saya nggak enak.",
+      "jeda": 0.25,
+      "gaya": "bercerita",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e22a4",
+      "tokoh": "asep",
+      "teks": "Pantas sekarang ramai.",
+      "jeda": 0.4,
+      "gaya": "kagum",
+      "tanda": "amazed"
+    },
+    {
+      "id": "e22nota",
+      "durasi": 1.5,
+      "jeda": 0.2
+    },
+    {
+      "id": "e22a5",
+      "tokoh": "asep",
+      "teks": "Kalau muka itu, berapa, Bu?",
+      "jeda": 0.1,
+      "gaya": "jahil",
+      "tanda": "playfully"
+    },
+    {
+      "id": "e22s7",
+      "tokoh": "siti",
+      "teks": "Ya sudah. Gratis!",
+      "jeda": 0.7,
+      "gaya": "pasrah lalu tertawa",
+      "tanda": "laughing"
+    }
+  ],
+  "akhir": 2.3,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "adegan": [
+    {
+      "id": "e27a1",
+      "tokoh": "asep",
+      "teks": "Pak, ronda itu jaga. Kok bawa bantal?",
+      "jeda": 0.4,
+      "gaya": "heran",
+      "tanda": "confused"
+    },
+    {
+      "id": "e27k1",
+      "tokoh": "kades",
+      "teks": "Aturan, Sep. Bantalnya wajib lebih satu.",
+      "jeda": 0.25,
+      "gaya": "kalem berwibawa",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e27a2",
+      "tokoh": "asep",
+      "teks": "Lebih satu? Buat siapa?",
+      "jeda": 0.2,
+      "gaya": "penasaran",
+      "tanda": "curiously"
+    },
+    {
+      "id": "e27k2",
+      "tokoh": "kades",
+      "teks": "Nanti juga datang.",
+      "jeda": 0.3,
+      "gaya": "misterius",
+      "tanda": "mysteriously"
+    },
+    {
+      "id": "e27p1",
+      "kartu": "TENGAH MALAM",
+      "durasi": 0.95,
+      "jeda": 0.35
+    },
+    {
+      "id": "e27dengkur",
+      "durasi": 1.7,
+      "jeda": 0.3
+    },
+    {
+      "id": "e27maling",
+      "durasi": 3.2,
+      "jeda": 0
+    },
+    {
+      "id": "e27m1",
+      "tokoh": "maling",
+      "teks": "Wah, empuk. Lima menit saja…",
+      "jeda": 0.1,
+      "gaya": "berbisik mengantuk",
+      "tanda": "sleepily"
+    },
+    {
+      "id": "e27tidur",
+      "durasi": 1,
+      "jeda": 0.1
+    },
+    {
+      "id": "e27p2",
+      "kartu": "PAGINYA",
+      "durasi": 0.95,
+      "jeda": 0.1
+    },
+    {
+      "id": "e27kokok",
+      "durasi": 1.4,
+      "jeda": 0.1
+    },
+    {
+      "id": "e27k3",
+      "tokoh": "kades",
+      "teks": "Selamat pagi.",
+      "jeda": 0.2,
+      "gaya": "ramah tapi menyindir",
+      "tanda": "warmly"
+    },
+    {
+      "id": "e27a3",
+      "tokoh": "asep",
+      "teks": "Jadi bantalnya buat dia?!",
+      "jeda": 0.35,
+      "gaya": "kaget",
+      "tanda": "shocked"
+    },
+    {
+      "id": "e27k4",
+      "tokoh": "kades",
+      "teks": "Maling juga ngantuk, Sep. Ini yang kelima bulan ini.",
+      "jeda": 0.25,
+      "gaya": "kalem dan bangga",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e27m2",
+      "tokoh": "maling",
+      "teks": "Pak… boleh nambah semalam lagi?",
+      "jeda": 0.4,
+      "gaya": "malu-malu",
+      "tanda": "shyly"
+    }
+  ],
+  "akhir": 2.3,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "kades": {
+      "nama": "PAK KADES",
+      "espeak": ["-v", "id+m7", "-p", "20", "-s", "140"],
+      "lokal": {
+        "sid": 9,
+        "nada": 0.93
+      },
+      "gemini": "Charon",
+      "watak": "Pak Kades, kepala desa paruh baya yang berwibawa dan kalem"
+    },
+    "maling": {
+      "nama": "MALING",
+      "espeak": ["-v", "id+m4", "-p", "45", "-s", "150"],
+      "lokal": {
+        "sid": 3,
+        "nada": 1
+      },
+      "gemini": "Enceladus",
+      "watak": "maling kampung umur 30-an yang mengantuk dan malu-malu"
+    }
+  }
+}

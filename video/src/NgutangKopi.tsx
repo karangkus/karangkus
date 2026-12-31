@@ -3,7 +3,7 @@ import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import { Desa } from "./desa/Desa";
 import { buatPanggung } from "./desa/panggung";
 import { useAsetDesa } from "./desa/useAsetDesa";
-import { Judul, Kartu, Pancingan, Subtitel } from "./Teks";
+import { Judul, Kartu, Pancingan, Subtitel, Tanda } from "./Teks";
 import { FPS, Frasa, POTONGAN, Selesai, T } from "./waktu";
 
 const EFEK: [nama: string, detik: number, volume: number][] = [
@@ -68,6 +68,7 @@ export const NgutangKopi: React.FC = () => {
         </Sequence>
       ))}
       <Audio name="Musik" src={staticFile("suara/musik.wav")} volume={0.16} />
+      <Tanda />
     </AbsoluteFill>
   );
 };

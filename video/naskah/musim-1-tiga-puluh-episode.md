@@ -182,7 +182,7 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** Kolamnya memang terbentuk dari curhat warga.
 - **Komentar sematan:** "Curhat satu kalimat di sini. Kolamnya masih muat."
 
-> _(Asep menatap kolam, galau.)_
+> _(Asep menatap kolam, galau. Ponselnya di tangan.)_
 >
 > **ASEP:** Chat saya cuma dibaca, Mang. Dari Senin.
 >
@@ -194,17 +194,23 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 >
 > **ASEP:** Padahal saya sudah kirim stiker…
 >
-> _(Sepuluh ikan muncul, menangis tersedu. Air kolam naik ke lutut.)_
+> _(Semua ikan muncul dan menangis. Air kolam mulai naik.)_
 >
-> **MANG UJANG:** Sudah, Sep! Sudah!
+> **MANG UJANG:** Sudah, Sep! Airnya naik!
 >
 > **ASEP:** …yang gerak-gerak, Mang.
 >
-> _(BYUR! Kolam meluap. Asep dan Mang Ujang duduk di atap saung.)_
+> _(BYUR! Kolam meluap.)_
 >
-> **ASEP:** Masa kolam bisa penuh gara-gara curhat?
+> _(Asep dan Mang Ujang duduk di atap saung, dikelilingi air.)_
 >
-> **MANG UJANG:** Dulu ini cuma sumur, Sep.
+> **ASEP:** Kolam bisa penuh gara-gara curhat?
+>
+> **MANG UJANG:** Dulu ini cuma sumur, Sep. Terus semua orang curhat di sini.
+>
+> **ASEP:** Mang Ujang juga?
+>
+> **MANG UJANG:** Bagian yang paling dalam itu… punya saya.
 
 ## 5. Nggak Dapat Ikan, Malah Dapat Hadiah
 
@@ -524,7 +530,7 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** FAKTA NYATA. Itik di sawah memakan keong dan gulma, dan kotorannya menyuburkan. Dilepas saat padinya sudah cukup kuat.
 - **Komentar sematan:** "Bosmu lebih galak dari bebek ini?"
 
-> _(Pak Kades mengabsen barisan.)_
+> _(Pak Kades mengabsen barisan di pinggir sawah.)_
 >
 > **PAK KADES:** Asep?
 >
@@ -532,25 +538,27 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 >
 > **PAK KADES:** Bebek?
 >
-> **BEBEK-BEBEK:** WEK!
+> _(Sebarisan bebek menjawab serempak: WEK!)_
 >
 > **ASEP:** Pak, masa saya disamain sama bebek?
+>
+> **PAK KADES:** Mereka pegawai baru sawah kita.
 >
 > **MANG UJANG:** Jangan salah. Mereka makan keong sama rumput liar.
 >
 > **MANG UJANG:** Kotorannya jadi pupuk. Kamu bisa?
 >
-> **ASEP:** …Yang mana, Mang?
+> **ASEP:** Yang mana, Mang?
 >
-> _(Montase: bebek bekerja rapi, Asep tidur di saung.)_
+> _(Bebek bekerja rapi di sela padi. Asep tidur bersandar.)_
+>
+> _(Kartu: AKHIR BULAN.)_
 >
 > **PAK KADES:** Pegawai terbaik bulan ini…
 >
 > _(Asep maju merapikan baju. Medali dikalungkan ke bebek.)_
 >
-> **PAK KADES:** Asep, kamu lapor ke beliau.
->
-> **BEBEK:** Wek.
+> **PAK KADES:** Asep, mulai besok beliau bosmu.
 >
 > **ASEP:** Siap, Bos.
 
@@ -629,29 +637,39 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 
 > _(Asep menyalakan korek di depan tumpukan jerami.)_
 >
-> **BU SITI:** BERHENTI! Itu duit!
+> **BU SITI:** Berhenti! Bakar jerami, bayar denda!
 >
-> **ASEP:** Ini jerami, Bu.
+> **ASEP:** Denda? Ini kan cuma sampah, Bu.
+>
+> **BU SITI:** Sampah? Itu duit!
 >
 > **MANG UJANG:** Di dalamnya ada makanan buat tanah. Dibakar, sebagian besar hilang jadi asap.
 >
-> _(Bayangan Asep: jerami berubah jadi lembaran uang yang terbakar.)_
+> _(Bayangan Asep: jerami jadi lembaran uang yang terbakar.)_
 >
-> **ASEP:** Terus diapain?
+> **ASEP:** Aduh! Terus diapain?
 >
 > **MANG UJANG:** Dijadikan kompos, balikin ke sawah. Beli pupuknya bisa berkurang.
 >
-> _(Montase: menumpuk, menyiram, menutup. Asep menunggu sambil menatapnya.)_
+> _(Asep menumpuk, menyiram, dan menutup jerami.)_
 >
 > **ASEP:** Sudah jadi?
 >
 > **MANG UJANG:** Baru lima menit, Sep.
 >
-> _(Besoknya warung Bu Siti kosong melompong.)_
+> **ASEP:** Kalau jeraminya ditambah, duitnya nambah?
+>
+> **MANG UJANG:** Ya… iya, sih.
+>
+> _(Kartu: BESOKNYA.)_
+>
+> _(Warung Bu Siti kosong. Kursi jeraminya menancap di tumpukan kompos.)_
 >
 > **BU SITI:** Kursi saya mana?!
 >
-> **ASEP:** Itu kan jerami juga, Bu…
+> **ASEP:** Itu kan jerami juga, Bu.
+>
+> **BU SITI:** Denda!
 
 ---
 
@@ -796,13 +814,19 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** Senyum pelanggan adalah iklan warungnya.
 - **Komentar sematan:** "Mukamu hari ini seharga berapa?"
 
+> _(Asep datang ke warung dengan muka cemberut.)_
+>
 > **ASEP:** Bakwan satu, Bu.
 >
 > **BU SITI:** Mukamu cemberut. Lima ribu.
 >
-> _(Asep tersenyum paksa.)_
+> **ASEP:** Kok mahal?
 >
-> **BU SITI:** Tiga ribu.
+> **BU SITI:** Aturan warung. Makin cemberut, makin mahal.
+>
+> _(Asep tersenyum paksa. Papan harga berganti.)_
+>
+> **BU SITI:** Nah, dua ribu.
 >
 > _(Senyumnya makin lebar dan makin seram.)_
 >
@@ -812,17 +836,21 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 >
 > **BU SITI:** Itu senyum kampanye. Sepuluh ribu.
 >
-> **ASEP:** Kenapa sih harus senyum, Bu?
+> **ASEP:** Kenapa harus senyum sih, Bu?
 >
-> **BU SITI:** Dulu orang makan di sini mukanya masam semua. Yang lewat kira gorengan saya nggak enak.
+> **BU SITI:** Dulu yang makan di sini masam semua. Orang lewat kira gorengan saya nggak enak.
 >
-> _(Asep melihat sekeliling: warung penuh, semua tertawa.)_
+> _(Kamera mundur: warung penuh orang tertawa.)_
 >
-> **ASEP:** Iya, ya. Sekarang ramai.
+> **ASEP:** Pantas sekarang ramai.
 >
-> _(Bu Siti membaca nota belanja. Mukanya masam.)_
+> _(Bu Siti membuka nota belanja. Mukanya masam.)_
 >
-> **ASEP:** Kalau muka itu, harganya berapa, Bu?
+> **ASEP:** Kalau muka itu, berapa, Bu?
+>
+> _(Papan harga berputar: GRATIS.)_
+>
+> **BU SITI:** Ya sudah. Gratis!
 
 ---
 
@@ -999,25 +1027,33 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 - **Alasan sebenarnya:** Bantal lebihnya adalah perangkap untuk maling yang mengantuk.
 - **Komentar sematan:** "Berapa menit kamu tahan ronda sebelum ketiduran?"
 
+> _(Malam di pos ronda. Asep heran melihat tumpukan bantal.)_
+>
 > **ASEP:** Pak, ronda itu jaga. Kok bawa bantal?
 >
-> **PAK KADES:** Aturan, Sep. Bantalnya lebih satu.
+> **PAK KADES:** Aturan, Sep. Bantalnya wajib lebih satu.
 >
-> _(Tengah malam. Semua tidur, mendengkur bersahutan.)_
+> **ASEP:** Lebih satu? Buat siapa?
 >
-> _(Maling mengendap-endap. Ia menguap. Melihat satu bantal kosong yang empuk.)_
+> **PAK KADES:** Nanti juga datang.
 >
-> **MALING:** Lima menit saja…
+> _(Kartu: TENGAH MALAM.)_
 >
-> _(Ayam berkokok. Maling membuka mata. Seluruh desa mengelilinginya sambil ngopi.)_
+> _(Asep dan Pak Kades mendengkur bersahutan.)_
+>
+> _(Maling mengendap-endap, menguap, lalu melihat satu bantal kosong.)_
+>
+> **MALING:** Wah, empuk. Lima menit saja…
+>
+> _(Kartu: PAGINYA.)_
+>
+> _(Ayam berkokok. Maling membuka mata. Warga mengelilinginya sambil ngopi.)_
 >
 > **PAK KADES:** Selamat pagi.
 >
-> **ASEP:** Jadi… bantalnya buat dia?!
+> **ASEP:** Jadi bantalnya buat dia?!
 >
 > **PAK KADES:** Maling juga ngantuk, Sep. Ini yang kelima bulan ini.
->
-> _(Maling mengangkat tangan.)_
 >
 > **MALING:** Pak… boleh nambah semalam lagi?
 
@@ -1071,23 +1107,31 @@ Dari 34 ide, empat dilepas karena bertabrakan:
 >
 > **MANG UJANG:** Satu batang pisang cuma berbuah sekali, Sep. Habis itu dia mati sendiri.
 >
-> _(Asep terisak. Mang Ujang menunjuk ke tanah.)_
->
 > **MANG UJANG:** Coba lihat kakinya.
 >
-> _(Kamera turun: tunas kecil di pangkal pohon.)_
+> _(Kamera turun: ada tunas kecil di pangkal pohon.)_
 >
 > **ASEP:** Itu… anaknya?
 >
 > **MANG UJANG:** Batang tuanya ditebang, biar anaknya dapat tempat tumbuh.
 >
-> _(Layar gelap: "Beberapa bulan kemudian". Pohon baru, setandan pisang.)_
+> _(Asep melepas pelukannya.)_
 >
-> **ASEP:** _(berbisik ke pohon)_ Ibumu pasti bangga.
+> **ASEP:** Makasih ya, Bu. Anaknya saya jagain.
+>
+> _(Batang tua direbahkan pelan. Tunasnya kena cahaya.)_
+>
+> _(Kartu: BEBERAPA BULAN KEMUDIAN.)_
+>
+> _(Tunasnya sudah jadi pohon, dengan setandan pisang.)_
+>
+> **ASEP:** Ibumu pasti bangga.
 >
 > **BU SITI:** Sep, pisang gorengnya mau nggak?
 >
-> **ASEP:** …Mau.
+> _(Asep melihat pohonnya, lalu pisang gorengnya.)_
+>
+> **ASEP:** Mau.
 
 ## 30. Ayam Ini Dihukum Karena Berkokok Duluan 🌱
 

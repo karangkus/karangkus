@@ -1,0 +1,142 @@
+{
+  "adegan": [
+    {
+      "id": "e29a1",
+      "tokoh": "asep",
+      "teks": "Jangan, Mang! Dia baru ngasih kita pisang!",
+      "jeda": 0.4,
+      "gaya": "panik dan memohon",
+      "tanda": "pleading"
+    },
+    {
+      "id": "e29u1",
+      "tokoh": "ujang",
+      "teks": "Justru itu. Tugasnya sudah selesai.",
+      "jeda": 0.25,
+      "gaya": "kalem",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e29a2",
+      "tokoh": "asep",
+      "teks": "Tega!",
+      "jeda": 0.2,
+      "gaya": "kesal dan sedih",
+      "tanda": "upset"
+    },
+    {
+      "id": "e29u2",
+      "tokoh": "ujang",
+      "teks": "Satu batang pisang cuma berbuah sekali, Sep. Habis itu dia mati sendiri.",
+      "jeda": 0.3,
+      "gaya": "lembut menjelaskan",
+      "tanda": "gently"
+    },
+    {
+      "id": "e29u3",
+      "tokoh": "ujang",
+      "teks": "Coba lihat kakinya.",
+      "jeda": 0.7,
+      "gaya": "lembut",
+      "tanda": "gently"
+    },
+    {
+      "id": "e29tunas",
+      "durasi": 1.5,
+      "jeda": 0.05
+    },
+    {
+      "id": "e29a3",
+      "tokoh": "asep",
+      "teks": "Itu… anaknya?",
+      "jeda": 0.05,
+      "gaya": "pelan dan terharu",
+      "tanda": "softly"
+    },
+    {
+      "id": "e29u4",
+      "tokoh": "ujang",
+      "teks": "Batang tuanya ditebang, biar anaknya dapat tempat tumbuh.",
+      "jeda": 0.3,
+      "gaya": "lembut",
+      "tanda": "gently"
+    },
+    {
+      "id": "e29a4",
+      "tokoh": "asep",
+      "teks": "Makasih ya, Bu. Anaknya saya jagain.",
+      "jeda": 0.6,
+      "gaya": "terharu berpamitan",
+      "tanda": "emotionally"
+    },
+    {
+      "id": "e29tebang",
+      "durasi": 2.1,
+      "jeda": 0.2
+    },
+    {
+      "id": "e29p1",
+      "kartu": "BEBERAPA BULAN KEMUDIAN",
+      "durasi": 1.2,
+      "jeda": 0.1
+    },
+    {
+      "id": "e29a5",
+      "tokoh": "asep",
+      "teks": "Ibumu pasti bangga.",
+      "jeda": 0.8,
+      "gaya": "berbisik terharu",
+      "tanda": "whispers"
+    },
+    {
+      "id": "e29s1",
+      "tokoh": "siti",
+      "teks": "Sep, pisang gorengnya mau nggak?",
+      "jeda": 0.5,
+      "gaya": "memanggil riang",
+      "tanda": "cheerfully"
+    },
+    {
+      "id": "e29a6",
+      "tokoh": "asep",
+      "teks": "Mau.",
+      "jeda": 0.9,
+      "gaya": "malu-malu",
+      "tanda": "sheepishly"
+    }
+  ],
+  "akhir": 2.2,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    }
+  }
+}

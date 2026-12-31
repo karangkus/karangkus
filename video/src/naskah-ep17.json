@@ -1,0 +1,158 @@
+{
+  "adegan": [
+    {
+      "id": "e17s1",
+      "tokoh": "siti",
+      "teks": "Berhenti! Bakar jerami, bayar denda!",
+      "jeda": 0.4,
+      "gaya": "berteriak galak",
+      "tanda": "angrily"
+    },
+    {
+      "id": "e17a1",
+      "tokoh": "asep",
+      "teks": "Denda? Ini kan cuma sampah, Bu.",
+      "jeda": 0.2,
+      "gaya": "heran",
+      "tanda": "confused"
+    },
+    {
+      "id": "e17s2",
+      "tokoh": "siti",
+      "teks": "Sampah? Itu duit!",
+      "jeda": 0.2,
+      "gaya": "tegas",
+      "tanda": "firmly"
+    },
+    {
+      "id": "e17u1",
+      "tokoh": "ujang",
+      "teks": "Di dalamnya ada makanan buat tanah. Dibakar, sebagian besar hilang jadi asap.",
+      "jeda": 0.25,
+      "gaya": "kalem menjelaskan",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e17duit",
+      "durasi": 1.8,
+      "jeda": 0.1
+    },
+    {
+      "id": "e17a2",
+      "tokoh": "asep",
+      "teks": "Aduh! Terus diapain?",
+      "jeda": 0.1,
+      "gaya": "panik",
+      "tanda": "panicked"
+    },
+    {
+      "id": "e17u2",
+      "tokoh": "ujang",
+      "teks": "Dijadikan kompos, balikin ke sawah. Beli pupuknya bisa berkurang.",
+      "jeda": 0.2,
+      "gaya": "kalem menjelaskan",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e17kompos",
+      "durasi": 3,
+      "jeda": 0.15
+    },
+    {
+      "id": "e17a3",
+      "tokoh": "asep",
+      "teks": "Sudah jadi?",
+      "jeda": 0.2,
+      "gaya": "tidak sabar",
+      "tanda": "impatiently"
+    },
+    {
+      "id": "e17u3",
+      "tokoh": "ujang",
+      "teks": "Baru lima menit, Sep.",
+      "jeda": 0.3,
+      "gaya": "datar",
+      "tanda": "deadpan"
+    },
+    {
+      "id": "e17a4",
+      "tokoh": "asep",
+      "teks": "Kalau jeraminya ditambah, duitnya nambah?",
+      "jeda": 0.35,
+      "gaya": "berpikir licik",
+      "tanda": "thoughtfully"
+    },
+    {
+      "id": "e17u4",
+      "tokoh": "ujang",
+      "teks": "Ya… iya, sih.",
+      "jeda": 0.35,
+      "gaya": "ragu",
+      "tanda": "hesitantly"
+    },
+    {
+      "id": "e17p1",
+      "kartu": "BESOKNYA",
+      "durasi": 0.95,
+      "jeda": 0.35
+    },
+    {
+      "id": "e17s3",
+      "tokoh": "siti",
+      "teks": "Kursi saya mana?!",
+      "jeda": 0.6,
+      "gaya": "marah besar",
+      "tanda": "angrily"
+    },
+    {
+      "id": "e17a5",
+      "tokoh": "asep",
+      "teks": "Itu kan jerami juga, Bu.",
+      "jeda": 0.5,
+      "gaya": "polos tak bersalah",
+      "tanda": "innocently"
+    },
+    {
+      "id": "e17s4",
+      "tokoh": "siti",
+      "teks": "Denda!",
+      "jeda": 0.35,
+      "gaya": "berteriak",
+      "tanda": "angrily"
+    }
+  ],
+  "akhir": 2.3,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    },
+    "siti": {
+      "nama": "BU SITI",
+      "espeak": ["-v", "id+f3", "-p", "60", "-s", "165"],
+      "lokal": {
+        "sid": 0,
+        "nada": 1.04
+      },
+      "gemini": "Kore",
+      "watak": "ibu pemilik warung umur 40-an, logat Sunda, cerewet tapi hangat"
+    }
+  }
+}

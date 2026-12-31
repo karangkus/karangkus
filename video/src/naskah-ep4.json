@@ -1,0 +1,123 @@
+{
+  "adegan": [
+    {
+      "id": "e4a1",
+      "tokoh": "asep",
+      "teks": "Chat saya cuma dibaca, Mang. Dari Senin.",
+      "jeda": 0.4,
+      "gaya": "galau dan sedih",
+      "tanda": "sadly"
+    },
+    {
+      "id": "e4u1",
+      "tokoh": "ujang",
+      "teks": "Stop! Jangan curhat di sini!",
+      "jeda": 0.2,
+      "gaya": "panik memperingatkan",
+      "tanda": "panicked"
+    },
+    {
+      "id": "e4a2",
+      "tokoh": "asep",
+      "teks": "Kenapa? Ikan mana ngerti.",
+      "jeda": 0.25,
+      "gaya": "heran dan meremehkan",
+      "tanda": "casually"
+    },
+    {
+      "id": "e4satu",
+      "durasi": 1.5,
+      "jeda": 0.1
+    },
+    {
+      "id": "e4a3",
+      "tokoh": "asep",
+      "teks": "Padahal saya sudah kirim stiker…",
+      "jeda": 0.1,
+      "gaya": "makin galau",
+      "tanda": "sadly"
+    },
+    {
+      "id": "e4nangis",
+      "durasi": 1.9,
+      "jeda": 0.1
+    },
+    {
+      "id": "e4u2",
+      "tokoh": "ujang",
+      "teks": "Sudah, Sep! Airnya naik!",
+      "jeda": 0.1,
+      "gaya": "panik sekali",
+      "tanda": "panicked"
+    },
+    {
+      "id": "e4a4",
+      "tokoh": "asep",
+      "teks": "…yang gerak-gerak, Mang.",
+      "jeda": 0.3,
+      "gaya": "hampir menangis",
+      "tanda": "crying"
+    },
+    {
+      "id": "e4byur",
+      "durasi": 1.5,
+      "jeda": 0.1
+    },
+    {
+      "id": "e4a5",
+      "tokoh": "asep",
+      "teks": "Kolam bisa penuh gara-gara curhat?",
+      "jeda": 0.5,
+      "gaya": "tidak percaya",
+      "tanda": "amazed"
+    },
+    {
+      "id": "e4u3",
+      "tokoh": "ujang",
+      "teks": "Dulu ini cuma sumur, Sep. Terus semua orang curhat di sini.",
+      "jeda": 0.3,
+      "gaya": "kalem dan pasrah",
+      "tanda": "calmly"
+    },
+    {
+      "id": "e4a6",
+      "tokoh": "asep",
+      "teks": "Mang Ujang juga?",
+      "jeda": 0.35,
+      "gaya": "penasaran",
+      "tanda": "curiously"
+    },
+    {
+      "id": "e4u4",
+      "tokoh": "ujang",
+      "teks": "Bagian yang paling dalam itu… punya saya.",
+      "jeda": 0.6,
+      "gaya": "sedih tertahan",
+      "tanda": "sadly"
+    }
+  ],
+  "akhir": 2.4,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": ["-v", "id+m3", "-p", "62", "-s", "165"],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    },
+    "ujang": {
+      "nama": "MANG UJANG",
+      "espeak": ["-v", "id+m1", "-p", "35", "-s", "150"],
+      "lokal": {
+        "sid": 7,
+        "nada": 1
+      },
+      "gemini": "Algenib",
+      "watak": "bapak petani umur 55 tahun, logat Sunda, suara berat dan kalem"
+    }
+  }
+}

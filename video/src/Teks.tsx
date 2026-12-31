@@ -317,3 +317,24 @@ export const Label: React.FC<{
     </AbsoluteFill>
   );
 };
+
+/** Tanda kanal di kiri atas: tampil sepanjang video, di atas garis judul. */
+export const Tanda: React.FC = () => (
+  <div
+    style={{
+      position: "absolute",
+      left: ZONA.samping,
+      top: JARAK.xxl,
+      fontFamily: `"${HURUF}"`,
+      fontWeight: 800,
+      fontSize: UKURAN.keterangan,
+      lineHeight: 1,
+      color: WARNA.teks,
+      opacity: 0.88,
+      WebkitTextStroke: `${JARAK.xs}px ${WARNA.tinta}`,
+      paintOrder: "stroke fill",
+    }}
+  >
+    @WargaDesaSukamaju
+  </div>
+);

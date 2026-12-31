@@ -11,6 +11,8 @@ export type Pose = {
   hadap?: number;
   /** besar mata; 1 = biasa, 1.3 = melotot */
   mata?: number;
+  /** tidur: kelopak menutup terus */
+  pejam?: boolean;
 };
 /** Keadaan pose yang sudah dihitung, untuk gerak susulan (siku, lutut, kelopak). */
 export type InfoPose = {
@@ -29,6 +31,7 @@ const DIAM: Required<Pose> = {
   kepala: [0, 0, 0],
   hadap: 0,
   mata: 1,
+  pejam: false,
 };
 const LAMA = 0.28;
 const pegas = (k: number) => {
@@ -162,7 +165,11 @@ export const buatTokoh = (kit: Kit, spek: object, benih: number) => {
 
     // Kedip tiap ±2,7 detik; mulut mengikuti kerasnya suara.
     const kd = (d + benih * 0.83) % 2.7;
-    const buka = kd < 0.14 ? Math.max(0.1, Math.abs(kd - 0.07) / 0.07) : 1;
+    const buka = isi.pejam
+      ? 0.02
+      : kd < 0.14
+        ? Math.max(0.1, Math.abs(kd - 0.07) / 0.07)
+        : 1;
     mata.forEach((o, i) => {
       o.scale.copy(skalaMata[i]).multiplyScalar(isi.mata);
       o.scale.y *= buka;

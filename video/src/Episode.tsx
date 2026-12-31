@@ -8,7 +8,7 @@ import {
 } from "remotion";
 import { Desa } from "./desa/Desa";
 import { useAsetDesa } from "./desa/useAsetDesa";
-import { Judul, Kartu, Subtitel } from "./Teks";
+import { Judul, Kartu, Subtitel, Tanda } from "./Teks";
 import type { Waktu } from "./waktu";
 
 export type Efek = [nama: string, detik: number, volume: number];
@@ -75,6 +75,7 @@ export const Episode: React.FC<{
           </Sequence>
         ) : null;
       })}
+      <Tanda />
       {efek.map(([nama, detik, volume]) => (
         <Sequence
           key={nama + detik}
