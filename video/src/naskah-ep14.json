@@ -10,10 +10,11 @@
     },
     {
       "id": "e14a1",
+      "laju": 0.88,
       "tokoh": "asep",
       "teks": "Hadir!",
       "jeda": 0.15,
-      "gaya": "semangat",
+      "gaya": "ceria dan lantang seperti murid diabsen",
       "tanda": "cheerfully"
     },
     {
@@ -31,10 +32,11 @@
     },
     {
       "id": "e14a2",
+      "laju": 0.88,
       "tokoh": "asep",
       "teks": "Pak, masa saya disamain sama bebek?",
       "jeda": 0.15,
-      "gaya": "protes",
+      "gaya": "protes tersinggung tapi lucu, seperti mengobrol sungguhan",
       "tanda": "annoyed"
     },
     {
@@ -63,10 +65,11 @@
     },
     {
       "id": "e14a3",
+      "laju": 0.88,
       "tokoh": "asep",
       "teks": "Yang mana, Mang?",
       "jeda": 0.5,
-      "gaya": "ragu dan malu",
+      "gaya": "ragu, pelan, dan malu-malu",
       "tanda": "hesitantly"
     },
     {
@@ -108,6 +111,7 @@
     },
     {
       "id": "e14a4",
+      "laju": 0.88,
       "tokoh": "asep",
       "teks": "Siap, Bos.",
       "jeda": 0.15,
