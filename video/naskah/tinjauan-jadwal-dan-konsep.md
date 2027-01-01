@@ -139,14 +139,14 @@ Banyak yang menggeser berarti pembukanya perlu diganti. Penonton pergi di tengah
 
 Disetujui pemilik kanal. Nomor baris di checklist sudah mengikuti urutan ini.
 
-| Gelombang     | Mulai            | Episode                                                      |
-| ------------- | ---------------- | ------------------------------------------------------------ |
-| 1             | 1 Januari        | No. 4, 27, 14, 22, 29, 17 (adegan sudah jadi, tinggal suara) |
-| 2             | 2 Januari        | No. 2, 3, 5 (komedi kolam)                                   |
-| 3             | 3 Januari        | S2, S4, S1, S5 (main di sungai)                              |
-| 4             | setelah ada data | W2, No. 10, 30, 16, W3                                       |
-| 5             | setelah ada data | S8, S7, No. 15, S3, No. 24, 28, W5, W8, S9                   |
-| Penutup musim | terakhir         | No. 23                                                       |
-| Ditahan       | belum ditentukan | Kompilasi, No. 11, 21, 19, S6, W1, W4, W7, W6                |
+| Gelombang     | Mulai            | Episode                                              |
+| ------------- | ---------------- | ---------------------------------------------------- |
+| 1             | 1 Januari        | No. 4, 27, 14, 22, 29, 17 (video selesai, 1 Januari) |
+| 2             | 2 Januari        | No. 2, 3, 5 (komedi kolam)                           |
+| 3             | 3 Januari        | S2, S4, S1, S5 (main di sungai)                      |
+| 4             | setelah ada data | W2, No. 10, 30, 16, W3                               |
+| 5             | setelah ada data | S8, S7, No. 15, S3, No. 24, 28, W5, W8, S9           |
+| Penutup musim | terakhir         | No. 23                                               |
+| Ditahan       | belum ditentukan | Kompilasi, No. 11, 21, 19, S6, W1, W4, W7, W6        |
 
 W2, W3, W5, dan W8 baru dibuat setelah naskahnya disetujui. Tanggal mulai bisa mundur kalau kuota suara habis. Isi Gelombang 4 dan 5 bisa berubah setelah data penonton terkumpul.
