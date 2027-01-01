@@ -52,8 +52,7 @@ export const buatMandiKerbau = () => {
   latar.pantulan.mesh.visible = false;
   latar.airM.map = latar.lumpurTex;
   latar.airM.needsUpdate = true;
-  latar.air.position.y = -0.05;
-  buatPematangLebar(kit);
+  buatPematangLebar(kit, latar);
   // Padi hanya di belakang kubangan
   latar.ladang(
     Array.from(

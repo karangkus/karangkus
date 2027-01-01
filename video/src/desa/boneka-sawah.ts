@@ -59,7 +59,7 @@ export const buatBonekaSawah = () => {
   latar.air.visible = false;
   latar.airJauh.color.setHex(0xb08a50);
 
-  buatPematangLebar(kit);
+  buatPematangLebar(kit, latar);
 
   const padi: Rumpun[] = Array.from({ length: 46 * 13 }, (_, i) => ({
     x: -10.4 + (i % 46) * 0.46 + ((i * 7) % 5) * 0.03,

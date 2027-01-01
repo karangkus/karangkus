@@ -51,7 +51,7 @@ export const buatJeramiDuit = () => {
   const { scene, M, MT, mesh } = kit;
   const { pendar, tataLangit } = buatLangit(scene, true);
   const latar = buatLatarSawah(kit);
-  buatPematangLebar(kit);
+  buatPematangLebar(kit, latar);
   latar.tataJauh(1);
   // Sawah yang baru dipanen: tunggul pendek berjajar
   latar.ladang(

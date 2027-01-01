@@ -98,6 +98,9 @@ export const buatLatarSawah = (kit: Kit) => {
   const air = petak(airM, 0, 44, 19, 4.4);
   const pantulan = buatPantulan(44, 19);
   pantulan.mesh.position.set(0, 0.004, 4.4);
+  // Air dan pantulannya nyaris berimpit: tanpa urutan tetap, keduanya bertukar lapis dan berkedip.
+  air.renderOrder = -2;
+  pantulan.mesh.renderOrder = -1;
   scene.add(pantulan.mesh);
   // Petak-petak seberang
   const airJauh = new THREE.MeshLambertMaterial({ color: 0x86b7b0 });
@@ -314,8 +317,15 @@ export const buatLatarSawah = (kit: Kit) => {
 };
 
 /** Pematang lebar berjalan tanah di depan sawah, tempat tokoh berdiri. */
-export const buatPematangLebar = (kit: Kit) => {
+export const buatPematangLebar = (
+  kit: Kit,
+  latar: Pick<ReturnType<typeof buatLatarSawah>, "air" | "pantulan">,
+) => {
   const { scene, M, mesh } = kit;
+  // Air sawah membentang sampai ke bawah pematang: harus lebih rendah dari rumputnya,
+  // kalau sama tinggi keduanya berebut tampil dan berkedip tiap frame.
+  latar.air.position.y = -0.04;
+  latar.pantulan.mesh.position.y = -0.036;
   // ---- pematang lebar di depan tempat tokoh berdiri ----
   const rumput = kit.grassTex.clone();
   rumput.needsUpdate = true;

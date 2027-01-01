@@ -41,7 +41,7 @@ export const buatPohonPisangAdegan = () => {
   const { scene, M, mesh } = kit;
   const { putih, pendar, tataLangit } = buatLangit(scene, true);
   const latar = buatLatarSawah(kit);
-  buatPematangLebar(kit);
+  buatPematangLebar(kit, latar);
   latar.tataJauh(1);
   latar.ladang(
     Array.from(

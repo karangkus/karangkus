@@ -49,7 +49,7 @@ export const buatBebekPegawai = () => {
   const { scene, M, MT, mesh } = kit;
   const { tataLangit } = buatLangit(scene, true);
   const latar = buatLatarSawah(kit);
-  buatPematangLebar(kit);
+  buatPematangLebar(kit, latar);
   latar.tataJauh(0);
   latar.airM.opacity = 0.55;
   // Padi muda berjajar, dengan lorong untuk bebek di depan

@@ -44,7 +44,7 @@ export const buatKunangKunang = () => {
   latar.air.visible = false;
   latar.pantulan.mesh.visible = false;
   latar.airJauh.color.setHex(0x55708a);
-  buatPematangLebar(kit);
+  buatPematangLebar(kit, latar);
   buatBulan(kit, pendar);
   latar.ladang(
     Array.from(
