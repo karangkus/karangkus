@@ -193,11 +193,13 @@ Kesimpulan sementara: **akhir ceritanya sangat kuat, pembukanya biasa saja.** Pr
 
 # Kirim video ke Drive setelah disetujui
 
-Hanya versi yang sudah disetujui pemilik kanal. Konektor Drive menolak file di atas sekitar 7 MB, jadi video dipecah:
+Hanya versi yang sudah disetujui pemilik kanal. Tiap video punya folder sendiri di folder induk "Video Siap Tayang" (`1mSerfnCTJMH48VFjo9twPVHIRZeOcZeq`), dengan nama `<tanggal> - <Judul>`, misalnya `11 Jan - Dilarang Mancing Sambil Curhat`.
+
+Konektor Drive menolak file di atas sekitar 7 MB, jadi video dipecah:
 
 1. `split -b 6000000 -d -a 2 --numeric-suffixes=1 <video> <video>.bagian`
-2. Unggah tiap bagian ke folder "Kiriman otomatis (potongan)" (`1lEf5p2PiluCG0hyMeuek0GN3t_HKEUV7`) dengan rujukan berkas `sha256:<hash>:<jalur>`.
-3. Terakhir, unggah `<video>.lengkap.json` berisi berkas, jumlah_bagian, ukuran, sha256, rencana_tayang. File ini tanda semua bagian sudah lengkap.
-4. Unggah caption ke folder induk (`1mSerfnCTJMH48VFjo9twPVHIRZeOcZeq`).
+2. Buat folder videonya, lalu unggah tiap bagian dengan rujukan berkas `sha256:<hash>:<jalur>`.
+3. Unggah `Caption.txt` ke folder yang sama.
+4. Terakhir, unggah `<video>.lengkap.json` berisi berkas, jumlah_bagian, ukuran, sha256, rencana_tayang. File ini tanda semua bagian sudah lengkap.
 
-Skrip di laptop menyambung bagiannya dan menaruh video utuh di folder induk.
+Antigravity di laptop menyambung bagiannya dan menaruh video utuh di folder yang sama. No. 4 menjadi percobaan; No. 27, 14, 22, 29, 17 menyusul setelah hasil gabungannya terbukti sama.
