@@ -139,17 +139,20 @@ Banyak yang menggeser berarti pembukanya perlu diganti. Penonton pergi di tengah
 
 Disetujui pemilik kanal. Nomor baris di checklist sudah mengikuti urutan ini.
 
-| Gelombang     | Mulai            | Episode                                              |
-| ------------- | ---------------- | ---------------------------------------------------- |
-| 1             | 1 Januari        | No. 4, 27, 14, 22, 29, 17 (video selesai, 1 Januari) |
-| 2             | 2 Januari        | No. 2, 3, 5 (komedi kolam)                           |
-| 3             | 3 Januari        | S2, S4, S1, S5 (main di sungai)                      |
-| 4             | setelah ada data | W2, No. 10, 30, 16, W3                               |
-| 5             | setelah ada data | S8, S7, No. 15, S3, No. 24, 28, W5, W8, S9           |
-| Penutup musim | terakhir         | No. 23                                               |
-| Ditahan       | belum ditentukan | Kompilasi, No. 11, 21, 19, S6, W1, W4, W7, W6        |
+Target pemilik kanal: 31 video untuk 1–31 Januari jadi semua, baru dievaluasi pada 1 Februari.
 
-W2, W3, W5, dan W8 baru dibuat setelah naskahnya disetujui. Tanggal mulai bisa mundur kalau kuota suara habis. Isi Gelombang 4 dan 5 bisa berubah setelah data penonton terkumpul.
+| Gelombang        | Dibuat    | Episode                                                                     | Tayang                 |
+| ---------------- | --------- | --------------------------------------------------------------------------- | ---------------------- |
+| Sudah terjadwal  | selesai   | No. 8, 13, 20, 26, 6, 7, 9, 12, bonus Tanam Padi, 25                        | 1–10 Januari           |
+| 1                | selesai   | No. 4, 27, 14, 22, 29, 17                                                   | 11–16 Januari          |
+| 2                | 2 Januari | No. 2, 3, 5                                                                 | 17–19 Januari          |
+| 3                | 3 Januari | S2, S4, S1, S5                                                              | 20–23 Januari          |
+| 4                | 4 Januari | No. 15, 10, 30, 16                                                          | 24, 25, 27, 28 Januari |
+| 5                | 5 Januari | S8, S7, S3, No. 24                                                          | 26, 29, 30, 31 Januari |
+| Setelah evaluasi | Februari  | W2, W3, W5, W8 (perlu persetujuan naskah), No. 28, S9, penutup musim No. 23 | belum                  |
+| Ditahan          | belum     | Kompilasi, No. 11, 21, 19, S6, W1, W4, W7, W6                               | belum                  |
+
+Tanggal pembuatan bisa mundur kalau kuota suara habis.
 
 ## Aturan produksi mulai Gelombang 2
 
