@@ -1,6 +1,7 @@
 // Membuat suara dialog dengan Gemini TTS -> rekaman/<id>.wav, lalu jalankan `npm run suara`.
 // Kunci dibaca dari variabel GEMINI_API_KEY; jangan pernah menulisnya di berkas.
 // Bisa juga lewat Network secret environment (header x-goog-api-key); variabelnya lalu tidak perlu.
+// ULANG=1 dengan GABUNG=1: memotong ulang rekaman gabungan yang sudah ada tanpa meminta suara baru.
 // Pakai: node skrip/suara-ai.mjs [episode] [id ...]   (tanpa id = semua baris yang belum ada)
 // GABUNG=1: baris satu tokoh direkam dalam satu permintaan lalu dipotong di jedanya (hemat kuota harian).
 import fs from "node:fs";
@@ -92,9 +93,10 @@ const simpan = (id, sr, isi) => {
     Buffer.concat([h, isi]),
   );
 };
-/** Memotong rekaman menjadi `n` bagian di tengah jeda-jeda terpanjangnya. */
-const potong = (isi, sr, n) => {
-  const w = Math.round(sr * 0.02);
+/** Memotong rekaman menjadi satu bagian per teks: jeda panjang yang paling cocok dengan panjang kalimatnya. */
+const potong = (isi, sr, teks) => {
+  const w = Math.round(sr * 0.02),
+    n = teks.length;
   const keras = Array.from(
     { length: Math.floor(isi.length / 2 / w) },
     (_, k) => {
@@ -105,21 +107,39 @@ const potong = (isi, sr, n) => {
     },
   );
   const batas = Math.max(...keras) * 0.03;
-  const jedaan = [];
-  let mulai = -1;
-  keras.forEach((v, k) => {
-    if (v > batas) {
-      if (mulai >= 0 && jedaan.awal) jedaan.push([mulai, k]);
-      jedaan.awal = true;
-      mulai = -1;
-    } else if (mulai < 0) mulai = k;
-  });
-  const titik = jedaan
-    .sort((a, b) => b[1] - b[0] - (a[1] - a[0]))
-    .slice(0, n - 1)
-    .map(([a, z]) => Math.round((a + z) / 2) * w * 2)
-    .sort((a, b) => a - b);
-  if (titik.length < n - 1) throw new Error("jeda antarbaris tidak ditemukan");
+  const bunyi = keras.flatMap((v, k) => (v > batas ? [k] : []));
+  // Jeda = celah minimal 0,16 detik di antara dua bunyi: [awal, akhir].
+  const jeda = bunyi
+    .slice(1)
+    .flatMap((k, i) => (k - bunyi[i] > 8 ? [[bunyi[i], k]] : []));
+  if (jeda.length < n - 1) throw new Error("jeda antarbaris tidak ditemukan");
+  const huruf = teks.map((t) => t.replace(/\W/g, "").length + 3);
+  const tepi = [[0, bunyi[0]], ...jeda, [bunyi.at(-1), keras.length]];
+  const bicara =
+    bunyi.at(-1) - bunyi[0] - jeda.reduce((a, [x, y]) => a + y - x, 0);
+  const laju = bicara / huruf.reduce((a, b) => a + b, 0);
+  const diam = (a, b) =>
+    tepi.slice(a + 1, b).reduce((t, [x, y]) => t + y - x, 0);
+  // biaya[i][j] = biaya terkecil bila i baris pertama berakhir di tepi ke-j
+  const biaya = [{ 0: [0, []] }];
+  for (let i = 1; i <= n; i++) {
+    biaya[i] = {};
+    for (let j = i; j < tepi.length; j++) {
+      if ((i === n) !== (j === tepi.length - 1)) continue;
+      for (const [k, [b, jalur]] of Object.entries(biaya[i - 1])) {
+        if (+k >= j) continue;
+        const lama = tepi[j][0] - tepi[k][1] - diam(+k, j);
+        const beda = Math.log(Math.max(lama, 1) / (laju * huruf[i - 1]));
+        const hemat = i < n ? Math.min(tepi[j][1] - tepi[j][0], 60) / 50 : 0;
+        const c = b + beda * beda - hemat;
+        if (!biaya[i][j] || c < biaya[i][j][0])
+          biaya[i][j] = [c, [...jalur, j]];
+      }
+    }
+  }
+  const titik = biaya[n][tepi.length - 1][1]
+    .slice(0, -1)
+    .map((j) => Math.round((tepi[j][0] + tepi[j][1]) / 2) * w * 2);
   return [0, ...titik].map((a, i) => isi.subarray(a, titik[i] ?? isi.length));
 };
 
@@ -135,10 +155,30 @@ const kelompok = process.env.GABUNG
   : antrean.map((b) => [b]);
 for (const k of kelompok) {
   // Baris dipisah paragraf supaya jeda antarbaris lebih panjang daripada jeda di dalam baris.
-  const d = pcm(
-    await minta({ ...k[0], teks: k.map((b) => b.teks).join("\n\n\n") }),
-  );
-  potong(d.isi, d.sr, k.length).forEach((isi, i) => {
+  const lama = (b) =>
+    pcm({
+      data: fs.readFileSync(path.join(akar, "rekaman", b.id + ".wav")),
+    });
+  const d = process.env.ULANG
+    ? { sr: lama(k[0]).sr, isi: Buffer.concat(k.map((b) => lama(b).isi)) }
+    : pcm(
+        await minta({
+          ...k[0],
+          // Baris pertama sudah diberi tanda oleh minta(); baris berikutnya diberi tandanya sendiri.
+          teks: k
+            .map((b, i) =>
+              i && b.tanda && MODEL.includes("3.8")
+                ? `[${b.tanda}] ${b.teks}`
+                : b.teks,
+            )
+            .join("\n\n\n"),
+        }),
+      );
+  potong(
+    d.isi,
+    d.sr,
+    k.map((b) => b.teks),
+  ).forEach((isi, i) => {
     simpan(k[i].id, d.sr, isi);
     console.log(k[i].id, k[i].tokoh, (isi.length / 1024).toFixed(0) + " KB");
   });
