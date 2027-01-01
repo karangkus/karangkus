@@ -150,3 +150,9 @@ Disetujui pemilik kanal. Nomor baris di checklist sudah mengikuti urutan ini.
 | Ditahan       | belum ditentukan | Kompilasi, No. 11, 21, 19, S6, W1, W4, W7, W6        |
 
 W2, W3, W5, dan W8 baru dibuat setelah naskahnya disetujui. Tanggal mulai bisa mundur kalau kuota suara habis. Isi Gelombang 4 dan 5 bisa berubah setelah data penonton terkumpul.
+
+## Aturan produksi mulai Gelombang 2
+
+- **Kecepatan suara asli:** `"tempo": 1` di naskah baru. Percepatan 1,14 membuat suara Asep di No. 14 terdengar seperti robot.
+- **Model suara:** rekam dengan model terbaik. Ulang kalimat pendek yang nadanya datar.
+- **Cek kedip:** jalankan `skrip/cek-kedip.py` untuk tiap video jadi sebelum dikirim.
