@@ -190,3 +190,14 @@ Untuk Ngutang Kopi, 1.448 penayangan hanya menghasilkan 700 `engagedViews` (48,3
 - Dibanding video YouTube lain yang sepanjang ini (`relativeRetentionPerformance`, 0,5 = rata-rata): 0,49–0,50 di detik 5–12, lalu 0,90–0,95 mulai detik 30.
 
 Kesimpulan sementara: **akhir ceritanya sangat kuat, pembukanya biasa saja.** Prioritas perbaikan: detik 0–3 dulu, lalu detik 4–13.
+
+# Kirim video ke Drive setelah disetujui
+
+Hanya versi yang sudah disetujui pemilik kanal. Konektor Drive menolak file di atas sekitar 7 MB, jadi video dipecah:
+
+1. `split -b 6000000 -d -a 2 --numeric-suffixes=1 <video> <video>.bagian`
+2. Unggah tiap bagian ke folder "Kiriman otomatis (potongan)" (`1lEf5p2PiluCG0hyMeuek0GN3t_HKEUV7`) dengan rujukan berkas `sha256:<hash>:<jalur>`.
+3. Terakhir, unggah `<video>.lengkap.json` berisi berkas, jumlah_bagian, ukuran, sha256, rencana_tayang. File ini tanda semua bagian sudah lengkap.
+4. Unggah caption ke folder induk (`1mSerfnCTJMH48VFjo9twPVHIRZeOcZeq`).
+
+Skrip di laptop menyambung bagiannya dan menaruh video utuh di folder induk.
