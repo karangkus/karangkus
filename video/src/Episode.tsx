@@ -8,7 +8,7 @@ import {
 } from "remotion";
 import { Desa } from "./desa/Desa";
 import { useAsetDesa } from "./desa/useAsetDesa";
-import { Judul, Kartu, Subtitel, Tanda } from "./Teks";
+import { Ajakan, Judul, Kartu, Subtitel, Tanda } from "./Teks";
 import type { Waktu } from "./waktu";
 
 export type Efek = [nama: string, detik: number, volume: number];
@@ -23,6 +23,8 @@ export const Episode: React.FC<{
   musik: string;
   /** Musik berhenti di antara dua detik ini. */
   hening?: [mulai: number, selesai: number];
+  /** Kalimat di atas tombol SUBSCRIBE pada 1,5 detik terakhir. */
+  ajakan?: string;
   children?: React.ReactNode;
 }> = ({
   bangun,
@@ -32,6 +34,7 @@ export const Episode: React.FC<{
   efek,
   musik,
   hening = [-2, -1],
+  ajakan,
   children,
 }) => {
   const { fps } = useVideoConfig();
@@ -76,6 +79,14 @@ export const Episode: React.FC<{
         ) : null;
       })}
       <Tanda />
+      {ajakan ? (
+        <Sequence
+          name="Ajakan"
+          from={Math.round((waktu.TOTAL_DETIK - 1.5) * fps)}
+        >
+          <Ajakan teks={ajakan} />
+        </Sequence>
+      ) : null}
       {efek.map(([nama, detik, volume]) => (
         <Sequence
           key={nama + detik}

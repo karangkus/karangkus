@@ -318,6 +318,65 @@ export const Label: React.FC<{
   );
 };
 
+/**
+ * Ajakan subscribe di atas adegan penutup, di tempat judul. Menumpang pada
+ * detik terakhir supaya durasi tidak bertambah dan video tetap mulus berulang.
+ */
+export const Ajakan: React.FC<{ teks: string }> = ({ teks }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill
+      style={{
+        top: ZONA.atas,
+        height: 300,
+        alignItems: "center",
+        gap: JARAK.s,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: JARAK.s,
+          fontFamily: `"${HURUF}"`,
+          fontWeight: 800,
+          lineHeight: 1,
+          whiteSpace: "nowrap",
+          scale: interpolate(frame / fps, [0, 0.25], [0, 1], {
+            ...jepit,
+            easing: Easing.out(Easing.back(1.7)),
+          }),
+        }}
+      >
+        <div
+          style={{
+            fontSize: 72,
+            color: WARNA.teks,
+            WebkitTextStroke: `16px ${WARNA.tinta}`,
+            paintOrder: "stroke fill",
+          }}
+        >
+          {teks}
+        </div>
+        <div
+          style={{
+            fontSize: 72,
+            color: WARNA.tinta,
+            background: WARNA.sorot,
+            border: `6px solid ${WARNA.tinta}`,
+            borderRadius: JARAK.l,
+            padding: `${JARAK.s}px ${JARAK.l}px ${JARAK.xs}px`,
+          }}
+        >
+          SUBSCRIBE
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** Tanda kanal di kiri atas: tampil sepanjang video, di atas garis judul. */
 export const Tanda: React.FC = () => (
   <div
