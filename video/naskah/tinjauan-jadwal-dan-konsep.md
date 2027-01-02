@@ -240,4 +240,4 @@ Konektor Drive menolak file di atas sekitar 7 MB, jadi video dipecah:
 3. Unggah `Caption.txt` ke folder yang sama.
 4. Terakhir, unggah `<video>.lengkap.json` berisi berkas, jumlah_bagian, ukuran, sha256, rencana_tayang. File ini tanda semua bagian sudah lengkap.
 
-Antigravity di laptop menyambung bagiannya dan menaruh video utuh di folder yang sama. Percobaan No. 4 berhasil (ukuran sama persis). Potongan No. 27, 14, 22, 29, 17 sudah diunggah 2 Januari.
+Antigravity di laptop menyambung bagiannya dan menaruh video utuh di folder yang sama. Percobaan No. 4 berhasil (ukuran sama persis). Potongan No. 27, 14, 22, 29, 17 sudah diunggah 2 Januari, begitu juga versi uji No. 20 (3 Jan) dan No. 26 (4 Jan) yang disetujui hari itu.
