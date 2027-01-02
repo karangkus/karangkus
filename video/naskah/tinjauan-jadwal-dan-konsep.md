@@ -225,7 +225,7 @@ Dibaca pada umur sekitar 13, 37, dan 61 jam. Patokan awal untuk "tidak digeser" 
 
 Bandingkan juga retensi detik 1–5 dan penayangan pada umur yang sama.
 
-**Penutup subscribe (kedua video):** adegan terpisah 3 detik, Asep memancing dan yang tersangkut papan SUBSCRIBE, dengan ucapan "Jangan lupa subscribe ya, untuk update terbaru!". Ini menggantikan teks tempelan `ajakan`; jangan dipakai bersamaan. Karena ada di akhir, angka geser tidak terpengaruh. Yang dilihat: subscriber per 1.000 penayangan dibanding tiga video pertama, dan penurunan retensi di 3 detik terakhir. Rata-rata persentase ditonton bisa turun sedikit hanya karena video bertambah 3 detik. Pemakaian di video lain menunggu persetujuan pemilik kanal.
+**Penutup subscribe (kedua video):** adegan terpisah 3 detik, Asep memancing dan yang tersangkut papan SUBSCRIBE, dengan ucapan "Jangan lupa subscribe ya, untuk update terbaru!". Ini menggantikan teks tempelan `ajakan`; jangan dipakai bersamaan. Karena ada di akhir, angka geser tidak terpengaruh. Yang dilihat: subscriber per 1.000 penayangan dibanding tiga video pertama, dan penurunan retensi di 3 detik terakhir. Rata-rata persentase ditonton bisa turun sedikit hanya karena video bertambah 3 detik. Keputusan pemilik kanal (2 Januari): tunggu hasil uji. Jangan dipasang di video lain sebelum hasilnya dibahas di tinjauan data 8 Januari dan disetujui.
 
 Cara membuat: `skrip/cuplikan-depan.sh` untuk pembuka Kopi Pahit, komposisi `MarahJogetB` untuk Joget, lalu `skrip/sambung-penutup.sh <nama-asal> <nama-baru>` untuk penutupnya (tanpa merender ulang episode).
 
