@@ -4,9 +4,9 @@
 # Memakai out/<nama-asal>-mentah.mp4 dari skrip/render.sh. Hasil: out/<nama-baru>.mp4
 set -e
 cd "$(dirname "$0")/.."
-A=$(echo "scale=5; $3/30" | bc)
-B=$(echo "scale=5; $4/30" | bc)
-L=$(echo "scale=5; $B-$A-0.03" | bc)
+A=$(awk "BEGIN{printf \"%.5f\", $3/30}")
+B=$(awk "BEGIN{printf \"%.5f\", $4/30}")
+L=$(awk "BEGIN{printf \"%.5f\", $B-$A-0.03}")
 ffmpeg -loglevel error -y -i "out/$1-mentah.mp4" -filter_complex "\
 [0:v]split[v1][v2];[v1]trim=start_frame=$3:end_frame=$4,setpts=PTS-STARTPTS[a];[v2]setpts=PTS-STARTPTS[b];\
 [0:a]asplit[s1][s2];[s1]atrim=$A:$B,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=$L:d=0.03[c];[s2]asetpts=PTS-STARTPTS[d];\
