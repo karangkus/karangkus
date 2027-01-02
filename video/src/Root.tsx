@@ -10,7 +10,7 @@ import { KursiTerlarang } from "./KursiTerlarang";
 import { KunangKunang } from "./KunangKunang";
 import { MotorAki } from "./MotorAki";
 import { IkanKenyang } from "./IkanKenyang";
-import { MarahJoget } from "./MarahJoget";
+import { MarahJoget, MarahJogetB } from "./MarahJoget";
 import { KolamCurhat } from "./KolamCurhat";
 import { BebekPegawai } from "./BebekPegawai";
 import { JeramiDuit } from "./JeramiDuit";
@@ -146,6 +146,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="MarahJoget"
         component={MarahJoget}
+        durationInFrames={Math.round(EP26.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="MarahJogetB"
+        component={MarahJogetB}
         durationInFrames={Math.round(EP26.TOTAL_DETIK * FPS)}
         fps={FPS}
         width={1080}

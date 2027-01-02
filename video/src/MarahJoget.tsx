@@ -19,17 +19,24 @@ const EFEK: Efek[] = [
   ["badumtss", Selesai("e26k3") + 0.3, 0.9],
 ];
 
-export const MarahJoget: React.FC = () => {
+const bangunBiasa = () => buatMarahJoget();
+const bangunDekat = () => buatMarahJoget(true);
+
+/** `dekat` adalah varian uji 4 Januari: wajah dekat, judul satu baris, ajakan di akhir. */
+export const MarahJoget: React.FC<{ dekat?: boolean }> = ({ dekat }) => {
   const { fps } = useVideoConfig();
   return (
     <Episode
-      bangun={buatMarahJoget}
+      bangun={dekat ? bangunDekat : bangunBiasa}
+      ajakan={dekat ? "Tiap hari satu aturan aneh" : undefined}
       waktu={EP26}
       judul={
         <>
           <span style={{ color: WARNA.salah }}>MARAH?</span>
-          <br />
-          <span style={{ color: WARNA.teks }}>JOGET DULU!</span>
+          {dekat ? " " : <br />}
+          <span style={{ color: WARNA.teks }}>
+            {dekat ? "JOGET!" : "JOGET DULU!"}
+          </span>
         </>
       }
       ukuranJudul={UKURAN.judul}
@@ -48,3 +55,5 @@ export const MarahJoget: React.FC = () => {
     </Episode>
   );
 };
+
+export const MarahJogetB: React.FC = () => <MarahJoget dekat />;

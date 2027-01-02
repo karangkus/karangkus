@@ -208,6 +208,25 @@ Dugaan untuk diuji pada tinjauan 8 Januari (baru tiga video, umur berbeda):
 
 Nilai pembuka Ikan Berlidah di tabel atas (8) ternyata terlalu tinggi.
 
+# Uji pembuka 3 dan 4 Januari
+
+Diminta pemilik kanal. Cerita, dialog, suara, judul YouTube, dan jam tayang tetap. Pembanding utama: Ngutang Kopi (65,1%), karena tempat dan tokohnya sama. Ini bukan A/B murni karena tiap video ceritanya berbeda.
+
+| Tanggal | Video       | Yang diubah                                                       | Dugaan yang diuji                                        |
+| ------- | ----------- | ----------------------------------------------------------------- | -------------------------------------------------------- |
+| 3 Jan   | Kopi Pahit  | Cuplikan 0,8 detik Pak Kades menyembur kopi ditaruh paling depan  | Akibat aneh di detik pertama menahan lebih banyak orang  |
+| 4 Jan   | Marah Joget | Mulai dari wajah marah Bu Siti, judul satu baris, ajakan di akhir | Wajah beremosi dari dekat dengan sedikit teks lebih kuat |
+
+Dibaca pada umur sekitar 13, 37, dan 61 jam. Patokan awal untuk "tidak digeser" (kira-kira, bukan angka resmi YouTube):
+
+- Di atas 70%: pakai jenis pembuka itu untuk video mulai 17 Januari, lalu uji lagi.
+- 60–70%: setara Ngutang Kopi, belum ada bukti lebih baik.
+- Di bawah 60%: jenis pembuka itu tidak membantu.
+
+Bandingkan juga retensi detik 1–5 dan penayangan pada umur yang sama. Ajakan subscribe ada di akhir, jadi tidak memengaruhi angka geser; dampaknya belum bisa dibaca dari satu video.
+
+Cara membuat: `skrip/cuplikan-depan.sh` untuk Kopi Pahit, komposisi `MarahJogetB` untuk Joget.
+
 # Kirim video ke Drive setelah disetujui
 
 Hanya versi yang sudah disetujui pemilik kanal. Tiap video punya folder sendiri di folder induk "Video Siap Tayang" (`1mSerfnCTJMH48VFjo9twPVHIRZeOcZeq`), dengan nama `<tanggal> - <Judul>`, misalnya `11 Jan - Dilarang Mancing Sambil Curhat`.

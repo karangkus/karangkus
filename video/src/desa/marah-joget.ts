@@ -12,6 +12,7 @@ import { EP26 } from "../waktu";
 const { T, Selesai, Frasa, mulutPada, TOTAL_DETIK } = EP26;
 
 export const WAKTU_JOGET = {
+  utang: Frasa("e26s1", 1) - 0.05,
   stop: T("e26k1") - 0.65,
   aturan: Frasa("e26k1", 1),
   musik: T("e26musik") - 0.05,
@@ -27,7 +28,8 @@ export const WAKTU_JOGET = {
 const W = WAKTU_JOGET;
 const PADAM = { ...CAHAYA_MALAM, lampu: 0, kuat: 0.6, isi: 0.55 };
 
-export const buatMarahJoget = () => {
+/** `dekat`: dibuka dengan wajah Bu Siti memenuhi layar, lalu mundur memperlihatkan Asep. */
+export const buatMarahJoget = (dekat = false) => {
   const kit = buatKit();
   const { scene, M, mesh } = kit;
   const { pendar, tataLangit } = buatLangit(scene, true);
@@ -207,7 +209,22 @@ export const buatMarahJoget = () => {
 
   const { lensa, tataKamera } = buatKamera(
     [
-      { mulai: 0, dari: b(0, 1.6, 7.8), ke: b(0, 1.42, 5.8), lama: 1 },
+      ...(dekat
+        ? [
+            {
+              mulai: 0,
+              dari: b(0.62, 1.3, 3.25),
+              ke: b(0.62, 1.3, 2.95),
+              lama: 1.1,
+            },
+            {
+              mulai: W.utang,
+              dari: b(0.62, 1.3, 2.95),
+              ke: b(0, 1.42, 5.8),
+              lama: 0.45,
+            },
+          ]
+        : [{ mulai: 0, dari: b(0, 1.6, 7.8), ke: b(0, 1.42, 5.8), lama: 1 }]),
       { mulai: W.stop, dari: b(0, 1.45, 6.4), ke: b(0, 1.42, 6), lama: 0.5 },
       { mulai: W.musik, dari: b(0, 1.4, 5.8), ke: b(0, 1.4, 6.3) },
       { mulai: W.galak, dari: b(0.5, 1.4, 4.4), ke: b(0.5, 1.4, 3.9) },
