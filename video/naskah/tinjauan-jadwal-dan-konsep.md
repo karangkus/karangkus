@@ -192,6 +192,22 @@ Untuk Ngutang Kopi, 1.448 penayangan hanya menghasilkan 700 `engagedViews` (48,3
 
 Kesimpulan sementara: **akhir ceritanya sangat kuat, pembukanya biasa saja.** Prioritas perbaikan: detik 0–3 dulu, lalu detik 4–13.
 
+## Ditonton dibanding digeser (2 Januari, 18.17 WIB, dibaca dari layar Studio)
+
+| Video                  | Umur   | Tidak digeser | Isi 3 detik pertama                                                   |
+| ---------------------- | ------ | ------------- | --------------------------------------------------------------------- |
+| Ngutang Kopi           | 71 jam | 65,1%         | Dua tokoh, situasi akrab, teks sedikit                                |
+| Dilarang Bilang "Lele" | 47 jam | 57,6%         | Satu tokoh, satu papan yang langsung dimengerti                       |
+| Ikan Berlidah          | 23 jam | 38,8%         | Satu tokoh, judul dan papan tiga baris, mirip pembuka hari sebelumnya |
+
+Dugaan untuk diuji pada tinjauan 8 Januari (baru tiga video, umur berbeda):
+
+- Dua tokoh yang bermasalah lebih menahan penonton daripada satu tokoh di samping papan.
+- Terlalu banyak teks di detik pertama membuat orang menggeser.
+- Pembuka yang mirip dua hari berturut-turut terasa seperti video yang sama.
+
+Nilai pembuka Ikan Berlidah di tabel atas (8) ternyata terlalu tinggi.
+
 # Kirim video ke Drive setelah disetujui
 
 Hanya versi yang sudah disetujui pemilik kanal. Tiap video punya folder sendiri di folder induk "Video Siap Tayang" (`1mSerfnCTJMH48VFjo9twPVHIRZeOcZeq`), dengan nama `<tanggal> - <Judul>`, misalnya `11 Jan - Dilarang Mancing Sambil Curhat`.
