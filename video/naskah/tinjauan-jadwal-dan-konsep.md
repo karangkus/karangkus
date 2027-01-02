@@ -212,10 +212,10 @@ Nilai pembuka Ikan Berlidah di tabel atas (8) ternyata terlalu tinggi.
 
 Diminta pemilik kanal. Cerita, dialog, suara, judul YouTube, dan jam tayang tetap. Pembanding utama: Ngutang Kopi (65,1%), karena tempat dan tokohnya sama. Ini bukan A/B murni karena tiap video ceritanya berbeda.
 
-| Tanggal | Video       | Yang diubah                                                       | Dugaan yang diuji                                        |
-| ------- | ----------- | ----------------------------------------------------------------- | -------------------------------------------------------- |
-| 3 Jan   | Kopi Pahit  | Cuplikan 0,8 detik Pak Kades menyembur kopi ditaruh paling depan  | Akibat aneh di detik pertama menahan lebih banyak orang  |
-| 4 Jan   | Marah Joget | Mulai dari wajah marah Bu Siti, judul satu baris, ajakan di akhir | Wajah beremosi dari dekat dengan sedikit teks lebih kuat |
+| Tanggal | Video       | Yang diubah                                                      | Dugaan yang diuji                                        |
+| ------- | ----------- | ---------------------------------------------------------------- | -------------------------------------------------------- |
+| 3 Jan   | Kopi Pahit  | Cuplikan 0,8 detik Pak Kades menyembur kopi ditaruh paling depan | Akibat aneh di detik pertama menahan lebih banyak orang  |
+| 4 Jan   | Marah Joget | Mulai dari wajah marah Bu Siti, judul satu baris                 | Wajah beremosi dari dekat dengan sedikit teks lebih kuat |
 
 Dibaca pada umur sekitar 13, 37, dan 61 jam. Patokan awal untuk "tidak digeser" (kira-kira, bukan angka resmi YouTube):
 
@@ -223,9 +223,11 @@ Dibaca pada umur sekitar 13, 37, dan 61 jam. Patokan awal untuk "tidak digeser" 
 - 60–70%: setara Ngutang Kopi, belum ada bukti lebih baik.
 - Di bawah 60%: jenis pembuka itu tidak membantu.
 
-Bandingkan juga retensi detik 1–5 dan penayangan pada umur yang sama. Ajakan subscribe ada di akhir, jadi tidak memengaruhi angka geser; dampaknya belum bisa dibaca dari satu video.
+Bandingkan juga retensi detik 1–5 dan penayangan pada umur yang sama.
 
-Cara membuat: `skrip/cuplikan-depan.sh` untuk Kopi Pahit, komposisi `MarahJogetB` untuk Joget.
+**Penutup subscribe (kedua video):** adegan terpisah 3 detik, Asep memancing dan yang tersangkut papan SUBSCRIBE, dengan ucapan "Jangan lupa subscribe ya, untuk update terbaru!". Ini menggantikan teks tempelan `ajakan`; jangan dipakai bersamaan. Karena ada di akhir, angka geser tidak terpengaruh. Yang dilihat: subscriber per 1.000 penayangan dibanding tiga video pertama, dan penurunan retensi di 3 detik terakhir. Rata-rata persentase ditonton bisa turun sedikit hanya karena video bertambah 3 detik. Pemakaian di video lain menunggu persetujuan pemilik kanal.
+
+Cara membuat: `skrip/cuplikan-depan.sh` untuk pembuka Kopi Pahit, komposisi `MarahJogetB` untuk Joget, lalu `skrip/sambung-penutup.sh <nama-asal> <nama-baru>` untuk penutupnya (tanpa merender ulang episode).
 
 # Kirim video ke Drive setelah disetujui
 

@@ -1,0 +1,33 @@
+{
+  "adegan": [
+    {
+      "id": "subs1",
+      "tokoh": "asep",
+      "teks": "Jangan lupa subscribe ya, untuk update terbaru!",
+      "jeda": 0.55,
+      "gaya": "ceria dan akrab mengajak",
+      "tanda": "cheerfully"
+    }
+  ],
+  "akhir": 0.5,
+  "tempo": 1.14,
+  "suara": {
+    "asep": {
+      "nama": "ASEP",
+      "espeak": [
+        "-v",
+        "id+m3",
+        "-p",
+        "62",
+        "-s",
+        "165"
+      ],
+      "lokal": {
+        "sid": 5,
+        "nada": 1.16
+      },
+      "gemini": "Puck",
+      "watak": "pemuda kampung Sunda umur 20-an, jenaka dan santai"
+    }
+  }
+}

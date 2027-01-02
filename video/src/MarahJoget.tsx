@@ -22,13 +22,12 @@ const EFEK: Efek[] = [
 const bangunBiasa = () => buatMarahJoget();
 const bangunDekat = () => buatMarahJoget(true);
 
-/** `dekat` adalah varian uji 4 Januari: wajah dekat, judul satu baris, ajakan di akhir. */
+/** `dekat` adalah varian uji 4 Januari: wajah dekat, judul satu baris. */
 export const MarahJoget: React.FC<{ dekat?: boolean }> = ({ dekat }) => {
   const { fps } = useVideoConfig();
   return (
     <Episode
       bangun={dekat ? bangunDekat : bangunBiasa}
-      ajakan={dekat ? "Tiap hari satu aturan aneh" : undefined}
       waktu={EP26}
       judul={
         <>

@@ -10,6 +10,7 @@ import { KursiTerlarang } from "./KursiTerlarang";
 import { KunangKunang } from "./KunangKunang";
 import { MotorAki } from "./MotorAki";
 import { IkanKenyang } from "./IkanKenyang";
+import { PenutupSubscribe } from "./PenutupSubscribe";
 import { MarahJoget, MarahJogetB } from "./MarahJoget";
 import { KolamCurhat } from "./KolamCurhat";
 import { BebekPegawai } from "./BebekPegawai";
@@ -31,6 +32,7 @@ import {
   EP4,
   EP12,
   EP13,
+  SUBSCRIBE,
   EP20,
   EP25,
   EP26,
@@ -99,6 +101,14 @@ export const RemotionRoot: React.FC = () => {
         id="KopiPahit"
         component={KopiPahit}
         durationInFrames={Math.round(EP20.TOTAL_DETIK * FPS)}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PenutupSubscribe"
+        component={PenutupSubscribe}
+        durationInFrames={Math.round(SUBSCRIBE.TOTAL_DETIK * FPS)}
         fps={FPS}
         width={1080}
         height={1920}
